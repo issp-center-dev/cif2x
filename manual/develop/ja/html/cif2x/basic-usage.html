@@ -50,8 +50,8 @@
 <li><p>mp_api モジュール</p></li>
 <li><p>ruamel.yaml モジュール</p></li>
 </ul>
-<p>AkaiKKR 向けの入力ファイルを生成する場合は、上記に加えて AkaiKKRPythonUtil モジュールが必要です。これは自動ではインストールされないため、別途インストールします (下記参照)。</p>
-<p>本バージョンは Python 3.11〜3.14、pymatgen 2026.10、f90nml 1.5、mp-api 0.47 で動作を確認しています。AkaiKKRPythonUtil 2023.2.1 は pymatgen と spglib の非推奨インタフェースに依存しており、pymatgen 2026.10 では動作しますが、これらのライブラリの将来の版で動かなくなる可能性があります。</p>
+<p>本バージョンは Python 3.11〜3.14、pymatgen 2026.10、f90nml 1.5、mp-api 0.47 で動作を確認しています。</p>
+<p>AkaiKKR 向けの構造変換は cif2x に含まれています (<a class="reference external" href="https://github.com/AkaiKKRteam/AkaiKKRPythonUtil">AkaiKKRPythonUtil</a> から移植、Apache License 2.0)。AkaiKKRPythonUtil パッケージのインストールは不要になりました。</p>
 </div></blockquote>
 <p><strong>ソースコード配布サイト</strong></p>
 <blockquote>
@@ -74,14 +74,6 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 </pre></div>
 </div>
 <p>実行プログラム <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>, <code class="docutils literal notranslate"><span class="pre">getcif</span></code>, <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code> がインストールされます。</p>
-<p>なお、AkaiKKRPythonUtil モジュールは別途インストールが必要です。
-以下の手順で <a class="reference external" href="https://github.com/AkaiKKRteam/AkaiKKRPythonUtil">配布サイト</a> からソースコードを取得しインストールします。また、必要な seaborn モジュールもインストールしておきます。</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/AkaiKKRteam/AkaiKKRPythonUtil.git
-$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>./AkaiKKRPythonUtil/library/PyAkaiKKR
-$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
-$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>seaborn
-</pre></div>
-</div>
 </div></blockquote>
 <p><strong>ディレクトリ構成</strong></p>
 <blockquote>
@@ -120,9 +112,9 @@ $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </spa
 <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">vps_table</span><span class="o">.</span><span class="n">py</span>
 <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2akaikkr</span><span class="o">.</span><span class="n">py</span>
 <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">akaikkr</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2kkr</span><span class="o">.</span><span class="n">py</span>
 <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">make_input</span><span class="o">.</span><span class="n">py</span>
 <span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">read_input</span><span class="o">.</span><span class="n">py</span>
-<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">run_cif2kkr</span><span class="o">.</span><span class="n">py</span>
 <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2respack</span><span class="o">.</span><span class="n">py</span>
 <span class="o">|</span>   <span class="o">|--</span> <span class="n">getcif</span><span class="o">/</span>
 <span class="o">|</span>       <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
