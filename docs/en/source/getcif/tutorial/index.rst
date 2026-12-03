@@ -69,12 +69,12 @@ The ``option`` section describes optional settings for the command execution.
 The ``properties`` section describes search conditions. They are given in the form of ``keyword: value`` and treated as AND conditions.
 In the example, the search condition is specified to find materials with band gap less than or equal to 1.0, stable insulator, having composition formula of ABO3 (where A and B are arbitrary species), that belong to the space group ``Pm-3m`` (perovskite).
 The ``band_gap`` takes a pair of values for the lower and upper limits, as well as the description such as ``< 1.0``.
-The available terms for specifying search conditions are listed in the Appendix.
+The available terms for specifying search conditions are listed in :ref:`sec-getcif-params`.
 
 The ``fields`` section describes the data items to obtain. It is given as a YAML list, or a space-separated list.
 ``structure`` specifies the crystal structure data that will be stored in CIF format.
 ``band_gap`` specifies the value of band gap, and ``symmetry`` specifies the information on the symmetry. ``material_id`` that refers to the index of material data in the Materials Project, and ``formula_pretty`` that refers to the composition formula are automatically obtained.
-The available items are listed in the Appendix, or can be found in the help message of getcif command.
+The available items are listed in :ref:`sec-getcif-params`, or can be found in the help message of getcif command.
 	      
 Obtaining data
 ----------------------------------------------------------------

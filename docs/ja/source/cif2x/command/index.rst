@@ -95,7 +95,7 @@ cif2x-pp-cutoff
 
 説明:
 
-  UPF 形式 (バージョン 1 および 2) の擬ポテンシャルファイルを読み込み、ファイルに記載された推奨カットオフ値を CSV 形式の表として出力します。先頭行はヘッダ ``pseudofile,ecutwfc,ecutrho`` です。この表は、Quantum ESPRESSO 向け入力パラメータファイルの ``optional`` セクションの ``cutoff_file`` に指定するインデックスファイルです (:ref:`sec-cif2x-fileformat` を参照)。これを指定しておくと、cif2x は実行のたびに擬ポテンシャルファイルを開く必要がなくなります。
+  UPF 形式 (バージョン 1 および 2) の擬ポテンシャルファイルを読み込み、ファイルに記載された推奨カットオフ値を CSV 形式の表として出力します。先頭行はヘッダ ``pseudofile,ecutwfc,ecutrho`` です。この表は、Quantum ESPRESSO 向け入力パラメータファイルの ``optional`` セクションの ``cutoff_file`` に指定するインデックスファイルです (:ref:`sec-cif2x-qe-parameters` を参照)。これを指定しておくと、cif2x は実行のたびに擬ポテンシャルファイルを開く必要がなくなります。
 
   各ファイルについて、まずヘッダ (``PP_HEADER`` の ``wfc_cutoff`` / ``rho_cutoff`` 属性、UPF バージョン 1 では "Suggested cutoff for wfc and rho" の行) を見て、ヘッダにない値は ``PP_INFO`` の "Suggested minimum cutoff" 行から補います。これは cif2x 自身が擬ポテンシャルファイルに対して行う参照と同じです。ファイル中の値 ``0`` は「指定なし」として扱います。 ``pseudofile`` 列にはディレクトリを含まないファイル名が入ります。cif2x はこの名前で表を参照します。
 

@@ -1,3 +1,5 @@
+.. _sec-getcif-params:
+
 ================================================================
 Parameter List
 ================================================================
@@ -324,21 +326,3 @@ The items available for the ``fields`` section for retrieving from the database 
     weighted_surface_energy_EV_PER_ANG2
     weighted_work_function
     xas
-
-
-Troubleshooting
-----------------------------------------------------------------
-
-Common issues that may occur when running ``getcif`` and how to resolve them are summarized below.
-
-- **The search returns no results**
-
-  When the search conditions are too narrow, no material may match and the result becomes empty. Relax the conditions in ``properties``, or check the actual query sent to the database with the ``--dry-run`` option and revise the conditions.
-
-- **API key not found**
-
-  If no API key can be obtained, the connection to the Materials Project fails. ``getcif`` first reads the file specified by ``api_key_file`` in the ``database`` section (default ``materials_project.key``); a present file takes precedence and its first line that is neither blank nor a comment is used. If the default file is not found (or the file holds no key), key resolution is delegated to ``MPRester``, which falls back to the ``MP_API_KEY`` environment variable or the ``PMG_MAPI_KEY`` entry in the pymatgen configuration file ``~/.config/.pmgrc.yaml``. An explicitly named file that does not exist is reported as an error. Make sure a valid API key is provided by one of these means (see "Getting an API key" in the tutorial).
-
-- **fields check failed / unknown query key**
-
-  Specifying a non-existent item name in ``fields`` raises ``unknown field name`` followed by a ``fields check failed`` error. Likewise, specifying an unknown search-condition key in ``properties`` raises an ``unknown query key`` error. Refer to the list of fields and the table of search-condition keywords in this chapter, and check the spelling of the item names.

@@ -7,6 +7,6 @@ CIFデータ取得ツール (getcif)
 
    about/index
    tutorial/index
-   command/index
    filespec/index
+   command/index
    appendix/index

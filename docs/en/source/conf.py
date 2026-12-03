@@ -134,8 +134,11 @@ latex_elements = {
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
+# the four parts of the manual (index.rst) become \part in the PDF
+latex_toplevel_sectioning = 'part'
+
 latex_documents = [
-    ('cif2x/index',
+    ('index',
      'cif2x-usersguide.tex',
      'Cif2x Documentation',
      'ISSP, University of Tokyo',

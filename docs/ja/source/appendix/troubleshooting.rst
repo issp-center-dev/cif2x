@@ -1,0 +1,64 @@
+.. _sec-troubleshooting:
+
+トラブルシューティング
+======================
+
+cif2x
+-----
+
+cif2x 実行時に起こりやすいエラーと対処法を以下にまとめます。
+
+cif2x は入力ファイルを生成する前に、ターゲット名と ``input.yaml`` を検証します。ターゲット名や入力が不正な場合は、エラーメッセージを1行出力して終了コード ``1`` で終了します (Python のトレースバックは表示されません)。
+
+- **unsupported target '...'**
+
+  ``-t``/``--target`` の値が ``quantum_espresso`` (``qe``, ``espresso``)、 ``vasp``、 ``openmx``、 ``akaikkr``、 ``respack`` のいずれでもない場合に出力されます。メッセージに有効な選択肢が列挙されます。
+
+- **task N: 'mode' is required for target '...'**
+
+  Quantum ESPRESSO または RESPACK 向けの実行で、 ``tasks`` の各要素に ``mode`` が指定されていない場合に出力されます。各 task に ``mode`` (``scf``, ``nscf`` など) を指定してください。
+
+- **task N: 'output_file' is required for target '...'**
+
+  出力ファイル名が必要な task に ``output_file`` が指定されていない場合に出力されます。各 task に出力ファイル名を ``output_file`` で指定してください (``quantum_espresso``、 ``openmx``、 ``akaikkr``、 ``respack`` で必須です)。
+
+- **task N: unknown key '...' for target '...'**
+
+  task に未知のキー (例: ``output_fil`` のようなタイプミス) が含まれる場合に出力されます。メッセージにそのターゲットで許可されるキーが列挙されます。なお、自由記述ブロック (``content``、 ``optional``、 ``structure``) のキーは検証対象外です。
+
+- **pp_file / cutoff_file / pseudo_dir not specified または not found の警告**
+
+  ``optional`` セクションでこれらのパラメータが指定されていない、または指定したパスが存在しない場合に警告が出力されます (処理は継続します)。擬ポテンシャルのインデックスファイル (``pp_file``)、カットオフのインデックスファイル (``cutoff_file``)、擬ポテンシャル格納ディレクトリ (``pseudo_dir``) のパスが正しいか確認してください。 ``pp_file`` は ``ATOMIC_SPECIES`` を生成する場合や ``nbnd`` を空欄にした場合に必須で、未指定のままだと **ATOMIC_SPECIES: optional.pp_file ... is required** または **nbnd is left blank but ...** のエラーで停止します。
+
+- **cutoff information (ecutwfc) not found for element '...'**
+
+  ``ecutwfc`` を空欄 (または未記載) にしたが、その元素について解決できなかった場合に出力されます。 ``pp_file`` が指定されていないか、 ``cutoff_file`` にその擬ポテンシャルファイルの行がなく、 ``pseudo_dir`` 内の ``.UPF`` ファイルにもカットオフ情報がない状態です。 ``cutoff_file`` に行を追加する、 ``.UPF`` ファイルを配置する、または ``content.namelist.system.ecutwfc`` を明示的に指定してください。 ``ecutrho`` が解決できない場合はエラーにならず、キーを省いて ``pw.x`` のデフォルト (``4 * ecutwfc``) に任せます。
+
+- **cannot determine the valence charge of '...'**
+
+  結晶構造データが磁気モーメントを持ち ``starting_magnetization(i)`` を生成する際に、擬ポテンシャルの価電子数が分からない場合に出力されます。 ``pp_file`` に ``zval`` 列を追加する、 ``pseudo_dir`` に ``.UPF`` ファイルを配置する、または ``content.namelist.system`` で ``starting_magnetization(i)`` を明示的に指定してください。
+
+- **POTCAR: ...** (VASP)
+
+  POTCAR を組み立てられなかった場合に出力されます。 ``pp_file`` が読めない、 ``pp_file`` に元素の行がない、POTCAR ファイルが読めない、 ``pp_file`` も ``PMG_VASP_PSP_DIR`` も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 ``optional`` セクションを修正するか (:ref:`sec-cif2x-vasp` を参照)、意図的に POTCAR を省く場合は ``content.potcar.skip: true`` を指定してください。
+
+- **the structure has partially occupied (disordered) sites**
+
+  Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
+
+getcif
+------
+
+getcif 実行時に起こりやすい問題と対処法を以下にまとめます。
+
+- **検索結果が 0件になる**
+
+  検索条件が厳しすぎると、条件に合致する物質が存在せず結果が 0件になることがあります。 ``properties`` の条件を緩める、または ``--dry-run`` オプションで実際に送られる検索条件を確認した上で、条件を見直してください。
+
+- **APIキーが見つからない**
+
+  APIキーが取得できない場合、Materials Project への接続に失敗します。getcif はまず ``database`` セクションの ``api_key_file`` (デフォルト ``materials_project.key``) で指定されたファイルを読み込みます。ファイルが存在する場合はそれが優先され、空行でもコメント行でもない最初の行が使われます。デフォルトのファイルが見つからない (またはファイルにキーがない) 場合はキーの解決を ``MPRester`` に委譲し、環境変数 ``MP_API_KEY`` や pymatgen の設定ファイル ``~/.config/.pmgrc.yaml`` の ``PMG_MAPI_KEY`` が参照されます。明示的に指定したファイルが存在しない場合はエラーになります。いずれかの方法で有効なAPIキーが設定されているか確認してください (:ref:`sec-getcif-tutorial` の「APIキーを取得する」を参照)。
+
+- **fields check failed / unknown query key**
+
+  ``fields`` に存在しない出力項目名を指定すると ``unknown field name`` に続いて ``fields check failed`` のエラーが発生します。同様に、 ``properties`` に未知の検索条件キーを指定すると ``unknown query key`` のエラーが発生します。:ref:`sec-getcif-params` の出力項目一覧および検索条件のキーワード表を参照し、項目名のスペルを確認してください。

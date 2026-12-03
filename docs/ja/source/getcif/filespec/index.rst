@@ -58,7 +58,7 @@ properties
 --------------------------------
 検索条件を記述します。
 元素組成や結晶の対称性、物性値の範囲などの項目を、「項目名: 値」の形式で指定します。これらの条件は AND で扱われます。
-指定できる項目は Materials Project の API に定義されていますが、指定方法は mp-api ライブラリの ``materials.summary.search`` のパラメータに準拠します。項目のリストは Appendix を参照してください。また、 ``getcif --help`` で一覧を見ることができます。
+指定できる項目は Materials Project の API に定義されていますが、指定方法は mp-api ライブラリの ``materials.summary.search`` のパラメータに準拠します。項目のリストは :ref:`sec-getcif-params` を参照してください。また、 ``getcif --help`` で一覧を見ることができます。
 
 値の指定方法は次のとおりです。YAML形式に準拠しますが、一部に簡便な記法を用意しています。
 
@@ -118,7 +118,7 @@ fields
 --------------------------------
 取得するデータの種類を記述します。
 項目のリストを YAML形式で列挙するほか、空白区切りの文字列として記述することもできます。文字列は YAML記法 ``|`` を用いて複数行で書くこともできます。
-指定できる項目は Materials Project の API の ``fields`` パラメータに準拠します。項目のリストは Appendix を参照してください。また、 ``getcif --help`` で一覧を見ることができます。
+指定できる項目は Materials Project の API の ``fields`` パラメータに準拠します。項目のリストは :ref:`sec-getcif-params` を参照してください。また、 ``getcif --help`` で一覧を見ることができます。
 
 ``material_id`` と ``formula_pretty`` は暗黙的に取得します。
 

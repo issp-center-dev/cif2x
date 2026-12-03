@@ -1,0 +1,64 @@
+.. _sec-troubleshooting:
+
+Troubleshooting
+===============
+
+cif2x
+-----
+
+Common errors that may occur when running ``cif2x`` and how to resolve them are summarized below.
+
+``cif2x`` validates the target and ``input.yaml`` before generating any files. When the target name or the input is invalid, it logs a single error message and exits with status ``1`` (no Python traceback).
+
+- **unsupported target '...'**
+
+  Reported when the ``-t``/``--target`` value is not one of ``quantum_espresso`` (``qe``, ``espresso``), ``vasp``, ``openmx``, ``akaikkr``, or ``respack``. The message lists the valid choices.
+
+- **task N: 'mode' is required for target '...'**
+
+  Reported for a Quantum ESPRESSO or RESPACK run when an element of ``tasks`` does not have ``mode``. Specify ``mode`` (such as ``scf`` or ``nscf``) for each task.
+
+- **task N: 'output_file' is required for target '...'**
+
+  Reported when a task that needs an output file name does not have ``output_file``. Specify the output file name by ``output_file`` for each task. (Required for ``quantum_espresso``, ``openmx``, ``akaikkr``, and ``respack``.)
+
+- **task N: unknown key '...' for target '...'**
+
+  Reported when a task contains an unrecognized key, for example a typo such as ``output_fil``. The message lists the keys allowed for the target. The free-form blocks (``content``, ``optional``, ``structure``) are not key-checked.
+
+- **Warnings: pp_file / cutoff_file / pseudo_dir not specified or not found**
+
+  A warning is emitted (and the run continues) when these parameters are not given in the ``optional`` section, or when the specified path does not exist. Check that the paths of the pseudo-potential index file (``pp_file``), the cutoff index file (``cutoff_file``), and the pseudo-potential directory (``pseudo_dir``) are correct. ``pp_file`` is required as soon as ``ATOMIC_SPECIES`` is generated or ``nbnd`` is left blank: the run then stops with **ATOMIC_SPECIES: optional.pp_file ... is required** or **nbnd is left blank but ...**.
+
+- **cutoff information (ecutwfc) not found for element '...'**
+
+  ``ecutwfc`` was left blank (or omitted) and could not be resolved for the element: ``pp_file`` is not given, or ``cutoff_file`` has no row for its pseudo-potential file and the ``.UPF`` file in ``pseudo_dir`` carries no cutoff information. Add the row to ``cutoff_file``, make the ``.UPF`` file available, or set ``content.namelist.system.ecutwfc`` explicitly. A missing ``ecutrho`` is not an error: the key is omitted and ``pw.x`` uses ``4 * ecutwfc``.
+
+- **cannot determine the valence charge of '...'**
+
+  The structure data carry magnetic moments and ``starting_magnetization(i)`` is to be generated, but the valence charge of the pseudo-potential is unknown. Add a ``zval`` column to ``pp_file``, make the ``.UPF`` file available in ``pseudo_dir``, or set ``starting_magnetization(i)`` explicitly in ``content.namelist.system``.
+
+- **POTCAR: ...** (VASP)
+
+  The POTCAR could not be assembled: ``pp_file`` could not be read, an element has no row in ``pp_file``, a POTCAR file could not be read, neither ``pp_file`` nor ``PMG_VASP_PSP_DIR`` is set, or pymatgen found no POTCAR for the functional and symbol. Fix the ``optional`` section (see :ref:`sec-cif2x-vasp`), or set ``content.potcar.skip: true`` to omit the POTCAR deliberately.
+
+- **the structure has partially occupied (disordered) sites**
+
+  Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
+
+getcif
+------
+
+Common issues that may occur when running ``getcif`` and how to resolve them are summarized below.
+
+- **The search returns no results**
+
+  When the search conditions are too narrow, no material may match and the result becomes empty. Relax the conditions in ``properties``, or check the actual query sent to the database with the ``--dry-run`` option and revise the conditions.
+
+- **API key not found**
+
+  If no API key can be obtained, the connection to the Materials Project fails. ``getcif`` first reads the file specified by ``api_key_file`` in the ``database`` section (default ``materials_project.key``); a present file takes precedence and its first line that is neither blank nor a comment is used. If the default file is not found (or the file holds no key), key resolution is delegated to ``MPRester``, which falls back to the ``MP_API_KEY`` environment variable or the ``PMG_MAPI_KEY`` entry in the pymatgen configuration file ``~/.config/.pmgrc.yaml``. An explicitly named file that does not exist is reported as an error. Make sure a valid API key is provided by one of these means (see "Getting an API key" in :ref:`sec-getcif-tutorial`).
+
+- **fields check failed / unknown query key**
+
+  Specifying a non-existent item name in ``fields`` raises ``unknown field name`` followed by a ``fields check failed`` error. Likewise, specifying an unknown search-condition key in ``properties`` raises an ``unknown query key`` error. Refer to the list of fields and the table of search-condition keywords in :ref:`sec-getcif-params`, and check the spelling of the item names.

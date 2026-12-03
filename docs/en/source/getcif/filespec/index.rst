@@ -63,7 +63,7 @@ properties
 This section defines the search conditions.
 The conditions such as the element types, the crystal symmetry, or the values of physical properties are specified in the ``keyword: value`` format. They are treated as AND condition.
 The available terms, based on the Materials Project API, conform to the parameters of
-the ``materials.summary.search`` method in the mp-api library. The list of terms are summarized in the Appendix, and can be seen by ``getcif --help``.
+the ``materials.summary.search`` method in the mp-api library. The list of terms are summarized in :ref:`sec-getcif-params`, and can be seen by ``getcif --help``.
 
 The format of the parameter values is shown below. It follows the YAML specification with several extension for brief description.
 
@@ -129,7 +129,7 @@ fields
 This section defines the types of data to be retrieved.
 A list of types is described in the YAML format, or as a space-separated strings. In the latter format, it can be given in multiple-line format using the "|" notation of YAML.
 
-The available types of data conform to the ``field`` parameter of the Materials Project API. They are listed in the Appendix, and can be viewed by ``getcif --help``.
+The available types of data conform to the ``field`` parameter of the Materials Project API. They are listed in :ref:`sec-getcif-params`, and can be viewed by ``getcif --help``.
 
 The types ``material_id`` and ``formula_pretty`` are retrieved automatically.
 

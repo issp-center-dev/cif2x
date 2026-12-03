@@ -2,15 +2,16 @@
 第一原理計算入力ファイル生成ツール (cif2x)
 ****************************************************************
 
+この部では cif2x について、全ターゲットに共通する入力パラメータファイル、ターゲットごとの章、コマンドリファレンスの順に説明します。
 
 .. toctree::
    :maxdepth: 2
-   :numbered: 2
 
-   about/index
-   basic-usage
-   tutorial/index
-   command/index
    filespec/index
-   appendix/index
-   ../getcif/index
+   sweep
+   qe/index
+   vasp/index
+   openmx/index
+   akaikkr/index
+   respack/index
+   command/index

@@ -95,7 +95,7 @@ SYNOPSIS:
 
 DESCRIPTION:
 
-  This program reads pseudo-potential files in UPF format (versions 1 and 2) and writes the cutoff values they suggest as a table in CSV format, with the header line ``pseudofile,ecutwfc,ecutrho``. The table is the index file given by ``cutoff_file`` in the ``optional`` section of the input parameter file for Quantum ESPRESSO (see :ref:`sec-cif2x-fileformat`); with it, ``cif2x`` does not have to open the pseudo-potential files on every run.
+  This program reads pseudo-potential files in UPF format (versions 1 and 2) and writes the cutoff values they suggest as a table in CSV format, with the header line ``pseudofile,ecutwfc,ecutrho``. The table is the index file given by ``cutoff_file`` in the ``optional`` section of the input parameter file for Quantum ESPRESSO (see :ref:`sec-cif2x-qe-parameters`); with it, ``cif2x`` does not have to open the pseudo-potential files on every run.
 
   For each file, the values are taken from the header (the ``wfc_cutoff`` and ``rho_cutoff`` attributes of ``PP_HEADER``, or the "Suggested cutoff for wfc and rho" line of a UPF version 1 file), and what the header does not give is taken from the "Suggested minimum cutoff" lines of ``PP_INFO``. This is the lookup that ``cif2x`` itself applies to a pseudo-potential file. A value of ``0`` in the file means "not specified". The ``pseudofile`` column holds the file name without the directory, the form in which ``cif2x`` looks it up.
 
