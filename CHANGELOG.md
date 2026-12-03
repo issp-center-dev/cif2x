@@ -30,6 +30,11 @@
   Both use one lookup now.
 - Without `pseudo_dir`, the cutoff lookup tried to open `None/<file>` and
   warned about it; it is skipped.
+- VASP: with neither `kpoints` in `content` nor a `KPOINTS` file in
+  `template_dir`, the run ended in a traceback after the INCAR had been
+  written. It is a one-line error now, raised before anything is written;
+  when the INCAR sets `KSPACING`, no `KPOINTS` file is written and VASP
+  determines the mesh.
 
 ### Development
 
