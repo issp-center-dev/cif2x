@@ -91,7 +91,7 @@ Quantum ESPRESSO (:ref:`sec-cif2x-qe`)
 VASP (:ref:`sec-cif2x-vasp`)
   - Determined by the structure data: ``POSCAR``. ``POTCAR`` is assembled according to the ``optional`` section.
   - ``INCAR`` is written from the template and ``content`` as they are. For structure data with magnetic moments, ``MAGMOM`` and related tags are added.
-  - ``KPOINTS`` is generated from ``kpoints`` in ``content``. Without ``kpoints``, the ``KPOINTS`` file of the template is used as it is. One of the two is required.
+  - ``KPOINTS`` is generated from ``kpoints`` in ``content``. Without ``kpoints``, the ``KPOINTS`` file of the template is used as it is. When there is neither, ``cif2x`` stops with an error, unless ``KSPACING`` is set in the INCAR, in which case no ``KPOINTS`` file is written.
 
 OpenMX (:ref:`sec-cif2x-openmx`)
   - Determined by the structure data: ``Species.Number``, ``Definition.of.Atomic.Species``, ``Atoms.Number``, ``Atoms.SpeciesAndCoordinates``, ``Atoms.UnitVectors``, and their unit specifications.

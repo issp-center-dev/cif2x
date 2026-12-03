@@ -42,6 +42,10 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
   POTCAR を組み立てられなかった場合に出力されます。 ``pp_file`` が読めない、 ``pp_file`` に元素の行がない、POTCAR ファイルが読めない、 ``pp_file`` も ``PMG_VASP_PSP_DIR`` も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 ``optional`` セクションを修正するか (:ref:`sec-cif2x-vasp` を参照)、意図的に POTCAR を省く場合は ``content.potcar.skip: true`` を指定してください。
 
+- **KPOINTS: no k-point setting is given** (VASP)
+
+  ``content`` の ``kpoints`` も ``template_dir`` の ``KPOINTS`` ファイルもなく、INCAR に ``KSPACING`` の指定もない場合に出力されます。 ``content`` に ``kpoints`` を追加する (例: ``type: gamma_automatic`` と ``kpoints: [6, 6, 6]``) か、 ``template_dir`` に ``KPOINTS`` ファイルを置くか、INCAR に ``KSPACING`` を指定して k 点メッシュを VASP に任せてください。
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。

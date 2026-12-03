@@ -63,6 +63,8 @@ content
 
   **kpoints**
 
+  - ``KPOINTS`` is generated from the parameters given here. When ``kpoints`` is not given (or left blank), the ``KPOINTS`` file of ``template_dir`` is used as it is. When there is neither, no ``KPOINTS`` file is written if ``KSPACING`` is set in the INCAR, since VASP then determines the mesh itself; otherwise ``cif2x`` stops with an error.
+
   - ``type``
 
     The ``type`` parameter describes how KPOINTS are specified. The default value is ``gamma_automatic``. The following values are allowed, with some types accepting parameters; the parameter names below are the keys to be written under ``kpoints`` (they are case-insensitive). See pymatgen.io.vasp manual for the meaning of each scheme.

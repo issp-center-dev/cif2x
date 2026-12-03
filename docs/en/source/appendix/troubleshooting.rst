@@ -42,6 +42,10 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
   The POTCAR could not be assembled: ``pp_file`` could not be read, an element has no row in ``pp_file``, a POTCAR file could not be read, neither ``pp_file`` nor ``PMG_VASP_PSP_DIR`` is set, or pymatgen found no POTCAR for the functional and symbol. Fix the ``optional`` section (see :ref:`sec-cif2x-vasp`), or set ``content.potcar.skip: true`` to omit the POTCAR deliberately.
 
+- **KPOINTS: no k-point setting is given** (VASP)
+
+  Neither ``kpoints`` in ``content`` nor a ``KPOINTS`` file in ``template_dir`` is given, and the INCAR does not set ``KSPACING``. Add ``kpoints`` to ``content`` (for example ``type: gamma_automatic`` with ``kpoints: [6, 6, 6]``), put a ``KPOINTS`` file in ``template_dir``, or set ``KSPACING`` in the INCAR to let VASP determine the mesh.
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.

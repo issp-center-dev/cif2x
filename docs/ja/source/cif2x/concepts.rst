@@ -91,7 +91,7 @@ Quantum ESPRESSO (:ref:`sec-cif2x-qe`)
 VASP (:ref:`sec-cif2x-vasp`)
   - 構造データから決まる項目: ``POSCAR`` 。 ``POTCAR`` は ``optional`` セクションの設定に従って組み立てます。
   - ``INCAR`` はテンプレートと ``content`` の内容をそのまま出力します。磁気モーメントを持つ構造データでは ``MAGMOM`` などが加わります。
-  - ``KPOINTS`` は ``content`` の ``kpoints`` の指定から生成します。 ``kpoints`` を書かない場合は、テンプレートの ``KPOINTS`` をそのまま使います。どちらかが必要です。
+  - ``KPOINTS`` は ``content`` の ``kpoints`` の指定から生成します。 ``kpoints`` を書かない場合は、テンプレートの ``KPOINTS`` をそのまま使います。どちらもない場合はエラーで停止します。ただし INCAR に ``KSPACING`` が指定されている場合は、 ``KPOINTS`` ファイルを出力しません。
 
 OpenMX (:ref:`sec-cif2x-openmx`)
   - 構造データから決まる項目: ``Species.Number`` 、 ``Definition.of.Atomic.Species`` 、 ``Atoms.Number`` 、 ``Atoms.SpeciesAndCoordinates`` 、 ``Atoms.UnitVectors`` と、その単位の指定。
