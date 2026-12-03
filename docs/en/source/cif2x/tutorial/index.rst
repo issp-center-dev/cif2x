@@ -25,11 +25,11 @@ The ``structure`` section specifies options to the crystal structure data.
 The ``optional`` section holds global settings concerning the pseudo-potentials.
 
 The ``tasks`` section describes inputs for the first-principles calculations. In case of generating multiple files for a series of calculations, the ``tasks`` section takes a list of parameter sets.
-For each set, the calculation type is specified by the ``mode`` parameter: ``scf`` and ``nscf`` are supported as modes, as well as arbitrary modes for generic output.
+For each set, the calculation type is specified by the ``mode`` parameter: the ``scf``, ``nscf``, ``relax``, ``vc-relax``, and ``bands`` calculations of ``pw.x`` are supported, and a task of any other mode is written out as it is given (generic output).
 
 The content of the output is given in ``content`` section.
 The input files of Quantum ESPRESSO are composed of the parts in namelist format of Fortran90 starting from ``&keyword``, and the blocks called cards that start with keywords such as ``K_POINTS`` and end with blank lines. The ``content`` block holds namelist and cards in a form of nested dictionary.
-Basically, the specified items are written to the input files as-is, except for several cases. If a keyword is left blank, its value will be obtained form the crystal structure data or other sources.
+Basically, the specified items are written to the input files as-is, except for several cases. If a keyword is left blank, its value will be obtained from the crystal structure data or other sources.
 
 Besides, templates of the input files can be used. The content of the file given by the ``template`` keyword is considered as input data along with the entries in ``content`` block. When the entries of the same keywords appear both, those of the input parameter files will be used. Therefore, it is possible to use template files and overwrite some entries by the input parameter file as needed.
 In the present example, the file (``scf.in_tmpl``) shown below is read as a template, and the entries on cutoff parameters as well as cards of CELL_PARAMETER, ATOMIC_SPECIES, ATOMIC_POSITIONS, K_POINTS are generated from the crystal structure data and pseudo-potential files. It is noted that the values of ``ecutwfc`` and ``ecutrho`` are overwritten by the empty lines.

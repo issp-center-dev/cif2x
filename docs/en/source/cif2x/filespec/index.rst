@@ -79,7 +79,7 @@ This section defines contents of the input files. It is organized as a list of b
 
   ``template_dir`` (VASP)
 
-    These parameters specifies the template file and the template directory for the input files, respectively. If they are not given, templates will not be used. The content of the template file is merged with those of ``content``. The entries in the template file will be superseded by those of ``content`` if the entries of the same keys appear both.
+    These parameters specify the template file and the template directory for the input files, respectively. If they are not given, templates will not be used. The content of the template file is merged with those of ``content``. The entries in the template file will be superseded by those of ``content`` if the entries of the same keys appear both.
 
   ``precision`` (OpenMX)
 
@@ -141,7 +141,7 @@ optional section
 
   ``cutoff_file``
 
-    This parameter specifies the index file in CSV format that relates the pseudo-potential file and the cutoff values. The columns are ``pseudofile,ecutwfc,ecutrho``: the name of the pseudo-potential file, the ``ecutwfc`` value, and the ``ecutrho`` value, respectively. The ``pseudofile`` column holds the bare file name (``Fe.pbe-spn-rrkjus_psl.0.2.1.UPF``), the same name that is written to ``ATOMIC_SPECIES``, without a directory. The command ``cif2x-pp-cutoff``, installed with cif2x, builds this file from UPF files and writes the names in that form (``cif2x-pp-cutoff -o cutoff.csv pseudo/*.UPF``; see ``cif2x-pp-cutoff -h``).
+    This parameter specifies the index file in CSV format that relates the pseudo-potential file and the cutoff values. The columns are ``pseudofile,ecutwfc,ecutrho``: the name of the pseudo-potential file, the ``ecutwfc`` value, and the ``ecutrho`` value, respectively. The ``pseudofile`` column holds the bare file name (``Fe.pbe-spn-rrkjus_psl.0.2.1.UPF``), the same name that is written to ``ATOMIC_SPECIES``, without a directory. The command ``cif2x-pp-cutoff``, installed with cif2x, builds this file from UPF files and writes the names in that form (``cif2x-pp-cutoff -o cutoff.csv pseudo/*.UPF``; see :ref:`sec-cif2x-pp-cutoff`).
 
   ``pseudo_dir``
 
@@ -160,7 +160,7 @@ content
       ``ibrav`` is set to ``0``, and the lattice parameters including ``a``, ``b``, ``c``, ``cosab``, ``cosac``, ``cosbc``, ``celldm`` are removed.
 
     - ``use_ibrav = true``:
-      ``ibrab`` is set to the index of Bravais lattices obtained from the crystal structure data. The Structure data will be reconstructed to match the convention of Quantum ESPRESSO.
+      ``ibrav`` is set to the index of Bravais lattices obtained from the crystal structure data. The Structure data will be reconstructed to match the convention of Quantum ESPRESSO.
 
   - ``nat`` (the number of atoms) and ``ntyp`` (the number of element types) will be superseded by the values obtained from the crystal structure data. For magnetic structure data, atoms of the same element with different moments count as different types; every type label then carries a running number (``Fe0``, ``Fe1``, ``O0``), including elements with a single moment.
 
@@ -266,7 +266,7 @@ content
 
   - This block contains parameters described in the INCAR file. The keys are case-insensitive.
 
-  - For magnetic structure data (for example an mCIF file), ``MAGMOM`` is generated from the moments, one value per atom in the order of ``POSCAR`` for collinear moments (with ``ISPIN = 2``), or three values per atom for non-collinear moments (with ``LNONCOLLINEAR = .TRUE.``). A ``MAGMOM`` given here is kept as it is, and ``ISPIN`` / ``LNONCOLLINEAR`` given here are not changed.
+  - For magnetic structure data (for example an mCIF file), ``MAGMOM`` is generated from the moments, one value per atom in the order of ``POSCAR`` for collinear moments (with ``ISPIN = 2``), or three values per atom for non-collinear moments (with ``LNONCOLLINEAR = .TRUE.``). A ``MAGMOM`` given here is kept as it is, and ``ISPIN`` / ``LNONCOLLINEAR`` given here are not changed. When ``LNONCOLLINEAR`` or ``LSORBIT`` is set to true here, three values per atom are written for collinear moments as well, as VASP expects.
 
   **kpoints**
 

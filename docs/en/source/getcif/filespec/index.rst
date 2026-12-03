@@ -23,20 +23,20 @@ database
 
 ``target``
 
-  This parameter specifies the database to connected to. At present this parameter is ignored.
+  This parameter specifies the database to connect to. At present this parameter is ignored.
 
 ``api_key_file`` (default value: ``materials_project.key``)
 
   This parameter specifies a name of a file that contains the API key to access to the database. The file name is free.
   A present file takes precedence: its first line that is neither blank nor a ``#`` comment is used. If the default file ``materials_project.key`` does not exist, or the file holds no key, the API key is obtained from the environment variable ``MP_API_KEY``, or from the parameter ``PMG_MAPI_KEY`` of the pymatgen configuration file in ``~/.config/.pmgrc.yaml``. A file named explicitly must exist; otherwise ``getcif`` stops with an error.
 
-  The API key file is a text file. A line starting with ``#`` is regarded as a comment. The heading and trailing spaces are ignored. When the file contains more than one line, the API key is taken from the first valid line.
+  The API key file is a text file. A line starting with ``#`` is regarded as a comment. Leading and trailing spaces are ignored. When the file contains more than one line, the API key is taken from the first valid line.
     
 
 option
 --------------------------------
 
-This section contains global settings needed for the first-principles calculation software. The available parameters are described in the corresponding sections below.
+This section contains settings for the execution of ``getcif``.
 
 ``output_dir`` (default value: ``""``)
 
@@ -44,7 +44,7 @@ This section contains global settings needed for the first-principles calculatio
 
 ``dry_run`` (default value: ``False``)
 
-  When this parameter is set to True, getcif prints the search conditions and exists without connecting to the database. It is useful to check the content of the query.
+  When this parameter is set to True, getcif prints the search conditions and exits without connecting to the database. It is useful to check the content of the query.
 
 ``symprec`` (default value: 0.1)
 
@@ -127,9 +127,9 @@ fields
 --------------------------------
 
 This section defines the types of data to be retrieved.
-A list of types is described in the YAML format, or as a space-sparated strings. In the latter format, it can be given in multiple-line format using the "|" notation of YAML.
+A list of types is described in the YAML format, or as a space-separated strings. In the latter format, it can be given in multiple-line format using the "|" notation of YAML.
 
-The available types of data conform to the ``field`` parameter of the Materials Project API. They are listed in the Appendix, and can be viewd by ``getcif --help``.
+The available types of data conform to the ``field`` parameter of the Materials Project API. They are listed in the Appendix, and can be viewed by ``getcif --help``.
 
 The types ``material_id`` and ``formula_pretty`` are retrieved automatically.
 

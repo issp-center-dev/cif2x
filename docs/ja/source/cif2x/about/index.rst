@@ -15,6 +15,7 @@ cif2xは、cifファイルから第一原理計算用の入力ファイルを生
 特定の計算条件に応じた複数の入力ファイルを生成することが可能です。
 現在は、
 `VASP <https://www.vasp.at>`_, `Quantum ESPRESSO  <https://www.quantum-espresso.org>`_, `OpenMX <http://www.openmx-square.org>`_, `AkaiKKR <http://kkr.issp.u-tokyo.ac.jp>`_ に対応しているほか、 `RESPACK <https://sites.google.com/view/kazuma7k6r>`_ ワークフロー向けに Quantum ESPRESSO と RESPACK の入力を生成できます。
+結晶構造はファイルから読み込むほか、Materials Project の material ID を指定して直接取得することもできます (``--mp-id``)。生成結果をファイルに書き出さずに確認することもできます (``--dry-run``)。
 
 付属プログラムとして、物質材料データベースから結晶構造データ等を取得するツール getcif を用意しています。現在は Materials Project からのデータ取得に対応しています。物質の組成や対称性、バンドギャップなどの物性値をもとにデータベースを検索し、データを取得することができます。
 
@@ -22,7 +23,7 @@ cif2xは、cifファイルから第一原理計算用の入力ファイルを生
 ライセンス
 ----------------------------------------------------------------
 
-本ソフトウェアのプログラムパッケージおよびソースコード一式はGNU General Public License version 3 (GPL v3) に準じて配布されています。
+本ソフトウェアのプログラムパッケージおよびソースコード一式はGNU General Public License version 3 (GPL v3) またはそれ以降のバージョンに準じて配布されています。
 
 開発貢献者
 ----------------------------------------------------------------
@@ -92,5 +93,6 @@ cif2xは、cifファイルから第一原理計算用の入力ファイルを生
 
 以下の環境で動作することを確認しています。
 
-- Ubuntu Linux + python3
+- Ubuntu Linux + Python 3.11〜3.14 (テストスイートをこの環境で実行しています)
+- macOS + Python 3.14
 

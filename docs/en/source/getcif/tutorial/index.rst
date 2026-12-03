@@ -71,7 +71,7 @@ In the example, the search condition is specified to find materials with band ga
 The ``band_gap`` takes a pair of values for the lower and upper limits, as well as the description such as ``< 1.0``.
 The available terms for specifying search conditions are listed in the Appendix.
 
-The ``fields`` section describes the data items to obtain. It is given as a YAML list, or a space-sparated list.
+The ``fields`` section describes the data items to obtain. It is given as a YAML list, or a space-separated list.
 ``structure`` specifies the crystal structure data that will be stored in CIF format.
 ``band_gap`` specifies the value of band gap, and ``symmetry`` specifies the information on the symmetry. ``material_id`` that refers to the index of material data in the Materials Project, and ``formula_pretty`` that refers to the composition formula are automatically obtained.
 The available items are listed in the Appendix, or can be found in the help message of getcif command.

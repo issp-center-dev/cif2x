@@ -17,18 +17,18 @@ cif2x
 
 説明:
 
-  input_yaml に指定した入力パラメータファイルと material.cif に指定した結晶構造データを読み込み、第一原理計算プログラム用の入力ファイルを生成します。現在は Quantum ESPRESSO, VASP, OpenMX, AkaiKKR に対応しています。
+  input_yaml に指定した入力パラメータファイルと material.cif に指定した結晶構造データを読み込み、第一原理計算プログラム用の入力ファイルを生成します。現在は Quantum ESPRESSO, VASP, OpenMX, AkaiKKR に対応しているほか、RESPACK ワークフロー (Quantum ESPRESSO と RESPACK の入力) を生成できます。
   以下のオプションを受け付けます。
 
-  - ``-v``
+  - ``-v``, ``--verbose``
 
     実行時に表示されるメッセージを冗長にします。複数回指定すると冗長度が上がります。
     
-  - ``-q``
+  - ``-q``, ``--quiet``
 
     実行時に表示されるメッセージの冗長度を下げます。 ``-v`` の効果を打ち消します。複数回の指定が可能です。
 
-  - ``-t`` *target*
+  - ``-t`` *target*, ``--target`` *target*
 
     対象となる第一原理計算プログラムを指定します。 *target* として指定可能な値は以下のとおりです。大文字小文字は区別しません。
 
@@ -70,7 +70,7 @@ cif2x
 
      ``--mp-id`` は、取得した構造を一時 CIF に書き出して読み直すことで「``getcif`` のあと ``cif2x``」の流れを再現します。Materials Project の最終構造をそのまま使用します(標準セル〔慣用セル〕への変換はしません)。CIF を経由するため、磁気モーメントなどのサイト特性は引き継がれず、無秩序(部分占有)構造は Quantum ESPRESSO 生成で拒否されます。これらは2段階の流れと同じ制限です。
 
-  - ``-h``
+  - ``-h``, ``--help``
 
     ヘルプを表示します。
 
@@ -78,3 +78,53 @@ cif2x
 
     バージョン情報を表示します。
 
+
+.. _sec-cif2x-pp-cutoff:
+
+cif2x-pp-cutoff
+----------------------------------------------------------------
+
+  擬ポテンシャルファイルからカットオフのインデックスファイルを作成する
+
+書式:
+
+  .. code-block:: bash
+
+    cif2x-pp-cutoff [-o output_csv] [--use-suggested] [-f list_file] [pp_file ...]
+    cif2x-pp-cutoff -h
+
+説明:
+
+  UPF 形式 (バージョン 1 および 2) の擬ポテンシャルファイルを読み込み、ファイルに記載された推奨カットオフ値を CSV 形式の表として出力します。先頭行はヘッダ ``pseudofile,ecutwfc,ecutrho`` です。この表は、Quantum ESPRESSO 向け入力パラメータファイルの ``optional`` セクションの ``cutoff_file`` に指定するインデックスファイルです (:ref:`sec-cif2x-fileformat` を参照)。これを指定しておくと、cif2x は実行のたびに擬ポテンシャルファイルを開く必要がなくなります。
+
+  各ファイルについて、まずヘッダ (``PP_HEADER`` の ``wfc_cutoff`` / ``rho_cutoff`` 属性、UPF バージョン 1 では "Suggested cutoff for wfc and rho" の行) を見て、ヘッダにない値は ``PP_INFO`` の "Suggested minimum cutoff" 行から補います。これは cif2x 自身が擬ポテンシャルファイルに対して行う参照と同じです。ファイル中の値 ``0`` は「指定なし」として扱います。 ``pseudofile`` 列にはディレクトリを含まないファイル名が入ります。cif2x はこの名前で表を参照します。
+
+  ``ecutwfc`` が得られないファイルは、警告を出して表から除きます。推奨カットオフを持たない擬ポテンシャルファイルは多く (ノルム保存型の ONCV など)、その場合は行を手で記述する必要があります。 ``ecutrho`` だけが得られない場合はセルを空欄にします。このとき cif2x は ``ecutrho`` を出力せず、 ``pw.x`` のデフォルトに任せます。
+
+  以下のオプションを受け付けます。
+
+  - ``pp_file`` ...
+
+    擬ポテンシャルファイルを指定します。
+
+  - ``-f`` *list_file*, ``--filelist`` *list_file*
+
+    擬ポテンシャルファイルの名前を *list_file* から 1 行に 1 つずつ読み込みます。 ``-`` を指定すると標準入力から読み込みます。引数に指定したファイルは、リストのファイルの後に処理されます。
+
+  - ``-o`` *output_csv*, ``--output`` *output_csv*
+
+    表を *output_csv* に書き出します。指定しない場合、または ``-`` を指定した場合は標準出力に書き出します。
+
+  - ``--use-suggested``
+
+    ヘッダの値を使わず、 ``PP_INFO`` の "Suggested minimum cutoff" 行だけを使います。
+
+  - ``-h``, ``--help``
+
+    ヘルプを表示します。
+
+  例えば、 ``pseudo/`` にあるすべての擬ポテンシャルファイルのインデックスは次のように作成します。
+
+  .. code-block:: bash
+
+    $ cif2x-pp-cutoff -o cutoff.csv pseudo/*.UPF

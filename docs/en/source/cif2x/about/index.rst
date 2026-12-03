@@ -13,6 +13,7 @@ Cif2x is a tool that generates input files for first-principles calculations fro
 It constructs parts that vary depending on the type of material and computational conditions from crystal structure data, using input parameters as a template.
 It is capable of generating multiple input files tailored to specific computational conditions.
 Currently, it supports `VASP <https://www.vasp.at>`_, `Quantum ESPRESSO <https://www.quantum-espresso.org>`_, `OpenMX <http://www.openmx-square.org>`_, and `AkaiKKR <http://kkr.issp.u-tokyo.ac.jp>`_, and it generates the Quantum ESPRESSO and `RESPACK <https://sites.google.com/view/kazuma7k6r>`_ inputs of a RESPACK workflow.
+The crystal structure is read from a file, or fetched directly from the Materials Project by its material id (``--mp-id``); the generated files can be previewed without writing them (``--dry-run``).
 
 As an accompanying program, getcif retrieves crystal structure data and other properties of materials from databases. It currently supports the Materials Project: the database can be searched by composition, symmetry, or physical properties such as the band gap, and the matching data are downloaded.
 
@@ -28,15 +29,15 @@ This software was developed by the following contributors.
 
    -  Developers
 
-      -  Kazuyoshi Yoshimi (The Instutite for Solid State Physics, The University of Tokyo)
+      -  Kazuyoshi Yoshimi (The Institute for Solid State Physics, The University of Tokyo)
 
-      -  Tatsumi Aoyama (The Instutite for Solid State Physics, The University of Tokyo)
+      -  Tatsumi Aoyama (The Institute for Solid State Physics, The University of Tokyo)
 
-      -  Yuichi Motoyama (The Instutite for Solid State Physics, The University of Tokyo)
+      -  Yuichi Motoyama (The Institute for Solid State Physics, The University of Tokyo)
 
-      -  Masahiro Fukuda (The Instutite for Solid State Physics, The University of Tokyo)
+      -  Masahiro Fukuda (The Institute for Solid State Physics, The University of Tokyo)
 
-      -  Kota Ido (The Instutite for Solid State Physics, The University of Tokyo)
+      -  Kota Ido (The Institute for Solid State Physics, The University of Tokyo)
 
       -  Tetsuya Fukushima (The National Institute of Advanced Industrial Science and Technology (AIST))
 
@@ -44,9 +45,9 @@ This software was developed by the following contributors.
 
       -  Takashi Koretsune (Tohoku University)
 
-   -  Project Corrdinator
+   -  Project Coordinator
 
-      -  Taisuke Ozaki (The Instutite for Solid State Physics, The University of Tokyo)
+      -  Taisuke Ozaki (The Institute for Solid State Physics, The University of Tokyo)
 
 Release history
 ----------------------------------------------------------------
@@ -87,5 +88,6 @@ Operating environment
 
 This tool was tested on the following platforms:
 
-- Ubuntu Linux + python3
+- Ubuntu Linux with Python 3.11 to 3.14 (the test suite is run on these)
+- macOS with Python 3.14
 
