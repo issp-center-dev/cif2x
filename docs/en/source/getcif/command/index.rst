@@ -23,11 +23,11 @@ DESCRIPTION:
 
     specifies an input parameter file in YAML format.
 
-  - ``-v``
+  - ``-v``, ``--verbose``
 
     increases verbosity of the runtime messages. When specified multiple times, the program becomes more verbose.
     
-  - ``-q``
+  - ``-q``, ``--quiet``
 
     decreases verbosity of the runtime messages. It cancels the effect of ``-v`` option, and when specified multiple times, the program becomes more quiet.
 

@@ -36,7 +36,7 @@ release = '1.2.0'
 # Add any Sphinx extension module names here, as strings. They can be
 # extensions coming with Sphinx (named 'sphinx.ext.*') or your custom
 # ones.
-extensions = ['sphinx.ext.mathjax']
+extensions = ['sphinx.ext.mathjax', 'sphinx_rtd_theme', 'sphinx_copybutton']
 mathjax_pass = ['https://cdnjs.com/']
 math_number_all = True
 numfig = True
@@ -78,18 +78,25 @@ todo_include_todos = False
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 #
-html_theme = 'alabaster'
-# html_theme = 'sphinx_rtd_theme'
+html_theme = 'sphinx_rtd_theme'
 
 # Theme options are theme-specific and customize the look and feel of a theme
 # further.  For a list of options available for each theme, see the
 # documentation.
 #
 html_theme_options = {
-#    'logo': 'HTP-tools_logo.png',
-    'font_family': 'Georgia',
-#    'sidebar_search_button': 'pink_1'
+    # part, chapter, page and its sections in the sidebar
+    'navigation_depth': 4,
 }
+
+# -- Copy button on code blocks (sphinx-copybutton) ---------------------------
+
+# Command examples are written with a "$ " prompt, and "> " on the
+# continuation lines of a shell loop. The prompts are not copied, and in a
+# block that has prompts only the command lines are copied, not the output
+# shown below them. Blocks without prompts (input files) are copied whole.
+copybutton_prompt_text = r"\$ |> "
+copybutton_prompt_is_regexp = True
 
 # Add any paths that contain custom static files (such as style sheets) here,
 # relative to this directory. They are copied after the builtin static files,
@@ -134,8 +141,11 @@ latex_elements = {
 # Grouping the document tree into LaTeX files. List of tuples
 # (source start file, target name, title,
 #  author, documentclass [howto, manual, or own class]).
+# the four parts of the manual (index.rst) become \part in the PDF
+latex_toplevel_sectioning = 'part'
+
 latex_documents = [
-    ('cif2x/index',
+    ('index',
      'cif2x-usersguide.tex',
      'Cif2x Documentation',
      'ISSP, University of Tokyo',
