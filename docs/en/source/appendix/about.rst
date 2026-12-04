@@ -39,7 +39,7 @@ Release history
 ----------------------------------------------------------------
 
   ver.1.2.0
-    In development (not yet released)
+    Released on 2026/12/11
 
   ver.1.1.0
     Released on 2024/09/14

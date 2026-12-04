@@ -1,54 +1,79 @@
 # Changelog
 
-## Unreleased
+## 1.2.0 (2026-12-11)
+
+Everything since 1.1.0 (2024-09-14): the features added in June and July
+2026, the review-driven changes of October 2026, the removal of two more
+dependencies (AkaiKKRPythonUtil, beautifulsoup4) in November 2026, and the
+revised manual of December 2026.
+
+### New
+
+- `cif2x --mp-id <id>` fetches the structure from the Materials Project
+  instead of reading a CIF file (`--symprec` sets the symmetry tolerance of
+  the fetched structure, `--api-key-file` the key file), reusing getcif's
+  Materials Project code.
+- `cif2x --dry-run` prints the generated input files to standard output,
+  each preceded by its path, and writes nothing. Works for every target.
+- `-t respack` generates a RESPACK (cRPA/Wannier) workflow: the Quantum
+  ESPRESSO `scf`/`nscf` (optionally `bands`) inputs and the RESPACK control
+  file `input.in` with the high-symmetry k-path filled in. `N_wannier` and the
+  energy windows come from the template. Requires `use_primitive: true` and
+  `use_ibrav: false`. A SrVO3 sample ships under `sample/cif2x/respack/`, and
+  the tutorial walks through the whole workflow with a pinned pseudopotential
+  set.
+- Quantum ESPRESSO: `relax`, `vc-relax` and `bands` modes generate the
+  structure cards and set `calculation` like `scf`/`nscf` do. `K_POINTS`
+  takes the `crystal_b` option, which writes the band path from the crystal
+  symmetry (`line_npoints` per segment, `path` to override the labels); an
+  unknown or hand-written `K_POINTS` block is passed through verbatim.
+- `input.yaml` and the `-t` target are validated before anything is
+  generated: an unknown target, a missing or misspelled task key, or a wrong
+  value type ends with a one-line message naming the task and the allowed
+  keys.
+- Magnetic moments of mCIF structure data are carried into the inputs:
+  `nspin`/`noncolin` and `starting_magnetization(i)` (plus `angle1`/`angle2`)
+  for Quantum ESPRESSO, `MAGMOM` with `ISPIN`/`LNONCOLLINEAR` for VASP, and
+  up/down electrons with `scf.SpinPolarization` for OpenMX. Antiferromagnetic
+  cells survive `use_primitive` and `use_ibrav`. An antiferromagnetic NiO
+  sample ships for Quantum ESPRESSO and VASP.
+- `pp_file` takes an optional `zval` column (valence charge); otherwise the
+  UPF header is read (v1 and v2).
+- OpenMX: `optional.vps_variant` chooses the hard/soft pseudopotential of
+  Fe, Co, Ni, Cu, Zn.
+- `cif2x-pp-cutoff` (formerly `src/utils/pp_cutoff.py`) is installed as a
+  command and builds the `cutoff_file` CSV from UPF files.
 
 ### Changed behaviour
 
+- Quantum ESPRESSO cutoffs: an `ecutwfc` that is neither given in `content`
+  nor found in `cutoff_file` or the UPF header is an error (0.0 used to be
+  written silently). An unresolvable `ecutrho` is omitted so that pw.x applies
+  its default, and an explicit `ecutrho` below 4 × `ecutwfc` is raised to
+  that floor. Blank CSV cells and a literal 0.0 in a UPF header count as
+  "not specified".
+- The `qe-tools` dependency is gone; Quantum ESPRESSO templates are read with
+  f90nml. Indexed keys such as `starting_magnetization(2)` keep their index.
+- The `phonopy` dependency is gone as well: nothing in cif2x or getcif
+  imported it.
 - The AkaiKKR target no longer needs AkaiKKRPythonUtil (pyakaikkr) and
   seaborn: the one function cif2x used, `ak_cif2kkrparam`, is included as
   `cif2x.akaikkr.cif2kkr.struct2kkrparam` (adapted from pyakaikkr 2023.2.1,
   Apache License 2.0, notice in `src/cif2x/akaikkr/LICENSE-pyakaikkr.txt`).
   It takes the pymatgen structure directly instead of writing it to a
   temporary CIF file and parsing it back, uses the current pymatgen
-  interfaces (pyakaikkr relied on deprecated ones), and reports failures as
-  one-line errors. The generated inputs are unchanged; the only numerical
-  difference is that the lattice constant no longer passes through the
-  8-decimal rounding of the temporary CIF (visible in the 9th digit with
-  `use_primitive`). `optional.workdir` is accepted but no longer used.
+  interfaces (pyakaikkr relied on deprecated ones), prints nothing, and
+  reports failures as one-line errors. The generated inputs are unchanged;
+  the only numerical difference is that the lattice constant no longer passes
+  through the 8-decimal rounding of the temporary CIF (visible in the 9th
+  digit with `use_primitive`). `optional.workdir` is accepted but no longer
+  used.
 - The `beautifulsoup4` dependency is gone. The cutoffs and the valence charge
   are read from the header of a UPF pseudopotential file with the standard
   library (`cif2x.qe.upf`); normally only the beginning of the file is read.
   The values found are the same as before for UPF v2 files. A file with
   bytes that are not UTF-8 (in the author line of `PP_INFO`, say) used to be
   reported as unreadable and is now read.
-
-### Fixed
-
-- cif2x did not read the cutoffs from the header line of a UPF version 1
-  file (`Suggested cutoff for wfc and rho`) although `cif2x-pp-cutoff` did,
-  so the command could report cutoffs for a file that cif2x then rejected.
-  Both use one lookup now.
-- Without `pseudo_dir`, the cutoff lookup tried to open `None/<file>` and
-  warned about it; it is skipped.
-- VASP: with neither `kpoints` in `content` nor a `KPOINTS` file in
-  `template_dir`, the run ended in a traceback after the INCAR had been
-  written. It is a one-line error now, raised before anything is written;
-  when the INCAR sets `KSPACING`, no `KPOINTS` file is written and VASP
-  determines the mesh.
-
-### Development
-
-- The AkaiKKR samples are part of the regression tests in CI (they were
-  skipped without pyakaikkr), and the converter has unit tests of its own.
-
-## 1.2.0 (unreleased)
-
-### Changed behaviour
-
-- The `qe-tools` dependency is gone; Quantum ESPRESSO templates are read with
-  f90nml. Indexed keys such as `starting_magnetization(2)` keep their index.
-- The `phonopy` dependency is gone as well: nothing in cif2x or getcif
-  imported it.
 - A task-level `optional` block now overrides the global `optional` section
   (it was the other way round).
 - `k_resolution` derives the k mesh from the reciprocal lattice vector
@@ -66,25 +91,28 @@
   file that does not exist is an error.
 - `${range(...)}` with a float step rounds its values and never includes the
   end value; a `${...}` inside a longer string is an error.
-
-### New
-
-- Magnetic moments of mCIF structure data are carried into the inputs:
-  `nspin`/`noncolin` and `starting_magnetization(i)` (plus `angle1`/`angle2`)
-  for Quantum ESPRESSO, `MAGMOM` with `ISPIN`/`LNONCOLLINEAR` for VASP, and
-  up/down electrons with `scf.SpinPolarization` for OpenMX. Antiferromagnetic
-  cells survive `use_primitive` and `use_ibrav`.
-- `pp_file` takes an optional `zval` column (valence charge); otherwise the
-  UPF header is read (v1 and v2).
-- OpenMX: `optional.vps_variant` chooses the hard/soft pseudopotential of
-  Fe, Co, Ni, Cu, Zn.
-- `cif2x-pp-cutoff` (formerly `src/utils/pp_cutoff.py`) is installed as a
-  command and builds the `cutoff_file` CSV from UPF files.
-- A "Parameters for RESPACK" section in the manual, and corrected VASP
-  `kpoints` keys, QE card options, appendix examples, and structure keys.
+- Python 3.11 or later is required (mp_api needs it).
 
 ### Fixed
 
+- Quantum ESPRESSO namelists are written in the template order with `None`
+  values dropped; f90nml used to sort them alphabetically, putting `&system`
+  after `&electrons` and emitting `key = ,` lines, which pw.x rejected
+  (issue #5).
+- `${...}` parameter sets did not expand at all in 1.1.0 (missing imports in
+  `inflate`); and a parameter set of double-quoted strings (`${["a", "b"]}`)
+  expanded to JSON-escaped values (`\"a\"`). Both give the intended values.
+- Quantum ESPRESSO `ibrav = 14` (triclinic): the second lattice vector used
+  `b cos(ab)` instead of `b sin(ab)`.
+- The spin-orbit pseudopotential file name was built and looked up
+  differently; both go through one function.
+- VASP `automatic_linemode` k-points crashed on an undefined variable.
+- AkaiKKR: a user-given `kpath` was overwritten instead of completed, and the
+  `option` card was never written; both are restored, and the AkaiKKR input
+  reader parses the `option` block back.
+- The RESPACK sample's `scf`/`nscf` tasks had the namelists at the wrong
+  level and generated inputs without `&system`; the `nosym`/`noinv` advisory
+  read the same wrong path and warned spuriously.
 - `cif2x -h`, `cif2x --version` and the getcif equivalents return at once:
   the generators and pymatgen are imported on first use instead of at
   start-up (issue #1; help took about 4 s before).
@@ -94,18 +122,59 @@
 - A bare `ATOMIC_POSITIONS:` / `K_POINTS:` in `content` no longer crashes.
 - `getcif --version` printed `develop` because of a wrong distribution name.
 - The Bi "precise" basis in the OpenMX table had a typo.
-- pyakaikkr's progress output no longer leaks into `--dry-run` output.
 - Floating-point noise no longer appears in OpenMX coordinates nor splits
   magnetic species.
-- A parameter set of double-quoted strings (`${["a", "b"]}`) expanded to
-  JSON-escaped values (`\"a\"`); it now gives the plain strings.
+- The cutoffs in the header line of a UPF version 1 file (`Suggested cutoff
+  for wfc and rho`) are read by cif2x as they are by `cif2x-pp-cutoff`; the
+  two share one lookup, so the command cannot report cutoffs for a file that
+  cif2x then rejects.
+- Without `pseudo_dir`, the cutoff lookup tried to open `None/<file>` and
+  warned about it; it is skipped.
+- VASP: with neither `kpoints` in `content` nor a `KPOINTS` file in
+  `template_dir`, the run ended in a traceback after the INCAR had been
+  written. It is a one-line error now, raised before anything is written;
+  when the INCAR sets `KSPACING`, no `KPOINTS` file is written and VASP
+  determines the mesh.
+- `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
+  decreases it, as the option always did.
+
+### Documentation
+
+- The user guide (English and Japanese) is reorganized into four parts:
+  Getting started (overview, installation, a first run from getcif's result
+  to cif2x), cif2x, getcif, and an appendix. The cif2x part has common
+  chapters (basic concepts, the input parameter file, parameter sets)
+  followed by one chapter per target: Quantum ESPRESSO, VASP, OpenMX,
+  AkaiKKR, RESPACK. The appendix holds one troubleshooting page for both
+  tools and the release history.
+- New text: "Basic concepts" (how the template and `content` are merged,
+  which values always come from the structure, which are filled in when left
+  blank, and which are passed through, with a summary per target); how the
+  AkaiKKR target converts the structure, names the atom types and reads its
+  template; where VASP's `KPOINTS` comes from, and the error without a k-point
+  setting.
+- A "Parameters for RESPACK" section, the RESPACK tutorial, parameter sweep
+  examples for VASP, OpenMX and AkaiKKR, and corrected VASP `kpoints` keys,
+  QE card options, appendix examples, and structure keys.
+- The HTML manual uses the Read the Docs theme and has a copy button on code
+  blocks; the shell prompts of command examples are not copied.
 
 ### Development
 
-- Tests on Python 3.11 to 3.14; `ruff check src tests` in CI; the shipped
-  samples are regenerated and compared with their references in the test
-  suite (the AkaiKKR samples only where pyakaikkr is installed, which CI
-  does not do).
+- A test suite (`tests/`, none existed in 1.1.0) run on Python 3.11 to 3.14;
+  `ruff check src tests` in CI; the shipped samples are regenerated and
+  compared with their references in the test suite, the AkaiKKR ones
+  included. The AkaiKKR structure converter and the UPF header reader have
+  unit tests of their own.
+- Both Sphinx trees build without warnings; the manual deploy workflow builds
+  the PDFs on ubuntu-24.04 and pushes gh-pages with `GITHUB_TOKEN` (no deploy
+  key needed). Deploys of the same branch or tag run one at a time, and the
+  push to gh-pages is retried after a rebase when another ref's deploy moved
+  it first.
+- The CI actions run on Node.js 24 (`actions/checkout` and
+  `actions/setup-python` v7).
+- README badges and usage/documentation sections; the repository URL in the
+  package metadata was wrong.
 
 ## 1.1.0 (2024-09-14)
 
