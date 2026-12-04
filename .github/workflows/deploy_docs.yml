@@ -9,6 +9,15 @@ on:
       - '!gh-pages'
     tags: '*'
 
+# One deploy at a time per branch or tag. Two pushes in quick succession (two
+# pull requests merged one after the other) used to build in parallel, and the
+# second one failed to push to gh-pages. A later run now waits for the earlier
+# one; while it waits, a still newer run of the same ref replaces it, which is
+# fine because each run publishes the whole manual of that ref.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-24.04
@@ -20,12 +29,12 @@ jobs:
       uses: rlespinasse/github-slug-action@v4.x
 
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         path: main
 
     - name: Checkout gh-pages
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
       with:
         ref: gh-pages
         path: gh-pages
@@ -36,7 +45,7 @@ jobs:
         sudo apt-get install -y texlive-lang-japanese texlive-lang-cjk texlive-fonts-recommended texlive-fonts-extra latexmk
 
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.11"
 
@@ -72,7 +81,19 @@ jobs:
           git add manual
           if git commit -m "Deploy docs to ${TARGET_NAME} by GitHub Actions triggered by ${GITHUB_SHA}"
           then
-            git push origin gh-pages
+            # A deploy of another branch or tag may have pushed since the
+            # checkout. It writes another directory (manual/<its ref>), so
+            # this commit can be replayed on top of it without conflict.
+            for attempt in 1 2 3 4 5; do
+              if git push origin gh-pages; then
+                break
+              fi
+              if [ "${attempt}" = 5 ]; then
+                echo "could not push to gh-pages after ${attempt} attempts"
+                exit 1
+              fi
+              git pull --rebase origin gh-pages
+            done
           else
             echo "Nothing to deploy"
           fi
