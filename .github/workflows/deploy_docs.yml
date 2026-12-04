@@ -9,6 +9,15 @@ on:
       - '!gh-pages'
     tags: '*'
 
+# One deploy at a time per branch or tag. Two pushes in quick succession (two
+# pull requests merged one after the other) used to build in parallel, and the
+# second one failed to push to gh-pages. A later run now waits for the earlier
+# one; while it waits, a still newer run of the same ref replaces it, which is
+# fine because each run publishes the whole manual of that ref.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   deploy:
     runs-on: ubuntu-24.04
@@ -72,7 +81,19 @@ jobs:
           git add manual
           if git commit -m "Deploy docs to ${TARGET_NAME} by GitHub Actions triggered by ${GITHUB_SHA}"
           then
-            git push origin gh-pages
+            # A deploy of another branch or tag may have pushed since the
+            # checkout. It writes another directory (manual/<its ref>), so
+            # this commit can be replayed on top of it without conflict.
+            for attempt in 1 2 3 4 5; do
+              if git push origin gh-pages; then
+                break
+              fi
+              if [ "${attempt}" = 5 ]; then
+                echo "could not push to gh-pages after ${attempt} attempts"
+                exit 1
+              fi
+              git pull --rebase origin gh-pages
+            done
           else
             echo "Nothing to deploy"
           fi
