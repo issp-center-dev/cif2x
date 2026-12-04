@@ -1,0 +1,226 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4.3. Parameters for Quantum ESPRESSO &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.5. VASP" href="../vasp/index.html" />
+    <link rel="prev" title="2.4.2. Supported calculation modes" href="bands.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. Quantum ESPRESSO</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.4.1. Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bands.html">2.4.2. Supported calculation modes</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.3. Parameters for Quantum ESPRESSO</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional-section">optional section</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.4. </span>Quantum ESPRESSO</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.4.3. </span>Parameters for Quantum ESPRESSO</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/qe/parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters-for-quantum-espresso">
+<span id="sec-cif2x-qe-parameters"></span><h1><span class="section-number">2.4.3. </span>Parameters for Quantum ESPRESSO<a class="headerlink" href="#parameters-for-quantum-espresso" title="Link to this heading"></a></h1>
+<p>The entries of <code class="docutils literal notranslate"><span class="pre">optional</span></code> section and <code class="docutils literal notranslate"><span class="pre">content</span></code> part of the <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section specific to Quantum ESPRESSO are explained below.
+In the current version, the <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, and <code class="docutils literal notranslate"><span class="pre">bands</span></code> modes of <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> are supported.</p>
+<section id="optional-section">
+<h2>optional section<a class="headerlink" href="#optional-section" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code></p>
+<blockquote>
+<div><p>This parameter specifies the index file in CSV format that relates the element type and the pseudo-potential file. It is required to generate <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code>. The first line is a header, and the columns are <code class="docutils literal notranslate"><span class="pre">element,pseudopotential[,nexclude,orbitals][,zval]</span></code>. The meaning of each column is:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">element</span></code>: the element symbol.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pseudopotential</span></code>: the name stem of the pseudo-potential file, i.e. the part of the file name excluding the element symbol and the <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> extension. The pseudo-potential file name is assembled as <code class="docutils literal notranslate"><span class="pre">{element}.{pseudopotential}.UPF</span></code> (for SOC runs, i.e. noncollinear with spin-orbit coupling, the generated <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> filename uses the <code class="docutils literal notranslate"><span class="pre">rel-</span></code> variant, e.g. <code class="docutils literal notranslate"><span class="pre">{element}.rel-{pseudopotential}.UPF</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nexclude</span></code>: the number of core bands to exclude when counting the number of bands (<code class="docutils literal notranslate"><span class="pre">nbnd</span></code>) for Wannier functions. Needed only when <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> is left blank in the namelist.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">orbitals</span></code>: the orbitals to be Wannierized, given as a string of the characters <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">f</span></code>. It is used together with <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> to compute a blank <code class="docutils literal notranslate"><span class="pre">nbnd</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">zval</span></code> (or <code class="docutils literal notranslate"><span class="pre">z_valence</span></code>): the valence charge of the pseudo-potential. Needed only for magnetic structure data, to convert the magnetic moments to <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code>; when the column is absent, the value is read from the UPF file in <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> (the <code class="docutils literal notranslate"><span class="pre">z_valence</span></code> attribute of UPF v2, or the “Z valence” header line of UPF v1).</p></li>
+</ul>
+<p>An example line is given as:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">element</span><span class="p">,</span><span class="n">pseudopotential</span><span class="p">,</span><span class="n">nexclude</span><span class="p">,</span><span class="n">orbitals</span><span class="p">,</span><span class="n">zval</span>
+<span class="n">Fe</span><span class="p">,</span><span class="n">pbe</span><span class="o">-</span><span class="n">spn</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="mf">.0.2.1</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">spd</span><span class="p">,</span><span class="mi">16</span>
+</pre></div>
+</div>
+<p>This line corresponds to the pseudo-potential file <code class="docutils literal notranslate"><span class="pre">Fe.pbe-spn-rrkjus_psl.0.2.1.UPF</span></code>.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code></p>
+<blockquote>
+<div><p>This parameter specifies the index file in CSV format that relates the pseudo-potential file and the cutoff values. The columns are <code class="docutils literal notranslate"><span class="pre">pseudofile,ecutwfc,ecutrho</span></code>: the name of the pseudo-potential file, the <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> value, and the <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> value, respectively. The <code class="docutils literal notranslate"><span class="pre">pseudofile</span></code> column holds the bare file name (<code class="docutils literal notranslate"><span class="pre">Fe.pbe-spn-rrkjus_psl.0.2.1.UPF</span></code>), the same name that is written to <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code>, without a directory. The command <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code>, installed with cif2x, builds this file from UPF files and writes the names in that form (<code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span> <span class="pre">-o</span> <span class="pre">cutoff.csv</span> <span class="pre">pseudo/*.UPF</span></code>; see <a class="reference internal" href="../command/index.html#sec-cif2x-pp-cutoff"><span class="std std-ref">cif2x-pp-cutoff</span></a>).</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code></p>
+<blockquote>
+<div><p>This parameter specifies the name of the directory that holds pseudo-potential files. It is used when the cutoff values (or, for magnetic structures, the valence charges) are read from the UPF files.
+It is also copied into the <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> when that parameter is left blank in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>; a value given there is kept.</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="content">
+<h2>content<a class="headerlink" href="#content" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><strong>namelist</strong></p>
+<ul class="simple">
+<li><p>The lattice specifications in <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code> block will be superseded according to <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> parameter in the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_ibrav</span> <span class="pre">=</span> <span class="pre">false</span></code>:
+<code class="docutils literal notranslate"><span class="pre">ibrav</span></code> is set to <code class="docutils literal notranslate"><span class="pre">0</span></code>, and the lattice parameters including <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">cosab</span></code>, <code class="docutils literal notranslate"><span class="pre">cosac</span></code>, <code class="docutils literal notranslate"><span class="pre">cosbc</span></code>, <code class="docutils literal notranslate"><span class="pre">celldm</span></code> are removed.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_ibrav</span> <span class="pre">=</span> <span class="pre">true</span></code>:
+<code class="docutils literal notranslate"><span class="pre">ibrav</span></code> is set to the index of Bravais lattices obtained from the crystal structure data. The Structure data will be reconstructed to match the convention of Quantum ESPRESSO.</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nat</span></code> (the number of atoms) and <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> (the number of element types) will be superseded by the values obtained from the crystal structure data. For magnetic structure data, atoms of the same element with different moments count as different types; every type label then carries a running number (<code class="docutils literal notranslate"><span class="pre">Fe0</span></code>, <code class="docutils literal notranslate"><span class="pre">Fe1</span></code>, <code class="docutils literal notranslate"><span class="pre">O0</span></code>), including elements with a single moment.</p></li>
+<li><p>For the pw.x modes (<code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code>), <code class="docutils literal notranslate"><span class="pre">calculation</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> is set to the task <code class="docutils literal notranslate"><span class="pre">mode</span></code>, and a blank <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> is filled with <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> (both only when the template or <code class="docutils literal notranslate"><span class="pre">content</span></code> has a <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> namelist).</p></li>
+<li><p>The cutoff values <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> and <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> are resolved when they are left blank (<code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> also when the key is absent; <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> also when both keys are absent). For each element, the values are looked up first in <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>, then in the UPF file in <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>: its header (the <code class="docutils literal notranslate"><span class="pre">wfc_cutoff</span></code> / <code class="docutils literal notranslate"><span class="pre">rho_cutoff</span></code> attributes, or the “Suggested cutoff for wfc and rho” line of a UPF version 1 file) and, for what the header does not give, the “Suggested minimum cutoff” lines; the largest values over the elements are written. Both lookups need <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>. <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> must be resolvable, otherwise <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> stops with an error asking for <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> or an explicit value. When <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> cannot be resolved the key is omitted and <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> applies its default (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">ecutwfc</span></code>); a looked-up <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> below that default is raised to it, while an explicit <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> is written as given.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nbnd</span></code>, when left blank, is estimated from the <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> and <code class="docutils literal notranslate"><span class="pre">orbitals</span></code> columns of <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> as <code class="docutils literal notranslate"><span class="pre">nexclude</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">W</span> <span class="pre">+</span> <span class="pre">E</span></code> with <code class="docutils literal notranslate"><span class="pre">W</span></code> the number of orbitals to be Wannierized and <code class="docutils literal notranslate"><span class="pre">E</span></code> the integer part of <code class="docutils literal notranslate"><span class="pre">W/2</span></code> rounded up to an even number (<code class="docutils literal notranslate"><span class="pre">E</span> <span class="pre">=</span> <span class="pre">4</span></code> for <code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">=</span> <span class="pre">9</span></code>), i.e. roughly two and a half times <code class="docutils literal notranslate"><span class="pre">W</span></code> above the core bands; <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> and <code class="docutils literal notranslate"><span class="pre">W</span></code> are doubled for noncollinear runs. Give <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> explicitly when the columns are not available.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nspin</span></code>, <code class="docutils literal notranslate"><span class="pre">noncolin</span></code>, and <code class="docutils literal notranslate"><span class="pre">lspinorb</span></code> are rewritten consistently: <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> is written for a collinear spin-polarized run, <code class="docutils literal notranslate"><span class="pre">noncolin</span> <span class="pre">=</span> <span class="pre">.true.</span></code> (and <code class="docutils literal notranslate"><span class="pre">lspinorb</span></code> when given) for a noncollinear run, and nothing for a non-magnetic run. When the structure data carry magnetic moments and none of these keys is given, <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> or <code class="docutils literal notranslate"><span class="pre">noncolin</span></code> is chosen from the moments themselves (see <code class="docutils literal notranslate"><span class="pre">tol_deg</span></code>); <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> with non-collinear moments is turned into <code class="docutils literal notranslate"><span class="pre">noncolin</span></code>.</p></li>
+<li><p>For magnetic structure data, <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> is written for every atom type <code class="docutils literal notranslate"><span class="pre">i</span></code> with a finite moment, as the moment in Bohr magnetons divided by the valence charge of the pseudo-potential (the <code class="docutils literal notranslate"><span class="pre">zval</span></code> column of <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> or the UPF file; otherwise an error asks for one of them). A value beyond <code class="docutils literal notranslate"><span class="pre">±1</span></code> is clipped to <code class="docutils literal notranslate"><span class="pre">±1</span></code> with a warning. For a noncollinear run <code class="docutils literal notranslate"><span class="pre">angle1(i)</span></code> (polar angle from z) and <code class="docutils literal notranslate"><span class="pre">angle2(i)</span></code> (azimuth from x), in degrees, are written as well; with <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> the moments are rotated together with the cell. A value given in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code> for one type (<code class="docutils literal notranslate"><span class="pre">starting_magnetization(1)</span></code>) is kept and the other types are still generated; a bare <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> list disables the generation altogether. Nothing is generated when <code class="docutils literal notranslate"><span class="pre">nspin:</span> <span class="pre">1</span></code> is given explicitly. An explicit <code class="docutils literal notranslate"><span class="pre">noncolin:</span> <span class="pre">false</span></code> on non-collinear moments is respected (the moments are projected on the axis of the first finite moment, with a warning).</p></li>
+</ul>
+<p><strong>CELL_PARAMETERS</strong></p>
+<ul class="simple">
+<li><p>This block will not be generated if <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>. Otherwise, the lattice vectors are exported in units of angstrom.</p></li>
+<li><p>The lattice vectors are always obtained from the crystal structure data; they cannot be overridden from the input parameter file.</p></li>
+</ul>
+<p><strong>ATOMIC_SPECIES</strong></p>
+<ul class="simple">
+<li><p>This block exports a list of atom species, atomic mass, and the file name of the pseudo-potential data.</p></li>
+<li><p>The information of the atoms are obtained from the crystal structure data. The file names of the pseudo-potential data are referred from the CSV-formatted index file specified by <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> parameter. <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> is required to generate this block.</p></li>
+</ul>
+<p><strong>ATOMIC_POSITIONS</strong></p>
+<ul class="simple">
+<li><p>This block exports the atomic species and their fractional coordinates. The coordinate type is given by the <code class="docutils literal notranslate"><span class="pre">option</span></code> parameter (default: <code class="docutils literal notranslate"><span class="pre">crystal</span></code>).</p></li>
+<li><p>When <code class="docutils literal notranslate"><span class="pre">ignore_species</span></code> is given to specify an atomic species or a list of species, the values of <code class="docutils literal notranslate"><span class="pre">if_pos</span></code> for these species will be set to <code class="docutils literal notranslate"><span class="pre">0</span></code>. It is used for MD or structure relaxations.</p></li>
+</ul>
+<p><strong>K_POINTS</strong></p>
+<ul class="simple">
+<li><p>This block exports the information of k points. The type of the output is specified by the <code class="docutils literal notranslate"><span class="pre">option</span></code> parameter that takes one of the following:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code>: uses <span class="math notranslate nohighlight">\(\Gamma\)</span> point.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crystal</span></code>: generates a list of k points in mesh pattern. The mesh width is given by the <code class="docutils literal notranslate"><span class="pre">grid</span></code> parameter, or derived from the <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> or <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> parameters.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic</span></code>: generates a mesh of k points. It is given by the <code class="docutils literal notranslate"><span class="pre">grid</span></code> parameter, or derived from the <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> or <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> parameters. The shift is obtained from the <code class="docutils literal notranslate"><span class="pre">kshifts</span></code> parameter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crystal_b</span></code>: generates a band path from the high-symmetry k-path of the crystal (<code class="docutils literal notranslate"><span class="pre">HighSymmKpath</span></code> of pymatgen). The number of points between high-symmetry points is given by <code class="docutils literal notranslate"><span class="pre">line_npoints</span></code> (default: 20), and a custom path may be given by <code class="docutils literal notranslate"><span class="pre">path</span></code> as a list of label sequences. This option is required for the <code class="docutils literal notranslate"><span class="pre">bands</span></code> mode. See <a class="reference internal" href="bands.html#sec-cif2x-qe-bands"><span class="std std-ref">Supported calculation modes</span></a> for details.</p></li>
+</ul>
+</li>
+<li><p>The mesh width is determined in the following order:</p>
+<ul>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">grid</span></code> parameter, specified by a list of <span class="math notranslate nohighlight">\(n_x, n_y, n_z\)</span>, or a scalar value <span class="math notranslate nohighlight">\(n\)</span>. For the latter, <span class="math notranslate nohighlight">\(n_x = n_y = n_z = n\)</span> is assumed.</p></li>
+<li><p>derived from the <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> parameter (k points per reciprocal volume, as in pymatgen’s <code class="docutils literal notranslate"><span class="pre">automatic_density_by_vol</span></code>; only the subdivisions are taken from it, the shift comes from <code class="docutils literal notranslate"><span class="pre">kshifts</span></code>).</p></li>
+<li><p>derived from the <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> parameter, the largest allowed spacing of k points in units of 1/angstrom (default: 0.15): <span class="math notranslate nohighlight">\(n_i = \lceil |\mathbf{b}_i| / k_\mathrm{resolution} \rceil\)</span> with <span class="math notranslate nohighlight">\(\mathbf{b}_i\)</span> the reciprocal lattice vectors (including the factor <span class="math notranslate nohighlight">\(2\pi\)</span>).</p></li>
+</ul>
+</li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">data</span></code> field is honoured only for the band-path options <code class="docutils literal notranslate"><span class="pre">crystal_b</span></code> and <code class="docutils literal notranslate"><span class="pre">tpiba_b</span></code> (and for an unrecognized <code class="docutils literal notranslate"><span class="pre">option</span></code>, which is passed through as written). In these cases, the rows given in <code class="docutils literal notranslate"><span class="pre">data</span></code> are written as they are instead of being generated. For the other options, and for the other cards above, the data are always generated from the crystal structure.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bands.html" class="btn btn-neutral float-left" title="2.4.2. Supported calculation modes" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../vasp/index.html" class="btn btn-neutral float-right" title="2.5. VASP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,210 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.2. 拡張ガイド &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="4.3. ライセンス・開発貢献者・バージョン履歴" href="about.html" />
+    <link rel="prev" title="4.1. トラブルシューティング" href="troubleshooting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. 付録</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">4.1. トラブルシューティング</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. 拡張ガイド</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#quantum-espresso-mode">4.2.1. Quantum ESPRESSO の mode を追加する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">4.2.2. ディレクトリ構成</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="about.html">4.3. ライセンス・開発貢献者・バージョン履歴</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">4. </span>付録</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.2. </span>拡張ガイド</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/appendix/developer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-developer">
+<span id="id1"></span><h1><span class="section-number">4.2. </span>拡張ガイド<a class="headerlink" href="#sec-developer" title="Link to this heading"></a></h1>
+<section id="quantum-espresso-mode">
+<h2><span class="section-number">4.2.1. </span>Quantum ESPRESSO の mode を追加する<a class="headerlink" href="#quantum-espresso-mode" title="Link to this heading"></a></h2>
+<p>Quantum ESPRESSO の計算モードへの対応を追加するには、 <code class="docutils literal notranslate"><span class="pre">src/cif2x/qe/calc_mode.py</span></code> の <code class="docutils literal notranslate"><span class="pre">create_modeproc()</span></code> 関数に mode と変換クラスの対応付けを記述します。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_modeproc</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">qe</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"scf"</span><span class="p">,</span> <span class="s2">"nscf"</span><span class="p">,</span> <span class="s2">"relax"</span><span class="p">,</span> <span class="s2">"vc-relax"</span><span class="p">,</span> <span class="s2">"bands"</span><span class="p">]:</span>
+        <span class="n">modeproc</span> <span class="o">=</span> <span class="n">QEmode_pw</span><span class="p">(</span><span class="n">qe</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">modeproc</span> <span class="o">=</span> <span class="n">QEmode_generic</span><span class="p">(</span><span class="n">qe</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">modeproc</span>
+</pre></div>
+</div>
+<p>modeごとの変換機能は <code class="docutils literal notranslate"><span class="pre">QEmode_base</span></code> の派生クラスとしてまとめられています。
+このクラスは
+<code class="docutils literal notranslate"><span class="pre">update_namelist()</span></code> で namelist ブロックの更新と、
+<code class="docutils literal notranslate"><span class="pre">update_cards()</span></code> で cards ブロックのデータ生成を行います。
+現在は pw.x の scf、nscf、relax、vc-relax、bands に対応する <code class="docutils literal notranslate"><span class="pre">QEmode_pw</span></code> クラスと、変換せずそのまま出力する <code class="docutils literal notranslate"><span class="pre">QEmode_generic</span></code> クラスが用意されています。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QEmode_base</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qe</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_namelist</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_cards</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>namelist については、空欄の値を結晶構造データ等から生成して代入するほか、格子パラメータなど Structure から決まる値や、他のパラメータとの整合性をとる必要のある値を強制的にセットする場合があります。処理内容はモードごとに個別に対応します。</p>
+<p>cards ブロックについては、card の種類ごとに関数を用意し、card名と関数の対応付けを <code class="docutils literal notranslate"><span class="pre">card_table</span></code> 変数に列挙します。
+基底クラスの <code class="docutils literal notranslate"><span class="pre">update_cards()</span></code> では、card名から対応する関数を取得して実行し、card の情報を更新します。もちろん、全く独自に <code class="docutils literal notranslate"><span class="pre">update_cards()</span></code> 関数を作成することもできます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">card_table</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'CELL_PARAMETERS'</span><span class="p">:</span> <span class="n">generate_cell_parameters</span><span class="p">,</span>
+    <span class="s1">'ATOMIC_SPECIES'</span><span class="p">:</span> <span class="n">generate_atomic_species</span><span class="p">,</span>
+    <span class="s1">'ATOMIC_POSITIONS'</span><span class="p">:</span> <span class="n">generate_atomic_positions</span><span class="p">,</span>
+    <span class="s1">'K_POINTS'</span><span class="p">:</span> <span class="n">generate_k_points</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>cardごとの関数は <code class="docutils literal notranslate"><span class="pre">src/cif2x/qe/cards.py</span></code> にまとめられており、関数名は <code class="docutils literal notranslate"><span class="pre">generate_{card名}</span></code> としています。この関数は card ブロックのパラメータを引数に取り、card名、option、dataフィールドからなる辞書データを返します。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">4.2.2. </span>ディレクトリ構成<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">.</span>
+<span class="o">|--</span> <span class="n">CHANGELOG</span><span class="o">.</span><span class="n">md</span>
+<span class="o">|--</span> <span class="n">LICENSE</span>
+<span class="o">|--</span> <span class="n">README</span><span class="o">.</span><span class="n">md</span>
+<span class="o">|--</span> <span class="n">pyproject</span><span class="o">.</span><span class="n">toml</span>
+<span class="o">|--</span> <span class="n">docs</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">en</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">ja</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">tutorial</span><span class="o">/</span>
+<span class="o">|--</span> <span class="n">sample</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2x</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">getcif</span><span class="o">/</span>
+<span class="o">|--</span> <span class="n">src</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2x</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">input_validator</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2struct</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">mp_source</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">utils</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">pp_cutoff</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2qe</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">qe</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">calc_mode</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cards</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">content</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">qeutil</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">tools</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">upf</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2vasp</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2openmx</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">openmx</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">vps_table</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2akaikkr</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">akaikkr</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2kkr</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">make_input</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">read_input</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2respack</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">getcif</span><span class="o">/</span>
+<span class="o">|</span>       <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>       <span class="o">|--</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>       <span class="o">|--</span> <span class="n">mp</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|--</span> <span class="n">tests</span><span class="o">/</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="troubleshooting.html" class="btn btn-neutral float-left" title="4.1. トラブルシューティング" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="about.html" class="btn btn-neutral float-right" title="4.3. ライセンス・開発貢献者・バージョン履歴" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

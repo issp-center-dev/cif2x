@@ -1,0 +1,170 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.8.2. Parameters for RESPACK &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.9. Command reference" href="../command/index.html" />
+    <link rel="prev" title="2.8.1. RESPACK workflow" href="tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.8. RESPACK</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK workflow</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.8.2. Parameters for RESPACK</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tasks">tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#template-and-content-mode-respack">template and content (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.8. </span>RESPACK</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.8.2. </span>Parameters for RESPACK</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/respack/parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters-for-respack">
+<span id="sec-cif2x-filespec-respack"></span><h1><span class="section-number">2.8.2. </span>Parameters for RESPACK<a class="headerlink" href="#parameters-for-respack" title="Link to this heading"></a></h1>
+<p>The <code class="docutils literal notranslate"><span class="pre">respack</span></code> target generates the inputs of a RESPACK workflow: the <code class="docutils literal notranslate"><span class="pre">scf</span></code> and <code class="docutils literal notranslate"><span class="pre">nscf</span></code> (and optionally <code class="docutils literal notranslate"><span class="pre">bands</span></code>) runs of Quantum ESPRESSO, followed by the RESPACK control file. The <code class="docutils literal notranslate"><span class="pre">structure</span></code> section must have <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code>, because the high-symmetry k-path written to the RESPACK input is defined in the standardized primitive cell.</p>
+<section id="tasks">
+<h2>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<p>Each task is distinguished by <code class="docutils literal notranslate"><span class="pre">mode</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code>: generated exactly as for the Quantum ESPRESSO target, with the parameters described in <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Parameters for Quantum ESPRESSO</span></a> (<code class="docutils literal notranslate"><span class="pre">optional</span></code> with <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>, <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> and <code class="docutils literal notranslate"><span class="pre">content</span></code> with <code class="docutils literal notranslate"><span class="pre">namelist</span></code> and the cards). The <code class="docutils literal notranslate"><span class="pre">nscf</span></code> task should set <code class="docutils literal notranslate"><span class="pre">nosym:</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">noinv:</span> <span class="pre">true</span></code> in <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code>, as required by <code class="docutils literal notranslate"><span class="pre">qe2respack</span></code>; <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> warns when they are missing.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">respack</span></code>: generates the RESPACK control file. <code class="docutils literal notranslate"><span class="pre">output_file</span></code> and <code class="docutils literal notranslate"><span class="pre">template</span></code> are required. The parameter-set syntax <code class="docutils literal notranslate"><span class="pre">${...}</span></code> is not expanded for this task.</p></li>
+</ul>
+</section>
+<section id="template-and-content-mode-respack">
+<h2>template and content (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>)<a class="headerlink" href="#template-and-content-mode-respack" title="Link to this heading"></a></h2>
+<p>The template is a namelist-only file: it may contain only the RESPACK namelists <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code>, and <code class="docutils literal notranslate"><span class="pre">&amp;param_calc_int</span></code>. Any other namelist, or any text outside the namelists (such as a k-point block), is rejected, because <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> generates the k-path block itself.</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> holds the same namelists as mappings; its values are merged over those of the template (the <code class="docutils literal notranslate"><span class="pre">content</span></code> value wins for the same key). Namelist and parameter names are case-insensitive.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">respack</span>
+<span class="w">  </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">input.in</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">respack.in_tmpl</span>
+<span class="w">  </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">param_wannier</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">N_wannier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">    </span><span class="nt">param_interpolation</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">dense</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>The following conditions are checked, and the run stops with an error when they are not met:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">N_wannier</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> must be a positive integer. It is the number of Wannier functions chosen by the user and is not derived automatically.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span></code> and <code class="docutils literal notranslate"><span class="pre">Upper_energy_window</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> must be numbers with <code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span> <span class="pre">&lt;</span> <span class="pre">Upper_energy_window</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">N_initial_guess</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> must be <code class="docutils literal notranslate"><span class="pre">0</span></code> or omitted; the initial guess is always SCDM, and <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span> <span class="pre">=</span> <span class="pre">0</span></code> is written.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dense</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> must be an integer <span class="math notranslate nohighlight">\(n\)</span> (used as <span class="math notranslate nohighlight">\(n \times n \times n\)</span>) or a list of three integers.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">reading_sk_format</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> must be <code class="docutils literal notranslate"><span class="pre">0</span></code> (the default).</p></li>
+</ul>
+<p>The following are generated by <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> and written to the output: <code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> in <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> (the number of high-symmetry points of each segment of the path), and the block of high-symmetry k-point coordinates that follows the <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> namelist, obtained from <code class="docutils literal notranslate"><span class="pre">HighSymmKpath</span></code> of pymatgen. The namelists are written in the order <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_calc_int</span></code>; a namelist is written only when it appears in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p>
+<p>A complete example is given in <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x/respack/</span></code> and in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/</span></code> of the repository.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="2.8.1. RESPACK workflow" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../command/index.html" class="btn btn-neutral float-right" title="2.9. Command reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,45 +1,101 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="../../">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3.2. Tutorial &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
 
-    <title>7.2. Tutorial &#8212; cif2x Users Guide 1.2.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=26c6c0d5" />
-    <script src="../../_static/documentation_options.js?v=6efca38a"></script>
-    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
-    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="7.3. Command reference" href="../command/index.html" />
-    <link rel="prev" title="7.1. Introduction" href="../about/index.html" />
-   
-  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
-  
+    <link rel="next" title="3.3. File format" href="../filespec/index.html" />
+    <link rel="prev" title="3.1. Introduction" href="../about/index.html" /> 
+</head>
 
-  
-  
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
 
-  </head><body>
-  
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
           
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cif2x/index.html">2. Input file generator for first-principles calculations (cif2x)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../about/index.html">3.1. Introduction</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">3.2. Tutorial</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#getting-an-api-key">3.2.1. Getting an API key</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#prepare-an-input-parameter-file">3.2.2. Prepare an input parameter file</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#obtaining-data">3.2.3. Obtaining data</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">3.3. File format</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">3.4. Command reference</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../appendix/index.html">3.5. Parameter List</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
 
-          <div class="body" role="main">
-            
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">3. </span>A tool to retrieve crystallographic data from databases (getcif)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">3.2. </span>Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/getcif/tutorial/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="tutorial">
-<span id="sec-getcif-tutorial"></span><h1><span class="section-number">7.2. </span>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading">¶</a></h1>
+<span id="sec-getcif-tutorial"></span><h1><span class="section-number">3.2. </span>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h1>
 <p>In this tutorial, the procedure to use the database query tool <code class="docutils literal notranslate"><span class="pre">getcif</span></code> is described for searching and obtaining crystallographic information from databases for the materials science.
 It consists of getting an API key, preparing an input parameter file, and running the getcif program.
 We will explain the steps along an example of searching and obtaining information for ABO3-type materials provided in the <code class="docutils literal notranslate"><span class="pre">docs/tutorial/getcif</span></code> directory.</p>
 <section id="getting-an-api-key">
-<h2>Getting an API key<a class="headerlink" href="#getting-an-api-key" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.2.1. </span>Getting an API key<a class="headerlink" href="#getting-an-api-key" title="Link to this heading"></a></h2>
 <p>In order to access the Materials Project database via API, users need to register to the Materials Project and obtain an API key.
 Visit the Materials Project website <a class="reference external" href="https://next-gen.materialsproject.org">https://next-gen.materialsproject.org</a>, create an account and do Login. An API key is automatically generated on registration and shown in the user dashboard. The API key should be kept safe and not shared with others.</p>
 <p>The API key is made available to getcif by one of the following ways:</p>
@@ -80,7 +136,7 @@ The default value of the file name is <code class="docutils literal notranslate"
 </div></blockquote>
 </section>
 <section id="prepare-an-input-parameter-file">
-<h2>Prepare an input parameter file<a class="headerlink" href="#prepare-an-input-parameter-file" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.2.2. </span>Prepare an input parameter file<a class="headerlink" href="#prepare-an-input-parameter-file" title="Link to this heading"></a></h2>
 <p>An input parameter file describes search conditions and data items to retrieve from databases.</p>
 <p>An example is presented below. It is a text file in YAML format that contains information for accessing the database, search conditions, and types of data to obtain.
 See <a class="reference internal" href="../filespec/index.html#sec-getcif-fileformat"><span class="std std-ref">file format</span></a> section for the details of specification.</p>
@@ -114,14 +170,14 @@ In the example, <code class="docutils literal notranslate"><span class="pre">tar
 <p>The <code class="docutils literal notranslate"><span class="pre">properties</span></code> section describes search conditions. They are given in the form of <code class="docutils literal notranslate"><span class="pre">keyword:</span> <span class="pre">value</span></code> and treated as AND conditions.
 In the example, the search condition is specified to find materials with band gap less than or equal to 1.0, stable insulator, having composition formula of ABO3 (where A and B are arbitrary species), that belong to the space group <code class="docutils literal notranslate"><span class="pre">Pm-3m</span></code> (perovskite).
 The <code class="docutils literal notranslate"><span class="pre">band_gap</span></code> takes a pair of values for the lower and upper limits, as well as the description such as <code class="docutils literal notranslate"><span class="pre">&lt;</span> <span class="pre">1.0</span></code>.
-The available terms for specifying search conditions are listed in the Appendix.</p>
-<p>The <code class="docutils literal notranslate"><span class="pre">fields</span></code> section describes the data items to obtain. It is given as a YAML list, or a space-sparated list.
+The available terms for specifying search conditions are listed in <a class="reference internal" href="../appendix/index.html#sec-getcif-params"><span class="std std-ref">Parameter List</span></a>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">fields</span></code> section describes the data items to obtain. It is given as a YAML list, or a space-separated list.
 <code class="docutils literal notranslate"><span class="pre">structure</span></code> specifies the crystal structure data that will be stored in CIF format.
 <code class="docutils literal notranslate"><span class="pre">band_gap</span></code> specifies the value of band gap, and <code class="docutils literal notranslate"><span class="pre">symmetry</span></code> specifies the information on the symmetry. <code class="docutils literal notranslate"><span class="pre">material_id</span></code> that refers to the index of material data in the Materials Project, and <code class="docutils literal notranslate"><span class="pre">formula_pretty</span></code> that refers to the composition formula are automatically obtained.
-The available items are listed in the Appendix, or can be found in the help message of getcif command.</p>
+The available items are listed in <a class="reference internal" href="../appendix/index.html#sec-getcif-params"><span class="std std-ref">Parameter List</span></a>, or can be found in the help message of getcif command.</p>
 </section>
 <section id="obtaining-data">
-<h2>Obtaining data<a class="headerlink" href="#obtaining-data" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">3.2.3. </span>Obtaining data<a class="headerlink" href="#obtaining-data" title="Link to this heading"></a></h2>
 <p>The program <code class="docutils literal notranslate"><span class="pre">getcif</span></code> is executed with the input parameter file (<code class="docutils literal notranslate"><span class="pre">input.yaml</span></code>) as follows.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>getcif<span class="w"> </span>input.yaml
 </pre></div>
@@ -175,84 +231,34 @@ It will be useful for checking the search parameters.</p>
 </section>
 
 
+           </div>
           </div>
-          
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../about/index.html" class="btn btn-neutral float-left" title="3.1. Introduction" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../filespec/index.html" class="btn btn-neutral float-right" title="3.3. File format" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="../../index.html">cif2x Users Guide</a></h1>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
 
-
-
-
-
-
-
-
-
-<search id="searchbox" style="display: none" role="search">
-    <div class="searchformwrapper">
-    <form class="search" action="../../search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="../../cif2x/index.html">Input file generator for first-principles calculations (cif2x)</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../../cif2x/about/index.html">1. Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cif2x/basic-usage.html">2. Installation and basic usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cif2x/tutorial/index.html">3. Tutorial</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cif2x/command/index.html">4. Command reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cif2x/filespec/index.html">5. File format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../cif2x/appendix/index.html">6. Extension guide</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="../index.html">7. A tool to retrieve crystallographic data from databases (getcif)</a></li>
-</ul>
-</li>
-</ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="../../index.html">Documentation overview</a><ul>
-  <li><a href="../../cif2x/index.html">Input file generator for first-principles calculations (cif2x)</a><ul>
-  <li><a href="../index.html"><span class="section-number">7. </span>A tool to retrieve crystallographic data from databases (getcif)</a><ul>
-      <li>Previous: <a href="../about/index.html" title="previous chapter"><span class="section-number">7.1. </span>Introduction</a></li>
-      <li>Next: <a href="../command/index.html" title="next chapter"><span class="section-number">7.3. </span>Command reference</a></li>
-  </ul></li>
-  </ul></li>
-  </ul></li>
-</ul>
-</div>
-
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;2023-, The University of Tokyo.
-      
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
-      
-      |
-      <a href="../../_sources/getcif/tutorial/index.rst.txt"
-          rel="nofollow">Page source</a>
-    </div>
-
-    
-
-    
-  </body>
+</body>
 </html>

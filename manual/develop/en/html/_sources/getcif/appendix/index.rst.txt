@@ -1,3 +1,5 @@
+.. _sec-getcif-params:
+
 ================================================================
 Parameter List
 ================================================================
@@ -7,7 +9,7 @@ Search conditions (properties)
 
 Table :ref:`getcif-cond-table` summarizes condition terms available in the properties section.
 
-``getcif`` uses the ``mp-api`` library provided by Materials Project as a client for accessing the database via Materials Project API. The condition terms correspond to the parameters for the ``materials.summary.search`` method of MPRester class in ``mp-api``. (The content of the table is taken and reformatted from the comments of the source file in ``mpi-api``.)
+``getcif`` uses the ``mp-api`` library provided by Materials Project as a client for accessing the database via Materials Project API. The condition terms correspond to the parameters for the ``materials.summary.search`` method of MPRester class in ``mp-api``. (The content of the table is taken and reformatted from the comments of the source file in ``mp-api``.)
 
 The types of the parameter values denote as follows:
 
@@ -45,16 +47,22 @@ The types of the parameter values denote as follows:
 
 - ``Ordering``: a string representing the magnetic ordering, one of the following: FM, AFM, FiM, NM
 
-A list of the values is described in an indented style or in a comma-separated bracketted style in YAML notation. It is also available that it is described as a space-separated list.
+A list of the values is described in an indented style or in a comma-separated bracketed style in YAML notation. It is also available that it is described as a space-separated list.
 
 A ``Tuple`` is used to denote a range of values by ``min`` and ``max``. It is described by a list of two numbers, as well as by a space-separated list as ``min max``.
 The following notation is also available:
 
-  ``< max``
+  ``<= max``
     less than or equal to ``max``
 
-  ``> min``
+  ``< max``
+    less than ``max`` (for a real number, the same as ``<= max``; for an integer, ``<= max-1``)
+
+  ``>= min``
     more than or equal to ``min``
+
+  ``> min``
+    more than ``min`` (for a real number, the same as ``>= min``; for an integer, ``>= min+1``)
 
   ``min ~ max``
     between ``min`` and ``max``
@@ -242,7 +250,7 @@ The following notation is also available:
 ..      - List of fields in SearchDoc to return data for. Default is material_id if all_fields is False.
 ..    
     
-Data to retrive (fields)
+Data to retrieve (fields)
 ----------------------------------------------------------------
 
 The items available for the ``fields`` section for retrieving from the database are listed below.
@@ -318,21 +326,3 @@ The items available for the ``fields`` section for retrieving from the database 
     weighted_surface_energy_EV_PER_ANG2
     weighted_work_function
     xas
-
-
-Troubleshooting
-----------------------------------------------------------------
-
-Common issues that may occur when running ``getcif`` and how to resolve them are summarized below.
-
-- **The search returns no results**
-
-  When the search conditions are too narrow, no material may match and the result becomes empty. Relax the conditions in ``properties``, or check the actual query sent to the database with the ``--dry-run`` option and revise the conditions.
-
-- **API key not found**
-
-  If no API key can be obtained, the connection to the Materials Project fails. ``getcif`` first reads the file specified by ``api_key_file`` in the ``database`` section (default ``materials_project.key``); a present file takes precedence and its first line that is neither blank nor a comment is used. If the default file is not found (or the file holds no key), key resolution is delegated to ``MPRester``, which falls back to the ``MP_API_KEY`` environment variable or the ``PMG_MAPI_KEY`` entry in the pymatgen configuration file ``~/.config/.pmgrc.yaml``. An explicitly named file that does not exist is reported as an error. Make sure a valid API key is provided by one of these means (see "Getting an API key" in the tutorial).
-
-- **fields check failed / unknown query key**
-
-  Specifying a non-existent item name in ``fields`` raises ``unknown field name`` followed by a ``fields check failed`` error. Likewise, specifying an unknown search-condition key in ``properties`` raises an ``unknown query key`` error. Refer to the list of fields and the table of search-condition keywords in this chapter, and check the spelling of the item names.

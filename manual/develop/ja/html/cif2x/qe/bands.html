@@ -1,0 +1,214 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4.2. 対応する計算モード &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.4.3. Quantum ESPRESSO 向けパラメータ" href="parameters.html" />
+    <link rel="prev" title="2.4.1. チュートリアル" href="tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. Quantum ESPRESSO</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.4.1. チュートリアル</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.2. 対応する計算モード</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.4.3. Quantum ESPRESSO 向けパラメータ</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.4. </span>Quantum ESPRESSO</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.4.2. </span>対応する計算モード</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/qe/bands.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-cif2x-qe-bands">
+<span id="id1"></span><h1><span class="section-number">2.4.2. </span>対応する計算モード<a class="headerlink" href="#sec-cif2x-qe-bands" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">QEmode_pw</span></code> は <code class="docutils literal notranslate"><span class="pre">scf</span></code>、<code class="docutils literal notranslate"><span class="pre">nscf</span></code>、<code class="docutils literal notranslate"><span class="pre">relax</span></code>、<code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>、<code class="docutils literal notranslate"><span class="pre">bands</span></code> について
+構造カード(<code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code>、<code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code>、<code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code>、
+<code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code>)を生成し、<code class="docutils literal notranslate"><span class="pre">calculation</span></code> をタスクの <code class="docutils literal notranslate"><span class="pre">mode</span></code> から設定します。
+<code class="docutils literal notranslate"><span class="pre">&amp;ions``(``relax</span></code>/<code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>)・<code class="docutils literal notranslate"><span class="pre">&amp;cell``(``vc-relax</span></code>)ネームリストは
+テンプレート/<code class="docutils literal notranslate"><span class="pre">content</span></code> の記述をそのまま使用します。これらが無いと <code class="docutils literal notranslate"><span class="pre">pw.x</span></code>
+はエラーになるため、必ず記述してください。</p>
+<p><code class="docutils literal notranslate"><span class="pre">bands</span></code> では <code class="docutils literal notranslate"><span class="pre">content</span></code> の K_POINTS オプションに <code class="docutils literal notranslate"><span class="pre">crystal_b</span></code> を指定します。
+経路は結晶対称性から <code class="docutils literal notranslate"><span class="pre">pymatgen</span></code> の高対称 k 経路を用いて生成されます。
+他の pw.x タスクと同様に、 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;electrons</span></code> の各ネームリストは
+テンプレートまたは <code class="docutils literal notranslate"><span class="pre">content.namelist</span></code> で与え、生成したい構造カードは <code class="docutils literal notranslate"><span class="pre">content</span></code> に
+列挙する必要があります。例:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">use_primitive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="w">  </span><span class="nt">use_ibrav</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bands</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bands.in</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pw.in_tmpl</span><span class="w">      </span><span class="c1"># &amp;control, &amp;system, &amp;electrons ネームリストを含む</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">system</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">nbnd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">16</span><span class="w">        </span><span class="c1"># 伝導帯が必要な場合は明示的に指定</span>
+<span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
+<span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal_b</span>
+<span class="w">        </span><span class="nt">line_npoints</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">30</span><span class="w">   </span><span class="c1"># 高対称点間に生成する点数</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">line_npoints</span></code> の既定値は 20 です。高対称経路に不連続(分断された区間)が
+含まれる場合、各区間終端の整数を 0 にすることで <code class="docutils literal notranslate"><span class="pre">bands.x</span></code> が区間をまたいで
+補間しないようにします。独自経路を使う場合は <code class="docutils literal notranslate"><span class="pre">path</span></code> にラベル列のリストを
+与えます(ラベルは自動生成された k 経路に含まれる必要があります)。</p>
+<p>Quantum ESPRESSO は既定で占有(価電子)バンドのみを計算するため、伝導帯を
+バンド構造に含めるには <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> で <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を明示的に指定してください。</p>
+<p>高対称点の座標は**標準プリミティブセル**で定義されるため、<code class="docutils literal notranslate"><span class="pre">bands</span></code> では構造が
+そのセルである必要があります。<code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true``(かつ</span> <span class="pre">``use_ibrav:</span> <span class="pre">false</span></code>)
+を指定してください。慣用セルやスーパーセルなど非標準の入力の場合、<code class="docutils literal notranslate"><span class="pre">cif2x</span></code> は
+警告(「band path: ... the path may be incorrect」)を出力し、サンプリングされる
+経路は出力される <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> と一致しません。</p>
+<p>pw.x に <code class="docutils literal notranslate"><span class="pre">calculation='dos'</span></code> はありません。状態密度計算は
+<code class="docutils literal notranslate"><span class="pre">scf</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">nscf``(密なメッシュ)-&gt;</span> <span class="pre">``dos``(``dos.x</span></code> 入力)の連鎖です。
+<code class="docutils literal notranslate"><span class="pre">dos</span></code> タスクは <code class="docutils literal notranslate"><span class="pre">QEmode_generic</span></code> でそのまま出力されるため、<code class="docutils literal notranslate"><span class="pre">&amp;DOS</span></code>
+ネームリストはテンプレート/<code class="docutils literal notranslate"><span class="pre">content</span></code> に記述します:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf.in</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pw.in_tmpl</span><span class="w">      </span><span class="c1"># &amp;control, &amp;system, &amp;electrons ネームリストを含む</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
+<span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+<span class="w">        </span><span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nscf</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nscf.in</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pw.in_tmpl</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">system</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">occupations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">tetrahedra</span>
+<span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
+<span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+<span class="w">        </span><span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">16</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">16</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">16</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dos</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dos.in_tmpl</span><span class="w">     </span><span class="c1"># &amp;DOS ネームリストを含む</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dos.in</span>
+</pre></div>
+</div>
+<p>生成した入力は <code class="docutils literal notranslate"><span class="pre">scf</span></code> → <code class="docutils literal notranslate"><span class="pre">nscf</span></code> → <code class="docutils literal notranslate"><span class="pre">dos.x</span></code> の順に実行し、各ステップが前の
+ステップの保存データを読めるよう、3つすべてで同じ <code class="docutils literal notranslate"><span class="pre">prefix</span></code> と <code class="docutils literal notranslate"><span class="pre">outdir</span></code> を
+指定してください。</p>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="2.4.1. チュートリアル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters.html" class="btn btn-neutral float-right" title="2.4.3. Quantum ESPRESSO 向けパラメータ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

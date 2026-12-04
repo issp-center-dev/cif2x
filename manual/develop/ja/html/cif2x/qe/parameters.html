@@ -1,0 +1,229 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4.3. Quantum ESPRESSO 向けパラメータ &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.5. VASP" href="../vasp/index.html" />
+    <link rel="prev" title="2.4.2. 対応する計算モード" href="bands.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. Quantum ESPRESSO</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.4.1. チュートリアル</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bands.html">2.4.2. 対応する計算モード</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.3. Quantum ESPRESSO 向けパラメータ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional">optionalセクション</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.4. </span>Quantum ESPRESSO</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.4.3. </span>Quantum ESPRESSO 向けパラメータ</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/qe/parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="quantum-espresso">
+<span id="sec-cif2x-qe-parameters"></span><h1><span class="section-number">2.4.3. </span>Quantum ESPRESSO 向けパラメータ<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションおよび <code class="docutils literal notranslate"><span class="pre">tasks</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">content</span></code> に記載する内容について、Quantum ESPRESSO 固有の内容を記述します。
+現時点では pw.x の <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code> の各モードに対応しています。</p>
+<section id="optional">
+<h2>optionalセクション<a class="headerlink" href="#optional" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code></p>
+<blockquote>
+<div><p>元素種と擬ポテンシャルを対応付けるCSV形式のインデックスファイルを指定します。 <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> の生成に必須です。
+ファイルの 1行目はヘッダで、列は <code class="docutils literal notranslate"><span class="pre">element,pseudopotential[,nexclude,orbitals][,zval]</span></code> です。各列の意味は以下のとおりです。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">element</span></code>: 元素記号。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pseudopotential</span></code>: 擬ポテンシャルファイル名のうち、元素記号と拡張子 <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> を除いた部分(name stem)。擬ポテンシャルファイル名は <code class="docutils literal notranslate"><span class="pre">{element}.{pseudopotential}.UPF</span></code> として組み立てられます (スピン軌道相互作用を含む非共線計算では、生成される <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> のファイル名が <code class="docutils literal notranslate"><span class="pre">{element}.rel-{pseudopotential}.UPF</span></code> のように <code class="docutils literal notranslate"><span class="pre">rel-</span></code> 付きになります)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nexclude</span></code>: Wannier 関数によるバンド数の見積り (<code class="docutils literal notranslate"><span class="pre">nbnd</span></code>) で除外する内殻バンド数。namelist の <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を空欄にした場合のみ必要です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">orbitals</span></code>: Wannier 化の対象とする軌道を <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">p</span></code>, <code class="docutils literal notranslate"><span class="pre">d</span></code>, <code class="docutils literal notranslate"><span class="pre">f</span></code> の文字で並べたもの。 <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> とともに空欄の <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> の計算に用いられます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">zval</span></code> (または <code class="docutils literal notranslate"><span class="pre">z_valence</span></code>): 擬ポテンシャルの価電子数。磁性構造データの磁気モーメントを <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> に換算する場合のみ必要です。この列がない場合は <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 内の UPF ファイルから読み取ります (UPF v2 では <code class="docutils literal notranslate"><span class="pre">z_valence</span></code> 属性、UPF v1 ではヘッダの &quot;Z valence&quot; 行)。</p></li>
+</ul>
+<p>例:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">element</span><span class="p">,</span><span class="n">pseudopotential</span><span class="p">,</span><span class="n">nexclude</span><span class="p">,</span><span class="n">orbitals</span><span class="p">,</span><span class="n">zval</span>
+<span class="n">Fe</span><span class="p">,</span><span class="n">pbe</span><span class="o">-</span><span class="n">spn</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="mf">.0.2.1</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="n">spd</span><span class="p">,</span><span class="mi">16</span>
+</pre></div>
+</div>
+<p>この行は擬ポテンシャルファイル <code class="docutils literal notranslate"><span class="pre">Fe.pbe-spn-rrkjus_psl.0.2.1.UPF</span></code> に対応します。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code></p>
+<blockquote>
+<div><p>擬ポテンシャルファイルとカットオフを対応付けるCSV形式のインデックスファイルを指定します。
+列は <code class="docutils literal notranslate"><span class="pre">pseudofile,ecutwfc,ecutrho</span></code> で、それぞれ擬ポテンシャルファイル名、 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> の値、 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> の値です。<code class="docutils literal notranslate"><span class="pre">pseudofile</span></code> 列はディレクトリを含まないファイル名 (<code class="docutils literal notranslate"><span class="pre">Fe.pbe-spn-rrkjus_psl.0.2.1.UPF</span></code>) で、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> に書き出される名前と同じです。このファイルは cif2x と一緒にインストールされるコマンド <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code> で UPF ファイルから作成でき、名前はこの形式で書き出されます (<code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span> <span class="pre">-o</span> <span class="pre">cutoff.csv</span> <span class="pre">pseudo/*.UPF</span></code> 。詳細は <a class="reference internal" href="../command/index.html#sec-cif2x-pp-cutoff"><span class="std std-ref">cif2x-pp-cutoff</span></a>)。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code></p>
+<blockquote>
+<div><p>擬ポテンシャルファイルを格納するディレクトリ名を指定します。カットオフの値 (磁性構造の場合は価電子数も) を UPF ファイルから取得する場合に使用します。
+また、テンプレートや <code class="docutils literal notranslate"><span class="pre">content</span></code> で <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> パラメータが空欄の場合は、この値が転記されます。値が指定されている場合はそのまま残ります。</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="content">
+<h2>content<a class="headerlink" href="#content" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><strong>namelist</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> パラメータに応じて、 <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code> の格子情報の指定が上書きされます。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_ibrav</span> <span class="pre">=</span> <span class="pre">false</span></code>:
+<code class="docutils literal notranslate"><span class="pre">ibrav</span></code> は 0 にセットされます。また、格子パラメータに関する <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">cosab</span></code>, <code class="docutils literal notranslate"><span class="pre">cosac</span></code>, <code class="docutils literal notranslate"><span class="pre">cosbc</span></code>, <code class="docutils literal notranslate"><span class="pre">celldm</span></code> は削除されます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_ibrav</span> <span class="pre">=</span> <span class="pre">true</span></code>:
+<code class="docutils literal notranslate"><span class="pre">ibrav</span></code> は結晶構造データから取得された Bravais 格子のインデックスがセットされます。また、Structure データは基本格子のとり方など Quantum ESPRESSO の convention に合わせて再構成されます。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nat</span></code> (原子数) および <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> (元素種の数)は結晶構造データから取得される値で上書きされます。磁性構造データでは、同じ元素でもモーメントが異なる原子は別の種として数えられ、すべての種のラベルに通し番号が付きます (<code class="docutils literal notranslate"><span class="pre">Fe0</span></code>, <code class="docutils literal notranslate"><span class="pre">Fe1</span></code>, <code class="docutils literal notranslate"><span class="pre">O0</span></code> のように、モーメントが 1 種類だけの元素にも付きます)。</p></li>
+<li><p>pw.x のモード (<code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code>) では、 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">calculation</span></code> がタスクの <code class="docutils literal notranslate"><span class="pre">mode</span></code> にセットされ、 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> が空欄なら <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> の値が転記されます (いずれもテンプレートまたは <code class="docutils literal notranslate"><span class="pre">content</span></code> に <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> namelist がある場合のみ)。</p></li>
+<li><p>カットオフ <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> および <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> は、値が空欄の場合 (<code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> はキー自体がない場合、 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> は両方のキーがない場合も) に解決されます。元素ごとに、まず <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>、次に <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 内の UPF ファイルを参照します。UPF ファイルではヘッダ (<code class="docutils literal notranslate"><span class="pre">wfc_cutoff</span></code> / <code class="docutils literal notranslate"><span class="pre">rho_cutoff</span></code> 属性、UPF バージョン 1 では &quot;Suggested cutoff for wfc and rho&quot; の行) を先に見て、ヘッダにない値は &quot;Suggested minimum cutoff&quot; 行から補います。こうして得た値のうち元素全体での最大値を書き出します。どちらの参照にも <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が必要です。 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> は必ず解決できなければならず、できない場合は <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> または明示的な値を求めるエラーで停止します。 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が解決できない場合はキーを出力せず、 <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> のデフォルト (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">ecutwfc</span></code>) に任せます。参照して得た <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> がこのデフォルトより小さい場合はデフォルト値まで引き上げられますが、明示的に指定した <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> はそのまま書き出されます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nbnd</span></code> が空欄の場合は、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> の <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> と <code class="docutils literal notranslate"><span class="pre">orbitals</span></code> 列から <code class="docutils literal notranslate"><span class="pre">nexclude</span> <span class="pre">+</span> <span class="pre">2</span> <span class="pre">W</span> <span class="pre">+</span> <span class="pre">E</span></code> として見積もられます。 <code class="docutils literal notranslate"><span class="pre">W</span></code> は Wannier 化する軌道の数、 <code class="docutils literal notranslate"><span class="pre">E</span></code> は <code class="docutils literal notranslate"><span class="pre">W/2</span></code> の整数部分を偶数に切り上げた値 (<code class="docutils literal notranslate"><span class="pre">W</span> <span class="pre">=</span> <span class="pre">9</span></code> なら <code class="docutils literal notranslate"><span class="pre">E</span> <span class="pre">=</span> <span class="pre">4</span></code>) で、内殻バンドの上におよそ 2.5 W のバンドを取ることになります。非共線計算では <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> と <code class="docutils literal notranslate"><span class="pre">W</span></code> が 2 倍になります。これらの列がない場合は <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を明示的に指定してください。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nspin</span></code>, <code class="docutils literal notranslate"><span class="pre">noncolin</span></code>, <code class="docutils literal notranslate"><span class="pre">lspinorb</span></code> は整合するように書き直されます。共線スピン分極計算では <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code>、非共線計算では <code class="docutils literal notranslate"><span class="pre">noncolin</span> <span class="pre">=</span> <span class="pre">.true.</span></code> (指定があれば <code class="docutils literal notranslate"><span class="pre">lspinorb</span></code> も)、非磁性計算では何も出力されません。結晶構造データが磁気モーメントを持ち、これらのキーがいずれも指定されていない場合は、モーメント自体から <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> または <code class="docutils literal notranslate"><span class="pre">noncolin</span></code> を選びます (<code class="docutils literal notranslate"><span class="pre">tol_deg</span></code> 参照)。モーメントが非共線なのに <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> が指定されている場合は <code class="docutils literal notranslate"><span class="pre">noncolin</span></code> に切り替えられます。</p></li>
+<li><p>磁性構造データでは、有限のモーメントを持つ各原子種 <code class="docutils literal notranslate"><span class="pre">i</span></code> について <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> が書き出されます。値はボーア磁子単位のモーメントを擬ポテンシャルの価電子数 (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code> の <code class="docutils literal notranslate"><span class="pre">zval</span></code> 列、または UPF ファイル。どちらもなければいずれかを求めるエラーになります) で割ったものです。 <code class="docutils literal notranslate"><span class="pre">±1</span></code> を超える値は警告付きで <code class="docutils literal notranslate"><span class="pre">±1</span></code> に丸められます。非共線計算では <code class="docutils literal notranslate"><span class="pre">angle1(i)</span></code> (z 軸からの極角) と <code class="docutils literal notranslate"><span class="pre">angle2(i)</span></code> (x 軸からの方位角) も度単位で書き出されます。 <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> の場合、モーメントはセルとともに回転されます。テンプレートや <code class="docutils literal notranslate"><span class="pre">content</span></code> で特定の種に指定した値 (<code class="docutils literal notranslate"><span class="pre">starting_magnetization(1)</span></code>) は保持され、他の種は生成されます。添字なしの <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> リストを指定した場合は生成全体が行われません。 <code class="docutils literal notranslate"><span class="pre">nspin:</span> <span class="pre">1</span></code> を明示した場合は何も生成されません。非共線モーメントに対して <code class="docutils literal notranslate"><span class="pre">noncolin:</span> <span class="pre">false</span></code> を明示した場合はその指定が優先され、モーメントは最初の有限モーメントの軸に射影されます (警告が出力されます)。</p></li>
+</ul>
+<p><strong>CELL_PARAMETERS</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> パラメータが true の場合は出力されません。false の場合は格子ベクトルが出力されます。単位は angstrom です。</p></li>
+<li><p>格子ベクトルの情報は常に結晶構造データから取得されます。入力パラメータファイルから上書きすることはできません。</p></li>
+</ul>
+<p><strong>ATOMIC_SPECIES</strong></p>
+<ul class="simple">
+<li><p>原子種・原子量・擬ポテンシャルファイル名のリストを出力します。</p></li>
+<li><p>原子種の情報は結晶構造データから取得されます。擬ポテンシャルのファイル名は <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> で指定するCSV形式のインデックスファイルを参照します。このブロックの生成には <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> の指定が必須です。</p></li>
+</ul>
+<p><strong>ATOMIC_POSITIONS</strong></p>
+<ul class="simple">
+<li><p>原子種と原子座標(fractional coordinate)のリストを出力します。座標の種類は <code class="docutils literal notranslate"><span class="pre">option</span></code> パラメータで指定します (デフォルト値: <code class="docutils literal notranslate"><span class="pre">crystal</span></code>)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ignore_species</span></code> に原子種または原子種のリストを指定した場合、その原子種については <code class="docutils literal notranslate"><span class="pre">if_pos</span></code> の値が 0 にセットされます。MDや構造最適化の際に使われます。</p></li>
+</ul>
+<p><strong>K_POINTS</strong></p>
+<ul class="simple">
+<li><p>k点の情報を出力します。 <code class="docutils literal notranslate"><span class="pre">option</span></code> に出力タイプを指定します。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">gamma</span></code>: <span class="math notranslate nohighlight">\(\Gamma\)</span> 点を用います。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crystal</span></code>: メッシュ状の k点のリストを出力します。メッシュの指定は <code class="docutils literal notranslate"><span class="pre">grid</span></code> パラメータまたは <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> や <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> から導出される値が用いられます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic</span></code>: k点のメッシュを指定します。メッシュの指定は <code class="docutils literal notranslate"><span class="pre">grid</span></code> パラメータまたは <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> や <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> から導出される値が用いられます。 シフトの指定は <code class="docutils literal notranslate"><span class="pre">kshifts</span></code> パラメータを参照します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">crystal_b</span></code>: 結晶の高対称 k 経路 (pymatgen の <code class="docutils literal notranslate"><span class="pre">HighSymmKpath</span></code>) からバンド計算用の経路を生成します。高対称点間の点数は <code class="docutils literal notranslate"><span class="pre">line_npoints</span></code> (デフォルト値: 20)、独自の経路はラベル列のリスト <code class="docutils literal notranslate"><span class="pre">path</span></code> で指定します。 <code class="docutils literal notranslate"><span class="pre">bands</span></code> モードではこのオプションが必須です。詳細は <a class="reference internal" href="bands.html#sec-cif2x-qe-bands"><span class="std std-ref">対応する計算モード</span></a> を参照してください。</p></li>
+</ul>
+</li>
+<li><p>メッシュの指定は以下の順序で決定されます。</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">grid</span></code> パラメータの指定。grid の値は <span class="math notranslate nohighlight">\(n_x, n_y, n_z\)</span> の配列またはスカラー値 <span class="math notranslate nohighlight">\(n\)</span> です。後者の場合は <span class="math notranslate nohighlight">\(n_x = n_y = n_z = n\)</span> と仮定します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">vol_density</span></code> パラメータから自動導出 (逆格子体積あたりの k 点数。pymatgen の <code class="docutils literal notranslate"><span class="pre">automatic_density_by_vol</span></code> と同じ。分割数のみを使い、シフトは <code class="docutils literal notranslate"><span class="pre">kshifts</span></code> で指定します)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> パラメータから自動導出。 <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> は k 点間隔の上限 (単位は 1/angstrom、デフォルト値 0.15) で、逆格子ベクトル <span class="math notranslate nohighlight">\(\mathbf{b}_i\)</span> (因子 <span class="math notranslate nohighlight">\(2\pi\)</span> を含む) から <span class="math notranslate nohighlight">\(n_i = \lceil |\mathbf{b}_i| / k_\mathrm{resolution} \rceil\)</span> と決まります。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> フィールドが参照されるのは、バンド経路のオプション <code class="docutils literal notranslate"><span class="pre">crystal_b</span></code> と <code class="docutils literal notranslate"><span class="pre">tpiba_b</span></code> (および未知の <code class="docutils literal notranslate"><span class="pre">option</span></code> を指定した場合で、この場合は記述どおりに出力されます) に限られます。これらの場合は <code class="docutils literal notranslate"><span class="pre">data</span></code> に記述した行がそのまま出力され、生成は行われません。それ以外のオプションおよび上記の他の card では、データは常に結晶構造から生成されます。</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="bands.html" class="btn btn-neutral float-left" title="2.4.2. 対応する計算モード" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../vasp/index.html" class="btn btn-neutral float-right" title="2.5. VASP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

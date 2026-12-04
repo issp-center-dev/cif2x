@@ -1,0 +1,259 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.1. 基本の考え方 &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="2.2. 入力パラメータファイル" href="filespec/index.html" />
+    <link rel="prev" title="2. 第一原理計算入力ファイル生成ツール (cif2x)" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.1. 基本の考え方</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x">2.1.1. cif2x が行うこと</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2.1.2. 入力パラメータファイルの構成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#content">2.1.3. テンプレートと content</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">2.1.4. 値の決まり方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.1.5. 構造データ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id5">2.1.6. 出力</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.1. </span>基本の考え方</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/cif2x/concepts.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-cif2x-concepts">
+<span id="id1"></span><h1><span class="section-number">2.1. </span>基本の考え方<a class="headerlink" href="#sec-cif2x-concepts" title="Link to this heading"></a></h1>
+<p>この章では、cif2x がどのように入力ファイルを組み立てるかを、ターゲットに共通する考え方としてまとめます。個々のパラメータの意味は <a class="reference internal" href="filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">入力パラメータファイル</span></a> と各ターゲットの章を参照してください。</p>
+<section id="cif2x">
+<h2><span class="section-number">2.1.1. </span>cif2x が行うこと<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
+<p>cif2x は次の 3 つを材料に、第一原理計算プログラムの入力ファイルを生成します。</p>
+<ul class="simple">
+<li><p><strong>結晶構造データ</strong>: 格子、原子位置、元素種など、物質ごとに異なる部分の出どころです。</p></li>
+<li><p><strong>入力パラメータファイル</strong>: 何をどのように生成するかを YAML 形式で記述します。</p></li>
+<li><p><strong>テンプレート</strong> (省略可): 計算条件をあらかじめ書いておく、入力ファイルの雛形です。</p></li>
+</ul>
+<p>計算条件はテンプレートと入力パラメータファイルに書き、物質に依存する部分は cif2x が結晶構造データから埋めます。このため、同じ入力パラメータファイルを多数の物質に使い回すことができます。cif2x が行うのは入力ファイルの生成までで、計算は実行しません。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>input.yaml<span class="w"> </span>material.cif
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-t</span></code> には対象のプログラム (ターゲット) を指定します。入力パラメータファイルの書き方はターゲットによって異なるので、1 つの入力パラメータファイルは 1 つのターゲットに向けて書きます。</p>
+</section>
+<section id="id2">
+<h2><span class="section-number">2.1.2. </span>入力パラメータファイルの構成<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>入力パラメータファイルは 3 つのセクションからなります。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span><span class="w">          </span><span class="c1"># 結晶構造データの扱い方</span>
+<span class="w">  </span><span class="nt">use_ibrav</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+
+<span class="nt">optional</span><span class="p">:</span><span class="w">           </span><span class="c1"># 擬ポテンシャルの場所など、全体にかかわる設定</span>
+<span class="w">  </span><span class="nt">pp_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pseudo/pp.csv</span>
+
+<span class="nt">tasks</span><span class="p">:</span><span class="w">              </span><span class="c1"># 生成する入力ファイル</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf.in</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf.in_tmpl</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">system</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">ecutwfc</span><span class="p">:</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">tasks</span></code> はリストで、1 つの項目 (タスク) が 1 つの入力ファイル (VASP では 1 組の入力ファイル) に対応します。SCF 計算と NSCF 計算のように、一連の計算の入力をまとめて生成する場合は、タスクを複数並べます。</p>
+</section>
+<section id="content">
+<h2><span class="section-number">2.1.3. </span>テンプレートと content<a class="headerlink" href="#content" title="Link to this heading"></a></h2>
+<p>各タスクの出力内容は、テンプレートと <code class="docutils literal notranslate"><span class="pre">content</span></code> の 2 つから決まります。</p>
+<ul class="simple">
+<li><p>テンプレート (<code class="docutils literal notranslate"><span class="pre">template</span></code> 、VASP では <code class="docutils literal notranslate"><span class="pre">template_dir</span></code>) には、対象のプログラムの入力ファイルをその書式のまま書きます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> には、同じ内容を YAML で書きます。</p></li>
+</ul>
+<p>cif2x はテンプレートを読み込み、その上に <code class="docutils literal notranslate"><span class="pre">content</span></code> を重ねます。同じ項目が両方にある場合は <code class="docutils literal notranslate"><span class="pre">content</span></code> の値が使われます。テンプレートは省略でき、その場合は <code class="docutils literal notranslate"><span class="pre">content</span></code> だけから生成します。</p>
+<p>この仕組みにより、手元にある入力ファイルをテンプレートとし、変えたい項目だけを入力パラメータファイルに書く、という使い方ができます。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">2.1.4. </span>値の決まり方<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>テンプレートと <code class="docutils literal notranslate"><span class="pre">content</span></code> を重ねたあと、cif2x は各項目を次の 3 通りに扱います。</p>
+<ol class="arabic simple">
+<li><p><strong>構造データから決まる項目</strong>: 格子、原子数、原子位置などです。テンプレートや <code class="docutils literal notranslate"><span class="pre">content</span></code> に値が書かれていても、結晶構造データから求めた値で置き換えます。</p></li>
+<li><p><strong>空欄にすると補われる項目</strong>: カットオフのように、擬ポテンシャルなどから値を求められる項目です。空欄にしておくと cif2x が値を補い、値を書いておけばその値が使われます。</p></li>
+<li><p><strong>それ以外の項目</strong>: 書かれたとおりに出力します。cif2x は内容を解釈しません。</p></li>
+</ol>
+<p>空欄は、YAML でキーだけを書いて値を省くことで表します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">system</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ecutwfc</span><span class="p">:</span><span class="w">              </span><span class="c1"># 空欄: cif2x が補う</span>
+<span class="w">      </span><span class="nt">ecutrho</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">400.0</span><span class="w">        </span><span class="c1"># 値あり: そのまま使う</span>
+<span class="w">      </span><span class="nt">occupations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smearing</span><span class="w"> </span><span class="c1"># cif2x は関与しない</span>
+</pre></div>
+</div>
+<p>テンプレートに値が書かれている項目も、 <code class="docutils literal notranslate"><span class="pre">content</span></code> で空欄にすれば補完の対象になります。 <code class="docutils literal notranslate"><span class="pre">content</span></code> の空欄がテンプレートの値を上書きするためです。</p>
+<p>どの項目が 1 と 2 にあたるかは、ターゲットごとに決まっています。概要を以下に示します。詳細は各ターゲットの章を参照してください。</p>
+<dl class="simple">
+<dt>Quantum ESPRESSO (<a class="reference internal" href="qe/index.html#sec-cif2x-qe"><span class="std std-ref">Quantum ESPRESSO</span></a>)</dt><dd><ul class="simple">
+<li><p>構造データから決まる項目: <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code> の <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> と格子定数、 <code class="docutils literal notranslate"><span class="pre">nat</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> 。カード <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> 、 <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> 。 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">calculation</span></code> はタスクの <code class="docutils literal notranslate"><span class="pre">mode</span></code> になります。</p></li>
+<li><p>空欄にすると補われる項目: <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> 、 <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> 、 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ibrav</span></code> 、 <code class="docutils literal notranslate"><span class="pre">nat</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> と上記のカードは、テンプレートか <code class="docutils literal notranslate"><span class="pre">content</span></code> にキー (カード名) が書かれている場合に限って出力されます。どれも pw.x の実行に必要なので、空欄でよいので書いておきます。</p></li>
+<li><p>磁気モーメントを持つ構造データでは、 <code class="docutils literal notranslate"><span class="pre">nspin</span></code> や <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> も生成されます。</p></li>
+</ul>
+</dd>
+<dt>VASP (<a class="reference internal" href="vasp/index.html#sec-cif2x-vasp"><span class="std std-ref">VASP</span></a>)</dt><dd><ul class="simple">
+<li><p>構造データから決まる項目: <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> 。 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> は <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの設定に従って組み立てます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">INCAR</span></code> はテンプレートと <code class="docutils literal notranslate"><span class="pre">content</span></code> の内容をそのまま出力します。磁気モーメントを持つ構造データでは <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> などが加わります。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> は <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> の指定から生成します。 <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> を書かない場合は、テンプレートの <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> をそのまま使います。どちらもない場合はエラーで停止します。ただし INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> が指定されている場合は、 <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルを出力しません。</p></li>
+</ul>
+</dd>
+<dt>OpenMX (<a class="reference internal" href="openmx/index.html#sec-cif2x-openmx"><span class="std std-ref">OpenMX</span></a>)</dt><dd><ul class="simple">
+<li><p>構造データから決まる項目: <code class="docutils literal notranslate"><span class="pre">Species.Number</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Atoms.Number</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> と、その単位の指定。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">System.Name</span></code> は、指定がなければ構造ファイルの名前から決まります。</p></li>
+<li><p>それ以外のキーワードは、書かれたとおりに出力します。</p></li>
+</ul>
+</dd>
+<dt>AkaiKKR (<a class="reference internal" href="akaikkr/index.html#sec-cif2x-akaikkr"><span class="std std-ref">AkaiKKR</span></a>)</dt><dd><ul class="simple">
+<li><p>構造データから決まる項目: <code class="docutils literal notranslate"><span class="pre">brvtyp</span></code> 、格子パラメータ、タイプの情報、原子位置。</p></li>
+<li><p>指定のない項目は空欄で出力され、AkaiKKR 内部の既定値が使われます。</p></li>
+</ul>
+</dd>
+<dt>RESPACK (<a class="reference internal" href="respack/index.html#sec-cif2x-respack"><span class="std std-ref">RESPACK</span></a>)</dt><dd><ul class="simple">
+<li><p>Quantum ESPRESSO のタスクは、上記の Quantum ESPRESSO と同じです。</p></li>
+<li><p>RESPACK の入力では、高対称 k 点の経路 (<code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> と座標のブロック) が構造データから生成されます。</p></li>
+</ul>
+</dd>
+</dl>
+</section>
+<section id="id4">
+<h2><span class="section-number">2.1.5. </span>構造データ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>結晶構造データは pymatgen で読み込みます。CIF のほか、POSCAR や xsf など pymatgen が扱える形式を使えます。読み込んだ構造には、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの指定に従って次の順に処理を加えます。</p>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> の場合、プリミティブセルに変換します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">supercell</span></code> の指定がある場合、スーパーセルを作成します。</p></li>
+</ol>
+<p>このほか、構造データの内容に応じて次のように扱います。</p>
+<ul class="simple">
+<li><p><strong>磁気モーメントを持つ構造データ</strong> (mCIF など): モーメントを各ターゲットの入力に反映します (Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> 、VASP の <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> など)。スピン分極の指定がなければ、スピン分極計算の設定も加えます。AkaiKKR では磁気モーメントを使いません。</p></li>
+<li><p><strong>分子の構造データ</strong> (XYZ 形式など): 周期構造として読めないデータは孤立分子として扱い、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> で指定した箱の中央に置きます。この場合 <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> の指定は必須です。</p></li>
+<li><p><strong>部分占有 (不規則) サイトを持つ構造データ</strong>: Quantum ESPRESSO、VASP、OpenMX では扱えず、エラーになります。AkaiKKR では扱えます。</p></li>
+<li><p><strong>酸化数つきの元素</strong> (<code class="docutils literal notranslate"><span class="pre">Na+</span></code> など): 酸化数は使わず、元素として扱います。</p></li>
+</ul>
+<p>構造データをファイルで与える代わりに、 <code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> オプションで Materials Project の material ID を指定して取得することもできます (<a class="reference internal" href="../start/usage.html#sec-usage-getcif"><span class="std std-ref">getcif で取得した構造から生成する</span></a> を参照)。</p>
+</section>
+<section id="id5">
+<h2><span class="section-number">2.1.6. </span>出力<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>出力先は、タスクの <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> (省略時はカレントディレクトリ) の下の <code class="docutils literal notranslate"><span class="pre">output_file</span></code> です。ディレクトリがなければ作成します。同名のファイルがすでにある場合は上書きします。VASP ではファイル名が決まっているため、 <code class="docutils literal notranslate"><span class="pre">output_file</span></code> は使いません。</p></li>
+<li><p>パラメータセット (<a class="reference internal" href="sweep.html#sec-cif2x-sweep"><span class="std std-ref">パラメータセットを指定する</span></a>) を指定した場合は、値の組み合わせごとにサブディレクトリを作り、その中に出力します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションやタスクに書いた相対パスは、cif2x を実行したときのカレントディレクトリを基準に解釈されます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> を付けると、ファイルを作らずに生成内容を標準出力に表示します。各ファイルの内容の前に <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">===</span> <span class="pre">パス</span> <span class="pre">===</span></code> の行が付きます。入力パラメータファイルを書きながら結果を確かめるときに便利です。</p></li>
+<li><p>入力に誤りがある場合は、1 行のエラーメッセージを表示して終了します (終了ステータスは 1)。主なメッセージは <a class="reference internal" href="../appendix/troubleshooting.html#sec-troubleshooting"><span class="std std-ref">トラブルシューティング</span></a> にまとめています。</p></li>
+<li><p>経過を詳しく見たい場合は <code class="docutils literal notranslate"><span class="pre">-v</span></code> を、警告を抑えたい場合は <code class="docutils literal notranslate"><span class="pre">-q</span></code> を指定します。 <code class="docutils literal notranslate"><span class="pre">-v</span></code> は重ねて指定するとさらに詳しくなります。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="2. 第一原理計算入力ファイル生成ツール (cif2x)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="filespec/index.html" class="btn btn-neutral float-right" title="2.2. 入力パラメータファイル" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

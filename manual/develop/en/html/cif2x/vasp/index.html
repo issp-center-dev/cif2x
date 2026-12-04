@@ -1,0 +1,238 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.5. VASP &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.6. OpenMX" href="../openmx/index.html" />
+    <link rel="prev" title="2.4.3. Parameters for Quantum ESPRESSO" href="../qe/parameters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.5. VASP</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#parameters-for-vasp">2.5.1. Parameters for VASP</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional">optional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tasks">tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.5. </span>VASP</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/vasp/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="vasp">
+<span id="sec-cif2x-vasp"></span><h1><span class="section-number">2.5. </span>VASP<a class="headerlink" href="#vasp" title="Link to this heading"></a></h1>
+<p>This chapter describes the VASP target (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">VASP</span></code>). Samples are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/</span></code> of the repository.</p>
+<section id="parameters-for-vasp">
+<h2><span class="section-number">2.5.1. </span>Parameters for VASP<a class="headerlink" href="#parameters-for-vasp" title="Link to this heading"></a></h2>
+<p>The entries of <code class="docutils literal notranslate"><span class="pre">optional</span></code> section and <code class="docutils literal notranslate"><span class="pre">content</span></code> part of the <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section specific to VASP are explained below.</p>
+<section id="optional">
+<h3>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">optional</span></code> section tells where the POTCAR files come from. There are two ways; the first one is used when <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> is given.</p>
+<ol class="arabic simple">
+<li><p>An index file of POTCAR files (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code> and <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>)</p></li>
+</ol>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code></p>
+<blockquote>
+<div><p>An index file in CSV format with a header line and the columns <code class="docutils literal notranslate"><span class="pre">element,pseudopotential</span></code>: the element symbol and the path of its POTCAR file (plain or <code class="docutils literal notranslate"><span class="pre">.gz</span></code>). A relative path is taken from <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> when that is given. Every element of the structure must have a row. For example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">element</span><span class="p">,</span><span class="n">pseudopotential</span>
+<span class="n">Na</span><span class="p">,</span><span class="n">Na_pv</span><span class="o">/</span><span class="n">POTCAR</span>
+<span class="n">Cl</span><span class="p">,</span><span class="n">Cl</span><span class="o">/</span><span class="n">POTCAR</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code></p>
+<blockquote>
+<div><p>The directory that the paths in <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> are relative to.</p>
+</div></blockquote>
+</div></blockquote>
+<ol class="arabic simple" start="2">
+<li><p>The pymatgen convention (<code class="docutils literal notranslate"><span class="pre">pseudo_functional</span></code> and <code class="docutils literal notranslate"><span class="pre">pseudo_map</span></code>)</p></li>
+</ol>
+<blockquote>
+<div><p>Without <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, the POTCAR files are located as pymatgen does: <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code>/<em>functional</em>/POTCAR.{symbol}(.gz) or <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code>/<em>functional</em>/{symbol}/POTCAR, where <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> is given in the configuration file <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code> or by the environment variable of the same name, and <em>functional</em> is a directory name such as <code class="docutils literal notranslate"><span class="pre">POT_GGA_PAW_PBE</span></code> or <code class="docutils literal notranslate"><span class="pre">POT_LDA_PAW</span></code>. <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> must be set in this case.</p>
+<p><code class="docutils literal notranslate"><span class="pre">pseudo_functional</span></code></p>
+<blockquote>
+<div><p>The functional, mapped to the <em>functional</em> directory by pymatgen’s table (for example <code class="docutils literal notranslate"><span class="pre">PBE</span></code> to <code class="docutils literal notranslate"><span class="pre">POT_GGA_PAW_PBE</span></code>, <code class="docutils literal notranslate"><span class="pre">LDA</span></code> to <code class="docutils literal notranslate"><span class="pre">POT_LDA_PAW</span></code>). The pymatgen default is used when omitted.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">pseudo_map</span></code></p>
+<blockquote>
+<div><p>A CSV file with the columns <code class="docutils literal notranslate"><span class="pre">element,symbol</span></code> that maps an element to the POTCAR symbol to use (for example <code class="docutils literal notranslate"><span class="pre">Na,Na_pv</span></code>). Elements not listed use their plain symbol.</p>
+</div></blockquote>
+</div></blockquote>
+<p>If the POTCAR cannot be assembled (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code> itself unreadable, an element missing from <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, a POTCAR file that cannot be read, <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> not set, or pymatgen unable to find a POTCAR for the functional and symbol), <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> stops with an error so that an input set is never written without its POTCAR by accident. To omit the POTCAR deliberately, for example when it is added later on the compute node, set <code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code> in the <code class="docutils literal notranslate"><span class="pre">potcar</span></code> part of <code class="docutils literal notranslate"><span class="pre">content</span></code> (see below).</p>
+</section>
+<section id="tasks">
+<h3>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h3>
+<p>The template files are assumed to be placed in the directory specified by the <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> parameter by the names <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> and <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code>. The missing files will be ignored. <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> is always generated from the crystal structure and <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> from the <code class="docutils literal notranslate"><span class="pre">optional</span></code> settings; files of these names in <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> are not used.</p>
+</section>
+<section id="content">
+<h3>content<a class="headerlink" href="#content" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><strong>incar</strong></p>
+<ul class="simple">
+<li><p>This block contains parameters described in the INCAR file. The keys are case-insensitive.</p></li>
+<li><p>For magnetic structure data (for example an mCIF file), <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> is generated from the moments, one value per atom in the order of <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> for collinear moments (with <code class="docutils literal notranslate"><span class="pre">ISPIN</span> <span class="pre">=</span> <span class="pre">2</span></code>), or three values per atom for non-collinear moments (with <code class="docutils literal notranslate"><span class="pre">LNONCOLLINEAR</span> <span class="pre">=</span> <span class="pre">.TRUE.</span></code>). A <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> given here is kept as it is, and <code class="docutils literal notranslate"><span class="pre">ISPIN</span></code> / <code class="docutils literal notranslate"><span class="pre">LNONCOLLINEAR</span></code> given here are not changed. When <code class="docutils literal notranslate"><span class="pre">LNONCOLLINEAR</span></code> or <code class="docutils literal notranslate"><span class="pre">LSORBIT</span></code> is set to true here, three values per atom are written for collinear moments as well, as VASP expects.</p></li>
+</ul>
+<p><strong>kpoints</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> is generated from the parameters given here. When <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> is not given (or left blank), the <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> file of <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> is used as it is. When there is neither, no <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> file is written if <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> is set in the INCAR, since VASP then determines the mesh itself; otherwise <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> stops with an error.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p>
+<p>The <code class="docutils literal notranslate"><span class="pre">type</span></code> parameter describes how KPOINTS are specified. The default value is <code class="docutils literal notranslate"><span class="pre">gamma_automatic</span></code>. The following values are allowed, with some types accepting parameters; the parameter names below are the keys to be written under <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> (they are case-insensitive). See pymatgen.io.vasp manual for the meaning of each scheme.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">grid</span></code> (a single integer, the subdivision length; default: 1)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">gamma_automatic</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> (a list <span class="math notranslate nohighlight">\([n_x, n_y, n_z]\)</span>; default: <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1,</span> <span class="pre">1]</span></code>), <code class="docutils literal notranslate"><span class="pre">shift</span></code> (default: <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">monkhorst_automatic</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> (a list <span class="math notranslate nohighlight">\([n_x, n_y, n_z]\)</span>; default: <code class="docutils literal notranslate"><span class="pre">[2,</span> <span class="pre">2,</span> <span class="pre">2]</span></code>), <code class="docutils literal notranslate"><span class="pre">shift</span></code> (default: <code class="docutils literal notranslate"><span class="pre">[0,</span> <span class="pre">0,</span> <span class="pre">0]</span></code>)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic_density</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">grid_density</span></code> (k points per reciprocal atom; default: 0.1), <code class="docutils literal notranslate"><span class="pre">force_gamma</span></code> (default: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic_gamma_density</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">grid_density</span></code> (default: 0.1)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic_density_by_vol</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">grid_density</span></code> (k points per reciprocal volume; default: 1), <code class="docutils literal notranslate"><span class="pre">force_gamma</span></code> (default: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic_density_by_lengths</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">length_density</span></code> (a list of three lengths; default: <code class="docutils literal notranslate"><span class="pre">[10.0,</span> <span class="pre">10.0,</span> <span class="pre">10.0]</span></code>), <code class="docutils literal notranslate"><span class="pre">force_gamma</span></code> (default: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">automatic_linemode</span></code></p>
+<p>parameter: <code class="docutils literal notranslate"><span class="pre">division</span></code> (default: 1), <code class="docutils literal notranslate"><span class="pre">path_type</span></code> (corresponding to the <code class="docutils literal notranslate"><span class="pre">path_type</span></code> parameter of HighSymmKpath.)</p>
+</li>
+</ul>
+<p>For example, a <span class="math notranslate nohighlight">\(6 \times 6 \times 6\)</span> <span class="math notranslate nohighlight">\(\Gamma\)</span>-centered mesh is written as:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">kpoints</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gamma_automatic</span>
+<span class="w">  </span><span class="nt">kpoints</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p><strong>poscar</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> is generated from the crystal structure. <code class="docutils literal notranslate"><span class="pre">fix_species</span></code> takes an element symbol or a list of symbols; the atoms of these elements get <code class="docutils literal notranslate"><span class="pre">F</span> <span class="pre">F</span> <span class="pre">F</span></code> in the selective-dynamics flags and all others <code class="docutils literal notranslate"><span class="pre">T</span> <span class="pre">T</span> <span class="pre">T</span></code>. An empty list removes a <code class="docutils literal notranslate"><span class="pre">selective_dynamics</span></code> property carried by the structure data.</p></li>
+</ul>
+<p><strong>potcar</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code> omits the <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> from the generated set (see the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section above). There are no other parameters.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../qe/parameters.html" class="btn btn-neutral float-left" title="2.4.3. Parameters for Quantum ESPRESSO" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../openmx/index.html" class="btn btn-neutral float-right" title="2.6. OpenMX" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

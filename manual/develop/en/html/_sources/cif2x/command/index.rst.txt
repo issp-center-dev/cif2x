@@ -1,3 +1,5 @@
+.. _sec-cif2x-command:
+
 Command reference
 ================================================================
 
@@ -17,20 +19,20 @@ SYNOPSIS:
 
 DESCRIPTION:
 
-  This program reads an input parameter file specified by ``input_yaml`` and a crystal data file specified by ``material.cif``, and generates a set of input files for first-principles calculation software. In the current version, the supported software includes Quantum ESPRESSO, VASP, OpenMX, and AkaiKKR.
+  This program reads an input parameter file specified by ``input_yaml`` and a crystal data file specified by ``material.cif``, and generates a set of input files for first-principles calculation software. In the current version, the supported software includes Quantum ESPRESSO, VASP, OpenMX, and AkaiKKR, as well as the RESPACK workflow (Quantum ESPRESSO and RESPACK inputs).
   It takes the following command line options.
 
-  - ``-v``
+  - ``-v``, ``--verbose``
 
     increases verbosity of the runtime messages. When specified multiple times, the program becomes more verbose.
     
-  - ``-q``
+  - ``-q``, ``--quiet``
 
     decreases verbosity of the runtime messages. It cancels the effect of ``-v`` option, and when specified multiple times, the program becomes more quiet.
 
-  - ``-t`` *target*
+  - ``-t`` *target*, ``--target`` *target*
 
-    specifies the target first-principles calculation software. The supported software for *target* is listed as follows:
+    specifies the target first-principles calculation software. The supported software for *target* is listed as follows; the names are case-insensitive:
 
     - ``QE``, ``espresso``, ``quantum_espresso``: generates input files for Quantum ESPRESSO.
 
@@ -70,10 +72,61 @@ DESCRIPTION:
 
      ``--mp-id`` reproduces the ``getcif`` then ``cif2x`` flow by writing the fetched structure to a temporary CIF and reading it back; the Materials Project final structure is used (not a conventionalized cell). Because the structure passes through CIF, site properties such as magnetic moments are not carried over, and disordered (partial-occupancy) structures are rejected by the Quantum ESPRESSO generator -- the same limitations as the two-step flow.
 
-  - ``-h``
+  - ``-h``, ``--help``
 
     displays help and exits.
 
   - ``--version``
 
     displays version information.
+
+
+.. _sec-cif2x-pp-cutoff:
+
+cif2x-pp-cutoff
+----------------------------------------------------------------
+
+  Build the cutoff index file from pseudo-potential files
+
+SYNOPSIS:
+
+  .. code-block:: bash
+
+    cif2x-pp-cutoff [-o output_csv] [--use-suggested] [-f list_file] [pp_file ...]
+    cif2x-pp-cutoff -h
+
+DESCRIPTION:
+
+  This program reads pseudo-potential files in UPF format (versions 1 and 2) and writes the cutoff values they suggest as a table in CSV format, with the header line ``pseudofile,ecutwfc,ecutrho``. The table is the index file given by ``cutoff_file`` in the ``optional`` section of the input parameter file for Quantum ESPRESSO (see :ref:`sec-cif2x-qe-parameters`); with it, ``cif2x`` does not have to open the pseudo-potential files on every run.
+
+  For each file, the values are taken from the header (the ``wfc_cutoff`` and ``rho_cutoff`` attributes of ``PP_HEADER``, or the "Suggested cutoff for wfc and rho" line of a UPF version 1 file), and what the header does not give is taken from the "Suggested minimum cutoff" lines of ``PP_INFO``. This is the lookup that ``cif2x`` itself applies to a pseudo-potential file. A value of ``0`` in the file means "not specified". The ``pseudofile`` column holds the file name without the directory, the form in which ``cif2x`` looks it up.
+
+  A file that gives no ``ecutwfc`` is left out of the table with a warning; many pseudo-potential files (the norm-conserving ONCV sets, for example) carry no suggested cutoffs, and their rows have to be written by hand. When only ``ecutrho`` is missing, its cell is left blank; ``cif2x`` then omits ``ecutrho`` and ``pw.x`` applies its default.
+
+  It takes the following command line options.
+
+  - ``pp_file`` ...
+
+    specifies the pseudo-potential files.
+
+  - ``-f`` *list_file*, ``--filelist`` *list_file*
+
+    reads the names of the pseudo-potential files from *list_file*, one per line. ``-`` reads them from the standard input. Files given as arguments are processed after those of the list.
+
+  - ``-o`` *output_csv*, ``--output`` *output_csv*
+
+    writes the table to *output_csv*. Without this option, or with ``-``, the table is written to the standard output.
+
+  - ``--use-suggested``
+
+    uses only the "Suggested minimum cutoff" lines of ``PP_INFO``, not the values of the header.
+
+  - ``-h``, ``--help``
+
+    displays help and exits.
+
+  For example, the index of all the pseudo-potential files in ``pseudo/`` is built by:
+
+  .. code-block:: bash
+
+    $ cif2x-pp-cutoff -o cutoff.csv pseudo/*.UPF

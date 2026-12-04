@@ -1,0 +1,267 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.7. AkaiKKR &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.8. RESPACK" href="../respack/index.html" />
+    <link rel="prev" title="2.6. OpenMX" href="../openmx/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.7. AkaiKKR</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">2.7.1. 構造データの変換</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">タイプ名</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">変換できない場合</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">2.7.2. AkaiKKR 向けパラメータ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional">optional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#template">template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.7. </span>AkaiKKR</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/akaikkr/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="akaikkr">
+<span id="sec-cif2x-akaikkr"></span><h1><span class="section-number">2.7. </span>AkaiKKR<a class="headerlink" href="#akaikkr" title="Link to this heading"></a></h1>
+<p>この章では AkaiKKR ターゲット (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">AkaiKKR</span></code>) について説明します。サンプルはリポジトリの <code class="docutils literal notranslate"><span class="pre">sample/cif2x/akaikkr/</span></code> にあります。</p>
+<section id="id1">
+<h2><span class="section-number">2.7.1. </span>構造データの変換<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p>AkaiKKR の入力では、結晶構造を Bravais 格子の種類 (<code class="docutils literal notranslate"><span class="pre">brvtyp</span></code>) と格子パラメータ、および原子のタイプと位置で指定します。cif2x は結晶構造データから次のようにこれらを決めます。この変換は AkaiKKRPythonUtil の機能を cif2x に取り込んだもので、追加のパッケージは必要ありません。</p>
+<ul class="simple">
+<li><p>構造の対称性を解析し、標準化した慣用セルを求めます。構造データがプリミティブセルでも慣用セルでも、結果は同じです。</p></li>
+<li><p>空間群から <code class="docutils literal notranslate"><span class="pre">brvtyp</span></code> (<code class="docutils literal notranslate"><span class="pre">fcc</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bcc</span></code> 、 <code class="docutils literal notranslate"><span class="pre">hcp</span></code> 、 <code class="docutils literal notranslate"><span class="pre">rhb</span></code> 、 <code class="docutils literal notranslate"><span class="pre">st</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bct</span></code> など) を決め、格子定数 <code class="docutils literal notranslate"><span class="pre">a</span></code> (bohr 単位) と <code class="docutils literal notranslate"><span class="pre">c/a</span></code> 、 <code class="docutils literal notranslate"><span class="pre">b/a</span></code> 、 <code class="docutils literal notranslate"><span class="pre">alpha</span></code> 、 <code class="docutils literal notranslate"><span class="pre">beta</span></code> 、 <code class="docutils literal notranslate"><span class="pre">gamma</span></code> を求めます。菱面体格子 (<code class="docutils literal notranslate"><span class="pre">rhb</span></code>) では、 <code class="docutils literal notranslate"><span class="pre">a</span></code> と <code class="docutils literal notranslate"><span class="pre">alpha</span></code> は菱面体セルの値です。</p></li>
+<li><p>プリミティブセル内の原子位置を求め、各サイトを組成と Wyckoff 位置によってタイプに分けます。</p></li>
+</ul>
+<p>構造データの酸化数と磁気モーメントは使いません。部分占有 (不規則) サイトを持つ構造データも扱えます。</p>
+<section id="id2">
+<h3>タイプ名<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<p>タイプ名は <code class="docutils literal notranslate"><span class="pre">&lt;組成&gt;_&lt;多重度&gt;&lt;Wyckoff</span> <span class="pre">記号&gt;_&lt;番号&gt;</span></code> の形で自動的に付けられます。多重度は慣用セルの中で対称性により等価な原子の数、番号はそのうち最初の原子の通し番号 (0 から数えます) です。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>タイプ名の例</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Fe_1a_0</span></code></p></td>
+<td><p>Fe が占める 1a サイト</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Cl2_4b_4</span></code></p></td>
+<td><p>Cl が占める 4b サイト。組成は pymatgen の組成式の表記になるため、塩素は <code class="docutils literal notranslate"><span class="pre">Cl2</span></code> と表されます</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Pt0.5Rh0.5_1d_1</span></code></p></td>
+<td><p>Pt と Rh が半分ずつ占める 1d サイト (成分は 2 つ)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Zn0.8Og_1b_0</span></code></p></td>
+<td><p>占有率 0.8 の Zn サイト。残りは空孔として扱われ、タイプ名に <code class="docutils literal notranslate"><span class="pre">Og</span></code> が付きます</p></td>
+</tr>
+</tbody>
+</table>
+<p>各タイプには次の値が設定されます。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ncmp</span></code>: 成分の数です。占有率の合計が 1 に満たないサイトでは、空孔の成分 (原子番号 0) が 1 つ加わります。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">anclr</span></code> 、 <code class="docutils literal notranslate"><span class="pre">conc</span></code>: 成分ごとの原子番号と濃度 (%) です。成分は電気陰性度の小さい順 (同じ場合は元素記号の順) に並びます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmt</span></code> は 0.0、 <code class="docutils literal notranslate"><span class="pre">field</span></code> は 0.0、 <code class="docutils literal notranslate"><span class="pre">mxl</span></code> は 2 です。 <code class="docutils literal notranslate"><span class="pre">rmt</span></code> と <code class="docutils literal notranslate"><span class="pre">field</span></code> は入力パラメータファイルで指定できます (下記)。</p></li>
+</ul>
+<p>タイプの名前と並び順は、 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> を付けて実行し、出力を見て確認するのが確実です。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>AkaiKKR<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>FeRh0.5Pt0.5.cif
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>c   typ ncmp rmt field mxl [anclr conc]
+    Fe_1a_0  1  0.0  0.0  2
+                              26  100.0
+    Pt0.5Rh0.5_1d_1  2  0.0  0.0  2
+                              78  50.0
+                              45  50.0
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>変換できない場合<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p>標準化した慣用セルの形が Bravais 格子の種類と合わない場合や、得られたサイトの数が標準的なプリミティブセルと一致しない場合は、エラーで停止します。構造データの格子定数、原子座標、占有率を確認してください。</p>
+</section>
+</section>
+<section id="id4">
+<h2><span class="section-number">2.7.2. </span>AkaiKKR 向けパラメータ<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションおよび <code class="docutils literal notranslate"><span class="pre">tasks</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">template</span></code> と <code class="docutils literal notranslate"><span class="pre">content</span></code> に記載する内容について、AkaiKKR 固有の内容を記述します。</p>
+<section id="optional">
+<h3>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">workdir</span></code></p>
+<blockquote>
+<div><p>以前のバージョンとの互換性のために受け付けますが、無視されます。以前は構造データをこのディレクトリの一時ファイル経由で変換していましたが、現在はメモリ上で変換します。</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="template">
+<h3>template<a class="headerlink" href="#template" title="Link to this heading"></a></h3>
+<p>テンプレートには AkaiKKR の入力ファイルを指定します。次の規則で読み込みます。</p>
+<ul class="simple">
+<li><p>行頭が <code class="docutils literal notranslate"><span class="pre">c</span></code> 、 <code class="docutils literal notranslate"><span class="pre">C</span></code> 、 <code class="docutils literal notranslate"><span class="pre">#</span></code> の行はコメントとして読み飛ばします。 <code class="docutils literal notranslate"><span class="pre">Co</span></code> や <code class="docutils literal notranslate"><span class="pre">Cl</span></code> で始まるタイプ名の行も行頭に置くとコメントになるので、データの行は字下げして書きます。</p></li>
+<li><p>値は空白またはカンマで区切り、AkaiKKR の入力の順に読みます。 <code class="docutils literal notranslate"><span class="pre">go</span></code> 、 <code class="docutils literal notranslate"><span class="pre">potentialfile</span></code> 、 <code class="docutils literal notranslate"><span class="pre">brvtyp</span></code> 、格子パラメータ、 <code class="docutils literal notranslate"><span class="pre">edelt</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ewidth</span></code> 、 <code class="docutils literal notranslate"><span class="pre">reltyp</span></code> 、 <code class="docutils literal notranslate"><span class="pre">sdftyp</span></code> 、 <code class="docutils literal notranslate"><span class="pre">magtyp</span></code> 、 <code class="docutils literal notranslate"><span class="pre">record</span></code> 、 <code class="docutils literal notranslate"><span class="pre">outtyp</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bzqlty</span></code> 、 <code class="docutils literal notranslate"><span class="pre">maxitr</span></code> 、 <code class="docutils literal notranslate"><span class="pre">pmix</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> とタイプの情報、 <code class="docutils literal notranslate"><span class="pre">natm</span></code> と原子位置の順です。途中の項目を省くことはできません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">begin_option</span></code> から <code class="docutils literal notranslate"><span class="pre">end_option</span></code> までの option ブロックと、 <code class="docutils literal notranslate"><span class="pre">end</span></code> の後に置かれた k 点経路のデータも読み込みます。</p></li>
+</ul>
+<p>格子、タイプ、原子位置の値は結晶構造データから求めた値で置き換えられるので、テンプレートには仮の値を書いておけば足ります。</p>
+</section>
+<section id="content">
+<h3>content<a class="headerlink" href="#content" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> には AkaiKKR の入力パラメータの内容を、上記の項目名をキーとして記述します。指定のない項目は空欄が出力され、AkaiKKR内部のデフォルト値が使われます。
+以下のパラメータは結晶構造データから決まる値で置き換えられます。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">brvtyp</span></code>:
+ただし、 <code class="docutils literal notranslate"><span class="pre">brvtyp</span></code> に <code class="docutils literal notranslate"><span class="pre">aux</span></code> (を含む)値が指定されている場合は上書きされません。</p></li>
+<li><p>格子パラメータ: <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">c/a</span></code>, <code class="docutils literal notranslate"><span class="pre">b/a</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, <code class="docutils literal notranslate"><span class="pre">r1</span></code>, <code class="docutils literal notranslate"><span class="pre">r2</span></code>, <code class="docutils literal notranslate"><span class="pre">r3</span></code></p></li>
+<li><p>タイプ情報: <code class="docutils literal notranslate"><span class="pre">ntyp</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">ncmp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmt</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span></code>, <code class="docutils literal notranslate"><span class="pre">mxl</span></code>, <code class="docutils literal notranslate"><span class="pre">anclr</span></code>, <code class="docutils literal notranslate"><span class="pre">conc</span></code></p></li>
+<li><p>元素種の情報: <code class="docutils literal notranslate"><span class="pre">natm</span></code>, <code class="docutils literal notranslate"><span class="pre">atmicx</span></code>, <code class="docutils literal notranslate"><span class="pre">atmtyp</span></code></p></li>
+</ul>
+<p>なお、 <code class="docutils literal notranslate"><span class="pre">rmt</span></code> と <code class="docutils literal notranslate"><span class="pre">field</span></code> の値は、入力パラメータファイル内で <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> 個の要素からなるリストとして指定されている場合のみ、入力パラメータファイルの値が使われます。リストの要素はタイプの並び順に対応します。要素の数が <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> と異なる場合、指定は使われません。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rmt</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.2</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># Fe_1a_0, Pt0.5Rh0.5_1d_1 の順</span>
+<span class="w">  </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>このほかに、次のキーを指定できます。</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">option</span></code></p>
+<blockquote>
+<div><p>AkaiKKR の option ブロックの内容をマッピングで指定します。 <code class="docutils literal notranslate"><span class="pre">キー</span> <span class="pre">=</span> <span class="pre">値</span></code> の行として出力され、値がリストの項目は <code class="docutils literal notranslate"><span class="pre">begin_&lt;キー&gt;</span></code> から <code class="docutils literal notranslate"><span class="pre">end_&lt;キー&gt;</span></code> までのブロックとして出力されます。指定がなければ option ブロックは出力されません。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">option</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ewidth_fine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">kpath</span></code> 、 <code class="docutils literal notranslate"><span class="pre">kdiv</span></code></p>
+<blockquote>
+<div><p>バンド計算などで使う k 点経路を指定します。 <code class="docutils literal notranslate"><span class="pre">kpath</span></code> は k 点を 1 行ずつ並べたリスト、 <code class="docutils literal notranslate"><span class="pre">kdiv</span></code> は分割数です。 <code class="docutils literal notranslate"><span class="pre">go</span></code> の値が <code class="docutils literal notranslate"><span class="pre">spc</span></code> を含む場合に、入力ファイルの末尾 (<code class="docutils literal notranslate"><span class="pre">end</span></code> の後) に <code class="docutils literal notranslate"><span class="pre">kdiv</span></code> 、k 点の順で出力されます。k 点経路は結晶構造データからは生成されないので、必要な場合は <code class="docutils literal notranslate"><span class="pre">content</span></code> かテンプレートで与えます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">go</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spc</span>
+<span class="w">  </span><span class="nt">kdiv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">  </span><span class="nt">kpath</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../openmx/index.html" class="btn btn-neutral float-left" title="2.6. OpenMX" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../respack/index.html" class="btn btn-neutral float-right" title="2.8. RESPACK" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.6. OpenMX &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.7. AkaiKKR" href="../akaikkr/index.html" />
+    <link rel="prev" title="2.5. VASP" href="../vasp/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.6. OpenMX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#parameters-for-openmx">2.6.1. Parameters for OpenMX</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional">optional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tasks">tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.6. </span>OpenMX</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/openmx/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="openmx">
+<span id="sec-cif2x-openmx"></span><h1><span class="section-number">2.6. </span>OpenMX<a class="headerlink" href="#openmx" title="Link to this heading"></a></h1>
+<p>This chapter describes the OpenMX target (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">OpenMX</span></code>). Samples are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/openmx/</span></code> of the repository.</p>
+<section id="parameters-for-openmx">
+<h2><span class="section-number">2.6.1. </span>Parameters for OpenMX<a class="headerlink" href="#parameters-for-openmx" title="Link to this heading"></a></h2>
+<p>The entries of <code class="docutils literal notranslate"><span class="pre">optional</span></code> section and <code class="docutils literal notranslate"><span class="pre">content</span></code> part of the <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section specific to OpenMX are explained below.</p>
+<section id="optional">
+<h3>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">data_path</span></code></p>
+<blockquote>
+<div><p>This parameter specifies the name of directory that holds files for pseudo-atomic orbitals and pseudo-potentials. It corresponds to the <code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> parameter.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">vps_variant</span></code></p>
+<blockquote>
+<div><p>Some elements (Fe, Co, Ni, Cu, Zn) have two pseudo-potentials in the OpenMX database: a hard one (<code class="docutils literal notranslate"><span class="pre">Fe_PBE19H</span></code>, more valence electrons) and a soft one (<code class="docutils literal notranslate"><span class="pre">Fe_PBE19S</span></code>). This parameter maps an element to the variant to use, by the suffix <code class="docutils literal notranslate"><span class="pre">H</span></code> / <code class="docutils literal notranslate"><span class="pre">S</span></code> or by the full name (case-insensitive); the hard one is used when not given.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../openmx3.9/DFT_DATA19</span>
+<span class="w">  </span><span class="nt">vps_variant</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Fe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="tasks">
+<h3>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">precision</span></code></p>
+<blockquote>
+<div><p>This parameter specifies the set of pseudo-atomic orbitals listed in Tables 1 and 2 of Section 10.6 of the OpenMX manual. It is one of <code class="docutils literal notranslate"><span class="pre">quick</span></code>, <code class="docutils literal notranslate"><span class="pre">standard</span></code>, or <code class="docutils literal notranslate"><span class="pre">precise</span></code>. The default value is <code class="docutils literal notranslate"><span class="pre">quick</span></code>. It is written at the same level as <code class="docutils literal notranslate"><span class="pre">output_file</span></code> and <code class="docutils literal notranslate"><span class="pre">template</span></code>, not inside <code class="docutils literal notranslate"><span class="pre">content</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openmx.dat</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">template.in</span>
+<span class="w">    </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precise</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">system.name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NaCl</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="content">
+<h3>content<a class="headerlink" href="#content" title="Link to this heading"></a></h3>
+<p>The <code class="docutils literal notranslate"><span class="pre">content</span></code> part contains OpenMX keywords, written to the output file as they are (a list value is written as a block <code class="docutils literal notranslate"><span class="pre">&lt;Key</span> <span class="pre">...</span> <span class="pre">Key&gt;</span></code>). The following keywords are generated from the crystal structure data and overwrite the values in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>: <code class="docutils literal notranslate"><span class="pre">Species.Number</span></code>, <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.Number</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates.Unit</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors.Unit</span></code>, and <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code>. <code class="docutils literal notranslate"><span class="pre">System.Name</span></code> defaults to the base name of the structure file when it is not given.</p>
+<p>The numbers of up and down electrons in <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code> are half the valence electrons of the pseudo-potential for a non-magnetic structure. For magnetic structure data with collinear moments they are <span class="math notranslate nohighlight">\((N \pm m)/2\)</span> with <span class="math notranslate nohighlight">\(m\)</span> the moment of the atom in Bohr magnetons, and <code class="docutils literal notranslate"><span class="pre">scf.SpinPolarization</span></code> is set to <code class="docutils literal notranslate"><span class="pre">on</span></code> unless it is given in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>. Non-collinear moments are not supported for OpenMX; <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> stops with an error and the block has to be written by hand.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../vasp/index.html" class="btn btn-neutral float-left" title="2.5. VASP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../akaikkr/index.html" class="btn btn-neutral float-right" title="2.7. AkaiKKR" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

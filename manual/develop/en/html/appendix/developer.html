@@ -1,0 +1,206 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.2. Extension guide &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.3. License, contributors, and release history" href="about.html" />
+    <link rel="prev" title="4.1. Troubleshooting" href="troubleshooting.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. Input file generator for first-principles calculations (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. Appendix</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">4.1. Troubleshooting</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. Extension guide</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#adding-modes-of-quantum-espresso">4.2.1. Adding modes of Quantum ESPRESSO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#directory-structure">4.2.2. Directory structure</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="about.html">4.3. License, contributors, and release history</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">4. </span>Appendix</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.2. </span>Extension guide</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/appendix/developer.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="extension-guide">
+<span id="sec-developer"></span><h1><span class="section-number">4.2. </span>Extension guide<a class="headerlink" href="#extension-guide" title="Link to this heading"></a></h1>
+<section id="adding-modes-of-quantum-espresso">
+<h2><span class="section-number">4.2.1. </span>Adding modes of Quantum ESPRESSO<a class="headerlink" href="#adding-modes-of-quantum-espresso" title="Link to this heading"></a></h2>
+<p>In order to add supports to modes of Quantum ESPRESSO, the mapping between the modes and the transformation classes should be added to <code class="docutils literal notranslate"><span class="pre">create_modeproc()</span></code> function in <code class="docutils literal notranslate"><span class="pre">src/cif2x/qe/calc_mode.py</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">create_modeproc</span><span class="p">(</span><span class="n">mode</span><span class="p">,</span> <span class="n">qe</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">mode</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"scf"</span><span class="p">,</span> <span class="s2">"nscf"</span><span class="p">,</span> <span class="s2">"relax"</span><span class="p">,</span> <span class="s2">"vc-relax"</span><span class="p">,</span> <span class="s2">"bands"</span><span class="p">]:</span>
+        <span class="n">modeproc</span> <span class="o">=</span> <span class="n">QEmode_pw</span><span class="p">(</span><span class="n">qe</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">modeproc</span> <span class="o">=</span> <span class="n">QEmode_generic</span><span class="p">(</span><span class="n">qe</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">modeproc</span>
+</pre></div>
+</div>
+<p>The transformation functionality for each mode is provided as a derived class of <code class="docutils literal notranslate"><span class="pre">QEmode_base</span></code> class. This class implements methods <code class="docutils literal notranslate"><span class="pre">update_namelist()</span></code> for updating the namelist block, and <code class="docutils literal notranslate"><span class="pre">update_cards()</span></code> for generating data of card blocks.
+In the current version, two classes are provided: <code class="docutils literal notranslate"><span class="pre">QEmode_pw</span></code> class for scf, nscf, relax, vc-relax, and bands calculations of pw.x, and <code class="docutils literal notranslate"><span class="pre">QEmode_generic</span></code> class for generating output as-is.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">QEmode_base</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">qe</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_namelist</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update_cards</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">):</span>
+</pre></div>
+</div>
+<p>For the namelist, the transformation class generates values for blank entries from crystal structure data and other sources. It may also force to set values such as the lattice parameters that are determined from the crystal structure data, or those that must be specified consistently with other parameters. The functions are provided for each mode separately.</p>
+<p>For card blocks, a function is provided for each card, and the mapping between the card type and the function is given in the <code class="docutils literal notranslate"><span class="pre">card_table</span></code> variable.
+The method <code class="docutils literal notranslate"><span class="pre">update_cards()</span></code> in the base class picks up and runs the function associated to the card, and updates the content of the card. Of course, a new <code class="docutils literal notranslate"><span class="pre">update_cards()</span></code> function may be defined.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="bp">self</span><span class="o">.</span><span class="n">card_table</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'CELL_PARAMETERS'</span><span class="p">:</span> <span class="n">generate_cell_parameters</span><span class="p">,</span>
+    <span class="s1">'ATOMIC_SPECIES'</span><span class="p">:</span> <span class="n">generate_atomic_species</span><span class="p">,</span>
+    <span class="s1">'ATOMIC_POSITIONS'</span><span class="p">:</span> <span class="n">generate_atomic_positions</span><span class="p">,</span>
+    <span class="s1">'K_POINTS'</span><span class="p">:</span> <span class="n">generate_k_points</span><span class="p">,</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>The functions for cards are gathered in <code class="docutils literal notranslate"><span class="pre">src/cif2x/qe/cards.py</span></code> with the function names as <code class="docutils literal notranslate"><span class="pre">generate_{card</span> <span class="pre">name}</span></code>. These functions takes parameters for card blocks as argument, and returns a dictionary containing the card name, the options, and the data field.</p>
+</section>
+<section id="directory-structure">
+<h2><span class="section-number">4.2.2. </span>Directory structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">.</span>
+<span class="o">|--</span> <span class="n">CHANGELOG</span><span class="o">.</span><span class="n">md</span>
+<span class="o">|--</span> <span class="n">LICENSE</span>
+<span class="o">|--</span> <span class="n">README</span><span class="o">.</span><span class="n">md</span>
+<span class="o">|--</span> <span class="n">pyproject</span><span class="o">.</span><span class="n">toml</span>
+<span class="o">|--</span> <span class="n">docs</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">en</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">ja</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">tutorial</span><span class="o">/</span>
+<span class="o">|--</span> <span class="n">sample</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2x</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">getcif</span><span class="o">/</span>
+<span class="o">|--</span> <span class="n">src</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2x</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">input_validator</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2struct</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">mp_source</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">utils</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">pp_cutoff</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2qe</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">qe</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">calc_mode</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cards</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">content</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">qeutil</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">tools</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">upf</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2vasp</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2openmx</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">openmx</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">vps_table</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2akaikkr</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">akaikkr</span><span class="o">/</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">cif2kkr</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">make_input</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">read_input</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|</span>   <span class="o">|--</span> <span class="n">struct2respack</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>   <span class="o">|--</span> <span class="n">getcif</span><span class="o">/</span>
+<span class="o">|</span>       <span class="o">|--</span> <span class="fm">__init__</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>       <span class="o">|--</span> <span class="n">main</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|</span>       <span class="o">|--</span> <span class="n">mp</span><span class="o">.</span><span class="n">py</span>
+<span class="o">|--</span> <span class="n">tests</span><span class="o">/</span>
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="troubleshooting.html" class="btn btn-neutral float-left" title="4.1. Troubleshooting" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="about.html" class="btn btn-neutral float-right" title="4.3. License, contributors, and release history" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

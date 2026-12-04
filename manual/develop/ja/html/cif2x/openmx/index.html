@@ -1,0 +1,182 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.6. OpenMX &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.7. AkaiKKR" href="../akaikkr/index.html" />
+    <link rel="prev" title="2.5. VASP" href="../vasp/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.6. OpenMX</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id1">2.6.1. OpenMX 向けパラメータ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional">optional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#tasks">tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.6. </span>OpenMX</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/openmx/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="openmx">
+<span id="sec-cif2x-openmx"></span><h1><span class="section-number">2.6. </span>OpenMX<a class="headerlink" href="#openmx" title="Link to this heading"></a></h1>
+<p>この章では OpenMX ターゲット (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">OpenMX</span></code>) について説明します。サンプルはリポジトリの <code class="docutils literal notranslate"><span class="pre">sample/cif2x/openmx/</span></code> にあります。</p>
+<section id="id1">
+<h2><span class="section-number">2.6.1. </span>OpenMX 向けパラメータ<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションおよび <code class="docutils literal notranslate"><span class="pre">tasks</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">content</span></code> に記載する内容について、OpenMX 固有の内容を記述します。</p>
+<section id="optional">
+<h3>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">data_path</span></code></p>
+<blockquote>
+<div><p>擬原子軌道および擬ポテンシャルのファイルを格納するディレクトリを指定します。入力ファイルの <code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> パラメータに対応します。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">vps_variant</span></code></p>
+<blockquote>
+<div><p>一部の元素 (Fe, Co, Ni, Cu, Zn) には OpenMX のデータベースに 2 種類の擬ポテンシャル、hard 版 (<code class="docutils literal notranslate"><span class="pre">Fe_PBE19H</span></code>、価電子数が多い) と soft 版 (<code class="docutils literal notranslate"><span class="pre">Fe_PBE19S</span></code>) があります。このパラメータで元素ごとに使用する版を、接尾辞 <code class="docutils literal notranslate"><span class="pre">H</span></code> / <code class="docutils literal notranslate"><span class="pre">S</span></code> または完全な名前で指定します (大文字小文字は区別しません)。指定がない場合は hard 版が使われます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../openmx3.9/DFT_DATA19</span>
+<span class="w">  </span><span class="nt">vps_variant</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Fe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="tasks">
+<h3>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h3>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">precision</span></code></p>
+<blockquote>
+<div><p>擬原子軌道を OpenMXマニュアル 10.6 章の Table 1, 2 にしたがって選択します。 <code class="docutils literal notranslate"><span class="pre">quick</span></code>, <code class="docutils literal notranslate"><span class="pre">standard</span></code>, <code class="docutils literal notranslate"><span class="pre">precise</span></code> のいずれかの値を取ります。デフォルト値は <code class="docutils literal notranslate"><span class="pre">quick</span></code> です。 <code class="docutils literal notranslate"><span class="pre">content</span></code> の中ではなく、 <code class="docutils literal notranslate"><span class="pre">output_file</span></code> や <code class="docutils literal notranslate"><span class="pre">template</span></code> と同じ階層に記述します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">openmx.dat</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">template.in</span>
+<span class="w">    </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precise</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">system.name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NaCl</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="content">
+<h3>content<a class="headerlink" href="#content" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> には OpenMX のキーワードを記述し、そのまま出力ファイルに書き出されます (リスト値は <code class="docutils literal notranslate"><span class="pre">&lt;Key</span> <span class="pre">...</span> <span class="pre">Key&gt;</span></code> のブロック形式で出力されます)。以下のキーワードは結晶構造データから生成され、テンプレートや <code class="docutils literal notranslate"><span class="pre">content</span></code> の値を上書きします: <code class="docutils literal notranslate"><span class="pre">Species.Number</span></code>, <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.Number</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates.Unit</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors.Unit</span></code>, <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> 。 <code class="docutils literal notranslate"><span class="pre">System.Name</span></code> が指定されていない場合は構造ファイルのベース名が使われます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code> の up / down 電子数は、非磁性構造では擬ポテンシャルの価電子数の半分ずつです。共線モーメントを持つ磁性構造データでは、原子のモーメント <span class="math notranslate nohighlight">\(m\)</span> (ボーア磁子単位) から <span class="math notranslate nohighlight">\((N \pm m)/2\)</span> となり、テンプレートや <code class="docutils literal notranslate"><span class="pre">content</span></code> で指定がなければ <code class="docutils literal notranslate"><span class="pre">scf.SpinPolarization</span></code> が <code class="docutils literal notranslate"><span class="pre">on</span></code> にセットされます。非共線モーメントは OpenMX では未対応で、cif2x はエラーで停止します。この場合はブロックを手で記述してください。</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../vasp/index.html" class="btn btn-neutral float-left" title="2.5. VASP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../akaikkr/index.html" class="btn btn-neutral float-right" title="2.7. AkaiKKR" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

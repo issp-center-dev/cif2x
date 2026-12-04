@@ -1,42 +1,101 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="../../">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.9. Command reference &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
 
-    <title>4. Command reference &#8212; cif2x Users Guide 1.2.0 documentation</title>
-    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/basic.css?v=b08954a9" />
-    <link rel="stylesheet" type="text/css" href="../../_static/alabaster.css?v=26c6c0d5" />
-    <script src="../../_static/documentation_options.js?v=6efca38a"></script>
-    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
-    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="5. File format" href="../filespec/index.html" />
-    <link rel="prev" title="3. Tutorial" href="../tutorial/index.html" />
-   
-  <link rel="stylesheet" href="../../_static/custom.css" type="text/css" />
-  
+    <link rel="next" title="3. A tool to retrieve crystallographic data from databases (getcif)" href="../../getcif/index.html" />
+    <link rel="prev" title="2.8.2. Parameters for RESPACK" href="../respack/parameters.html" /> 
+</head>
 
-  
-  
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
 
-  </head><body>
-  
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
           
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.9. Command reference</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x">2.9.1. cif2x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x-pp-cutoff">2.9.2. cif2x-pp-cutoff</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
 
-          <div class="body" role="main">
-            
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.9. </span>Command reference</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/command/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="command-reference">
-<h1><span class="section-number">4. </span>Command reference<a class="headerlink" href="#command-reference" title="Link to this heading">¶</a></h1>
+<span id="sec-cif2x-command"></span><h1><span class="section-number">2.9. </span>Command reference<a class="headerlink" href="#command-reference" title="Link to this heading"></a></h1>
 <section id="cif2x">
-<h2><span class="section-number">4.1. </span>cif2x<a class="headerlink" href="#cif2x" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">2.9.1. </span>cif2x<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
 <blockquote>
 <div><p>Generate input files for first-principles calculation software</p>
 </div></blockquote>
@@ -51,17 +110,17 @@ cif2x<span class="w"> </span>--version
 </div></blockquote>
 <p>DESCRIPTION:</p>
 <blockquote>
-<div><p>This program reads an input parameter file specified by <code class="docutils literal notranslate"><span class="pre">input_yaml</span></code> and a crystal data file specified by <code class="docutils literal notranslate"><span class="pre">material.cif</span></code>, and generates a set of input files for first-principles calculation software. In the current version, the supported software includes Quantum ESPRESSO, VASP, OpenMX, and AkaiKKR.
+<div><p>This program reads an input parameter file specified by <code class="docutils literal notranslate"><span class="pre">input_yaml</span></code> and a crystal data file specified by <code class="docutils literal notranslate"><span class="pre">material.cif</span></code>, and generates a set of input files for first-principles calculation software. In the current version, the supported software includes Quantum ESPRESSO, VASP, OpenMX, and AkaiKKR, as well as the RESPACK workflow (Quantum ESPRESSO and RESPACK inputs).
 It takes the following command line options.</p>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">-v</span></code></p>
+<li><p><code class="docutils literal notranslate"><span class="pre">-v</span></code>, <code class="docutils literal notranslate"><span class="pre">--verbose</span></code></p>
 <p>increases verbosity of the runtime messages. When specified multiple times, the program becomes more verbose.</p>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-q</span></code></p>
+<li><p><code class="docutils literal notranslate"><span class="pre">-q</span></code>, <code class="docutils literal notranslate"><span class="pre">--quiet</span></code></p>
 <p>decreases verbosity of the runtime messages. It cancels the effect of <code class="docutils literal notranslate"><span class="pre">-v</span></code> option, and when specified multiple times, the program becomes more quiet.</p>
 </li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-t</span></code> <em>target</em></p>
-<p>specifies the target first-principles calculation software. The supported software for <em>target</em> is listed as follows:</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">-t</span></code> <em>target</em>, <code class="docutils literal notranslate"><span class="pre">--target</span></code> <em>target</em></p>
+<p>specifies the target first-principles calculation software. The supported software for <em>target</em> is listed as follows; the names are case-insensitive:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">QE</span></code>, <code class="docutils literal notranslate"><span class="pre">espresso</span></code>, <code class="docutils literal notranslate"><span class="pre">quantum_espresso</span></code>: generates input files for Quantum ESPRESSO.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">VASP</span></code>: generates input files for VASP.</p></li>
@@ -94,7 +153,7 @@ It takes the following command line options.</p>
 <p><code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> reproduces the <code class="docutils literal notranslate"><span class="pre">getcif</span></code> then <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> flow by writing the fetched structure to a temporary CIF and reading it back; the Materials Project final structure is used (not a conventionalized cell). Because the structure passes through CIF, site properties such as magnetic moments are not carried over, and disordered (partial-occupancy) structures are rejected by the Quantum ESPRESSO generator – the same limitations as the two-step flow.</p>
 </div>
 <ul>
-<li><p><code class="docutils literal notranslate"><span class="pre">-h</span></code></p>
+<li><p><code class="docutils literal notranslate"><span class="pre">-h</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code></p>
 <p>displays help and exits.</p>
 </li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--version</span></code></p>
@@ -103,85 +162,78 @@ It takes the following command line options.</p>
 </ul>
 </div></blockquote>
 </section>
+<section id="cif2x-pp-cutoff">
+<span id="sec-cif2x-pp-cutoff"></span><h2><span class="section-number">2.9.2. </span>cif2x-pp-cutoff<a class="headerlink" href="#cif2x-pp-cutoff" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p>Build the cutoff index file from pseudo-potential files</p>
+</div></blockquote>
+<p>SYNOPSIS:</p>
+<blockquote>
+<div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>cif2x-pp-cutoff<span class="w"> </span><span class="o">[</span>-o<span class="w"> </span>output_csv<span class="o">]</span><span class="w"> </span><span class="o">[</span>--use-suggested<span class="o">]</span><span class="w"> </span><span class="o">[</span>-f<span class="w"> </span>list_file<span class="o">]</span><span class="w"> </span><span class="o">[</span>pp_file<span class="w"> </span>...<span class="o">]</span>
+cif2x-pp-cutoff<span class="w"> </span>-h
+</pre></div>
+</div>
+</div></blockquote>
+<p>DESCRIPTION:</p>
+<blockquote>
+<div><p>This program reads pseudo-potential files in UPF format (versions 1 and 2) and writes the cutoff values they suggest as a table in CSV format, with the header line <code class="docutils literal notranslate"><span class="pre">pseudofile,ecutwfc,ecutrho</span></code>. The table is the index file given by <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> in the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section of the input parameter file for Quantum ESPRESSO (see <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Parameters for Quantum ESPRESSO</span></a>); with it, <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> does not have to open the pseudo-potential files on every run.</p>
+<p>For each file, the values are taken from the header (the <code class="docutils literal notranslate"><span class="pre">wfc_cutoff</span></code> and <code class="docutils literal notranslate"><span class="pre">rho_cutoff</span></code> attributes of <code class="docutils literal notranslate"><span class="pre">PP_HEADER</span></code>, or the “Suggested cutoff for wfc and rho” line of a UPF version 1 file), and what the header does not give is taken from the “Suggested minimum cutoff” lines of <code class="docutils literal notranslate"><span class="pre">PP_INFO</span></code>. This is the lookup that <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> itself applies to a pseudo-potential file. A value of <code class="docutils literal notranslate"><span class="pre">0</span></code> in the file means “not specified”. The <code class="docutils literal notranslate"><span class="pre">pseudofile</span></code> column holds the file name without the directory, the form in which <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> looks it up.</p>
+<p>A file that gives no <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> is left out of the table with a warning; many pseudo-potential files (the norm-conserving ONCV sets, for example) carry no suggested cutoffs, and their rows have to be written by hand. When only <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> is missing, its cell is left blank; <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> then omits <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> and <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> applies its default.</p>
+<p>It takes the following command line options.</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code> …</p>
+<p>specifies the pseudo-potential files.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-f</span></code> <em>list_file</em>, <code class="docutils literal notranslate"><span class="pre">--filelist</span></code> <em>list_file</em></p>
+<p>reads the names of the pseudo-potential files from <em>list_file</em>, one per line. <code class="docutils literal notranslate"><span class="pre">-</span></code> reads them from the standard input. Files given as arguments are processed after those of the list.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-o</span></code> <em>output_csv</em>, <code class="docutils literal notranslate"><span class="pre">--output</span></code> <em>output_csv</em></p>
+<p>writes the table to <em>output_csv</em>. Without this option, or with <code class="docutils literal notranslate"><span class="pre">-</span></code>, the table is written to the standard output.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--use-suggested</span></code></p>
+<p>uses only the “Suggested minimum cutoff” lines of <code class="docutils literal notranslate"><span class="pre">PP_INFO</span></code>, not the values of the header.</p>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-h</span></code>, <code class="docutils literal notranslate"><span class="pre">--help</span></code></p>
+<p>displays help and exits.</p>
+</li>
+</ul>
+<p>For example, the index of all the pseudo-potential files in <code class="docutils literal notranslate"><span class="pre">pseudo/</span></code> is built by:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x-pp-cutoff<span class="w"> </span>-o<span class="w"> </span>cutoff.csv<span class="w"> </span>pseudo/*.UPF
+</pre></div>
+</div>
+</div></blockquote>
+</section>
 </section>
 
 
+           </div>
           </div>
-          
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../respack/parameters.html" class="btn btn-neutral float-left" title="2.8.2. Parameters for RESPACK" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../../getcif/index.html" class="btn btn-neutral float-right" title="3. A tool to retrieve crystallographic data from databases (getcif)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
         </div>
       </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="../../index.html">cif2x Users Guide</a></h1>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
 
-
-
-
-
-
-
-
-
-<search id="searchbox" style="display: none" role="search">
-    <div class="searchformwrapper">
-    <form class="search" action="../../search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
-<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
-<ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">Input file generator for first-principles calculations (cif2x)</a><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="../about/index.html">1. Introduction</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../basic-usage.html">2. Installation and basic usage</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../tutorial/index.html">3. Tutorial</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">4. Command reference</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">5. File format</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../appendix/index.html">6. Extension guide</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../getcif/index.html">7. A tool to retrieve crystallographic data from databases (getcif)</a></li>
-</ul>
-</li>
-</ul>
-
-<div class="relations">
-<h3>Related Topics</h3>
-<ul>
-  <li><a href="../../index.html">Documentation overview</a><ul>
-  <li><a href="../index.html">Input file generator for first-principles calculations (cif2x)</a><ul>
-      <li>Previous: <a href="../tutorial/index.html" title="previous chapter"><span class="section-number">3. </span>Tutorial</a></li>
-      <li>Next: <a href="../filespec/index.html" title="next chapter"><span class="section-number">5. </span>File format</a></li>
-  </ul></li>
-  </ul></li>
-</ul>
-</div>
-
-
-
-
-
-
-
-
-        </div>
-      </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;2023-, The University of Tokyo.
-      
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.0.4</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
-      
-      |
-      <a href="../../_sources/cif2x/command/index.rst.txt"
-          rel="nofollow">Page source</a>
-    </div>
-
-    
-
-    
-  </body>
+</body>
 </html>

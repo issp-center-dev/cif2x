@@ -1,0 +1,171 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.8.2. RESPACK 向けパラメータ &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.9. コマンドリファレンス" href="../command/index.html" />
+    <link rel="prev" title="2.8.1. RESPACK ワークフロー" href="tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.8. RESPACK</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK ワークフロー</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.8.2. RESPACK 向けパラメータ</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#tasks">tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#template-content-mode-respack">template と content (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>)</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.8. </span>RESPACK</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.8.2. </span>RESPACK 向けパラメータ</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/respack/parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="respack">
+<span id="sec-cif2x-filespec-respack"></span><h1><span class="section-number">2.8.2. </span>RESPACK 向けパラメータ<a class="headerlink" href="#respack" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲットは RESPACK ワークフローの入力一式、すなわち Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">scf</span></code> と <code class="docutils literal notranslate"><span class="pre">nscf</span></code> (および必要に応じて <code class="docutils literal notranslate"><span class="pre">bands</span></code>) の入力と、それに続く RESPACK の制御ファイルを生成します。RESPACK の入力に書き出される高対称 k 経路は標準基本格子で定義されるため、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションに <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> と <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code> を指定する必要があります。</p>
+<section id="tasks">
+<h2>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<p>各タスクは <code class="docutils literal notranslate"><span class="pre">mode</span></code> で区別します。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code>: Quantum ESPRESSO ターゲットと全く同じ方法で生成されます。パラメータは <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a> の記述に従います (<code class="docutils literal notranslate"><span class="pre">optional</span></code> の <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>, <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> と、 <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">namelist</span></code> および card)。 <code class="docutils literal notranslate"><span class="pre">nscf</span></code> タスクでは <code class="docutils literal notranslate"><span class="pre">qe2respack</span></code> が要求する <code class="docutils literal notranslate"><span class="pre">nosym:</span> <span class="pre">true</span></code> と <code class="docutils literal notranslate"><span class="pre">noinv:</span> <span class="pre">true</span></code> を <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> に指定してください。指定がない場合 cif2x は警告を出力します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">respack</span></code>: RESPACK の制御ファイルを生成します。 <code class="docutils literal notranslate"><span class="pre">output_file</span></code> と <code class="docutils literal notranslate"><span class="pre">template</span></code> が必須です。このタスクではパラメータセット指定 <code class="docutils literal notranslate"><span class="pre">${...}</span></code> は展開されません。</p></li>
+</ul>
+</section>
+<section id="template-content-mode-respack">
+<h2>template と content (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>)<a class="headerlink" href="#template-content-mode-respack" title="Link to this heading"></a></h2>
+<p>テンプレートは namelist のみからなるファイルで、RESPACK の namelist <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_calc_int</span></code> だけを含めることができます。これ以外の namelist や、namelist の外側のテキスト (k 点ブロックなど) はエラーになります。k 経路のブロックは cif2x が生成するためです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> には同じ namelist をマッピングとして記述します。値はテンプレートの値の上に重ねられ、同じキーについては <code class="docutils literal notranslate"><span class="pre">content</span></code> の値が優先されます。namelist 名とパラメータ名の大文字小文字は区別しません。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">respack</span>
+<span class="w">  </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">input.in</span>
+<span class="w">  </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">respack.in_tmpl</span>
+<span class="w">  </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">param_wannier</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">N_wannier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">    </span><span class="nt">param_interpolation</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">dense</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">8</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>以下の条件が検査され、満たさない場合はエラーで停止します。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の <code class="docutils literal notranslate"><span class="pre">N_wannier</span></code> は正の整数でなければなりません。Wannier 関数の数はユーザが決める物理量で、自動的には導出されません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の <code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span></code> と <code class="docutils literal notranslate"><span class="pre">Upper_energy_window</span></code> は数値で、 <code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span> <span class="pre">&lt;</span> <span class="pre">Upper_energy_window</span></code> でなければなりません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span></code> は <code class="docutils literal notranslate"><span class="pre">0</span></code> か省略でなければなりません。初期推定は常に SCDM で、 <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span> <span class="pre">=</span> <span class="pre">0</span></code> が書き出されます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の <code class="docutils literal notranslate"><span class="pre">dense</span></code> は整数 <span class="math notranslate nohighlight">\(n\)</span> (<span class="math notranslate nohighlight">\(n \times n \times n\)</span> として扱われます) または 3 つの整数のリストでなければなりません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の <code class="docutils literal notranslate"><span class="pre">reading_sk_format</span></code> は <code class="docutils literal notranslate"><span class="pre">0</span></code> (デフォルト値) でなければなりません。</p></li>
+</ul>
+<p>以下は cif2x が生成して出力に書き込みます: <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の <code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> (経路の各区間に含まれる高対称点の数) と、 <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の直後に続く高対称 k 点座標のブロック (pymatgen の <code class="docutils literal notranslate"><span class="pre">HighSymmKpath</span></code> から取得)。namelist は <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_calc_int</span></code> の順に出力され、テンプレートまたは <code class="docutils literal notranslate"><span class="pre">content</span></code> に現れたものだけが出力されます。</p>
+<p>完全な例はリポジトリの <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x/respack/</span></code> および <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/</span></code> にあります。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="2.8.1. RESPACK ワークフロー" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../command/index.html" class="btn btn-neutral float-right" title="2.9. コマンドリファレンス" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

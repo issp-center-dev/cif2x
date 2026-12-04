@@ -1,0 +1,278 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4.1. Tutorial &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.4.2. Supported calculation modes" href="bands.html" />
+    <link rel="prev" title="2.4. Quantum ESPRESSO" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. Quantum ESPRESSO</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.1. Tutorial</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#prepare-an-input-parameter-file">Prepare an input parameter file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generating-input-files">Generating input files</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="bands.html">2.4.2. Supported calculation modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.4.3. Parameters for Quantum ESPRESSO</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.4. </span>Quantum ESPRESSO</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.4.1. </span>Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/qe/tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tutorial">
+<span id="sec-cif2x-tutorial"></span><h1><span class="section-number">2.4.1. </span>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h1>
+<p>The procedure to use the input file generator <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> for first-principles calculation software consists of preparing an input parameter file, crystal structure data, and pseudo-potential files, and running the program <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>.
+In the current version, the supported software includes Quantum ESPRESSO, VASP, OpenMX, and AkaiKKR, as well as the RESPACK workflow (Quantum ESPRESSO and RESPACK inputs).
+In this tutorial, we will explain the steps along a sample for Quantum ESPRESSO in <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x</span></code>.</p>
+<section id="prepare-an-input-parameter-file">
+<h2>Prepare an input parameter file<a class="headerlink" href="#prepare-an-input-parameter-file" title="Link to this heading"></a></h2>
+<p>An input parameter file describes the content of input files for the first-principles calculation software.
+An example is presented below. It is a text file in YAML format that contains options to crystal structure data, and contents of the input file used as an input for the first-principle calculation. See <a class="reference internal" href="../filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">file format</span></a> section for the details of specification.</p>
+<p>In YAML format, parameters are given in dictionary form as <code class="docutils literal notranslate"><span class="pre">keyword:</span> <span class="pre">value</span></code>, where <code class="docutils literal notranslate"><span class="pre">value</span></code> is a scalar such as a number or a string, or a set of values enclosed in <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span></code> or listed in itemized form, or a nested dictionary.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">use_ibrav</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="w">  </span><span class="nt">tolerance</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.05</span>
+
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pseudo_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pseudo</span>
+<span class="w">  </span><span class="nt">pp_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pseudo/pp_psl_pbe_rrkjus.csv</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf.in</span>
+<span class="w">    </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf.in_tmpl</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">control</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pwscf</span>
+<span class="w">          </span><span class="nt">pseudo_dir</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">outdir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./work</span>
+<span class="w">        </span><span class="nt">system</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">ecutwfc</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">ecutrho</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
+<span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+<span class="w">        </span><span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nv">8</span><span class="p p-Indicator">,</span><span class="nv">8</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>The input parameter file consists of <code class="docutils literal notranslate"><span class="pre">structure</span></code>, <code class="docutils literal notranslate"><span class="pre">optional</span></code>, and <code class="docutils literal notranslate"><span class="pre">tasks</span></code> sections.
+The <code class="docutils literal notranslate"><span class="pre">structure</span></code> section specifies options to the crystal structure data.
+The <code class="docutils literal notranslate"><span class="pre">optional</span></code> section holds global settings concerning the pseudo-potentials.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section describes inputs for the first-principles calculations. In case of generating multiple files for a series of calculations, the <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section takes a list of parameter sets.
+For each set, the calculation type is specified by the <code class="docutils literal notranslate"><span class="pre">mode</span></code> parameter: the <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, and <code class="docutils literal notranslate"><span class="pre">bands</span></code> calculations of <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> are supported, and a task of any other mode is written out as it is given (generic output).</p>
+<p>The content of the output is given in <code class="docutils literal notranslate"><span class="pre">content</span></code> section.
+The input files of Quantum ESPRESSO are composed of the parts in namelist format of Fortran90 starting from <code class="docutils literal notranslate"><span class="pre">&amp;keyword</span></code>, and the blocks called cards that start with keywords such as <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> and end with blank lines. The <code class="docutils literal notranslate"><span class="pre">content</span></code> block holds namelist and cards in a form of nested dictionary.
+Basically, the specified items are written to the input files as-is, except for several cases. If a keyword is left blank, its value will be obtained from the crystal structure data or other sources.</p>
+<p>Besides, templates of the input files can be used. The content of the file given by the <code class="docutils literal notranslate"><span class="pre">template</span></code> keyword is considered as input data along with the entries in <code class="docutils literal notranslate"><span class="pre">content</span></code> block. When the entries of the same keywords appear both, those of the input parameter files will be used. Therefore, it is possible to use template files and overwrite some entries by the input parameter file as needed.
+In the present example, the file (<code class="docutils literal notranslate"><span class="pre">scf.in_tmpl</span></code>) shown below is read as a template, and the entries on cutoff parameters as well as cards of CELL_PARAMETER, ATOMIC_SPECIES, ATOMIC_POSITIONS, K_POINTS are generated from the crystal structure data and pseudo-potential files. It is noted that the values of <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> and <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> are overwritten by the empty lines.</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span><span class="n">control</span>
+<span class="w">    </span><span class="n">calculation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'scf'</span>
+<span class="w">    </span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pwscf'</span>
+<span class="w">    </span><span class="n">pseudo_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'./pseudo'</span>
+<span class="w">    </span><span class="n">outdir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'./work'</span>
+<span class="w">    </span><span class="n">tstress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">    </span><span class="n">tprnfor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="o">/</span>
+
+<span class="p">&amp;</span><span class="nb">system</span>
+<span class="nb">    </span><span class="n">ibrav</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="n">nat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">    </span><span class="n">ntyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="n">ecutwfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">6.0</span>
+<span class="w">    </span><span class="n">ecutrho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span><span class="mf">0.0</span>
+<span class="w">    </span><span class="n">occupations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'smearing'</span>
+<span class="w">    </span><span class="n">smearing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'m-p'</span>
+<span class="w">    </span><span class="n">degauss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span>
+<span class="w">    </span><span class="n">noncolin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">    </span><span class="n">nspin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="o">/</span>
+
+<span class="p">&amp;</span><span class="n">electrons</span>
+<span class="w">    </span><span class="n">missing_beta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+<span class="w">    </span><span class="n">conv_thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-08</span>
+<span class="o">/</span>
+</pre></div>
+</div>
+</section>
+<section id="generating-input-files">
+<h2>Generating input files<a class="headerlink" href="#generating-input-files" title="Link to this heading"></a></h2>
+<p>The program <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> is executed with the input parameter file (<code class="docutils literal notranslate"><span class="pre">input.yaml</span></code>) and crystal structure data (<code class="docutils literal notranslate"><span class="pre">Co3SnS2_nosym.cif</span></code>) as follows.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>input.yaml<span class="w"> </span>Co3SnS2_nosym.cif
+</pre></div>
+</div>
+<p>Before running, the following preparation concerning the pseudo-potentials is required.</p>
+<ul class="simple">
+<li><p><strong>Place the pseudo-potential files (.UPF)</strong>: Put the Quantum ESPRESSO pseudo-potential files (in <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> format) used in the calculation into the directory specified by <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> in the input parameter file (<code class="docutils literal notranslate"><span class="pre">./pseudo</span></code> in this example). The pseudo-potential files themselves are not bundled in the repository; obtain the files for the pseudo-potential library you use from sources such as PSlibrary or the official Quantum ESPRESSO pseudo-potential page.</p></li>
+<li><p><strong>Place the index file (CSV)</strong>: Specify the index file that relates the element types to the pseudo-potential names by <code class="docutils literal notranslate"><span class="pre">optional.pp_file</span></code> (<code class="docutils literal notranslate"><span class="pre">./pseudo/pp_psl_pbe_rrkjus.csv</span></code> in this example). The index file for PSlibrary (PBE, RRKJUS) used in this sample is bundled as <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x/pseudo/pp_psl_pbe_rrkjus.csv</span></code>. When a different pseudo-potential library is used, prepare a similar file accordingly.</p></li>
+</ul>
+<p>Note that <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> is the directory in which cif2x looks for <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> files to obtain information such as cutoff values, and it is independent of the Quantum ESPRESSO <code class="docutils literal notranslate"><span class="pre">control.pseudo_dir</span></code> in the generated input file (the path that <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> refers to for pseudo-potentials at run time). The latter is given in the <code class="docutils literal notranslate"><span class="pre">namelist</span></code> of <code class="docutils literal notranslate"><span class="pre">content</span></code>; if left blank, cif2x fills it from <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> (<code class="docutils literal notranslate"><span class="pre">./pseudo</span></code> in this example).</p>
+<p>Run <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> and a set of input files for Quantum ESPRESSO will be created. The output file is specified by <code class="docutils literal notranslate"><span class="pre">output_file</span></code> parameter of the input parameter file, and stored in the directory given by <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>. In this example, the input file for SCF calculation is created as <code class="docutils literal notranslate"><span class="pre">./scf/scf.in</span></code>. Its content reads as follows.</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span><span class="n">control</span>
+<span class="w">    </span><span class="n">calculation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'scf'</span>
+<span class="w">    </span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pwscf'</span>
+<span class="w">    </span><span class="n">pseudo_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'./pseudo'</span>
+<span class="w">    </span><span class="n">outdir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'./work'</span>
+<span class="w">    </span><span class="n">tstress</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="w">    </span><span class="n">tprnfor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
+<span class="o">/</span>
+
+<span class="p">&amp;</span><span class="nb">system</span>
+<span class="nb">    </span><span class="n">ibrav</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="n">nat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
+<span class="w">    </span><span class="n">ntyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
+<span class="w">    </span><span class="n">ecutwfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">5.7641030992696</span>
+<span class="w">    </span><span class="n">ecutrho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="mf">9.501065844332</span>
+<span class="w">    </span><span class="n">occupations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'smearing'</span>
+<span class="w">    </span><span class="n">smearing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'m-p'</span>
+<span class="w">    </span><span class="n">degauss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span>
+<span class="w">    </span><span class="n">nspin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="o">/</span>
+
+<span class="p">&amp;</span><span class="n">electrons</span>
+<span class="w">    </span><span class="n">missing_beta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+<span class="w">    </span><span class="n">conv_thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-08</span>
+<span class="o">/</span>
+<span class="n">CELL_PARAMETERS</span><span class="w"> </span><span class="err">{</span><span class="n">angstrom</span><span class="err">}</span>
+<span class="mf">4.666246</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">2.680170</span>
+<span class="mf">1.551393</span><span class="w">  </span><span class="mf">4.400799</span><span class="w">  </span><span class="mf">2.680170</span>
+<span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">5.381186</span>
+
+<span class="n">ATOMIC_SPECIES</span>
+<span class="n">Co</span><span class="w">  </span><span class="mi">5</span><span class="mf">8.933195</span><span class="w">  </span><span class="n">Co</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">n</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.2</span><span class="p">.</span><span class="mf">3.</span><span class="n">UPF</span>
+<span class="n">Sn</span><span class="w">  </span><span class="mi">11</span><span class="mf">8.710000</span><span class="w">  </span><span class="n">Sn</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">dn</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.2</span><span class="p">.</span><span class="n">UPF</span>
+<span class="n">S</span><span class="w">  </span><span class="mi">3</span><span class="mf">2.065000</span><span class="w">  </span><span class="n">S</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">n</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.1</span><span class="p">.</span><span class="n">UPF</span>
+
+<span class="n">ATOMIC_POSITIONS</span><span class="w"> </span><span class="err">{</span><span class="n">crystal</span><span class="err">}</span>
+<span class="n">Co</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span>
+<span class="n">Co</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.000000</span>
+<span class="n">Co</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.500000</span>
+<span class="n">Sn</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span>
+<span class="n">Sn</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span>
+<span class="n">S</span><span class="w">  </span><span class="mf">0.719510</span><span class="w">  </span><span class="mf">0.719510</span><span class="w">  </span><span class="mf">0.719510</span>
+<span class="n">S</span><span class="w">  </span><span class="mf">0.280490</span><span class="w">  </span><span class="mf">0.280490</span><span class="w">  </span><span class="mf">0.280490</span>
+
+<span class="n">K_POINTS</span><span class="w"> </span><span class="err">{</span><span class="n">automatic</span><span class="err">}</span>
+<span class="mi">8</span><span class="w">  </span><span class="mi">8</span><span class="w">  </span><span class="mi">8</span><span class="w">  </span><span class="mi">0</span><span class="w">  </span><span class="mi">0</span><span class="w">  </span><span class="mi">0</span>
+</pre></div>
+</div>
+<p>One can confirm that the cutoff values <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> and <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> are obtained from the pseudo-potential files, that <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code>, <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> and the species in <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> are derived from the crystal structure data, that the pseudo-potential file names in <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> are taken from the <code class="docutils literal notranslate"><span class="pre">optional.pp_file</span></code> mapping, and that <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> is generated from the <code class="docutils literal notranslate"><span class="pre">content.K_POINTS</span></code> setting (<code class="docutils literal notranslate"><span class="pre">grid:</span> <span class="pre">[8,8,8]</span></code> in this example).</p>
+<p>Samples for VASP, OpenMX, AkaiKKR, and RESPACK are provided under the <code class="docutils literal notranslate"><span class="pre">sample/cif2x/</span></code> directory of the repository.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="2.4. Quantum ESPRESSO" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="bands.html" class="btn btn-neutral float-right" title="2.4.2. Supported calculation modes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

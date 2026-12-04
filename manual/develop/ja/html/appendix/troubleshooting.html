@@ -1,0 +1,177 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.1. トラブルシューティング &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="4.2. 拡張ガイド" href="developer.html" />
+    <link rel="prev" title="4. 付録" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. 付録</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.1. トラブルシューティング</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x">4.1.1. cif2x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getcif">4.1.2. getcif</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html">4.2. 拡張ガイド</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html">4.3. ライセンス・開発貢献者・バージョン履歴</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">4. </span>付録</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.1. </span>トラブルシューティング</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/appendix/troubleshooting.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-troubleshooting">
+<span id="id1"></span><h1><span class="section-number">4.1. </span>トラブルシューティング<a class="headerlink" href="#sec-troubleshooting" title="Link to this heading"></a></h1>
+<section id="cif2x">
+<h2><span class="section-number">4.1.1. </span>cif2x<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
+<p>cif2x 実行時に起こりやすいエラーと対処法を以下にまとめます。</p>
+<p>cif2x は入力ファイルを生成する前に、ターゲット名と <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> を検証します。ターゲット名や入力が不正な場合は、エラーメッセージを1行出力して終了コード <code class="docutils literal notranslate"><span class="pre">1</span></code> で終了します (Python のトレースバックは表示されません)。</p>
+<ul>
+<li><p><strong>unsupported target '...'</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">-t</span></code>/<code class="docutils literal notranslate"><span class="pre">--target</span></code> の値が <code class="docutils literal notranslate"><span class="pre">quantum_espresso</span></code> (<code class="docutils literal notranslate"><span class="pre">qe</span></code>, <code class="docutils literal notranslate"><span class="pre">espresso</span></code>)、 <code class="docutils literal notranslate"><span class="pre">vasp</span></code>、 <code class="docutils literal notranslate"><span class="pre">openmx</span></code>、 <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code>、 <code class="docutils literal notranslate"><span class="pre">respack</span></code> のいずれでもない場合に出力されます。メッセージに有効な選択肢が列挙されます。</p>
+</li>
+<li><p><strong>task N: 'mode' is required for target '...'</strong></p>
+<p>Quantum ESPRESSO または RESPACK 向けの実行で、 <code class="docutils literal notranslate"><span class="pre">tasks</span></code> の各要素に <code class="docutils literal notranslate"><span class="pre">mode</span></code> が指定されていない場合に出力されます。各 task に <code class="docutils literal notranslate"><span class="pre">mode</span></code> (<code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code> など) を指定してください。</p>
+</li>
+<li><p><strong>task N: 'output_file' is required for target '...'</strong></p>
+<p>出力ファイル名が必要な task に <code class="docutils literal notranslate"><span class="pre">output_file</span></code> が指定されていない場合に出力されます。各 task に出力ファイル名を <code class="docutils literal notranslate"><span class="pre">output_file</span></code> で指定してください (<code class="docutils literal notranslate"><span class="pre">quantum_espresso</span></code>、 <code class="docutils literal notranslate"><span class="pre">openmx</span></code>、 <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code>、 <code class="docutils literal notranslate"><span class="pre">respack</span></code> で必須です)。</p>
+</li>
+<li><p><strong>task N: unknown key '...' for target '...'</strong></p>
+<p>task に未知のキー (例: <code class="docutils literal notranslate"><span class="pre">output_fil</span></code> のようなタイプミス) が含まれる場合に出力されます。メッセージにそのターゲットで許可されるキーが列挙されます。なお、自由記述ブロック (<code class="docutils literal notranslate"><span class="pre">content</span></code>、 <code class="docutils literal notranslate"><span class="pre">optional</span></code>、 <code class="docutils literal notranslate"><span class="pre">structure</span></code>) のキーは検証対象外です。</p>
+</li>
+<li><p><strong>pp_file / cutoff_file / pseudo_dir not specified または not found の警告</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションでこれらのパラメータが指定されていない、または指定したパスが存在しない場合に警告が出力されます (処理は継続します)。擬ポテンシャルのインデックスファイル (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code>)、カットオフのインデックスファイル (<code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>)、擬ポテンシャル格納ディレクトリ (<code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>) のパスが正しいか確認してください。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> は <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> を生成する場合や <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を空欄にした場合に必須で、未指定のままだと <strong>ATOMIC_SPECIES: optional.pp_file ... is required</strong> または <strong>nbnd is left blank but ...</strong> のエラーで停止します。</p>
+</li>
+<li><p><strong>cutoff information (ecutwfc) not found for element '...'</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> を空欄 (または未記載) にしたが、その元素について解決できなかった場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が指定されていないか、 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> にその擬ポテンシャルファイルの行がなく、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 内の <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルにもカットオフ情報がない状態です。 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> に行を追加する、 <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルを配置する、または <code class="docutils literal notranslate"><span class="pre">content.namelist.system.ecutwfc</span></code> を明示的に指定してください。 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が解決できない場合はエラーにならず、キーを省いて <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> のデフォルト (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">ecutwfc</span></code>) に任せます。</p>
+</li>
+<li><p><strong>cannot determine the valence charge of '...'</strong></p>
+<p>結晶構造データが磁気モーメントを持ち <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> を生成する際に、擬ポテンシャルの価電子数が分からない場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に <code class="docutils literal notranslate"><span class="pre">zval</span></code> 列を追加する、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> に <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルを配置する、または <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> で <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> を明示的に指定してください。</p>
+</li>
+<li><p><strong>POTCAR: ...</strong> (VASP)</p>
+<p>POTCAR を組み立てられなかった場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が読めない、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に元素の行がない、POTCAR ファイルが読めない、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> も <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションを修正するか (<a class="reference internal" href="../cif2x/vasp/index.html#sec-cif2x-vasp"><span class="std std-ref">VASP</span></a> を参照)、意図的に POTCAR を省く場合は <code class="docutils literal notranslate"><span class="pre">content.potcar.skip:</span> <span class="pre">true</span></code> を指定してください。</p>
+</li>
+<li><p><strong>KPOINTS: no k-point setting is given</strong> (VASP)</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> も <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> の <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルもなく、INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> の指定もない場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">content</span></code> に <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> を追加する (例: <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">gamma_automatic</span></code> と <code class="docutils literal notranslate"><span class="pre">kpoints:</span> <span class="pre">[6,</span> <span class="pre">6,</span> <span class="pre">6]</span></code>) か、 <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> に <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルを置くか、INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> を指定して k 点メッシュを VASP に任せてください。</p>
+</li>
+<li><p><strong>the structure has partially occupied (disordered) sites</strong></p>
+<p>Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code> ターゲットを使用してください。</p>
+</li>
+</ul>
+</section>
+<section id="getcif">
+<h2><span class="section-number">4.1.2. </span>getcif<a class="headerlink" href="#getcif" title="Link to this heading"></a></h2>
+<p>getcif 実行時に起こりやすい問題と対処法を以下にまとめます。</p>
+<ul>
+<li><p><strong>検索結果が 0件になる</strong></p>
+<p>検索条件が厳しすぎると、条件に合致する物質が存在せず結果が 0件になることがあります。 <code class="docutils literal notranslate"><span class="pre">properties</span></code> の条件を緩める、または <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> オプションで実際に送られる検索条件を確認した上で、条件を見直してください。</p>
+</li>
+<li><p><strong>APIキーが見つからない</strong></p>
+<p>APIキーが取得できない場合、Materials Project への接続に失敗します。getcif はまず <code class="docutils literal notranslate"><span class="pre">database</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">api_key_file</span></code> (デフォルト <code class="docutils literal notranslate"><span class="pre">materials_project.key</span></code>) で指定されたファイルを読み込みます。ファイルが存在する場合はそれが優先され、空行でもコメント行でもない最初の行が使われます。デフォルトのファイルが見つからない (またはファイルにキーがない) 場合はキーの解決を <code class="docutils literal notranslate"><span class="pre">MPRester</span></code> に委譲し、環境変数 <code class="docutils literal notranslate"><span class="pre">MP_API_KEY</span></code> や pymatgen の設定ファイル <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code> の <code class="docutils literal notranslate"><span class="pre">PMG_MAPI_KEY</span></code> が参照されます。明示的に指定したファイルが存在しない場合はエラーになります。いずれかの方法で有効なAPIキーが設定されているか確認してください (<a class="reference internal" href="../getcif/tutorial/index.html#sec-getcif-tutorial"><span class="std std-ref">チュートリアル</span></a> の「APIキーを取得する」を参照)。</p>
+</li>
+<li><p><strong>fields check failed / unknown query key</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">fields</span></code> に存在しない出力項目名を指定すると <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">field</span> <span class="pre">name</span></code> に続いて <code class="docutils literal notranslate"><span class="pre">fields</span> <span class="pre">check</span> <span class="pre">failed</span></code> のエラーが発生します。同様に、 <code class="docutils literal notranslate"><span class="pre">properties</span></code> に未知の検索条件キーを指定すると <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">query</span> <span class="pre">key</span></code> のエラーが発生します。<a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">パラメータリスト</span></a> の出力項目一覧および検索条件のキーワード表を参照し、項目名のスペルを確認してください。</p>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="4. 付録" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="developer.html" class="btn btn-neutral float-right" title="4.2. 拡張ガイド" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

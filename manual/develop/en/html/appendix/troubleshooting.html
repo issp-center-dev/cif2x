@@ -1,0 +1,176 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>4.1. Troubleshooting &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="4.2. Extension guide" href="developer.html" />
+    <link rel="prev" title="4. Appendix" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. Input file generator for first-principles calculations (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">4. Appendix</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">4.1. Troubleshooting</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x">4.1.1. cif2x</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getcif">4.1.2. getcif</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="developer.html">4.2. Extension guide</a></li>
+<li class="toctree-l2"><a class="reference internal" href="about.html">4.3. License, contributors, and release history</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">4. </span>Appendix</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">4.1. </span>Troubleshooting</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/appendix/troubleshooting.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="troubleshooting">
+<span id="sec-troubleshooting"></span><h1><span class="section-number">4.1. </span>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h1>
+<section id="cif2x">
+<h2><span class="section-number">4.1.1. </span>cif2x<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
+<p>Common errors that may occur when running <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> and how to resolve them are summarized below.</p>
+<p><code class="docutils literal notranslate"><span class="pre">cif2x</span></code> validates the target and <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> before generating any files. When the target name or the input is invalid, it logs a single error message and exits with status <code class="docutils literal notranslate"><span class="pre">1</span></code> (no Python traceback).</p>
+<ul>
+<li><p><strong>unsupported target ‘…’</strong></p>
+<p>Reported when the <code class="docutils literal notranslate"><span class="pre">-t</span></code>/<code class="docutils literal notranslate"><span class="pre">--target</span></code> value is not one of <code class="docutils literal notranslate"><span class="pre">quantum_espresso</span></code> (<code class="docutils literal notranslate"><span class="pre">qe</span></code>, <code class="docutils literal notranslate"><span class="pre">espresso</span></code>), <code class="docutils literal notranslate"><span class="pre">vasp</span></code>, <code class="docutils literal notranslate"><span class="pre">openmx</span></code>, <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code>, or <code class="docutils literal notranslate"><span class="pre">respack</span></code>. The message lists the valid choices.</p>
+</li>
+<li><p><strong>task N: ‘mode’ is required for target ‘…’</strong></p>
+<p>Reported for a Quantum ESPRESSO or RESPACK run when an element of <code class="docutils literal notranslate"><span class="pre">tasks</span></code> does not have <code class="docutils literal notranslate"><span class="pre">mode</span></code>. Specify <code class="docutils literal notranslate"><span class="pre">mode</span></code> (such as <code class="docutils literal notranslate"><span class="pre">scf</span></code> or <code class="docutils literal notranslate"><span class="pre">nscf</span></code>) for each task.</p>
+</li>
+<li><p><strong>task N: ‘output_file’ is required for target ‘…’</strong></p>
+<p>Reported when a task that needs an output file name does not have <code class="docutils literal notranslate"><span class="pre">output_file</span></code>. Specify the output file name by <code class="docutils literal notranslate"><span class="pre">output_file</span></code> for each task. (Required for <code class="docutils literal notranslate"><span class="pre">quantum_espresso</span></code>, <code class="docutils literal notranslate"><span class="pre">openmx</span></code>, <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code>, and <code class="docutils literal notranslate"><span class="pre">respack</span></code>.)</p>
+</li>
+<li><p><strong>task N: unknown key ‘…’ for target ‘…’</strong></p>
+<p>Reported when a task contains an unrecognized key, for example a typo such as <code class="docutils literal notranslate"><span class="pre">output_fil</span></code>. The message lists the keys allowed for the target. The free-form blocks (<code class="docutils literal notranslate"><span class="pre">content</span></code>, <code class="docutils literal notranslate"><span class="pre">optional</span></code>, <code class="docutils literal notranslate"><span class="pre">structure</span></code>) are not key-checked.</p>
+</li>
+<li><p><strong>Warnings: pp_file / cutoff_file / pseudo_dir not specified or not found</strong></p>
+<p>A warning is emitted (and the run continues) when these parameters are not given in the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section, or when the specified path does not exist. Check that the paths of the pseudo-potential index file (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code>), the cutoff index file (<code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>), and the pseudo-potential directory (<code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>) are correct. <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> is required as soon as <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> is generated or <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> is left blank: the run then stops with <strong>ATOMIC_SPECIES: optional.pp_file … is required</strong> or <strong>nbnd is left blank but …</strong>.</p>
+</li>
+<li><p><strong>cutoff information (ecutwfc) not found for element ‘…’</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> was left blank (or omitted) and could not be resolved for the element: <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> is not given, or <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> has no row for its pseudo-potential file and the <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> file in <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> carries no cutoff information. Add the row to <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>, make the <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> file available, or set <code class="docutils literal notranslate"><span class="pre">content.namelist.system.ecutwfc</span></code> explicitly. A missing <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> is not an error: the key is omitted and <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> uses <code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">ecutwfc</span></code>.</p>
+</li>
+<li><p><strong>cannot determine the valence charge of ‘…’</strong></p>
+<p>The structure data carry magnetic moments and <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> is to be generated, but the valence charge of the pseudo-potential is unknown. Add a <code class="docutils literal notranslate"><span class="pre">zval</span></code> column to <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, make the <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> file available in <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>, or set <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> explicitly in <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code>.</p>
+</li>
+<li><p><strong>POTCAR: …</strong> (VASP)</p>
+<p>The POTCAR could not be assembled: <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> could not be read, an element has no row in <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, a POTCAR file could not be read, neither <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> nor <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> is set, or pymatgen found no POTCAR for the functional and symbol. Fix the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section (see <a class="reference internal" href="../cif2x/vasp/index.html#sec-cif2x-vasp"><span class="std std-ref">VASP</span></a>), or set <code class="docutils literal notranslate"><span class="pre">content.potcar.skip:</span> <span class="pre">true</span></code> to omit the POTCAR deliberately.</p>
+</li>
+<li><p><strong>KPOINTS: no k-point setting is given</strong> (VASP)</p>
+<p>Neither <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> in <code class="docutils literal notranslate"><span class="pre">content</span></code> nor a <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> file in <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> is given, and the INCAR does not set <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code>. Add <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> to <code class="docutils literal notranslate"><span class="pre">content</span></code> (for example <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">gamma_automatic</span></code> with <code class="docutils literal notranslate"><span class="pre">kpoints:</span> <span class="pre">[6,</span> <span class="pre">6,</span> <span class="pre">6]</span></code>), put a <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> file in <code class="docutils literal notranslate"><span class="pre">template_dir</span></code>, or set <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> in the INCAR to let VASP determine the mesh.</p>
+</li>
+<li><p><strong>the structure has partially occupied (disordered) sites</strong></p>
+<p>Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code> target, which handles disordered sites through the coherent potential approximation.</p>
+</li>
+</ul>
+</section>
+<section id="getcif">
+<h2><span class="section-number">4.1.2. </span>getcif<a class="headerlink" href="#getcif" title="Link to this heading"></a></h2>
+<p>Common issues that may occur when running <code class="docutils literal notranslate"><span class="pre">getcif</span></code> and how to resolve them are summarized below.</p>
+<ul>
+<li><p><strong>The search returns no results</strong></p>
+<p>When the search conditions are too narrow, no material may match and the result becomes empty. Relax the conditions in <code class="docutils literal notranslate"><span class="pre">properties</span></code>, or check the actual query sent to the database with the <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> option and revise the conditions.</p>
+</li>
+<li><p><strong>API key not found</strong></p>
+<p>If no API key can be obtained, the connection to the Materials Project fails. <code class="docutils literal notranslate"><span class="pre">getcif</span></code> first reads the file specified by <code class="docutils literal notranslate"><span class="pre">api_key_file</span></code> in the <code class="docutils literal notranslate"><span class="pre">database</span></code> section (default <code class="docutils literal notranslate"><span class="pre">materials_project.key</span></code>); a present file takes precedence and its first line that is neither blank nor a comment is used. If the default file is not found (or the file holds no key), key resolution is delegated to <code class="docutils literal notranslate"><span class="pre">MPRester</span></code>, which falls back to the <code class="docutils literal notranslate"><span class="pre">MP_API_KEY</span></code> environment variable or the <code class="docutils literal notranslate"><span class="pre">PMG_MAPI_KEY</span></code> entry in the pymatgen configuration file <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code>. An explicitly named file that does not exist is reported as an error. Make sure a valid API key is provided by one of these means (see “Getting an API key” in <a class="reference internal" href="../getcif/tutorial/index.html#sec-getcif-tutorial"><span class="std std-ref">Tutorial</span></a>).</p>
+</li>
+<li><p><strong>fields check failed / unknown query key</strong></p>
+<p>Specifying a non-existent item name in <code class="docutils literal notranslate"><span class="pre">fields</span></code> raises <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">field</span> <span class="pre">name</span></code> followed by a <code class="docutils literal notranslate"><span class="pre">fields</span> <span class="pre">check</span> <span class="pre">failed</span></code> error. Likewise, specifying an unknown search-condition key in <code class="docutils literal notranslate"><span class="pre">properties</span></code> raises an <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">query</span> <span class="pre">key</span></code> error. Refer to the list of fields and the table of search-condition keywords in <a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">Parameter List</span></a>, and check the spelling of the item names.</p>
+</li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="4. Appendix" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="developer.html" class="btn btn-neutral float-right" title="4.2. Extension guide" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
