@@ -120,7 +120,7 @@ def _vasp(tmp_path, content, optional=None):
 
 
 def test_vasp_potcar_skip_omits_potcar(tmp_path):
-    sv, vsp = _vasp(tmp_path, {"potcar": {"skip": True}})
+    sv, vsp = _vasp(tmp_path, {"potcar": {"skip": True}, "kpoints": {"type": "gamma_automatic"}})
     assert sv.generate_potcar(vsp, {"SKIP": True}) is None
     assert sv.build_vaspinput(vsp, vsp.contents[0][1])["POTCAR"] is None
 

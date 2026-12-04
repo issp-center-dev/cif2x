@@ -72,15 +72,34 @@ def _incar_true(value):
     return False
 
 
+def _resolve_kpoints(vsp, content, incar_dict):
+    """KPOINTS of the input set, or None when VASP derives the mesh itself.
+
+    The source is content.kpoints when given, otherwise the KPOINTS file of
+    template_dir. With neither, VASP can still run when the INCAR sets
+    KSPACING, and then no KPOINTS file is written; otherwise the input set
+    would be unusable, so that is an error rather than a silent default.
+    """
+    spec = content["kpoints"]
+    if "@optional" in spec:
+        return generate_kpoints(vsp, spec["@optional"])
+    if spec:
+        return Kpoints.from_dict(spec)
+    if incar_dict.get("KSPACING") is not None:
+        logger.info("no KPOINTS is written: the k mesh is left to KSPACING in the INCAR")
+        return None
+    raise InputValidationError(
+        "KPOINTS: no k-point setting is given. Add content.kpoints (for example "
+        "'type: gamma_automatic' with 'kpoints: [nx, ny, nz]'), put a KPOINTS "
+        "file in template_dir, or set KSPACING in the INCAR.")
+
+
 def build_vaspinput(vsp, content):
     incar_dict = dict(content["incar"])
     _fill_magmom(vsp, incar_dict)
     incar = Incar.from_dict(incar_dict)
 
-    if "@optional" in content["kpoints"]:
-        kpoints = generate_kpoints(vsp, content["kpoints"]["@optional"])
-    else:
-        kpoints = Kpoints.from_dict(content["kpoints"])
+    kpoints = _resolve_kpoints(vsp, content, incar_dict)
 
     poscar = generate_poscar(vsp, content["poscar"].get("@optional", {}))
 
