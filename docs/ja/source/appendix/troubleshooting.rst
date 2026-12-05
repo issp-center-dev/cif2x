@@ -54,6 +54,26 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
   タスクの ``template_dir`` に指定したディレクトリがありません。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。
 
+- **cannot read template file ...** (Quantum ESPRESSO, OpenMX, AkaiKKR)
+
+  タスクの ``template`` に指定したファイルを読めません。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。
+
+- **precision must be one of quick, standard, precise** (OpenMX)
+
+  タスクの ``precision`` に、対応していない値が指定されています。 ``quick`` 、 ``standard`` 、 ``precise`` のいずれかを指定してください。
+
+- **OpenMX: element '...' is not in the built-in pseudo-atomic orbital table** (OpenMX)
+
+  構造データに、cif2x に組み込まれた擬原子軌道と擬ポテンシャルの表にない元素が含まれています。この元素を含む構造データからは、OpenMX の入力ファイルを生成できません。
+
+- **OpenMX: no pseudopotential variant '...' for ...** (OpenMX)
+
+  ``optional`` セクションの ``vps_variant`` に、その元素にない擬ポテンシャルの版が指定されています。指定できる名前はメッセージに列挙されます (:ref:`sec-cif2x-openmx-parameters` を参照)。
+
+- **the structure data carry non-collinear magnetic moments** (OpenMX)
+
+  非共線の磁気モーメントを持つ構造データが与えられました。OpenMX ターゲットが電子数の初期値を生成できるのは、共線のモーメントの場合だけです。非共線の計算では、モーメントを持たない構造データから入力ファイルを生成し、 ``Atoms.SpeciesAndCoordinates`` を手で書き換えてください。
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
