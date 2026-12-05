@@ -39,7 +39,7 @@ structure
 
   ``cell_shape`` (required for molecular structure data)
 
-    When the structure file holds an isolated molecule (for example an XYZ file) instead of a periodic structure, this parameter specifies the box in which the molecule is placed, centered. It takes a scalar ``L`` (a cubic box of side ``L`` angstrom), a list ``[Lx, Ly, Lz]`` (box lengths in angstrom), or ``auto``. With ``auto``, a tentative cubic box of 10 angstrom is used and, for OpenMX, the ``Atoms.UnitVectors`` block is omitted so that OpenMX determines the cell automatically. ``cif2x`` stops with an error when a molecular structure is given without ``cell_shape``.
+    When the structure file holds an isolated molecule (for example an XYZ file) instead of a periodic structure, this parameter specifies the box in which the molecule is placed. The molecule is placed with its center of mass at the origin of the box. It takes a scalar ``L`` (a cubic box of side ``L`` angstrom), a list ``[Lx, Ly, Lz]`` (box lengths in angstrom), or ``auto``. With ``auto``, a tentative cubic box of 10 angstrom is used and, for OpenMX, the ``Atoms.UnitVectors`` block is omitted so that OpenMX determines the cell automatically. ``cif2x`` stops with an error when a molecular structure is given without ``cell_shape``.
 
   ``tol_deg`` (default value: 5.0)
 
