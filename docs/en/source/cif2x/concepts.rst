@@ -117,7 +117,7 @@ The crystal structure data are read with pymatgen. Besides CIF, the formats that
 In addition, the following cases are handled according to what the structure data contain.
 
 - **Structure data with magnetic moments** (mCIF, for example): the moments are carried into the input of each target (``starting_magnetization`` for Quantum ESPRESSO, ``MAGMOM`` for VASP, and so on). When the input gives no spin setting, a spin-polarized calculation is switched on as well. AkaiKKR does not use the magnetic moments.
-- **Molecular structure data** (the XYZ format, for example): data that cannot be read as a periodic structure are treated as an isolated molecule, which is placed at the center of the box given by ``cell_shape`` in the ``structure`` section. ``cell_shape`` is required in this case.
+- **Molecular structure data** (the XYZ format, for example): data that cannot be read as a periodic structure are treated as an isolated molecule, which is placed in the box given by ``cell_shape`` in the ``structure`` section, with its center of mass at the origin. ``cell_shape`` is required in this case.
 - **Structure data with partially occupied (disordered) sites**: not supported for Quantum ESPRESSO, VASP, and OpenMX, for which ``cif2x`` stops with an error. They can be used for AkaiKKR.
 - **Species with oxidation states** (``Na+``, for example): the oxidation state is not used, and the species is treated as the element.
 
