@@ -102,7 +102,7 @@ The parameter values listed below are replaced by the values obtained from the c
 
 - element information, ``natm``, ``atmicx``, ``atmtyp``.
 
-For ``rmt`` and ``field``, the values specified in the input parameter file will be used only when they are lists having the same number of elements as ``ntyp``. The elements of the list correspond to the types in their order. A list with a different number of elements is not used.
+For ``rmt`` and ``field``, the values specified in the input parameter file will be used only when they are lists having the same number of elements as ``ntyp``. The elements of the list correspond to the types in their order. A list with a different number of elements, or a value that is not a list, is not used, and a warning is given.
 
 .. code-block:: yaml
 

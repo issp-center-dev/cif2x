@@ -158,6 +158,13 @@ revised manual of December 2026.
   is given once per task instead of twice for every input file, and the
   error for an element that is missing from the built-in table no longer
   suggests a way around it that does not work.
+- AkaiKKR: faults in the input ended in a traceback and are one-line errors
+  now: `go` given neither in the template nor in `content`; a template that
+  ends before the atom positions (the error names the item that was
+  expected); and an option block that is not closed. `rmt` and `field` in
+  `content` are used only as a list with one value per type; a list of
+  another length used to be ignored without a word, and now a warning says
+  that it is not used.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
   decreases it, as the option always did.
 
