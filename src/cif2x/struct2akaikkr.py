@@ -56,6 +56,14 @@ class Struct2AkaiKKR:
         # setup content from input params and template
         self.content = self._setup_content()
 
+        # go decides what kind of run it is and has no default; without it
+        # the input file cannot be written
+        go = self.content["go"]
+        if not isinstance(go, str) or not go.strip():
+            raise InputValidationError(
+                "AkaiKKR: 'go' is not given. Give it in the template or in "
+                "content (for example 'go: go').")
+
         # expand list
         self.contents = inflate(self.content)
         for key, content in self.contents:
@@ -108,7 +116,7 @@ class Struct2AkaiKKR:
         if struct_data is not None:
             # if brvtyp is given in input parameter and is "aux",
             # use that value instead of overwriting by cif data.
-            if "brvtyp" in tbl and "aux" in tbl["brvtyp"]:
+            if isinstance(tbl.get("brvtyp"), str) and "aux" in tbl["brvtyp"]:
                 pass
             else:
                 tbl["brvtyp"] = struct_data["brvtyp"]
@@ -122,13 +130,27 @@ class Struct2AkaiKKR:
             # type parameters: overwrite following parameters.
             for key in ["ntyp", "type", "ncmp", "mxl", "anclr", "conc"]:
                 tbl[key] = copy.deepcopy(struct_data[key])
-            #   rmt and field may be given in input parameters
+            #   rmt and field may be given in input parameters, as a list
+            #   with one value per type. Anything else is not used; that is
+            #   said when the value comes from content (a template normally
+            #   holds the values of its placeholder structure).
+            ntyp = len(struct_data["type"])
             for key in ["rmt", "field"]:
-                if key in tbl \
-                   and not (tbl[key] is None or not tbl[key]) \
-                   and len(tbl[key]) == len(struct_data[key]):
+                value = tbl.get(key)
+                if isinstance(value, (list, tuple)) and len(value) == ntyp:
                     pass
                 else:
+                    given = content.get(key) if content is not None else None
+                    if given is not None and given != [] and given != "":
+                        if isinstance(given, (list, tuple)):
+                            what = "has {} value{}".format(len(given), "" if len(given) == 1 else "s")
+                        else:
+                            what = "is not a list"
+                        logger.warning(
+                            f"AkaiKKR: '{key}' in content {what}, but the structure "
+                            f"has {ntyp} types; it is not used. Give a list with one "
+                            "value per type, in the order of the types (see the "
+                            "output of --dry-run).")
                     tbl[key] = copy.deepcopy(struct_data[key])
 
             # atom parameters: overwrite
