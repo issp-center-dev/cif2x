@@ -151,6 +151,13 @@ revised manual of December 2026.
   empty entry; and a `pseudo_map` that cannot be read. The last one used to
   be a warning, after which the default POTCAR of each element was used
   instead of the one asked for.
+- OpenMX: faults in a template ended in a traceback or went unnoticed. A
+  keyword without a value, a block closed by another name, and a block that
+  is never closed (it used to be dropped) are one-line errors now that name
+  the file and the line. The warning for a keyword left blank in `content`
+  is given once per task instead of twice for every input file, and the
+  error for an element that is missing from the built-in table no longer
+  suggests a way around it that does not work.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
   decreases it, as the option always did.
 
