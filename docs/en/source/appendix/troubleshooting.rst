@@ -74,6 +74,18 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
   Structure data with non-collinear magnetic moments were given. The OpenMX target can generate the initial numbers of electrons for collinear moments only. For a non-collinear calculation, generate the input file from structure data without moments, and rewrite ``Atoms.SpeciesAndCoordinates`` by hand.
 
+- **template file ...: ...** (OpenMX, AkaiKKR)
+
+  The template has a fault in its format. The message gives the name of the template file and says what is wrong. For OpenMX, this is a line with a keyword and no value, a block that is not closed, or a block closed by another name; the line number is given as well. For AkaiKKR, this is a file that ends before all items up to the atomic positions are given (the message names the item that was expected), or an option block that is not closed.
+
+- **AkaiKKR: 'go' is not given** (AkaiKKR)
+
+  ``go`` is given neither in the template nor in ``content``. Give ``go`` in one of them (for example ``go: go``).
+
+- **akaikkr: ...** (AkaiKKR)
+
+  The crystal structure data could not be converted to an AkaiKKR input: the standardized conventional cell could not be built, the shape of the conventional cell does not agree with the type of the Bravais lattice (does not have the shape of the ... lattice), the number of sites obtained differs from that of the standard primitive cell (the KKR cell has ... sites), or the structure contains an unknown element. Check the lattice parameters, the atomic coordinates, and the occupancies of the structure data (see :ref:`sec-cif2x-akaikkr-generated`).
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
