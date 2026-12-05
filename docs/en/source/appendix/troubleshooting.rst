@@ -40,7 +40,7 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
 - **POTCAR: ...** (VASP)
 
-  The POTCAR could not be assembled: ``pp_file`` could not be read, an element has no row in ``pp_file``, a POTCAR file could not be read, neither ``pp_file`` nor ``PMG_VASP_PSP_DIR`` is set, or pymatgen found no POTCAR for the functional and symbol. Fix the ``optional`` section (see :ref:`sec-cif2x-vasp`), or set ``content.potcar.skip: true`` to omit the POTCAR deliberately.
+  The POTCAR could not be assembled: ``pp_file`` or ``pseudo_map`` could not be read or has a fault (a missing column, an element listed twice, an empty entry), an element has no row in ``pp_file``, a POTCAR file could not be read, is not a valid POTCAR file or holds the POTCARs of several elements, neither ``pp_file`` nor ``PMG_VASP_PSP_DIR`` is set, or pymatgen found no POTCAR for the functional and symbol. Fix the ``optional`` section (see :ref:`sec-cif2x-vasp`), or set ``content.potcar.skip: true`` to omit the POTCAR deliberately.
 
 - **KPOINTS: no k-point setting is given** (VASP)
 
