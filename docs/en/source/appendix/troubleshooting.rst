@@ -54,6 +54,26 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
   The directory given as ``template_dir`` of the task does not exist. The path is taken relative to the directory in which cif2x is run.
 
+- **cannot read template file ...** (Quantum ESPRESSO, OpenMX, AkaiKKR)
+
+  The file given as ``template`` of the task cannot be read. The path is taken relative to the directory in which cif2x is run.
+
+- **precision must be one of quick, standard, precise** (OpenMX)
+
+  ``precision`` of the task has a value that is not supported. Give one of ``quick``, ``standard``, and ``precise``.
+
+- **OpenMX: element '...' is not in the built-in pseudo-atomic orbital table** (OpenMX)
+
+  The structure data contain an element that is missing from the table of pseudo-atomic orbitals and pseudo-potentials built into cif2x. No OpenMX input file can be generated from structure data that contain this element.
+
+- **OpenMX: no pseudopotential variant '...' for ...** (OpenMX)
+
+  ``vps_variant`` of the ``optional`` section names a pseudo-potential that the element does not have. The message lists the names that can be given (see :ref:`sec-cif2x-openmx-parameters`).
+
+- **the structure data carry non-collinear magnetic moments** (OpenMX)
+
+  Structure data with non-collinear magnetic moments were given. The OpenMX target can generate the initial numbers of electrons for collinear moments only. For a non-collinear calculation, generate the input file from structure data without moments, and rewrite ``Atoms.SpeciesAndCoordinates`` by hand.
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
