@@ -20,10 +20,13 @@ def _lookup_vps_table(elem, variant=None):
     """
     rows = [v for v in VPS_TABLE if v[0] == elem]
     if not rows:
+        # no way around it is offered: the species block and the electron
+        # numbers of every atom are always generated from the table
         raise InputValidationError(
             f"OpenMX: element '{elem}' is not in the built-in pseudo-atomic "
-            "orbital table (cif2x.openmx.vps_table); add it to the table or "
-            "write Definition.of.Atomic.Species by hand.")
+            "orbital table (cif2x.openmx.vps_table); cif2x cannot generate "
+            "OpenMX input for a structure that contains it. To support the "
+            "element, a row for it has to be added to the table.")
     if variant is None:
         return rows[0]
     variant = str(variant).upper()
@@ -80,7 +83,9 @@ class Content(CaseInsensitiveDict):
         for k, v in self.items():
             kk = str(k)
             if v is None:
-                logger.warning("key {} is empty. skip".format(k))
+                # a keyword left blank is not written; Struct2OpenMX reports
+                # it once, this method may be called any number of times
+                continue
             elif isinstance(v, list):
                 if len(v) > 0 and isinstance(v[0], list):
                     # block style
@@ -116,32 +121,50 @@ class Content(CaseInsensitiveDict):
         with open(input_file, "r") as fp:
             lines = fp.readlines()
 
+        def _fault(message, lineno=None):
+            where = f"template file {input_file}"
+            if lineno is not None:
+                where += f", line {lineno}"
+            return InputValidationError(f"{where}: {message}")
+
         content = cls()
 
-        in_block, blk, blk_key = False, [], ""
+        in_block, blk, blk_key, blk_line = False, [], "", 0
 
-        for line in lines:
-            line = line.strip().split("#")[0]
-            if line == "":
+        for lineno, line in enumerate(lines, 1):
+            words = line.split("#")[0].split()
+            if not words:
                 continue
 
-            words = line.split()
             if in_block:
-                if words[0][-1] == '>':  # end block
-                    assert(words[0][0:-1] == blk_key)
+                if words[0].endswith(">"):  # end block
+                    # OpenMX keywords are case-insensitive
+                    if words[0][:-1].lower() != blk_key.lower():
+                        raise _fault(
+                            f"the block '<{blk_key}' (line {blk_line}) is closed "
+                            f"by '{words[0]}'; expected '{blk_key}>'.", lineno)
                     content[blk_key] = blk
                     in_block, blk, blk_key = False, [], ""
                 else:
                     blk.append([_smart_type(t) for t in words])
             else:
-                if words[0][0] == '<':   # start block
+                if words[0].startswith("<"):   # start block
                     blk_key = words[0][1:]
-                    in_block = True
+                    if not blk_key:
+                        raise _fault("a block starts with '<' but has no name "
+                                     "('<Keyword' is expected).", lineno)
+                    in_block, blk_line = True, lineno
+                elif len(words) == 1:
+                    raise _fault(f"the keyword '{words[0]}' has no value.", lineno)
+                elif len(words) > 2:
+                    content[words[0]] = [_smart_type(t) for t in words[1:]]
                 else:
-                    if len(words) > 2:
-                        content[words[0]] = [_smart_type(t) for t in words[1:]]
-                    else:
-                        content[words[0]] = _smart_type(words[1])
+                    content[words[0]] = _smart_type(words[1])
+
+        if in_block:
+            raise _fault(f"the block '<{blk_key}' that starts at line {blk_line} "
+                         f"is not closed ('{blk_key}>' is missing).")
+
         return content
 
 class Struct2OpenMX:
@@ -172,6 +195,16 @@ class Struct2OpenMX:
         for key, content in self.contents:
             logger.debug("content {}: {}".format(key, content))
             self._fill_content(content)
+
+        # A keyword left blank is not written. Said here, once per task and
+        # after the generated keywords are filled in: to_str() runs for every
+        # member of a parameter set (and for debug output), and a blank
+        # keyword that cif2x generates, such as Atoms.Number, does get a value.
+        if self.contents:
+            for key, value in self.contents[0][1].items():
+                if value is None:
+                    logger.warning(f"OpenMX: the keyword '{key}' has no value; it "
+                                   "is not written to the input file.")
 
     def write_input(self, filename, dirname, dry_run=False):
         for key, content in self.contents:
