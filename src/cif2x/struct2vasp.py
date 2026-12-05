@@ -1,6 +1,6 @@
 
 from pathlib import Path
-from pymatgen.io.vasp import VaspInput, Incar, Poscar, Potcar, Kpoints
+from pymatgen.io.vasp import VaspInput, Incar, Poscar, Potcar, PotcarSingle, Kpoints
 from pymatgen.symmetry.bandstructure import HighSymmKpath
 from pymatgen.core import SETTINGS
 from monty.io import zopen
@@ -103,7 +103,10 @@ def build_vaspinput(vsp, content):
 
     poscar = generate_poscar(vsp, content["poscar"].get("@optional", {}))
 
-    potcar = generate_potcar(vsp, content["potcar"].get("@optional", {}))
+    # the POTCAR is assembled for the species line of this very POSCAR, so
+    # that the two cannot disagree
+    potcar = generate_potcar(vsp, content["potcar"].get("@optional", {}),
+                             elements=poscar.site_symbols)
 
     return VaspInput(incar, kpoints, poscar, potcar)
 
@@ -411,8 +414,12 @@ def generate_poscar(vsp, params):
 
     return pos
 
-def generate_potcar(vsp, params):
+def generate_potcar(vsp, params, elements=None):
     """Build the POTCAR, or return None only when the user asked to skip it.
+
+    ``elements`` are the element symbols of the species line of the POSCAR
+    (``Poscar.site_symbols``); the POTCAR gets one entry for each, in that
+    order. They are taken from the structure when not given.
 
     Every failure to assemble a POTCAR raises InputValidationError, so that a
     VASP input set is never written without its POTCAR by accident. Set
@@ -446,19 +453,29 @@ def generate_potcar(vsp, params):
 
     logger.debug(f"generate_potcar: pp_file = {pp_file}, pseudo_dir = {pp_dir}")
 
-    # POTCAR is per element; magnetic structure data split the atom types
-    # by moment, so collapse the element names
-    elements = list(dict.fromkeys(vsp.struct.elem_names))
+    # VASP reads one POTCAR entry per species group of the POSCAR. pymatgen
+    # writes a group for every run of equal elements, so a structure whose
+    # atoms of one element are not contiguous ("Na Cl Na Cl") has more groups
+    # than elements, and the POTCAR must repeat the entries accordingly.
+    # Magnetic structure data split the atom types by moment, but the POSCAR
+    # groups (and the POTCAR) go by element.
+    if elements is None:
+        elements = Poscar(vsp.struct.structure).site_symbols
 
     if pp_list is not None:
-        # read POTCAR files for elements
-        potcar_map = {}
-        for el in elements:
+        unique = list(dict.fromkeys(elements))
+
+        # the index file is checked for every element before a file is opened
+        for el in unique:
             if el not in pp_list.index:
                 raise InputValidationError(
                     f"POTCAR: element '{el}' is not listed in optional.pp_file "
                     f"'{pp_file}'. Add a row for it, or set content.potcar.skip: "
                     "true to omit the POTCAR.")
+
+        # read the POTCAR file of each element once
+        potcar_map = {}
+        for el in unique:
             p = pp_list.at[el, "pseudopotential"]
             if pp_dir:
                 p = Path(pp_dir, p)
@@ -471,9 +488,19 @@ def generate_potcar(vsp, params):
                     f"POTCAR: cannot read the POTCAR file for '{el}' ({p}): {e}. "
                     "Check optional.pseudo_dir and pp_file, or set "
                     "content.potcar.skip: true to omit the POTCAR.") from e
-            potcar_map[el] = dat
+            # parse here, per file, so that a file that is not a POTCAR is
+            # reported with its element and path instead of a traceback
+            try:
+                potcar_map[el] = PotcarSingle(dat)
+            except Exception as e:
+                raise InputValidationError(
+                    f"POTCAR: the file for '{el}' ({p}) is not a valid POTCAR "
+                    f"file (pymatgen could not parse it: {type(e).__name__}: {e}). "
+                    "Check optional.pseudo_dir and pp_file, or set "
+                    "content.potcar.skip: true to omit the POTCAR.") from e
 
-        potcar = Potcar(elements, sym_potcar_map=potcar_map)
+        potcar = Potcar()
+        potcar.extend(potcar_map[el] for el in elements)
 
     else:
         # pymatgen-way of POTCAR handling
