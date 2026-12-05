@@ -46,6 +46,14 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
   ``content`` の ``kpoints`` も ``template_dir`` の ``KPOINTS`` ファイルもなく、INCAR に ``KSPACING`` の指定もない場合に出力されます。 ``content`` に ``kpoints`` を追加する (例: ``type: gamma_automatic`` と ``kpoints: [6, 6, 6]``) か、 ``template_dir`` に ``KPOINTS`` ファイルを置くか、INCAR に ``KSPACING`` を指定して k 点メッシュを VASP に任せてください。
 
+- **kpoints: unknown type '...'** (VASP)
+
+  ``content.kpoints`` の ``type`` に、対応していない値が指定されています。指定できる値はメッセージに列挙されます (:ref:`sec-cif2x-vasp-parameters` を参照)。
+
+- **template_dir not found: ...** (VASP)
+
+  タスクの ``template_dir`` に指定したディレクトリがありません。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
