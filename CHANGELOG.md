@@ -135,6 +135,14 @@ revised manual of December 2026.
   written. It is a one-line error now, raised before anything is written;
   when the INCAR sets `KSPACING`, no `KPOINTS` file is written and VASP
   determines the mesh.
+- VASP: the POTCAR had one entry per element, although the POSCAR has one
+  species group for every run of equal elements. For a structure whose atoms
+  of one element are not contiguous (a POSCAR-format input with
+  `Na Cl Na Cl`, say) the two did not match. The POTCAR now follows the
+  species line of the POSCAR. Structures read from CIF or xyz files come out
+  grouped by element and were not affected.
+- VASP: a file named in `pp_file` that is not a POTCAR ended in a traceback.
+  It is a one-line error now that names the element and the file.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
   decreases it, as the option always did.
 

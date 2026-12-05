@@ -40,7 +40,7 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
 - **POTCAR: ...** (VASP)
 
-  POTCAR を組み立てられなかった場合に出力されます。 ``pp_file`` が読めない、 ``pp_file`` に元素の行がない、POTCAR ファイルが読めない、 ``pp_file`` も ``PMG_VASP_PSP_DIR`` も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 ``optional`` セクションを修正するか (:ref:`sec-cif2x-vasp` を参照)、意図的に POTCAR を省く場合は ``content.potcar.skip: true`` を指定してください。
+  POTCAR を組み立てられなかった場合に出力されます。 ``pp_file`` が読めない、 ``pp_file`` に元素の行がない、POTCAR ファイルが読めない、または POTCAR ファイルとして正しくない、 ``pp_file`` も ``PMG_VASP_PSP_DIR`` も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 ``optional`` セクションを修正するか (:ref:`sec-cif2x-vasp` を参照)、意図的に POTCAR を省く場合は ``content.potcar.skip: true`` を指定してください。
 
 - **KPOINTS: no k-point setting is given** (VASP)
 
