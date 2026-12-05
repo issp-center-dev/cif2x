@@ -74,6 +74,10 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
   非共線の磁気モーメントを持つ構造データが与えられました。OpenMX ターゲットが電子数の初期値を生成できるのは、共線のモーメントの場合だけです。非共線の計算では、モーメントを持たない構造データから入力ファイルを生成し、 ``Atoms.SpeciesAndCoordinates`` を手で書き換えてください。
 
+- **akaikkr: ...** (AkaiKKR)
+
+  結晶構造データを AkaiKKR の入力に変換できなかった場合に出力されます。標準化した慣用セルを作れない (the conventional standard cell could not be built)、慣用セルの形が Bravais 格子の種類と合わない (does not have the shape of the ... lattice)、得られたサイトの数が標準的なプリミティブセルと一致しない (the KKR cell has ... sites)、構造に未知の元素が含まれる (unknown element)、のいずれかです。構造データの格子定数、原子座標、占有率を確認してください (:ref:`sec-cif2x-akaikkr-generated` を参照)。
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
