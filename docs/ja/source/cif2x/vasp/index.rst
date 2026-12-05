@@ -44,7 +44,7 @@ optional
 
     ``element,symbol`` の 2 列からなる CSV ファイルで、元素に使用する POTCAR のシンボル (例: ``Na,Na_pv``) を対応付けます。記載のない元素は元素記号そのままのシンボルを使います。
 
-POTCAR を組み立てられない場合 (``pp_file`` 自体が読めない、 ``pp_file`` に元素の行がない、POTCAR ファイルが読めない、 ``PMG_VASP_PSP_DIR`` が未設定、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない) は、POTCAR を欠いた入力一式が意図せず書き出されないよう、cif2x はエラーで停止します。計算ノード側で POTCAR を付加する場合など、意図的に POTCAR を省くには ``content`` の ``potcar`` に ``skip: true`` を指定します (下記参照)。
+POTCAR を組み立てられない場合 (``pp_file`` や ``pseudo_map`` が読めない、またはその内容に不備がある、 ``pp_file`` に元素の行がない、POTCAR ファイルが読めない、または 1 元素分の POTCAR ファイルでない、 ``PMG_VASP_PSP_DIR`` が未設定、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない) は、POTCAR を欠いた入力一式が意図せず書き出されないよう、cif2x はエラーで停止します。計算ノード側で POTCAR を付加する場合など、意図的に POTCAR を省くには ``content`` の ``potcar`` に ``skip: true`` を指定します (下記参照)。
 
 tasks
 -----
@@ -111,6 +111,8 @@ content
   **poscar**
 
   - ``POSCAR`` は結晶構造から生成されます。 ``fix_species`` に元素記号またはそのリストを指定すると、該当する元素の原子の selective dynamics フラグが ``F F F``、それ以外が ``T T T`` になります。空のリストを指定すると、構造データが持つ ``selective_dynamics`` 属性が取り除かれます。
+
+  - 構造データの中で同じ元素の原子が連続していない場合 (元素の並びが ``Na Cl Na Cl`` の POSCAR 形式のファイルなど)、 ``POSCAR`` にはその元素の組が複数回現れ、 ``POTCAR`` もそれに合わせて連結されます。VASP は組ごとに別の元素種として扱うので、元素種ごとに値を並べる INCAR のタグ (``LDAUL`` 、 ``LDAUU`` など) には組の数だけ値が必要です。この場合、cif2x は警告を出力します。CIF ファイルや XYZ ファイルから読み込んだ構造データは元素ごとにまとまるので、このようにはなりません。
 
   **potcar**
 

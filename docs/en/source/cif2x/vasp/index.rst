@@ -44,7 +44,7 @@ The ``optional`` section tells where the POTCAR files come from. There are two w
 
     A CSV file with the columns ``element,symbol`` that maps an element to the POTCAR symbol to use (for example ``Na,Na_pv``). Elements not listed use their plain symbol.
 
-If the POTCAR cannot be assembled (``pp_file`` itself unreadable, an element missing from ``pp_file``, a POTCAR file that cannot be read, ``PMG_VASP_PSP_DIR`` not set, or pymatgen unable to find a POTCAR for the functional and symbol), ``cif2x`` stops with an error so that an input set is never written without its POTCAR by accident. To omit the POTCAR deliberately, for example when it is added later on the compute node, set ``skip: true`` in the ``potcar`` part of ``content`` (see below).
+If the POTCAR cannot be assembled (``pp_file`` or ``pseudo_map`` unreadable or faulty, an element missing from ``pp_file``, a POTCAR file that cannot be read or is not the POTCAR of one element, ``PMG_VASP_PSP_DIR`` not set, or pymatgen unable to find a POTCAR for the functional and symbol), ``cif2x`` stops with an error so that an input set is never written without its POTCAR by accident. To omit the POTCAR deliberately, for example when it is added later on the compute node, set ``skip: true`` in the ``potcar`` part of ``content`` (see below).
 
 tasks
 -----
@@ -112,6 +112,8 @@ content
   **poscar**
 
   - ``POSCAR`` is generated from the crystal structure. ``fix_species`` takes an element symbol or a list of symbols; the atoms of these elements get ``F F F`` in the selective-dynamics flags and all others ``T T T``. An empty list removes a ``selective_dynamics`` property carried by the structure data.
+
+  - When the atoms of an element are not contiguous in the structure data (a POSCAR-format file with the species ``Na Cl Na Cl``, say), the element appears in more than one group of the ``POSCAR``, and the ``POTCAR`` repeats the entries accordingly. VASP counts every group as a species, so INCAR tags that take one value per species (``LDAUL``, ``LDAUU`` and others) need one value per group; ``cif2x`` gives a warning in this case. Structure data read from CIF or XYZ files are grouped by element, so this does not happen with them.
 
   **potcar**
 

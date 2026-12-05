@@ -15,8 +15,9 @@ import cif2x.struct2vasp as sv
 from cif2x.cif2struct import Cif2Struct
 from cif2x.input_validator import InputValidationError
 
-# pymatgen warns that the stand-in POTCARs match no known VASP POTCAR
-pytestmark = pytest.mark.filterwarnings("ignore")
+# pymatgen warns that the stand-in POTCARs match no known VASP POTCAR; other
+# warnings stay visible
+pytestmark = pytest.mark.filterwarnings("ignore:POTCAR data with symbol")
 
 SAMPLES = Path(__file__).resolve().parent.parent / "sample" / "cif2x" / "vasp"
 
@@ -89,11 +90,23 @@ def _pp_file(tmp_path, symbols):
     return {"pp_file": str(pp), "pseudo_dir": str(tmp_path / "pot")}
 
 
-def _vasp_input(structure_file, optional, params=None):
+def _vasp_input(structure_file, optional, params=None, incar=None):
     struct = Cif2Struct(str(structure_file), params or {})
-    vsp = sv.Struct2Vasp({"optional": optional,
-                          "content": {"kpoints": {"type": "gamma_automatic"}}}, struct)
+    content = {"kpoints": {"type": "gamma_automatic"}}
+    if incar is not None:
+        content["incar"] = incar
+    vsp = sv.Struct2Vasp({"optional": optional, "content": content}, struct)
     return sv.build_vaspinput(vsp, vsp.contents[0][1])
+
+
+def _pymatgen_psp(tmp_path, monkeypatch, symbols):
+    psp = tmp_path / "psp" / "POT_GGA_PAW_PBE"
+    psp.mkdir(parents=True)
+    for sym in symbols:
+        (psp / f"POTCAR.{sym}").write_text(_potcar_text(sym))
+    monkeypatch.setitem(sv.SETTINGS, "PMG_VASP_PSP_DIR", str(tmp_path / "psp"))
+    # a developer's own directory names for the functionals must not leak in
+    monkeypatch.delitem(sv.SETTINGS, "PMG_VASP_PSP_SUB_DIRS", raising=False)
 
 
 def _symbols(vaspinput):
@@ -111,11 +124,7 @@ def test_potcar_follows_poscar_groups_for_interleaved_species(tmp_path):
 def test_potcar_follows_poscar_groups_with_pymatgen_settings(tmp_path, monkeypatch):
     src = tmp_path / "POSCAR"
     src.write_text(POSCAR_INTERLEAVED)
-    psp = tmp_path / "psp" / "POT_GGA_PAW_PBE"
-    psp.mkdir(parents=True)
-    for sym in ("Na", "Cl"):
-        (psp / f"POTCAR.{sym}").write_text(_potcar_text(sym))
-    monkeypatch.setitem(sv.SETTINGS, "PMG_VASP_PSP_DIR", str(tmp_path / "psp"))
+    _pymatgen_psp(tmp_path, monkeypatch, ["Na", "Cl"])
     vi = _vasp_input(src, {"pseudo_functional": "PBE"})
     assert _symbols(vi) == vi["POSCAR"].site_symbols == ["Na", "Cl", "Na", "Cl"]
 
@@ -149,3 +158,83 @@ def test_file_that_is_not_a_potcar_is_input_error(tmp_path):
     (tmp_path / "pot" / "Cl" / "POTCAR").write_text("this is not a POTCAR\n")
     with pytest.raises(InputValidationError, match="'Cl'.*not a valid POTCAR"):
         _vasp_input(src, optional)
+
+
+# --- faults in the files named by the optional section ---------------------
+
+def _grouped(tmp_path):
+    src = tmp_path / "POSCAR"
+    src.write_text(POSCAR_GROUPED)
+    return src
+
+
+def test_file_with_two_datasets_is_input_error(tmp_path):
+    # a file that holds the POTCARs of several elements would be written out
+    # whole for one POSCAR group
+    optional = _pp_file(tmp_path, ["Na", "Cl"])
+    (tmp_path / "pot" / "Na" / "POTCAR").write_text(_potcar_text("Na") + _potcar_text("Cl"))
+    with pytest.raises(InputValidationError, match="'Na'.*2 POTCAR data sets"):
+        _vasp_input(_grouped(tmp_path), optional)
+
+
+@pytest.mark.parametrize("rows, message", [
+    ("element,pseudopotential\nNa,Na/POTCAR\nNa,Na/POTCAR\nCl,Cl/POTCAR\n", "more than once.*Na"),
+    ("element,symbol\nNa,Na/POTCAR\nCl,Cl/POTCAR\n", "no 'pseudopotential' column"),
+    ("element,pseudopotential\nNa,\nCl,Cl/POTCAR\n", "no entry for 'Na'"),
+], ids=["repeated element", "wrong column name", "empty path"])
+def test_faulty_pp_file_is_input_error(tmp_path, rows, message):
+    optional = _pp_file(tmp_path, ["Na", "Cl"])
+    Path(optional["pp_file"]).write_text(rows)
+    with pytest.raises(InputValidationError, match=f"pp_file.*{message}"):
+        _vasp_input(_grouped(tmp_path), optional)
+
+
+def test_pseudo_map_selects_the_potcar_variant(tmp_path, monkeypatch):
+    _pymatgen_psp(tmp_path, monkeypatch, ["Na", "Na_pv", "Cl"])
+    pmap = tmp_path / "map.csv"
+    pmap.write_text("element,symbol\nNa,Na_pv\n")
+    src = tmp_path / "POSCAR"
+    src.write_text(POSCAR_INTERLEAVED)
+    vi = _vasp_input(src, {"pseudo_functional": "PBE", "pseudo_map": str(pmap)})
+    assert _symbols(vi) == ["Na_pv", "Cl", "Na_pv", "Cl"]
+
+
+def test_unreadable_pseudo_map_is_input_error(tmp_path, monkeypatch):
+    # it used to be a warning, and the plain "Na" POTCAR was used silently
+    # where the user had asked for another variant
+    _pymatgen_psp(tmp_path, monkeypatch, ["Na", "Na_pv", "Cl"])
+    with pytest.raises(InputValidationError, match="cannot read optional.pseudo_map"):
+        _vasp_input(_grouped(tmp_path), {"pseudo_functional": "PBE",
+                                         "pseudo_map": str(tmp_path / "no_such_map.csv")})
+
+
+@pytest.mark.parametrize("rows, message", [
+    ("element,name\nNa,Na_pv\n", "no 'symbol' column"),
+    ("element,symbol\nNa,Na_pv\nNa,Na_sv\n", "more than once.*Na"),
+    ("element,symbol\nNa,\n", "no entry for 'Na'"),
+], ids=["wrong column name", "repeated element", "empty symbol"])
+def test_faulty_pseudo_map_is_input_error(tmp_path, monkeypatch, rows, message):
+    _pymatgen_psp(tmp_path, monkeypatch, ["Na", "Na_pv", "Cl"])
+    pmap = tmp_path / "map.csv"
+    pmap.write_text(rows)
+    with pytest.raises(InputValidationError, match=f"pseudo_map.*{message}"):
+        _vasp_input(_grouped(tmp_path), {"pseudo_functional": "PBE", "pseudo_map": str(pmap)})
+
+
+# --- an element in more than one POSCAR group ------------------------------
+
+def test_repeated_species_groups_are_reported(tmp_path, caplog):
+    src = tmp_path / "POSCAR"
+    src.write_text(POSCAR_INTERLEAVED)
+    with caplog.at_level("WARNING"):
+        _vasp_input(src, _pp_file(tmp_path, ["Na", "Cl"]),
+                    incar={"LDAUL": [2, -1], "ENCUT": 400})
+    assert "Na Cl Na Cl" in caplog.text
+    assert "LDAUL" in caplog.text and "ENCUT" not in caplog.text
+
+
+def test_grouped_species_give_no_such_warning(tmp_path, caplog):
+    with caplog.at_level("WARNING"):
+        _vasp_input(_grouped(tmp_path), _pp_file(tmp_path, ["Na", "Cl"]),
+                    incar={"LDAUL": [2, -1]})
+    assert "more than one group" not in caplog.text

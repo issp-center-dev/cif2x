@@ -140,9 +140,17 @@ revised manual of December 2026.
   of one element are not contiguous (a POSCAR-format input with
   `Na Cl Na Cl`, say) the two did not match. The POTCAR now follows the
   species line of the POSCAR. Structures read from CIF or xyz files come out
-  grouped by element and were not affected.
-- VASP: a file named in `pp_file` that is not a POTCAR ended in a traceback.
-  It is a one-line error now that names the element and the file.
+  grouped by element and were not affected. A warning is given for a
+  structure with such repeated groups, because VASP counts every group as a
+  species and the per-species INCAR tags then need one value per group.
+- VASP: faults in the files named in the `optional` section ended in a
+  traceback or went unnoticed. They are one-line errors now: a file named in
+  `pp_file` that is not a POTCAR, or that holds the POTCARs of several
+  elements (all of them were written out for one element); a `pp_file` or
+  `pseudo_map` without its column, with an element listed twice, or with an
+  empty entry; and a `pseudo_map` that cannot be read. The last one used to
+  be a warning, after which the default POTCAR of each element was used
+  instead of the one asked for.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
   decreases it, as the option always did.
 
