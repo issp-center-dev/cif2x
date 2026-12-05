@@ -46,6 +46,14 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
   Neither ``kpoints`` in ``content`` nor a ``KPOINTS`` file in ``template_dir`` is given, and the INCAR does not set ``KSPACING``. Add ``kpoints`` to ``content`` (for example ``type: gamma_automatic`` with ``kpoints: [6, 6, 6]``), put a ``KPOINTS`` file in ``template_dir``, or set ``KSPACING`` in the INCAR to let VASP determine the mesh.
 
+- **kpoints: unknown type '...'** (VASP)
+
+  ``type`` of ``content.kpoints`` has a value that is not supported. The message lists the values that can be given (see :ref:`sec-cif2x-vasp-parameters`).
+
+- **template_dir not found: ...** (VASP)
+
+  The directory given as ``template_dir`` of the task does not exist. The path is taken relative to the directory in which cif2x is run.
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
