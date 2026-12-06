@@ -26,6 +26,26 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
   task に未知のキー (例: ``output_fil`` のようなタイプミス) が含まれる場合に出力されます。メッセージにそのターゲットで許可されるキーが列挙されます。なお、自由記述ブロック (``content``、 ``optional``、 ``structure``) のキーは検証対象外です。
 
+- **input file not found: ...** / **failed to parse input file '...'**
+
+  入力パラメータファイルが見つからない、または YAML として読めません。ファイル名と、インデントや括弧の対応などの YAML の書式を確認してください。
+
+- **structure file not found: ...** / **cannot read '...' as a crystal structure nor as a molecule**
+
+  結晶構造データのファイルが見つからない、または読み込めません。ファイル名と、ファイルの形式を確認してください。形式は拡張子やファイル名から判定されるので、CIF ファイルは ``.cif`` 、POSCAR 形式のファイルは ``POSCAR`` を含む名前にするなど、pymatgen が判定できる名前にします。
+
+- **structure.cell_shape is required for molecular structure data** / **unknown structure.cell_shape '...'**
+
+  XYZ 形式などの分子の構造データを与えたのに、 ``structure`` セクションに ``cell_shape`` が指定されていない、または値が正しくありません。一辺の長さ、3 辺の長さのリスト ``[Lx, Ly, Lz]`` 、または ``auto`` を指定してください。
+
+- **provide either a CIF file or --mp-id, not both.** / **provide a CIF file or --mp-id.**
+
+  結晶構造データは、ファイルか ``--mp-id`` のどちらか一方で与えます。両方を指定した場合と、どちらも指定しなかった場合に出力されます。
+
+- **material '...' not found in the Materials Project.** / **failed to fetch '...' from the Materials Project: ...**
+
+  ``--mp-id`` に指定した material ID の物質が見つからない、または Materials Project からの取得に失敗しました。material ID (``mp-3163`` のような形式) と、ネットワークの接続、API キーの設定を確認してください。API キーの設定方法は getcif と同じです (下記の「APIキーが見つからない」を参照)。
+
 - **pp_file / cutoff_file / pseudo_dir not specified または not found の警告**
 
   ``optional`` セクションでこれらのパラメータが指定されていない、または指定したパスが存在しない場合に警告が出力されます (処理は継続します)。擬ポテンシャルのインデックスファイル (``pp_file``)、カットオフのインデックスファイル (``cutoff_file``)、擬ポテンシャル格納ディレクトリ (``pseudo_dir``) のパスが正しいか確認してください。 ``pp_file`` は ``ATOMIC_SPECIES`` を生成する場合や ``nbnd`` を空欄にした場合に必須で、未指定のままだと **ATOMIC_SPECIES: optional.pp_file ... is required** または **nbnd is left blank but ...** のエラーで停止します。
@@ -97,6 +117,14 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
+
+- **parameter set: ...**
+
+  パラメータセットの指定 (``${...}``) に誤りがあります。 ``${...}`` の中身がリストでも ``range(...)`` でもない (cannot parse)、 ``${...}`` が値の一部として書かれている (must be the whole value of a parameter)、 ``range()`` の引数の数や値が正しくない、のいずれかです。書式は :ref:`sec-cif2x-sweep` を参照してください。
+
+- **file error: ...**
+
+  ファイルの読み書きに失敗しました。出力先のディレクトリを作れない (同じ名前のファイルがある、書き込み権限がない)、ディスクの空きがない、などの場合に出力されます。メッセージに示されたパスを確認してください。
 
 getcif
 ------

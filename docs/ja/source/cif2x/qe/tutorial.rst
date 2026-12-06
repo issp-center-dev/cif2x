@@ -47,7 +47,17 @@ Quantum ESPRESSO の入力ファイルは、 ``&keyword`` で始まる Fortran90
 
 実行にあたり、擬ポテンシャルに関する以下の準備が必要です。
 
-- **擬ポテンシャルファイル (.UPF) の配置**: 計算に用いる Quantum ESPRESSO の擬ポテンシャルファイル (``.UPF`` 形式) を、入力パラメータファイルの ``optional.pseudo_dir`` で指定したディレクトリ (この例では ``./pseudo``) に配置します。擬ポテンシャルファイル自体はリポジトリには含まれていないため、PSlibrary や Quantum ESPRESSO の公式擬ポテンシャル配布ページなどから、使用する擬ポテンシャルライブラリに対応するファイルを入手してください。
+- **擬ポテンシャルファイル (.UPF) の配置**: 計算に用いる Quantum ESPRESSO の擬ポテンシャルファイル (``.UPF`` 形式) を、入力パラメータファイルの ``optional.pseudo_dir`` で指定したディレクトリ (この例では ``./pseudo``) に配置します。擬ポテンシャルファイル自体はリポジトリには含まれていません。この例で使う 3 つのファイル (PSlibrary の PBE、RRKJUS) は、Quantum ESPRESSO の擬ポテンシャルの配布ページから次のようにダウンロードできます。
+
+  .. code-block:: bash
+
+    $ cd pseudo
+    $ for f in Co.pbe-spn-rrkjus_psl.0.3.1.UPF Sn.pbe-dn-rrkjus_psl.0.2.UPF S.pbe-n-rrkjus_psl.0.1.UPF; do
+    >   curl -LO "https://pseudopotentials.quantum-espresso.org/upf_files/${f}"
+    > done
+    $ cd ..
+
+  擬ポテンシャルファイルを置かずに実行すると、カットオフを取得できず、 ``cutoff information (ecutwfc) not found`` というエラーで停止します。
 
 - **インデックスファイル (CSV) の配置**: 元素種と擬ポテンシャル名を対応付けるインデックスファイルを ``optional.pp_file`` (この例では ``./pseudo/pp_psl_pbe_rrkjus.csv``) に指定します。このサンプルで用いる PSlibrary (PBE, RRKJUS) 用のインデックスファイルは ``docs/tutorial/cif2x/pseudo/pp_psl_pbe_rrkjus.csv`` として同梱されています。別の擬ポテンシャルライブラリを使う場合は、これにならって作成してください。
 
@@ -60,5 +70,32 @@ Quantum ESPRESSO の入力ファイルは、 ``&keyword`` で始まる Fortran90
    :force:
 
 カットオフ ``ecutwfc``, ``ecutrho`` の値が擬ポテンシャルファイルから取得され、 ``CELL_PARAMETERS``, ``ATOMIC_POSITIONS`` および ``ATOMIC_SPECIES`` の元素種が結晶構造データから決まり、 ``ATOMIC_SPECIES`` の擬ポテンシャルファイル名が ``optional.pp_file`` の対応付けから決まり、 ``K_POINTS`` が ``content.K_POINTS`` の設定(この例では ``grid: [8,8,8]``)から生成されていることが確認できます。
+
+実行時には ``cutoff_file not specified`` と ``overwrite calculation to scf`` という警告が表示されます。前者はカットオフの表 (次項) を指定していないことを、後者はテンプレートに書かれた ``calculation`` をタスクの ``mode`` で置き換えたことを知らせるもので、この例ではどちらも問題ありません。
+
+カットオフの表を作る
+----------------------------------------------------------------
+
+擬ポテンシャルファイルを置いたら、cif2x と一緒にインストールされるコマンド ``cif2x-pp-cutoff`` で、擬ポテンシャルごとのカットオフをまとめた CSV ファイルを作っておくことができます。
+
+.. code-block:: bash
+
+  $ cif2x-pp-cutoff -o pseudo/cutoff.csv pseudo/*.UPF
+
+この例の 3 つのファイルからは、次の表ができます。
+
+.. literalinclude:: ../../../../tutorial/cif2x/pseudo/cutoff.csv
+   :language: text
+
+このファイルを ``optional`` セクションの ``cutoff_file`` に指定すると、cif2x はカットオフをこの表から取得します。
+
+.. code-block:: yaml
+
+  optional:
+    pseudo_dir: ./pseudo
+    pp_file: ./pseudo/pp_psl_pbe_rrkjus.csv
+    cutoff_file: ./pseudo/cutoff.csv
+
+生成される入力ファイルは、表を指定しない場合と同じです。表があれば擬ポテンシャルファイルを開く必要がないので、擬ポテンシャルファイルを置いていない環境でも入力ファイルを生成できます。 ``cif2x-pp-cutoff`` のオプションは :ref:`sec-cif2x-pp-cutoff` を参照してください。
 
 VASP, OpenMX, AkaiKKR, RESPACK 向けのサンプルは、リポジトリの ``sample/cif2x/`` ディレクトリ以下に用意されています。

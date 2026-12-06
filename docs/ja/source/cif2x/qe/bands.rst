@@ -10,6 +10,45 @@
 テンプレート/``content`` の記述をそのまま使用します。これらが無いと ``pw.x``
 はエラーになるため、必ず記述してください。
 
+たとえば、セルの形と原子位置を緩和する ``vc-relax`` の入力は、次のように記述します。
+
+.. code-block:: yaml
+
+    tasks:
+      - mode: vc-relax
+        output_file: relax.in
+        template: pw.in_tmpl      # &control, &system, &electrons ネームリストを含む
+        content:
+          namelist:
+            ions:
+              ion_dynamics: bfgs
+            cell:
+              cell_dynamics: bfgs
+              press_conv_thr: 0.5
+          CELL_PARAMETERS:
+          ATOMIC_SPECIES:
+          ATOMIC_POSITIONS:
+            option: crystal
+          K_POINTS:
+            option: automatic
+
+生成される入力ファイルでは、 ``calculation`` が ``'vc-relax'`` になり、 ``&ions`` と ``&cell`` が記述したとおりに出力されます (関係する部分だけを示します)。
+
+.. code-block:: fortran
+
+    &control
+        calculation = 'vc-relax'
+    /
+    &ions
+        ion_dynamics = 'bfgs'
+    /
+    &cell
+        cell_dynamics = 'bfgs'
+        press_conv_thr = 0.5
+    /
+
+``&ions`` や ``&cell`` を書き忘れても cif2x はエラーや警告を出さないので、注意してください。特定の原子種を固定するには、 ``ATOMIC_POSITIONS`` の ``ignore_species`` を指定します (:ref:`sec-cif2x-qe-parameters`)。
+
 ``bands`` では ``content`` の K_POINTS オプションに ``crystal_b`` を指定します。
 経路は結晶対称性から ``pymatgen`` の高対称 k 経路を用いて生成されます。
 他の pw.x タスクと同様に、 ``&control``, ``&system``, ``&electrons`` の各ネームリストは
