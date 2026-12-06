@@ -189,6 +189,13 @@ revised manual of December 2026.
   QE card options, appendix examples, and structure keys.
 - The HTML manual uses the Read the Docs theme and has a copy button on code
   blocks; the shell prompts of command examples are not copied.
+- The Quantum ESPRESSO tutorial can be followed to the end: it named a Co
+  pseudopotential (`Co.pbe-n-rrkjus_psl.0.2.3.UPF`) that the pseudopotential
+  site of Quantum ESPRESSO does not offer. It uses
+  `Co.pbe-spn-rrkjus_psl.0.3.1.UPF` now and gives the commands that download
+  the three UPF files; the reference output is regenerated with them. A new
+  section builds a cutoff table with `cif2x-pp-cutoff` and uses it as
+  `cutoff_file`.
 
 ### Development
 
