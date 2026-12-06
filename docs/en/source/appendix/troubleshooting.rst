@@ -86,6 +86,14 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
   The crystal structure data could not be converted to an AkaiKKR input: the standardized conventional cell could not be built, the shape of the conventional cell does not agree with the type of the Bravais lattice (does not have the shape of the ... lattice), the number of sites obtained differs from that of the standard primitive cell (the KKR cell has ... sites), or the structure contains an unknown element. Check the lattice parameters, the atomic coordinates, and the occupancies of the structure data (see :ref:`sec-cif2x-akaikkr-generated`).
 
+- **target 'respack' requires structure.use_primitive: true and use_ibrav: false** (RESPACK)
+
+  The ``respack`` target needs ``use_primitive: true`` and ``use_ibrav: false`` in the ``structure`` section, because the path through the high-symmetry k points is defined for the standardized primitive cell.
+
+- **respack: ...** / **respack template: ...** / **respack content: ...** (RESPACK)
+
+  The template or ``content`` of the RESPACK input has a fault: the template holds a namelist other than ``&param_*`` or something outside the namelists, ``N_wannier`` is not a positive integer, the energy window is missing or its lower bound is not below its upper bound, ``dense`` is not three integers, and the like. For the conditions, see :ref:`sec-cif2x-filespec-respack`.
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
