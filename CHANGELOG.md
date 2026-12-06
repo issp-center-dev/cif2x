@@ -49,9 +49,10 @@ revised manual of December 2026.
 - Quantum ESPRESSO cutoffs: an `ecutwfc` that is neither given in `content`
   nor found in `cutoff_file` or the UPF header is an error (0.0 used to be
   written silently). An unresolvable `ecutrho` is omitted so that pw.x applies
-  its default, and an explicit `ecutrho` below 4 × `ecutwfc` is raised to
-  that floor. Blank CSV cells and a literal 0.0 in a UPF header count as
-  "not specified".
+  its default, and an `ecutrho` taken from `cutoff_file` or the UPF header
+  that is below 4 × `ecutwfc` is raised to that floor; an `ecutrho` given in
+  `content` is written as given. Blank CSV cells and a literal 0.0 in a UPF
+  header count as "not specified".
 - The `qe-tools` dependency is gone; Quantum ESPRESSO templates are read with
   f90nml. Indexed keys such as `starting_magnetization(2)` keep their index.
 - The `phonopy` dependency is gone as well: nothing in cif2x or getcif
