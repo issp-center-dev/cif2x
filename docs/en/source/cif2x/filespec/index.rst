@@ -37,6 +37,8 @@ structure
       structure:
         supercell: [2, 2, 2]
 
+    Applied to the conventional cell of NaCl (eight atoms, an edge of 5.62 angstrom), this gives a cell with 64 atoms and an edge of 11.24 angstrom. When ``use_primitive: true`` is given as well, the structure is reduced to the primitive cell (two atoms) before the supercell is built, which gives a cell with 16 atoms. When the k-point mesh of Quantum ESPRESSO is derived from ``k_resolution``, the mesh gets coarser as the cell gets larger (:math:`8 \times 8 \times 8` becomes :math:`4 \times 4 \times 4` in this example).
+
   ``cell_shape`` (required for molecular structure data)
 
     When the structure file holds an isolated molecule (for example an XYZ file) instead of a periodic structure, this parameter specifies the box in which the molecule is placed. The molecule is placed with its center of mass at the origin of the box. It takes a scalar ``L`` (a cubic box of side ``L`` angstrom), a list ``[Lx, Ly, Lz]`` (box lengths in angstrom), or ``auto``. With ``auto``, a tentative cubic box of 10 angstrom is used and, for OpenMX, the ``Atoms.UnitVectors`` block is omitted so that OpenMX determines the cell automatically. ``cif2x`` stops with an error when a molecular structure is given without ``cell_shape``.

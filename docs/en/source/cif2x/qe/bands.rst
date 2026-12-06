@@ -10,6 +10,45 @@ from the task ``mode`` for ``scf``, ``nscf``, ``relax``, ``vc-relax``, and
 ``vc-relax``) namelists are taken from the template/``content`` as written —
 make sure they are present, as ``pw.x`` errors without them.
 
+For example, the input of ``vc-relax``, which relaxes the shape of the cell and the atomic positions, is described as follows.
+
+.. code-block:: yaml
+
+    tasks:
+      - mode: vc-relax
+        output_file: relax.in
+        template: pw.in_tmpl      # holds the &control, &system, &electrons namelists
+        content:
+          namelist:
+            ions:
+              ion_dynamics: bfgs
+            cell:
+              cell_dynamics: bfgs
+              press_conv_thr: 0.5
+          CELL_PARAMETERS:
+          ATOMIC_SPECIES:
+          ATOMIC_POSITIONS:
+            option: crystal
+          K_POINTS:
+            option: automatic
+
+In the generated input file, ``calculation`` is ``'vc-relax'``, and ``&ions`` and ``&cell`` are written as given (only the relevant part is shown).
+
+.. code-block:: fortran
+
+    &control
+        calculation = 'vc-relax'
+    /
+    &ions
+        ion_dynamics = 'bfgs'
+    /
+    &cell
+        cell_dynamics = 'bfgs'
+        press_conv_thr = 0.5
+    /
+
+Note that cif2x gives neither an error nor a warning when ``&ions`` or ``&cell`` is forgotten. To fix the atoms of certain species, give ``ignore_species`` of ``ATOMIC_POSITIONS`` (:ref:`sec-cif2x-qe-parameters`).
+
 For ``bands``, set the K_POINTS option to ``crystal_b`` in ``content``; the path
 is generated from the crystal symmetry with ``pymatgen``'s high-symmetry k-path.
 As for every pw.x task, the ``&control``, ``&system``, and ``&electrons``

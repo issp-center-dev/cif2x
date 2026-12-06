@@ -26,6 +26,26 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 
   Reported when a task contains an unrecognized key, for example a typo such as ``output_fil``. The message lists the keys allowed for the target. The free-form blocks (``content``, ``optional``, ``structure``) are not key-checked.
 
+- **input file not found: ...** / **failed to parse input file '...'**
+
+  The input parameter file is not found, or cannot be read as YAML. Check the file name, and the YAML format such as the indentation and matching brackets.
+
+- **structure file not found: ...** / **cannot read '...' as a crystal structure nor as a molecule**
+
+  The crystal structure data file is not found, or cannot be read. Check the file name and the format of the file. The format is determined from the extension or the file name, so give the file a name that pymatgen can recognize: ``.cif`` for a CIF file, a name that contains ``POSCAR`` for a file in POSCAR format, and so on.
+
+- **structure.cell_shape is required for molecular structure data** / **unknown structure.cell_shape '...'**
+
+  The structure data of a molecule, in XYZ format for example, were given, but ``cell_shape`` is missing from the ``structure`` section, or its value is not valid. Give the length of an edge, a list of three lengths ``[Lx, Ly, Lz]``, or ``auto``.
+
+- **provide either a CIF file or --mp-id, not both.** / **provide a CIF file or --mp-id.**
+
+  The crystal structure data are given either as a file or by ``--mp-id``. The messages appear when both are given, and when neither is given.
+
+- **material '...' not found in the Materials Project.** / **failed to fetch '...' from the Materials Project: ...**
+
+  The material with the ID given by ``--mp-id`` is not found, or it could not be fetched from the Materials Project. Check the material ID (in the form ``mp-3163``), the network connection, and the API key. The API key is set up in the same way as for getcif (see "API key not found" below).
+
 - **Warnings: pp_file / cutoff_file / pseudo_dir not specified or not found**
 
   A warning is emitted (and the run continues) when these parameters are not given in the ``optional`` section, or when the specified path does not exist. Check that the paths of the pseudo-potential index file (``pp_file``), the cutoff index file (``cutoff_file``), and the pseudo-potential directory (``pseudo_dir``) are correct. ``pp_file`` is required as soon as ``ATOMIC_SPECIES`` is generated or ``nbnd`` is left blank: the run then stops with **ATOMIC_SPECIES: optional.pp_file ... is required** or **nbnd is left blank but ...**.
@@ -97,6 +117,14 @@ Common errors that may occur when running ``cif2x`` and how to resolve them are 
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
+
+- **parameter set: ...**
+
+  A parameter set (``${...}``) is not written correctly: the content of ``${...}`` is neither a list nor ``range(...)`` (cannot parse), ``${...}`` is written as part of a value (must be the whole value of a parameter), or the number or the values of the arguments of ``range()`` are wrong. For the format, see :ref:`sec-cif2x-sweep`.
+
+- **file error: ...**
+
+  A file could not be read or written: the output directory cannot be made (a file of the same name exists, or there is no write permission), the disk is full, and the like. Check the path given in the message.
 
 getcif
 ------
