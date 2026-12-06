@@ -86,6 +86,14 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
   結晶構造データを AkaiKKR の入力に変換できなかった場合に出力されます。標準化した慣用セルを作れない (the conventional standard cell could not be built)、慣用セルの形が Bravais 格子の種類と合わない (does not have the shape of the ... lattice)、得られたサイトの数が標準的なプリミティブセルと一致しない (the KKR cell has ... sites)、構造に未知の元素が含まれる (unknown element)、のいずれかです。構造データの格子定数、原子座標、占有率を確認してください (:ref:`sec-cif2x-akaikkr-generated` を参照)。
 
+- **target 'respack' requires structure.use_primitive: true and use_ibrav: false** (RESPACK)
+
+  ``respack`` ターゲットでは、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。高対称 k 点の経路が、標準化した基本格子に対して定義されるためです。
+
+- **respack: ...** / **respack template: ...** / **respack content: ...** (RESPACK)
+
+  RESPACK の入力のテンプレートまたは ``content`` に誤りがあります。テンプレートに ``&param_*`` 以外の namelist や namelist の外側の内容がある、 ``N_wannier`` が正の整数でない、エネルギー窓の指定がない、または下限が上限以上である、 ``dense`` が整数 3 つでない、などの場合に出力されます。条件は :ref:`sec-cif2x-filespec-respack` を参照してください。
+
 - **the structure has partially occupied (disordered) sites**
 
   Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
