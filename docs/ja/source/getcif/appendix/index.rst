@@ -10,8 +10,10 @@
 properties に指定できる項目と、その項目がどのような値を取るかを以下にまとめます。
 
 Materials Project API のクライアントアプリケーションの一つとして mp-api パッケージが Materials Project から公開されており、getcif はこのライブラリを利用してデータベースへの接続を行います。
-以下は MPRester クラスの materials.summary.search メソッドのパラメータに対応します。
-(以下の表は materials.summary.search のソースコードのコメントから転記しました。)
+以下の表は、getcif が受け付ける検索条件の一覧です。各項目は MPRester クラスの materials.summary.search メソッドのパラメータに対応しています。
+表の出典は mp-api のソースコードです。型と説明は、materials.summary.search のソースコードのコメントから転記しました。
+
+同じ一覧 (キーワードと型) は ``getcif -h`` でも表示できます。mp-api の更新によって、mp-api が受け付けるパラメータがこの表と異なる場合があります。getcif で指定できるのは、この表に載っている項目です。
 
 値の型の表記は次のとおりです。
 
@@ -249,7 +251,7 @@ Materials Project API のクライアントアプリケーションの一つと�
 出力項目 (fields)
 ----------------------------------------------------------------
 
-fields に指定できる項目を以下に列挙します。
+fields に指定できる項目を以下に列挙します。これは getcif が受け付ける項目の一覧で、 ``getcif -h`` でも表示できます。出典は mp-api の materials.summary が返すデータの項目 (``available_fields``) です。mp-api の更新によって、mp-api が返す項目がこの一覧と異なる場合があります。
 
 .. code:: text
 

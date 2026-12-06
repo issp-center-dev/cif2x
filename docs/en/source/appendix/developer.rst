@@ -45,6 +45,23 @@ The method ``update_cards()`` in the base class picks up and runs the function a
 
 The functions for cards are gathered in ``src/cif2x/qe/cards.py`` with the function names as ``generate_{card name}``. These functions takes parameters for card blocks as argument, and returns a dictionary containing the card name, the options, and the data field.
 
+Updating the lists of getcif parameters
+----------------------------------------------------------------
+
+The search conditions and the fields that getcif accepts are defined in the class ``QueryMaterialsProject`` of ``src/getcif/main.py``, as ``query_table`` (the keywords of the search conditions and their types) and ``available_fields`` (the fields). ``getcif -h`` prints them. The user guide carries the same lists, with descriptions, in :ref:`sec-getcif-params`. The source of the lists is the source code of mp-api.
+
+The lists are maintained as follows.
+
+- **The user guide and getcif agree**: ``tests/test_getcif_tables.py`` checks that the tables of the user guide (English and Japanese) are identical to ``query_table`` and ``available_fields``. The test fails when they are not. When a list is changed, change ``src/getcif/main.py`` and the user guide in both languages together.
+- **Differences from mp-api**: the same test compares the lists of getcif with the parameters of ``materials.summary.search`` and the fields of the returned data in the installed mp-api. A difference does not fail the test; it is shown as a warning. getcif converts the values of the search conditions by type, so a parameter that is new in mp-api cannot be used as it is.
+- **Check before a release**: before a release, look at the differences as follows and decide whether to take them over. With the environment variable ``GETCIF_STRICT_MP_API`` set, the test fails when there is a difference, and shows it.
+
+  .. code-block:: bash
+
+    $ GETCIF_STRICT_MP_API=1 python3 -m pytest tests/test_getcif_tables.py
+
+When a search condition is added, do not only add its type to ``query_table``; make sure that ``_find_properties()`` has the conversion for values of that type.
+
 Directory structure
 -------------------
 

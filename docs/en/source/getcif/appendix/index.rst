@@ -9,7 +9,10 @@ Search conditions (properties)
 
 Table :ref:`getcif-cond-table` summarizes condition terms available in the properties section.
 
-``getcif`` uses the ``mp-api`` library provided by Materials Project as a client for accessing the database via Materials Project API. The condition terms correspond to the parameters for the ``materials.summary.search`` method of MPRester class in ``mp-api``. (The content of the table is taken and reformatted from the comments of the source file in ``mp-api``.)
+``getcif`` uses the ``mp-api`` library provided by Materials Project as a client for accessing the database via Materials Project API. The table lists the condition terms that ``getcif`` accepts. The terms correspond to the parameters for the ``materials.summary.search`` method of MPRester class in ``mp-api``.
+The source of the table is the source code of ``mp-api``: the types and the descriptions are taken and reformatted from the comments of ``materials.summary.search`` in its source file.
+
+The same list (the keywords and the types) is shown by ``getcif -h``. After an update of ``mp-api``, the parameters that ``mp-api`` accepts may differ from this table. What can be given to ``getcif`` is what is listed here.
 
 The types of the parameter values denote as follows:
 
@@ -253,7 +256,7 @@ The following notation is also available:
 Data to retrieve (fields)
 ----------------------------------------------------------------
 
-The items available for the ``fields`` section for retrieving from the database are listed below.
+The items available for the ``fields`` section for retrieving from the database are listed below. This is the list of the items that ``getcif`` accepts, and it is also shown by ``getcif -h``. Its source is the list of the fields of the data that ``materials.summary`` of ``mp-api`` returns (``available_fields``). After an update of ``mp-api``, the fields that ``mp-api`` returns may differ from this list.
 
 .. code:: text
 
