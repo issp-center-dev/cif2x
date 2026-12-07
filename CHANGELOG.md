@@ -43,6 +43,11 @@ revised manual of December 2026.
   Fe, Co, Ni, Cu, Zn.
 - `cif2x-pp-cutoff` (formerly `src/utils/pp_cutoff.py`) is installed as a
   command and builds the `cutoff_file` CSV from UPF files.
+- getcif: the search conditions `db_version` and `include_gnome`, and the
+  fields `phonon_IDs` and `prop_origins`. `material_ids` and
+  `spacegroup_symbol` take one string or several, `spacegroup_number` one
+  number or several, and `num_elements` and `num_sites` one number or a
+  range.
 
 ### Changed behaviour
 
@@ -93,6 +98,14 @@ revised manual of December 2026.
 - `${range(...)}` with a float step rounds its values and never includes the
   end value; a `${...}` inside a longer string is an error.
 - Python 3.11 or later is required (mp_api needs it).
+- getcif: the search conditions and the fields follow mp-api 0.47.0;
+  `getcif -h` and the user guide name that version. The requirement stays
+  `mp_api >= 0.40`: with Python 3.11, where mp-api 0.46 is the newest that
+  can be installed, mp-api may not accept what is new in 0.47.0. The field
+  `es_source_calc_id`, which mp-api no longer has, is rejected.
+  `material_ids: mp-149` is passed to mp-api as a string, not as a list of
+  one string, and a range given as a list must have two values (a longer list
+  used to be cut to its first two).
 
 ### Fixed
 
@@ -168,6 +181,15 @@ revised manual of December 2026.
   that it is not used.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
   decreases it, as the option always did.
+- getcif: `crystal_system` did not work with the current emmet-core. A name
+  such as `Cubic` was looked up among the member names of the enumeration
+  (`tri`, `mono`, ...) and ended in a traceback; it is looked up by value
+  now.
+- getcif: a YAML list for a search condition that takes a string or a list
+  of strings (`chemsys: [Si-O, Li-Fe-P]`) ended in a traceback.
+- getcif: a value that cannot be converted, such as an unknown `has_props`
+  name, is reported for its key and ends in "properties check failed" with
+  exit status 1 instead of a traceback.
 
 ### Documentation
 
@@ -196,6 +218,9 @@ revised manual of December 2026.
   the three UPF files; the reference output is regenerated with them. A new
   section builds a cutoff table with `cif2x-pp-cutoff` and uses it as
   `cutoff_file`.
+- getcif: the appendix says that its tables list what getcif accepts, that
+  their source is the source code of mp-api, and which version of mp-api
+  they follow. The extension guide describes how the lists are maintained.
 
 ### Development
 
@@ -211,6 +236,10 @@ revised manual of December 2026.
   it first.
 - The CI actions run on Node.js 24 (`actions/checkout` and
   `actions/setup-python` v7).
+- A test keeps the getcif tables of the user guide (English and Japanese)
+  identical to the tables of the program, and reports differences from the
+  installed mp-api as a warning (`GETCIF_STRICT_MP_API=1` makes them a
+  failure, for the check before a release).
 - README badges and usage/documentation sections; the repository URL in the
   package metadata was wrong.
 
