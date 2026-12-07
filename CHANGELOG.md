@@ -26,7 +26,10 @@ revised manual of December 2026.
   structure cards and set `calculation` like `scf`/`nscf` do. `K_POINTS`
   takes the `crystal_b` option, which writes the band path from the crystal
   symmetry (`line_npoints` per segment, `path` to override the labels); an
-  unknown or hand-written `K_POINTS` block is passed through verbatim.
+  unknown or hand-written `K_POINTS` block is passed through verbatim. The
+  path refers to the standard primitive cell: a warning is given for any
+  other cell (a conventional cell, a supercell), but not for the standard
+  cell in another orientation, which is what a CIF file gives.
 - `input.yaml` and the `-t` target are validated before anything is
   generated: an unknown target, a missing or misspelled task key, or a wrong
   value type ends with a one-line message naming the task and the allowed
@@ -35,8 +38,9 @@ revised manual of December 2026.
   `nspin`/`noncolin` and `starting_magnetization(i)` (plus `angle1`/`angle2`)
   for Quantum ESPRESSO, `MAGMOM` with `ISPIN`/`LNONCOLLINEAR` for VASP, and
   up/down electrons with `scf.SpinPolarization` for OpenMX. Antiferromagnetic
-  cells survive `use_primitive` and `use_ibrav`. An antiferromagnetic NiO
-  sample ships for Quantum ESPRESSO and VASP.
+  cells, and sites whose moments differ only in direction, survive
+  `use_primitive` and `use_ibrav`. An antiferromagnetic NiO sample ships for
+  Quantum ESPRESSO and VASP.
 - `pp_file` takes an optional `zval` column (valence charge); otherwise the
   UPF header is read (v1 and v2).
 - OpenMX: `optional.vps_variant` chooses the hard/soft pseudopotential of
@@ -179,6 +183,17 @@ revised manual of December 2026.
   `content` are used only as a list with one value per type; a list of
   another length used to be ignored without a word, and now a warning says
   that it is not used.
+- Quantum ESPRESSO: faults in a task ended in a traceback or went unnoticed.
+  They are one-line errors now: a card or a namelist given as a single value
+  (`K_POINTS: automatic`); a blank `system:`; `K_POINTS` settings of the
+  wrong kind (`grid`, `vol_density`, `kshifts`, `line_npoints`, `path`; a
+  grid such as `[4, 4, x]` used to be written as it is); a cutoff that is not
+  a number (`ecutwfc: abc` was written as `'abc'` when `ecutrho` was given);
+  a `mode` or `template` that is not a string; an unclosed quote in a
+  template; and a structure for which no high-symmetry path exists (a
+  molecule in a box), for `crystal_b` and for `-t respack`. A card left blank
+  under a mode other than the pw.x ones is skipped with a warning, and a
+  blank `control:` is written with `calculation`.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it
   decreases it, as the option always did.
 - getcif: `crystal_system` did not work with the current emmet-core. A name
