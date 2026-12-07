@@ -7,6 +7,26 @@ from cif2x.input_validator import InputValidationError
 import logging
 logger = logging.getLogger(__name__)
 
+def _as_integer(value):
+    """``value`` as an int, or None when it is not a whole number.
+
+    Accepts what YAML and a template can deliver for a count: an int, a float
+    without a fractional part, or a string holding an integer.
+    """
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, (int, np.integer)):
+        return int(value)
+    if isinstance(value, (float, np.floating)):
+        return int(value) if float(value).is_integer() else None
+    if isinstance(value, str):
+        try:
+            return int(value.strip())
+        except ValueError:
+            return None
+    return None
+
+
 def generate_cell_parameters(qe, params):
     if qe.struct.use_ibrav:
         data = None
@@ -107,22 +127,29 @@ def generate_k_points(qe, params):
         # kgrid: n or [n] -> [n,n,n]
         # kgrid: [n1,n2]  -> [n1,n2,1]
         if "grid" in params:
-            kgrid = params["grid"]
-            if isinstance(kgrid, (int, float, str)):
-                kgrid = [ int(kgrid) ] * 3
-            elif isinstance(kgrid, list) and len(kgrid) > 0:
-                if len(kgrid) == 1:
-                    kgrid = kgrid * 3
-                elif len(kgrid) == 2:
-                    kgrid = kgrid + [1]
-                elif len(kgrid) == 3:
-                    pass
-                else:
-                    kgrid = kgrid[0:3]
+            given = params["grid"]
+            if isinstance(given, list):
+                kgrid = [_as_integer(n) for n in given]
             else:
-                raise InputValidationError("K_POINTS: invalid grid {!r}".format(kgrid))
+                kgrid = [_as_integer(given)]
+            if len(kgrid) == 0 or any(n is None or n < 1 for n in kgrid):
+                raise InputValidationError(
+                    "K_POINTS: invalid grid {!r}; give three positive integers "
+                    "such as [8, 8, 8], or one for all directions.".format(given))
+            if len(kgrid) == 1:
+                kgrid = kgrid * 3
+            elif len(kgrid) == 2:
+                kgrid = kgrid + [1]
+            else:
+                kgrid = kgrid[0:3]
         else:
             vol_density = params.get("vol_density", 0)
+            try:
+                vol_density = float(vol_density)
+            except (TypeError, ValueError):
+                raise InputValidationError(
+                    "K_POINTS: vol_density must be a number (k-points per "
+                    "reciprocal volume), got {!r}.".format(params.get("vol_density"))) from None
             if vol_density > 0:
                 kgrid = _get_kmesh_by_vol(vol_density)
             else:
@@ -138,7 +165,12 @@ def generate_k_points(qe, params):
                 kgrid = _get_kmesh(kres)
 
         if option == "automatic":
-            kshift = params.get("kshifts", [0, 0, 0])
+            given = params.get("kshifts", [0, 0, 0])
+            kshift = [_as_integer(n) for n in given] if isinstance(given, list) else []
+            if len(kshift) != 3 or any(n not in (0, 1) for n in kshift):
+                raise InputValidationError(
+                    "K_POINTS: kshifts must be a list of three values, each 0 "
+                    "or 1, got {!r}.".format(given))
             data = [ kgrid + kshift ]
         else:
             ngrid = kgrid[0] * kgrid[1] * kgrid[2]
@@ -164,6 +196,88 @@ def generate_k_points(qe, params):
     }
 
 
+def _is_rotated_copy(structure, standard, dist_tol=0.05):
+    """Whether ``structure`` is ``standard`` turned as a rigid body.
+
+    True when the two cells have the same edge lengths and angles, taken in
+    the same order, and the same atoms at the same fractional coordinates up
+    to a common shift of the origin. The lattices are then related by a
+    rotation (or a reflection) that carries the whole crystal along, so a
+    k-point given in fractional coordinates of the reciprocal basis means the
+    same in both. ``dist_tol`` (angstrom) is the distance within which two
+    atomic positions count as the same.
+
+    For structure data without magnetic moments the inverted arrangement
+    (all coordinates negated) counts as well: it turns k into -k, and the
+    bands at k and -k are the same by time-reversal symmetry. Zinc blende
+    read from a CIF file and reduced to its primitive cell is such a case.
+    """
+    if standard is None or len(structure) != len(standard) or len(structure) > 500:
+        return False
+    if not np.allclose(structure.lattice.abc, standard.lattice.abc, rtol=1.0e-4) or \
+            not np.allclose(structure.lattice.angles, standard.lattice.angles, atol=1.0e-2):
+        return False
+
+    def _symbols(s):
+        return np.array(["".join(sorted(el.symbol for el in site.species.elements))
+                         for site in s])
+
+    sym_a, sym_b = _symbols(standard), _symbols(structure)
+    if sorted(sym_a) != sorted(sym_b):
+        return False
+    same_species = sym_a[:, None] == sym_b[None, :]
+    frac_a, frac_b = standard.frac_coords, structure.frac_coords
+    matrix = structure.lattice.matrix
+    signs = (1.0,) if "magmom" in structure.site_properties else (1.0, -1.0)
+    for sign in signs:
+        for j in np.flatnonzero(sym_b == sym_a[0]):
+            shift = frac_b[j] - sign * frac_a[0]
+            diff = (sign * frac_a + shift)[:, None, :] - frac_b[None, :, :]
+            diff -= np.round(diff)
+            close = (np.linalg.norm(diff @ matrix, axis=2) < dist_tol) & same_species
+            if close.any(axis=1).all() and close.any(axis=0).all():
+                return True
+    return False
+
+
+def high_symmetry_kpath(structure):
+    """High-symmetry points and path of ``structure`` from pymatgen.
+
+    Returns the ``kpath`` dictionary of HighSymmKpath (``kpoints``: label to
+    fractional coordinates, ``path``: list of label sequences), or None when
+    pymatgen has no path for the cell (e.g. a triclinic cell with right
+    angles, as for a molecule in a box).
+
+    The coordinates refer to the standardized primitive cell. For any other
+    cell (conventional cell, supercell) pymatgen warns that "the path may be
+    incorrect"; the warning is passed on through cif2x's logger, except when
+    the cell is the standard one in another orientation.
+    """
+    import warnings
+
+    from pymatgen.symmetry.bandstructure import HighSymmKpath
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        finder = HighSymmKpath(structure)
+        kpath = finder.kpath
+    for w in caught:
+        # skip unrelated deprecation noise (e.g. spglib)
+        if issubclass(w.category, DeprecationWarning):
+            continue
+        if "standard primitive" in str(w.message) and \
+                _is_rotated_copy(structure, getattr(finder, "prim", None)):
+            # pymatgen compares the lattice vectors component by component.
+            # A cell read from a CIF file has no orientation of its own, so
+            # it differs from the standard cell by a rotation only: the
+            # fractional coordinates of the path hold for it as they are.
+            logger.info("band path: the cell is the standard primitive cell "
+                        "in another orientation; the path applies as it is")
+            continue
+        logger.warning("band path: %s", w.message)
+    return kpath or None
+
+
 def _generate_band_path(qe, params):
     """Build K_POINTS crystal_b rows from pymatgen's high-symmetry path.
 
@@ -172,32 +286,23 @@ def _generate_band_path(qe, params):
     is ``line_npoints`` for interior points and 0 at the terminal point of each
     disjoint segment so bands.x does not interpolate across a break.
     """
-    import warnings
-
-    from pymatgen.symmetry.bandstructure import HighSymmKpath
-
-    line_npoints = int(params.get("line_npoints", 20))
-    if line_npoints < 1:
+    line_npoints = _as_integer(params.get("line_npoints", 20))
+    if line_npoints is None or line_npoints < 1:
         raise InputValidationError(
             "K_POINTS 'line_npoints' must be a positive integer "
-            "(got {}).".format(line_npoints)
+            "(got {!r}).".format(params.get("line_npoints"))
         )
-    # HighSymmKpath labels live in the standardized primitive reciprocal basis;
-    # if the input is not that cell (conventional cell, supercell,
-    # use_primitive: false) pymatgen warns that "the path may be incorrect".
-    # Surface that warning through cif2x's logger instead of bare stderr.
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        kpath = HighSymmKpath(qe.struct.structure).kpath
-    for w in caught:
-        # skip unrelated deprecation noise (e.g. spglib); surface the
-        # "path may be incorrect" warning so a wrong-cell input is visible.
-        if not issubclass(w.category, DeprecationWarning):
-            logger.warning("band path: %s", w.message)
+    kpath = high_symmetry_kpath(qe.struct.structure)
+    if kpath is None:
+        raise InputValidationError(
+            "K_POINTS: no high-symmetry path could be determined for this "
+            "structure; write the k-points of the path in 'data' under "
+            "'option: crystal_b'.")
     label_coords = kpath["kpoints"]
     segments = params.get("path") or kpath["path"]
 
-    if any(isinstance(seg, str) for seg in segments):
+    if not isinstance(segments, list) or \
+            any(not isinstance(seg, (list, tuple)) for seg in segments):
         raise InputValidationError(
             "K_POINTS 'path' must be a list of label sequences "
             "(e.g. [['\\Gamma', 'X', 'M']]), not a flat list of labels."
