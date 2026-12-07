@@ -215,7 +215,6 @@ class QueryMaterialsProject:
                 err += 1
 
         if err > 0:
-            logger.error("fields check failed")
             raise ValueError("fields check failed")
 
         logger.info("query: fields={}".format(fields))
@@ -352,7 +351,6 @@ class QueryMaterialsProject:
             logger.debug("prop={}, value={}, type={} -> {}".format(prop,value,typ,props[prop]))
 
         if err > 0:
-            logger.error("properties check failed")
             raise ValueError("properties check failed")
 
         logger.info("query: properties={}".format(props))
@@ -505,6 +503,19 @@ def main():
         logger.error("input file is empty")
         # raise ValueError("empty input file")
         sys.exit(1)
+
+    if not isinstance(info_dict, dict):
+        logger.error("input file must be a mapping at the top level")
+        sys.exit(1)
+
+    for section in ("database", "option", "properties"):
+        if section not in info_dict:
+            continue
+        if info_dict[section] is None:
+            info_dict[section] = {}         # a section left blank
+        elif not isinstance(info_dict[section], dict):
+            logger.error("'{}' must be a mapping".format(section))
+            sys.exit(1)
 
     if args.dry_run:
         if "option" in info_dict:
