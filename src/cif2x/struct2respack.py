@@ -7,7 +7,6 @@ high-symmetry k-path (from pymatgen) and forces SCDM (``N_initial_guess = 0``).
 
 import io
 import logging
-import warnings
 from pathlib import Path
 
 import f90nml
@@ -78,14 +77,13 @@ def _has_content_outside_namelists(text):
 
 def _kpath(structure):
     """Return (n_sym_points list, [(label, (kx,ky,kz)), ...]) from HighSymmKpath."""
-    from pymatgen.symmetry.bandstructure import HighSymmKpath
+    from cif2x.qe.cards import high_symmetry_kpath
 
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        kpath = HighSymmKpath(structure).kpath
-    for w in caught:
-        if not issubclass(w.category, DeprecationWarning):
-            logger.warning("band path: %s", w.message)
+    kpath = high_symmetry_kpath(structure)
+    if kpath is None:
+        raise InputValidationError(
+            "respack: no high-symmetry path could be determined for this "
+            "structure.")
     coords = kpath["kpoints"]
     segments = kpath["path"]
     n_sym_points = [len(seg) for seg in segments]
