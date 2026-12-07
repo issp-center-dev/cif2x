@@ -16,6 +16,8 @@ Installation
 
   This version was checked with Python 3.11 to 3.14, pymatgen 2026.10, f90nml 1.5, and mp-api 0.47.
 
+  The lists of search conditions and fields of ``getcif`` follow mp-api 0.47.0 (:ref:`sec-getcif-params`). mp-api needs Python 3.12 or later from 0.47.0 on, so with Python 3.11 an mp-api of the 0.46 series is installed. In that case, mp-api may not accept the search conditions and fields that are new in mp-api 0.47.0.
+
   The AkaiKKR structure converter is included (adapted from `AkaiKKRPythonUtil <https://github.com/AkaiKKRteam/AkaiKKRPythonUtil>`_, Apache License 2.0); the AkaiKKRPythonUtil package is no longer needed.
 
 **Official pages**

@@ -99,7 +99,9 @@ revised manual of December 2026.
   end value; a `${...}` inside a longer string is an error.
 - Python 3.11 or later is required (mp_api needs it).
 - getcif: the search conditions and the fields follow mp-api 0.47.0;
-  `getcif -h` and the user guide name that version. The field
+  `getcif -h` and the user guide name that version. The requirement stays
+  `mp_api >= 0.40`: with Python 3.11, where mp-api 0.46 is the newest that
+  can be installed, mp-api may not accept what is new in 0.47.0. The field
   `es_source_calc_id`, which mp-api no longer has, is rejected.
   `material_ids: mp-149` is passed to mp-api as a string, not as a list of
   one string, and a range given as a list must have two values (a longer list

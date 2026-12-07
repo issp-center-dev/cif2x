@@ -75,18 +75,23 @@ def test_count_takes_one_number_or_a_range(key, value, expected):
 
 def test_has_props_names_become_the_enum_of_mp_api():
     from emmet.core.summary import HasProps
-    assert _props({"has_props": ["dos", "Magnetism"]})["has_props"] == [HasProps.dos, HasProps.magnetism]
-    assert _props({"has_props": "dos magnetism"})["has_props"] == [HasProps.dos, HasProps.magnetism]
+    for given in (["dos", "Magnetism"], "dos magnetism"):
+        converted = _props({"has_props": given})["has_props"]
+        assert all(isinstance(c, HasProps) for c in converted)
+        assert [c.value for c in converted] == ["dos", "magnetism"]
 
 
-@pytest.mark.parametrize("value, member", [
-    ("Cubic", "cubic"), ("cubic", "cubic"), ("Hexagonal", "hex_"), ("triclinic", "tri"),
+@pytest.mark.parametrize("value, system", [
+    ("Cubic", "Cubic"), ("cubic", "Cubic"), ("Hexagonal", "Hexagonal"), ("triclinic", "Triclinic"),
 ])
-def test_crystal_system_is_given_by_its_name_as_in_the_user_guide(value, member):
-    # the enum members are named tri, mono, ... with the values Triclinic, ...;
-    # a lookup by member name made "Cubic" a KeyError
+def test_crystal_system_is_given_by_its_name_as_in_the_user_guide(value, system):
+    # emmet-core names the enum members tri, mono, ... and gives them the
+    # values Triclinic, ...; a lookup by member name made "Cubic" a KeyError.
+    # Compared by value, so that the test does not depend on the member names
+    # of the installed emmet-core.
     from emmet.core.symmetry import CrystalSystem
-    assert _props({"crystal_system": value})["crystal_system"] is CrystalSystem[member]
+    converted = _props({"crystal_system": value})["crystal_system"]
+    assert isinstance(converted, CrystalSystem) and converted.value == system
 
 
 @pytest.mark.parametrize("value", ["FM", "AFM", "FiM", "NM"])

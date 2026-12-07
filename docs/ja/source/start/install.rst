@@ -16,6 +16,8 @@
 
   本バージョンは Python 3.11〜3.14、pymatgen 2026.10、f90nml 1.5、mp-api 0.47 で動作を確認しています。
 
+  getcif の検索条件と出力項目の一覧は、mp-api 0.47.0 に準拠しています (:ref:`sec-getcif-params`)。mp-api は 0.47.0 から Python 3.12 以上を必要とするので、Python 3.11 では mp-api 0.46 系が導入されます。その場合、mp-api 0.47.0 で加わった検索条件や出力項目は、mp-api が受け付けないことがあります。
+
   AkaiKKR 向けの構造変換は cif2x に含まれています (`AkaiKKRPythonUtil <https://github.com/AkaiKKRteam/AkaiKKRPythonUtil>`_ から移植、Apache License 2.0)。AkaiKKRPythonUtil パッケージのインストールは不要になりました。
 
 **ソースコード配布サイト**

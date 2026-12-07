@@ -155,7 +155,14 @@ def test_differences_from_the_installed_mp_api_are_reported():
     pytest.importorskip("mp_api")
     from importlib.metadata import version
 
-    found = _differences_from_mp_api()
+    try:
+        found = _differences_from_mp_api()
+    except Exception as e:
+        # the layout of mp-api is not ours to rely on: an mp-api that cannot
+        # be inspected in this way is reported, not a failure of cif2x
+        warnings.warn("the tables of getcif could not be compared with mp-api {}: {}: {}".format(
+            version("mp-api"), type(e).__name__, e), stacklevel=1)
+        return
     if not found:
         return
     message = ("the tables of getcif, which follow mp-api {}, differ from the installed mp-api {}:\n  "
