@@ -12,6 +12,7 @@ from pathlib import Path
 import f90nml
 
 from cif2x.input_validator import InputValidationError
+from cif2x.qe.qeutil import read_namelists
 from cif2x.utils import dryrun_emit
 
 logger = logging.getLogger(__name__)
@@ -123,8 +124,8 @@ class Struct2RESPACK:
             raise InputValidationError(f"respack template not found: {template}")
         text = path.read_text()
         try:
-            nml = f90nml.reads(text)
-        except Exception as e:
+            nml = read_namelists(text)
+        except ValueError as e:
             raise InputValidationError(
                 f"failed to parse RESPACK template '{template}': {e}") from e
         for name in nml:
