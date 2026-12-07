@@ -15,6 +15,8 @@ stays attached to the species or dimension the template meant, and a
 ``content.namelist`` entry with the same literal key overrides it.
 """
 
+import contextlib
+import io
 import re
 import f90nml
 
@@ -83,10 +85,16 @@ def _parse_namelist_text(namelist_txt):
     if not namelist_txt.strip():
         return {}
     try:
-        nml = f90nml.reads(namelist_txt)
+        # on some faults (an unclosed quote) f90nml prints its tokenizer
+        # table to stdout before failing: keep that out of the output
+        with contextlib.redirect_stdout(io.StringIO()):
+            nml = f90nml.reads(namelist_txt)
     except Exception as e:
+        reason = str(e).strip()
+        if not reason or len(reason) > 200 or "\n" in reason:
+            reason = "check for a quote that is not closed"
         raise InputValidationError(
-            "QE template: cannot parse namelists: {}".format(e)) from e
+            "QE template: cannot parse namelists: {}".format(reason)) from e
     return { str(name).lower(): _as_plain_dict(section) for name, section in nml.items() }
 
 

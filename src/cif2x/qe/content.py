@@ -72,6 +72,11 @@ class Content:
             logger.debug(f">>> {self.cards}")
             for key, card in self.cards.items():
                 logger.debug(f"--- key={key}, card={card}")
+                if card is None:
+                    # a card left blank that no generator filled in (a mode
+                    # other than the pw.x ones): there is nothing to write
+                    logger.warning(f"card {key} is empty; skipped")
+                    continue
                 if "data" in card and card["data"] is not None:
                     fp.write(to_string_block(card))
                     fp.write("\n")
