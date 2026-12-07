@@ -205,6 +205,14 @@ revised manual of December 2026.
 - getcif: a value that cannot be converted, such as an unknown `has_props`
   name, is reported for its key and ends in "properties check failed" with
   exit status 1 instead of a traceback.
+- getcif: an input file that is not a mapping at the top level, or whose
+  `database`, `option` or `properties` section is not a mapping, ended in a
+  traceback; it is a one-line error now, and a section left blank counts as
+  empty. "properties check failed" and "fields check failed" are printed
+  once instead of twice.
+- `cif2x-pp-cutoff`: a list file (`-f`) that cannot be read and an output
+  file (`-o`) that cannot be written ended in a traceback; they are reported
+  in one line, and the command exits with status 1.
 
 ### Documentation
 
