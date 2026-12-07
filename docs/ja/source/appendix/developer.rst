@@ -63,7 +63,7 @@ getcif が受け付ける検索条件と出力項目は、 ``src/getcif/main.py`
 
     $ GETCIF_STRICT_MP_API=1 python3 -m pytest tests/test_getcif_tables.py
 
-検索条件を追加するときは、 ``query_table`` に型を追加するだけでなく、その型の値を変換する処理が ``_find_properties()`` にあることを確かめてください。
+検索条件を追加するときは、 ``query_table`` に型を追加するだけでなく、その型の値を変換する処理が ``_find_properties()`` にあることを確かめてください。一覧が準拠する mp-api のバージョンは ``table_version`` に記録してあり、 ``getcif -h`` とユーザーガイドの表の説明にも同じバージョンを記しています。一覧を更新したら、これらも合わせて更新します (ユーザーガイドの記載はテストが確かめます)。
 
 ディレクトリ構成
 ----------------

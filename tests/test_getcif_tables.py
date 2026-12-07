@@ -82,6 +82,13 @@ def test_manual_lists_the_fields_that_getcif_accepts(lang):
     assert _manual_fields(lang) == list(QueryMaterialsProject.available_fields)
 
 
+@pytest.mark.parametrize("lang", LANGS)
+def test_manual_states_the_mp_api_version_that_the_tables_follow(lang):
+    # once for the search conditions and once for the fields
+    stated = f"mp-api {QueryMaterialsProject.table_version}"
+    assert _appendix(lang).count(stated) >= 2, f"docs/{lang}: '{stated}' is expected twice"
+
+
 def test_the_parsers_of_this_test_find_the_tables():
     # a guard for the checks above: if the layout of the appendix changes,
     # the parsers must not silently compare two empty tables
@@ -151,7 +158,8 @@ def test_differences_from_the_installed_mp_api_are_reported():
     found = _differences_from_mp_api()
     if not found:
         return
-    message = ("the tables of getcif differ from mp-api {}:\n  ".format(version("mp-api"))
+    message = ("the tables of getcif, which follow mp-api {}, differ from the installed mp-api {}:\n  "
+               .format(QueryMaterialsProject.table_version, version("mp-api"))
                + "\n  ".join(found)
                + "\nDecide whether to take them over (src/getcif/main.py and the "
                  "appendix of the user guide in both languages).")

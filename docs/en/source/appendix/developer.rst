@@ -60,7 +60,7 @@ The lists are maintained as follows.
 
     $ GETCIF_STRICT_MP_API=1 python3 -m pytest tests/test_getcif_tables.py
 
-When a search condition is added, do not only add its type to ``query_table``; make sure that ``_find_properties()`` has the conversion for values of that type.
+When a search condition is added, do not only add its type to ``query_table``; make sure that ``_find_properties()`` has the conversion for values of that type. The version of mp-api that the lists follow is recorded in ``table_version``, and the same version is stated by ``getcif -h`` and in the descriptions of the tables in the user guide. Update these together with the lists (the test checks the statement in the user guide).
 
 Directory structure
 -------------------

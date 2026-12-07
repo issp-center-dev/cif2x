@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import os
+import re
 import sys
 import copy
 import io
@@ -28,10 +29,17 @@ except PackageNotFoundError:
     __version__ = "develop"
 
 class QueryMaterialsProject:
+    # The two tables below follow this version of mp-api: the parameters of
+    # materials.summary.search and the fields of the summary document. The
+    # user guide carries the same tables (tests/test_getcif_tables.py keeps
+    # them identical and reports differences from the installed mp-api).
+    table_version = "0.47.0"
+
     query_table = {
         "band_gap": "tuple[float,float]",
         "chemsys": "str|list[str]",
         "crystal_system": "CrystalSystem",
+        "db_version": "str",
         "density": "tuple[float,float]",
         "deprecated": "bool",
         "e_electronic": "tuple[float,float]",
@@ -48,8 +56,9 @@ class QueryMaterialsProject:
         "g_reuss": "tuple[float,float]",
         "g_voigt": "tuple[float,float]",
         "g_vrh": "tuple[float,float]",
-        "has_props": "list[HasProps]",
+        "has_props": "list[HasProps]|list[str]",
         "has_reconstructed": "bool",
+        "include_gnome": "bool",
         "is_gap_direct": "bool",
         "is_metal": "bool",
         "is_stable": "bool",
@@ -57,18 +66,18 @@ class QueryMaterialsProject:
         "k_voigt": "tuple[float,float]",
         "k_vrh": "tuple[float,float]",
         "magnetic_ordering": "Ordering",
-        "material_ids": "list[str]",
+        "material_ids": "str|list[str]",
         "n": "tuple[float,float]",
-        "num_elements": "tuple[int,int]",
-        "num_sites": "tuple[int,int]",
+        "num_elements": "int|tuple[int,int]",
+        "num_sites": "int|tuple[int,int]",
         "num_magnetic_sites": "tuple[int,int]",
         "num_unique_magnetic_sites": "tuple[int,int]",
         "piezoelectric_modulus": "tuple[float,float]",
         "poisson_ratio": "tuple[float,float]",
         "possible_species": "list[str]",
         "shape_factor": "tuple[float,float]",
-        "spacegroup_number": "int",
-        "spacegroup_symbol": "str",
+        "spacegroup_number": "int|list[int]",
+        "spacegroup_symbol": "str|list[str]",
         "surface_energy_anisotropy": "tuple[float,float]",
         "theoretical": "bool",
         "total_energy": "tuple[float,float]",
@@ -109,7 +118,6 @@ class QueryMaterialsProject:
         "energy_above_hull",
         "energy_per_atom",
         "equilibrium_reaction_energy_per_atom",
-        "es_source_calc_id",
         "formation_energy_per_atom",
         "formula_anonymous",
         "formula_pretty",
@@ -130,7 +138,9 @@ class QueryMaterialsProject:
         "num_unique_magnetic_sites",
         "ordering",
         "origins",
+        "phonon_IDs",
         "possible_species",
+        "prop_origins",
         "property_name",
         "shape_factor",
         "shear_modulus",
@@ -265,6 +275,65 @@ class QueryMaterialsProject:
                     return tuple(w[0:2])
             raise ValueError("illegal string: {}".format(val))
 
+        def _names(value):
+            return [str(v) for v in value] if isinstance(value, list) else str(value).split()
+
+        def _member(enum, name, what):
+            # by value first: emmet names the crystal systems tri, mono, ...
+            # and gives them the values Triclinic, Monoclinic, ...
+            for lookup in (enum, enum.__getitem__):
+                try:
+                    return lookup(name)
+                except (KeyError, ValueError):
+                    pass
+            raise ValueError("unknown {} '{}'; choose from {}".format(
+                what, name, ", ".join(str(e.value) for e in enum)))
+
+        def _convert(typ, value):
+            """The value of a search condition in the form mp-api takes."""
+            if typ in ("bool", "int", "str"):
+                return value
+            if typ == "list[str]":
+                return value.split() if isinstance(value, str) else value
+            if typ == "str|list[str]":
+                if isinstance(value, list):
+                    return [str(v) for v in value]
+                if isinstance(value, str):
+                    v = value.split()
+                    return v if len(v) > 1 else (v[0] if v else value)
+                raise ValueError("a string or a list of strings is expected")
+            if typ == "int|list[int]":
+                if isinstance(value, int) and not isinstance(value, bool):
+                    return value
+                if isinstance(value, (list, str)):
+                    v = [int(s) for s in _names(value)]
+                    if not v:
+                        raise ValueError("an integer or a list of integers is expected")
+                    return v if len(v) > 1 or isinstance(value, list) else v[0]
+                raise ValueError("an integer or a list of integers is expected")
+            if typ in ("tuple[int,int]", "tuple[float,float]", "int|tuple[int,int]"):
+                num = int if "int" in typ else float
+                if typ.startswith("int|"):
+                    # a single number as well as a range
+                    if isinstance(value, int) and not isinstance(value, bool):
+                        return value
+                    if isinstance(value, str) and re.fullmatch(r"\s*[+-]?\d+\s*", value):
+                        return int(value)
+                if isinstance(value, list):
+                    if len(value) != 2:
+                        raise ValueError("a range takes two values, [min, max]")
+                    return tuple(_find_val_or_none(s, num) for s in value)
+                if isinstance(value, str):
+                    return _find_range(value, num)
+                return value
+            if typ == "list[HasProps]|list[str]":  # for has_props
+                return [_member(HasProps, v.lower(), "property") for v in _names(value)]
+            if typ == "CrystalSystem":  # for crystal_system
+                return _member(CrystalSystem, str(value).capitalize(), "crystal system")
+            if typ == "Ordering":  # for magnetic_ordering
+                return _member(Ordering, str(value), "magnetic ordering")
+            raise ValueError("unknown query type {}".format(typ))
+
         # format and check
         err = 0
         for prop,value in props.items():
@@ -272,42 +341,14 @@ class QueryMaterialsProject:
             if typ is None:
                 logger.error("unknown query key {}".format(prop))
                 err += 1
-            elif typ == "bool":
-                pass
-            elif typ == "int":
-                pass
-            elif typ == "str":
-                pass
-            elif typ == "list[str]":
-                if isinstance(value, str):
-                    props[prop] = value.split()
-            elif typ == "str|list[str]":
-                if value == "":
-                    pass
-                else:
-                    v = value.split()
-                    props[prop] = v if len(v) > 1 else v[0]
-            elif typ == "tuple[int,int]":
-                if isinstance(value, list):
-                    props[prop] = tuple(_find_val_or_none(s, int) for s in value[0:2])
-                elif isinstance(value, str):
-                    props[prop] = _find_range(value, int)
-            elif typ == "tuple[float,float]":
-                if isinstance(value, list):
-                    props[prop] = tuple(_find_val_or_none(s) for s in value[0:2])
-                elif isinstance(value, str):
-                    props[prop] = _find_range(value)
-            elif typ == "list[HasProps]":  # for has_props
-                if isinstance(value, list):
-                    props[prop] = [HasProps[v.lower()] for v in value]
-                elif isinstance(value, str):
-                    props[prop] = [HasProps[v.lower()] for v in value.split()]
-            elif typ == "CrystalSystem":  # for crystal_system
-                props[prop] = CrystalSystem[value.capitalize()]
-            elif typ == "Ordering":  # for magnetic_ordering
-                props[prop] = Ordering[value]
-            else:
-                logger.error("unknown query type {} for key {}".format(typ, prop))
+                continue
+            try:
+                props[prop] = _convert(typ, value)
+            except (ValueError, TypeError, AttributeError) as e:
+                # reported for every key, and never as a traceback
+                logger.error("invalid value for {}: {!r} ({})".format(prop, value, e))
+                err += 1
+                continue
             logger.debug("prop={}, value={}, type={} -> {}".format(prop,value,typ,props[prop]))
 
         if err > 0:
@@ -413,7 +454,7 @@ class QueryMaterialsProject:
     def show_info(cls, file=None):
         if file is None:
             file = sys.stdout
-        file.write("Query parameters:\n")
+        file.write("Query parameters (following mp-api {}):\n".format(cls.table_version))
         file.write("  Properties:\n")
         for k, v in QueryMaterialsProject.query_table.items():
             file.write("    {:24s} {}\n".format(k, v))
