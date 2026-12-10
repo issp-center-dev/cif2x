@@ -39,5 +39,5 @@ The input file ``scf.in`` is written to the directory in which cif2x is run. Com
 
 Note the following when using the samples.
 
-- The pseudo-potential files (UPF files) are not included. The samples take the cutoffs from ``cutoff_file``, so the input files can be generated without the UPF files. To run the calculation, put the UPF files with the names written in ``ATOMIC_SPECIES`` of the generated input file into the directory of ``pseudo_dir``.
+- The pseudo-potential files (UPF files) are not included. The samples take the cutoffs from ``cutoff_file``, so the input files can be generated without the UPF files. To run the calculation, put the UPF files with the names written in ``ATOMIC_SPECIES`` of the generated input file into the directory of ``pseudo_dir``. The pseudo-potentials of the elements that the samples use can be downloaded from the pseudo-potential site of Quantum ESPRESSO (the steps are in :ref:`sec-cif2x-tutorial`). ``pp_psl_pbe_rrkjus.csv`` is an example of an index: some of its rows for other elements name versions that the site does not offer. Rewrite such a row to the name of the version you have.
 - The values of the namelists and the k-point meshes are there to show how cif2x is used. For a real calculation, choose the calculation conditions that suit the system.
