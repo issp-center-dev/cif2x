@@ -255,9 +255,10 @@ revised manual of December 2026.
   be generated from pslibrary. So that the Co3SnS2, NaCl and NaCl2 samples
   can be run with downloaded files, the rows name
   `Co.pbe-spn-rrkjus_psl.0.3.1` and `Cl.pbe-n-rrkjus_psl.1.0.0` now, and the
-  reference outputs of the three samples are regenerated. The index is an
-  example: for elements that no sample uses, it still names versions that
-  are not offered for download.
+  reference outputs of the three samples are regenerated. The index of the
+  tutorial names the same version for Cl. Both indexes are examples: for
+  elements that no sample uses, they still name versions that are not
+  offered for download.
 - getcif: the appendix says that its tables list what getcif accepts, that
   their source is the source code of mp-api, and which version of mp-api
   they follow. The extension guide describes how the lists are maintained.
