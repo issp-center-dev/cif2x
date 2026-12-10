@@ -249,13 +249,15 @@ revised manual of December 2026.
   has `mixing_beta`, and `nspin = 2` with `starting_magnetization(1) = 0.5`
   for Co; the reference output is regenerated.
 - The pseudopotential index of the Quantum ESPRESSO samples
-  (`sample/cif2x/qe/pseudo/pp_psl_pbe_rrkjus.csv`) named files for Co and Cl
-  that the pseudopotential site of Quantum ESPRESSO does not offer, so the
-  Co3SnS2, NaCl and NaCl2 samples could not be run as they were. The rows
-  name `Co.pbe-spn-rrkjus_psl.0.3.1` and `Cl.pbe-n-rrkjus_psl.1.0.0` now,
-  and the reference outputs of the three samples are regenerated. The index
-  is an example: it still names files for other elements, not used by the
-  samples, that are not on the site.
+  (`sample/cif2x/qe/pseudo/pp_psl_pbe_rrkjus.csv`) named, for Co and Cl,
+  versions of the pslibrary pseudopotentials that are not among the files
+  for download at the pseudopotential site of Quantum ESPRESSO; they have to
+  be generated from pslibrary. So that the Co3SnS2, NaCl and NaCl2 samples
+  can be run with downloaded files, the rows name
+  `Co.pbe-spn-rrkjus_psl.0.3.1` and `Cl.pbe-n-rrkjus_psl.1.0.0` now, and the
+  reference outputs of the three samples are regenerated. The index is an
+  example: for elements that no sample uses, it still names versions that
+  are not offered for download.
 - getcif: the appendix says that its tables list what getcif accepts, that
   their source is the source code of mp-api, and which version of mp-api
   they follow. The extension guide describes how the lists are maintained.
