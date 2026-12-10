@@ -241,6 +241,13 @@ revised manual of December 2026.
   the three UPF files; the reference output is regenerated with them. A new
   section builds a cutoff table with `cif2x-pp-cutoff` and uses it as
   `cutoff_file`.
+- The template of the Quantum ESPRESSO tutorial had two faults, there since
+  1.1.0, with which pw.x stopped on the generated input: `missing_beta`
+  instead of `mixing_beta` in `&electrons` (pw.x reports the line after it
+  as the bad one), and `nspin = 2`, written together with
+  `noncolin = .true.`, without a starting magnetization. The template now
+  has `mixing_beta`, and `nspin = 2` with `starting_magnetization(1) = 0.5`
+  for Co; the reference output is regenerated.
 - getcif: the appendix says that its tables list what getcif accepts, that
   their source is the source code of mp-api, and which version of mp-api
   they follow. The extension guide describes how the lists are maintained.

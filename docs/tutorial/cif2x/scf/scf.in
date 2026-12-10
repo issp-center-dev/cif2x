@@ -17,11 +17,12 @@
     occupations = 'smearing'
     smearing = 'm-p'
     degauss = 0.01
+    starting_magnetization(1) = 0.5
     nspin = 2
 /
 
 &electrons
-    missing_beta = 0.1
+    mixing_beta = 0.1
     conv_thr = 1e-08
 /
 CELL_PARAMETERS {angstrom}
