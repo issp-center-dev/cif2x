@@ -286,4 +286,5 @@ revised manual of December 2026.
 
 ## 1.1.0 (2024-09-14)
 
-Earlier releases are described in the user guide.
+The changes in 1.1.0 and earlier releases are described in the release notes
+on [GitHub Releases](https://github.com/issp-center-dev/cif2x/releases).
