@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (2026-12-11)
+## 1.2.0 (2026-12-28)
 
 Everything since 1.1.0 (2024-09-14): the features added in June and July
 2026, the review-driven changes of October 2026, the removal of two more
