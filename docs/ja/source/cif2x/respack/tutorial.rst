@@ -20,12 +20,14 @@ cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロ
 RESPACK テンプレート
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``respack`` タスクは、``template`` に指定した RESPACK の namelist 雛形と結晶構造から ``input.in`` を生成します。テンプレートは ``&param_*`` namelist のみで構成します (namelist の外側に内容を書くことはできません)。
+``respack`` タスクは、``template`` に指定した RESPACK の namelist 雛形と結晶構造から ``input.in`` を生成します。テンプレートには ``&param_*`` namelist を書きます (namelist の外側に書けるのは、``&param_wannier`` の直後に置く初期推定の行だけです)。
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/respack.in_tmpl
    :language: fortran
 
-物理量はユーザーがテンプレートで与えます: ``N_wannier = 3`` (V の t2g 軌道)、エネルギー窓 ``Lower_energy_window`` / ``Upper_energy_window``、補間 k メッシュ ``dense``、および ``&param_chiqw`` の cRPA 設定 (``flg_cRPA = 1``) です。一方、``&param_interpolation`` の高対称 k 経路 (``N_sym_points`` と座標ブロック) は cif2x が結晶構造から自動生成し、Wannier 関数の初期推定は SCDM (``N_initial_guess = 0``) に固定されます。
+物理量はユーザーがテンプレートで与えます: ``N_wannier = 3`` (V の t2g 軌道)、エネルギー窓 ``Lower_energy_window`` / ``Upper_energy_window``、補間 k メッシュ ``dense``、および ``&param_chiqw`` の cRPA 設定 (``flg_cRPA = 1``) です。一方、``&param_interpolation`` の高対称 k 経路 (``N_sym_points`` と座標ブロック) は cif2x が結晶構造から自動生成します。
+
+Wannier 関数の初期推定は、``input.yaml`` の ``respack`` タスクの ``content.initial_guess`` で与えています。V の位置に ``dxy``, ``dyz``, ``dzx`` のガウス関数 (指数 0.5) を置く指定で、cif2x が結晶構造から V の位置を求めて、``&param_wannier`` の直後に初期推定の行を書き出します。初期推定の行をテンプレートに直接書くこともできます (:ref:`sec-cif2x-respack-initial-guess`)。
 
 擬ポテンシャルの準備
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -64,7 +66,7 @@ SCF 計算用の入力ファイルが ``scf/scf.in`` に書き出されます。
 
 NSCF 計算用の入力ファイル ``nscf/nscf.in`` では、``calculation = 'nscf'`` に加えて ``nosym``, ``noinv``, ``nbnd`` が設定され、``K_POINTS crystal`` に全 k 点が列挙されます (紙面の都合で k 点リストは省略します)。
 
-RESPACK 用の制御ファイルは ``input.in`` に書き出されます。``&param_interpolation`` の namelist 終端 (``/``) の直後に、高対称 k 経路の座標ブロックが自動生成されている点に注意してください。
+RESPACK 用の制御ファイルは ``input.in`` に書き出されます。``&param_wannier`` の namelist 終端 (``/``) の直後に初期推定の 3 行が、``&param_interpolation`` の直後に高対称 k 経路の座標ブロックが生成されている点に注意してください。
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/input.in
    :language: fortran

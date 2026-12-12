@@ -59,3 +59,8 @@ tasks:
   - mode: respack
     output_file: input.in
     template: respack.in_tmpl
+    content:
+      initial_guess:
+        - element: V
+          orbitals: [dxy, dyz, dzx]
+          exponent: 0.5

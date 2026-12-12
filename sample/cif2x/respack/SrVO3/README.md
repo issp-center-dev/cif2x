@@ -16,7 +16,10 @@ done
 ```
 
 `N_wannier = 3` (t2g) and the energy windows are physics choices in
-`respack.in_tmpl`. Run order: scf → nscf → `qe2respack` → `respack` (the
-`respack-wannier-py` port; SCDM, `N_initial_guess = 0`). See the manual's
+`respack.in_tmpl`. The initial guess of the three Wannier functions (Gaussians
+of dxy, dyz and dzx symmetry on V) is given under `content.initial_guess` of
+the `respack` task in `input.yaml`; cif2x writes the lines that follow
+`&param_wannier` from the position of V. Run order: scf → nscf → `qe2respack`
+→ RESPACK (`calc_wannier`, `calc_chiqw`, `calc_w3d`, `calc_j3d`). See the manual's
 "RESPACK workflow" tutorial (`docs/tutorial/cif2x/respack/`) for a walkthrough
 with the generated outputs included.

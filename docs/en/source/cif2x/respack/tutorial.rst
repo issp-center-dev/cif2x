@@ -20,12 +20,14 @@ The ``tasks`` list holds three tasks: ``scf``, ``nscf``, and ``respack``. The ``
 RESPACK template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``respack`` task builds ``input.in`` from the RESPACK namelist template given by ``template`` and from the crystal structure. The template consists of ``&param_*`` namelists only (content outside the namelists is not allowed).
+The ``respack`` task builds ``input.in`` from the RESPACK namelist template given by ``template`` and from the crystal structure. The template holds ``&param_*`` namelists (the only content allowed outside the namelists is the initial guess, placed right after ``&param_wannier``).
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/respack.in_tmpl
    :language: fortran
 
-The physics is supplied by the user in the template: ``N_wannier = 3`` (the V t2g manifold), the energy window ``Lower_energy_window`` / ``Upper_energy_window``, the interpolation mesh ``dense``, and the cRPA settings in ``&param_chiqw`` (``flg_cRPA = 1``). cif2x auto-generates the high-symmetry k-path of ``&param_interpolation`` (``N_sym_points`` and the coordinate block) from the crystal structure, and the initial guess of the Wannier functions is fixed to SCDM (``N_initial_guess = 0``).
+The physics is supplied by the user in the template: ``N_wannier = 3`` (the V t2g manifold), the energy window ``Lower_energy_window`` / ``Upper_energy_window``, the interpolation mesh ``dense``, and the cRPA settings in ``&param_chiqw`` (``flg_cRPA = 1``). cif2x auto-generates the high-symmetry k-path of ``&param_interpolation`` (``N_sym_points`` and the coordinate block) from the crystal structure.
+
+The initial guess of the Wannier functions is given by ``content.initial_guess`` of the ``respack`` task in ``input.yaml``. It places Gaussians of ``dxy``, ``dyz``, and ``dzx`` symmetry (exponent 0.5) on V; cif2x takes the position of V from the crystal structure and writes the lines of the initial guess right after ``&param_wannier``. The lines can also be written directly in the template (:ref:`sec-cif2x-respack-initial-guess`).
 
 Preparing the pseudopotentials
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -64,7 +66,7 @@ The SCF input file is written to ``scf/scf.in``:
 
 In the NSCF input file ``nscf/nscf.in``, ``calculation = 'nscf'`` is set together with ``nosym``, ``noinv``, and ``nbnd``, and ``K_POINTS crystal`` lists all k-points explicitly (the k-point list is omitted here for brevity).
 
-The RESPACK control file is written to ``input.in``. Note the coordinate block of the high-symmetry k-path that cif2x appends right after the terminator (``/``) of the ``&param_interpolation`` namelist:
+The RESPACK control file is written to ``input.in``. Note the three lines of the initial guess right after the terminator (``/``) of the ``&param_wannier`` namelist, and the coordinate block of the high-symmetry k-path right after ``&param_interpolation``:
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/input.in
    :language: fortran

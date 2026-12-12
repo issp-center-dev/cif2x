@@ -1,4 +1,6 @@
 
+import logging
+
 import pytest
 
 pytest.importorskip("pymatgen")
@@ -57,11 +59,14 @@ def test_render_passes_through_n_wannier_and_windows(tmp_path):
     assert nml["param_wannier"]["upper_energy_window"] == 14.2
 
 
-def test_render_forces_scdm(tmp_path):
-    out = _render(tmp_path)
+def test_without_initial_guess_writes_zero_and_warns(tmp_path, caplog):
+    with caplog.at_level(logging.WARNING):
+        out = _render(tmp_path)
     nml = f90nml.reads(out)
     assert nml["param_wannier"]["n_initial_guess"] == 0
     assert "dxy" not in out
+    # calc_wannier of RESPACK stops on such an input, so the user is told
+    assert [r for r in caplog.records if "no initial guess" in r.message]
 
 
 def test_render_kpath_matches_highsymmkpath_segments(tmp_path):
@@ -229,3 +234,242 @@ def test_nonintegral_reading_sk_format_rejected(tmp_path):
     t = _TEMPLATE.replace("dense = 8, 8, 8", "dense = 8, 8, 8\nreading_sk_format = 0.5")
     with pytest.raises(InputValidationError, match="reading_sk_format"):
         _render(tmp_path, template=_write(tmp_path, t))
+
+
+# --- initial guess written in the template, after &param_wannier -------------
+
+_GUESS = "dxy 0.5 0.5 0.5 0.5\ndyz 0.5 0.5 0.5 0.5\ndzx 0.5 0.5 0.5 0.5\n"
+
+
+def _with_guess(lines=_GUESS, extra=""):
+    """_TEMPLATE with keys added to &param_wannier and lines after its '/'."""
+    return _TEMPLATE.replace(
+        "Upper_energy_window = 14.2\n/\n",
+        "Upper_energy_window = 14.2\n" + extra + "/\n" + lines)
+
+
+def _wannier_block(out):
+    """The lines between the '/' of &param_wannier and the next namelist."""
+    tail = out.split("&param_wannier", 1)[1].split("/\n", 1)[1]
+    return tail.split("&", 1)[0].splitlines()
+
+
+def test_template_guess_is_passed_through(tmp_path, caplog):
+    with caplog.at_level(logging.WARNING):
+        out = _render(tmp_path, template=_write(tmp_path, _with_guess()))
+    assert _wannier_block(out) == _GUESS.splitlines()
+    # the number of lines is counted when N_initial_guess is left out
+    assert f90nml.reads(out)["param_wannier"]["n_initial_guess"] == 3
+    assert not caplog.records
+
+
+def test_template_guess_with_n_initial_guess_and_comments(tmp_path):
+    # as in the samples of RESPACK: a comment after '/', Fortran exponents
+    t = _TEMPLATE.replace(
+        "Upper_energy_window = 14.2\n/\n",
+        "Upper_energy_window = 14.2\nN_initial_guess = 3/  ! number of Gaussians\n"
+        "dxy 0.50D0 0.500D0 0.500D0 0.500D0  ! t2g\n"
+        "dyz 0.50D0 0.500D0 0.500D0 0.500D0\n"
+        "\n"
+        "dzx 0.50D0 0.500D0 0.500D0 0.500D0\n")
+    out = _render(tmp_path, template=_write(tmp_path, t))
+    assert _wannier_block(out) == [
+        "dxy 0.50D0 0.500D0 0.500D0 0.500D0",
+        "dyz 0.50D0 0.500D0 0.500D0 0.500D0",
+        "dzx 0.50D0 0.500D0 0.500D0 0.500D0",
+    ]
+
+
+def test_template_guess_count_mismatch_rejected(tmp_path):
+    t = _with_guess(extra="N_initial_guess = 2\n")
+    with pytest.raises(InputValidationError, match="N_initial_guess = 2 needs 2"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+def test_template_guess_must_match_n_wannier(tmp_path):
+    # what calc_wannier reports as 'wrong input: nigs/=n_occ'
+    t = _with_guess(lines="dxy 0.5 0.5 0.5 0.5\ndyz 0.5 0.5 0.5 0.5\n")
+    with pytest.raises(InputValidationError, match="2 line.*N_wannier = 3"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+@pytest.mark.parametrize("line, message", [
+    ("Dxy 0.5 0.5 0.5 0.5", "unknown orbital 'Dxy'"),
+    ("fxyz 0.5 0.5 0.5 0.5", "unknown orbital 'fxyz'"),
+    ("dzx 0.5 0.5 0.5", "followed by 4 numbers"),
+    ("dzx 0.5 0.5 0.5 0.5 0.5", "followed by 4 numbers"),
+    ("dzx 0.5 0.5 0.5 half", "followed by 4 numbers"),
+])
+def test_template_guess_bad_line_rejected(tmp_path, line, message):
+    t = _with_guess(lines="dxy 0.5 0.5 0.5 0.5\ndyz 0.5 0.5 0.5 0.5\n" + line + "\n")
+    with pytest.raises(InputValidationError, match=message):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+def test_template_guess_with_local_axes(tmp_path):
+    axes = " 1 0 0 0 1 0 0 0 1"
+    lines = "".join(f"{o} 0.5 0.5 0.5 0.5{axes}\n" for o in ("dxy", "dyz", "dzx"))
+    t = _with_guess(lines=lines, extra="flg_initial_guess_direc = 1\n")
+    out = _render(tmp_path, template=_write(tmp_path, t))
+    assert len(_wannier_block(out)) == 3
+    # without the axes the lines are too short for this setting
+    t = _with_guess(extra="flg_initial_guess_direc = 1\n")
+    with pytest.raises(InputValidationError, match="followed by 13 numbers"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+def test_template_guess_with_bmat(tmp_path):
+    # flg_BMAT = 1: N_initial_guess rows of N_wannier numbers follow the guess,
+    # and the number of Gaussians need not be N_wannier
+    lines = _GUESS + "dz2 0.5 0.5 0.5 0.5\n" + "1.0 0.0 0.0\n" * 4
+    t = _with_guess(lines=lines, extra="flg_BMAT = 1\nN_initial_guess = 4\n")
+    out = _render(tmp_path, template=_write(tmp_path, t))
+    assert len(_wannier_block(out)) == 8
+
+    bad = _GUESS + "dz2 0.5 0.5 0.5 0.5\n" + "1.0 0.0\n" * 4
+    t = _with_guess(lines=bad, extra="flg_BMAT = 1\nN_initial_guess = 4\n")
+    with pytest.raises(InputValidationError, match="BMAT row.*3 numbers"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+    t = _with_guess(lines=lines, extra="flg_BMAT = 1\n")
+    with pytest.raises(InputValidationError, match="required with flg_BMAT = 1"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+def test_content_after_other_namelists_still_rejected(tmp_path):
+    # the k-coords block of a RESPACK input belongs to cif2x, not the template
+    t = _TEMPLATE.replace("dense = 8, 8, 8\n/\n",
+                          "dense = 8, 8, 8\n/\n0.0 0.0 0.0\n0.5 0.0 0.0\n")
+    with pytest.raises(InputValidationError, match="only after &param_wannier"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+# --- initial guess generated from content.initial_guess ----------------------
+
+def _two_cu():
+    # two Cu sites and one O, to see the order of the generated lines
+    return Structure(Lattice.cubic(4.0), ["Cu", "O", "Cu"],
+                     [[0, 0, 0], [0.5, 0.5, 0.5], [0.5, 0.5, 0]])
+
+
+def test_content_guess_generated_from_positions(tmp_path, caplog):
+    t = _TEMPLATE.replace("N_wannier = 3", "N_wannier = 4")
+    content = {"initial_guess": [
+        {"element": "Cu", "orbitals": ["dx2", "dz2"], "exponent": 0.6}]}
+    with caplog.at_level(logging.WARNING):
+        out = _render(tmp_path, structure=_two_cu(), content=content,
+                      template=_write(tmp_path, t))
+    # every orbital on the first Cu site, then on the second
+    assert _wannier_block(out) == [
+        "dx2 0.6 0.000000 0.000000 0.000000",
+        "dz2 0.6 0.000000 0.000000 0.000000",
+        "dx2 0.6 0.500000 0.500000 0.000000",
+        "dz2 0.6 0.500000 0.500000 0.000000",
+    ]
+    assert f90nml.reads(out)["param_wannier"]["n_initial_guess"] == 4
+    assert not caplog.records
+
+
+def test_content_guess_several_entries_and_single_orbital(tmp_path):
+    t = _TEMPLATE.replace("N_wannier = 3", "N_wannier = 5")
+    content = {
+        "initial_guess": [
+            {"element": "O", "orbitals": ["px", "py", "pz"], "exponent": 1},
+            {"element": "Cu", "orbitals": "dx2", "exponent": 0.6},
+        ],
+        "param_wannier": {"N_initial_guess": 5},
+    }
+    out = _render(tmp_path, structure=_two_cu(), content=content,
+                  template=_write(tmp_path, t))
+    block = _wannier_block(out)
+    assert block[:3] == [f"{o} 1.0 0.500000 0.500000 0.500000" for o in ("px", "py", "pz")]
+    assert block[3:] == ["dx2 0.6 0.000000 0.000000 0.000000",
+                         "dx2 0.6 0.500000 0.500000 0.000000"]
+
+
+def test_content_guess_must_match_n_wannier(tmp_path):
+    # N_wannier = 3, but two Cu sites with two orbitals each give four lines
+    content = {"initial_guess": [
+        {"element": "Cu", "orbitals": ["dx2", "dz2"], "exponent": 0.6}]}
+    with pytest.raises(InputValidationError, match="4 line.*N_wannier = 3"):
+        _render(tmp_path, structure=_two_cu(), content=content)
+
+
+def test_content_guess_n_initial_guess_mismatch_rejected(tmp_path):
+    content = {
+        "initial_guess": [
+            {"element": "Cu", "orbitals": ["dxy", "dyz", "dzx"], "exponent": 0.5}],
+        "param_wannier": {"N_initial_guess": 2},
+    }
+    with pytest.raises(InputValidationError, match="3 initial-guess.*N_initial_guess = 2"):
+        _render(tmp_path, content=content)
+
+
+@pytest.mark.parametrize("entry, message", [
+    ({"element": "V", "orbitals": ["dxy"], "exponent": 0.5}, "element 'V' is not in the structure"),
+    ({"element": "Cu", "orbitals": ["dxy", "t2g"], "exponent": 0.5}, "'orbitals' must be taken from"),
+    ({"element": "Cu", "orbitals": [], "exponent": 0.5}, "'orbitals' must be taken from"),
+    ({"element": "Cu", "orbitals": ["dxy"], "exponent": 0}, "'exponent' must be a positive number"),
+    ({"element": "Cu", "orbitals": ["dxy"], "exponent": True}, "'exponent' must be a positive number"),
+    ({"element": "Cu", "orbitals": ["dxy"]}, "missing 'exponent'"),
+    ({"element": "Cu", "orbitals": ["dxy"], "exponent": 0.5, "position": [0, 0, 0]},
+     "unknown key 'position'"),
+    ("Cu dxy 0.5", "must be a mapping"),
+])
+def test_content_guess_bad_entry_rejected(tmp_path, entry, message):
+    with pytest.raises(InputValidationError, match=message):
+        _render(tmp_path, content={"initial_guess": [entry]})
+
+
+@pytest.mark.parametrize("spec", [[], "V", 3])
+def test_content_guess_not_a_list_rejected(tmp_path, spec):
+    with pytest.raises(InputValidationError, match="'initial_guess' must be a list"):
+        _render(tmp_path, content={"initial_guess": spec})
+
+
+def test_guess_given_twice_rejected(tmp_path):
+    content = {"initial_guess": [
+        {"element": "Cu", "orbitals": ["dxy", "dyz", "dzx"], "exponent": 0.5}]}
+    with pytest.raises(InputValidationError, match="given twice"):
+        _render(tmp_path, content=content, template=_write(tmp_path, _with_guess()))
+
+
+def test_content_guess_needs_default_flags(tmp_path):
+    content = {
+        "initial_guess": [
+            {"element": "Cu", "orbitals": ["dxy", "dyz", "dzx"], "exponent": 0.5}],
+        "param_wannier": {"flg_BMAT": 1},
+    }
+    with pytest.raises(InputValidationError, match="Write the initial guess in the template"):
+        _render(tmp_path, content=content)
+
+
+@pytest.mark.parametrize("key, value", [
+    ("flg_initial_guess_direc", 3), ("flg_BMAT", 2), ("reading_bmat_format", True)])
+def test_bad_wannier_flag_rejected(tmp_path, key, value):
+    with pytest.raises(InputValidationError, match=key):
+        _render(tmp_path, content={"param_wannier": {key: value}})
+
+
+@pytest.mark.parametrize("value", [-1, 1.5, True, "three"])
+def test_bad_n_initial_guess_rejected(tmp_path, value):
+    with pytest.raises(InputValidationError, match="non-negative integer"):
+        _render(tmp_path, content={"param_wannier": {"N_initial_guess": value}})
+
+
+# --- &param_visualization ----------------------------------------------------
+
+def test_param_visualization_always_written(tmp_path):
+    # calc_wannier reads the block even when nothing is set in it
+    out = _render(tmp_path)
+    assert "&param_visualization\n/\n" in out
+    assert out.index("&param_interpolation") < out.index("&param_visualization") \
+        < out.index("&param_calc_int")
+
+
+def test_param_visualization_from_template_kept(tmp_path):
+    t = _TEMPLATE.replace("&param_calc_int",
+                          "&param_visualization\nflg_vis_wannier = 1\n/\n&param_calc_int")
+    out = _render(tmp_path, template=_write(tmp_path, t))
+    assert out.count("&param_visualization") == 1
+    assert f90nml.reads(out)["param_visualization"]["flg_vis_wannier"] == 1

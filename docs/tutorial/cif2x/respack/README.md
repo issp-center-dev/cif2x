@@ -19,4 +19,7 @@ done
 `ecutwfc = 80 Ry` / `ecutrho = 320 Ry` (the ONCV UPF headers carry no usable
 cutoff metadata, so the values are supplied via `optional.cutoff_file`).
 `N_wannier = 3` (V t2g) and the energy window in `respack.in_tmpl` are physics
-choices. Run order: `pw.x` (scf) → `pw.x` (nscf) → `qe2respack` → RESPACK.
+choices, and so is the initial guess of the Wannier functions (Gaussians of
+dxy, dyz and dzx symmetry on V), given under `content.initial_guess` of the
+`respack` task in `input.yaml`. Run order: `pw.x` (scf) → `pw.x` (nscf) →
+`qe2respack` → RESPACK.

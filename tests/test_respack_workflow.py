@@ -62,8 +62,12 @@ def test_sample_three_task_flow_generates_valid_inputs(tmp_path, monkeypatch, ca
     respack = (tmp_path / "input.in").read_text()
     assert "&param_chiqw" in respack
     assert "n_wannier = 3" in respack
-    assert "n_initial_guess = 0" in respack
+    # the initial guess of the sample: three d orbitals on V, at its position
+    assert "n_initial_guess = 3" in respack
+    for orbital in ("dxy", "dyz", "dzx"):
+        assert f"{orbital} 0.5 0.500000 0.500000 0.500000\n" in respack
     assert "n_sym_points" in respack
+    assert "&param_visualization" in respack
 
     # the nscf task DOES set nosym/noinv: the qe2respack advisory must not fire
     assert not [r for r in caplog.records if "nosym" in r.message]
