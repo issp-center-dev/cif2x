@@ -23,6 +23,9 @@ tasks:
           ntyp:
           ecutwfc:
           ecutrho:
+          occupations: smearing
+          smearing: gaussian
+          degauss: 0.02
         electrons:
           conv_thr: 1.e-8
       CELL_PARAMETERS:
@@ -47,6 +50,9 @@ tasks:
           ntyp:
           ecutwfc:
           ecutrho:
+          occupations: smearing
+          smearing: gaussian
+          degauss: 0.02
           nbnd: 60
           nosym: true
           noinv: true

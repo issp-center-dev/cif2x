@@ -16,6 +16,7 @@ The ``tasks`` list holds three tasks: ``scf``, ``nscf``, and ``respack``. The ``
 - ``structure.use_primitive: true`` and ``use_ibrav: false`` are required: the high-symmetry k-path for RESPACK (pymatgen's ``HighSymmKpath``) assumes the standardized primitive cell.
 - The ``nscf`` task sets ``nosym: true`` / ``noinv: true`` in ``system``, because ``qe2respack`` requires a uniform k-mesh that is not folded by symmetry; accordingly ``K_POINTS`` uses ``option: crystal``, which lists every k-point explicitly.
 - ``nbnd`` is a physics parameter that reserves enough empty bands for the Wannier construction and the cRPA screening; the user chooses it (60 in this example).
+- SrVO3 is a metal, so the ``scf`` / ``nscf`` tasks set ``occupations: smearing``, ``smearing: gaussian``, and ``degauss: 0.02`` in ``system`` (the values of the SrVO3 sample that comes with RESPACK).
 
 RESPACK template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

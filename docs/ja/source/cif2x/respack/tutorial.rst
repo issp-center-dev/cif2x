@@ -16,6 +16,7 @@ cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロ
 - ``structure.use_primitive: true`` と ``use_ibrav: false`` は必須です。RESPACK 用の高対称 k 経路 (pymatgen の ``HighSymmKpath``) が標準化された primitive cell を前提とするためです。
 - ``nscf`` タスクでは ``system`` に ``nosym: true`` / ``noinv: true`` を指定します。``qe2respack`` が対称性で畳まれていない一様 k メッシュを要求するためで、``K_POINTS`` も ``option: crystal`` により全 k 点を列挙する形式にします。
 - ``nbnd`` は Wannier 関数の構成と cRPA 遮蔽計算に必要な空バンド数を確保する物理パラメータで、ユーザーが指定します (この例では 60)。
+- SrVO3 は金属なので、``scf`` / ``nscf`` タスクの ``system`` に ``occupations: smearing`` 、``smearing: gaussian`` 、``degauss: 0.02`` を指定します (値は RESPACK に付属する SrVO3 のサンプルと同じです)。
 
 RESPACK テンプレート
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

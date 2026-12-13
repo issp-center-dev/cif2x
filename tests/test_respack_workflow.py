@@ -46,6 +46,9 @@ def test_sample_three_task_flow_generates_valid_inputs(tmp_path, monkeypatch, ca
     assert "&system" in scf
     assert "ecutwfc = 80.0" in scf       # from the shipped cutoff.csv
     assert "ecutrho = 320.0" in scf
+    # SrVO3 is a metal with 41 valence electrons: pw.x needs smearing
+    assert "occupations = 'smearing'" in scf
+    assert "degauss = 0.02" in scf
     assert "ATOMIC_SPECIES" in scf
     assert "Sr.ONCV_PBE-1.0.UPF" in scf  # pp.csv mapping reaches the card
     assert "ATOMIC_POSITIONS" in scf
@@ -57,6 +60,8 @@ def test_sample_three_task_flow_generates_valid_inputs(tmp_path, monkeypatch, ca
     assert "calculation = 'nscf'" in nscf
     assert "nosym = .true." in nscf
     assert "noinv = .true." in nscf
+    assert "occupations = 'smearing'" in nscf
+    assert "nbnd = 60" in nscf           # empty bands for the cRPA screening
     assert "K_POINTS {crystal}" in nscf
 
     respack = (tmp_path / "input.in").read_text()

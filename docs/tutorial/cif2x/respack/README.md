@@ -18,6 +18,8 @@ done
 `pp.csv` maps the elements to these files; `cutoff.csv` pins
 `ecutwfc = 80 Ry` / `ecutrho = 320 Ry` (the ONCV UPF headers carry no usable
 cutoff metadata, so the values are supplied via `optional.cutoff_file`).
+SrVO3 is a metal, so the `scf` and `nscf` tasks set Gaussian smearing
+(`degauss = 0.02` Ry, as in the SrVO3 sample that comes with RESPACK).
 `N_wannier = 3` (V t2g) and the energy window in `respack.in_tmpl` are physics
 choices, and so is the initial guess of the Wannier functions (Gaussians of
 dxy, dyz and dzx symmetry on V), given under `content.initial_guess` of the

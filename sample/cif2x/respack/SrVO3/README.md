@@ -15,6 +15,9 @@ for el in Sr V O; do
 done
 ```
 
+SrVO3 is a metal, so the `scf` and `nscf` tasks set Gaussian smearing
+(`degauss = 0.02` Ry, as in the SrVO3 sample that comes with RESPACK).
+
 `N_wannier = 3` (t2g) and the energy windows are physics choices in
 `respack.in_tmpl`. The initial guess of the three Wannier functions (Gaussians
 of dxy, dyz and dzx symmetry on V) is given under `content.initial_guess` of

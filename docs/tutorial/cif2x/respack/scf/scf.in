@@ -12,6 +12,9 @@
     ntyp = 3
     ecutwfc = 80.0
     ecutrho = 320.0
+    occupations = 'smearing'
+    smearing = 'gaussian'
+    degauss = 0.02
 /
 
 &electrons
