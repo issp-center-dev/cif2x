@@ -21,7 +21,7 @@ cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロ
 RESPACK テンプレート
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-``respack`` タスクは、``template`` に指定した RESPACK の namelist 雛形と結晶構造から ``input.in`` を生成します。テンプレートには ``&param_*`` namelist を書きます (namelist の外側に書けるのは、``&param_wannier`` の直後に置く初期推定の行だけです)。
+``respack`` タスクは、``template`` に指定した RESPACK の namelist 雛形と結晶構造から ``input.in`` を生成します。テンプレートには ``&param_*`` namelist を書きます (namelist の外側に書けるのは、``&param_wannier`` の直後に置く初期推定の行などに限られます)。
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/respack.in_tmpl
    :language: fortran

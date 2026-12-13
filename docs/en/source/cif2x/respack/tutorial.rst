@@ -21,7 +21,7 @@ The ``tasks`` list holds two tasks: ``scf`` and ``respack``. The ``scf`` task us
 RESPACK template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-The ``respack`` task builds ``input.in`` from the RESPACK namelist template given by ``template`` and from the crystal structure. The template holds ``&param_*`` namelists (the only content allowed outside the namelists is the initial guess, placed right after ``&param_wannier``).
+The ``respack`` task builds ``input.in`` from the RESPACK namelist template given by ``template`` and from the crystal structure. The template holds ``&param_*`` namelists (outside the namelists, only a few things are allowed, such as the initial guess placed right after ``&param_wannier``).
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/respack.in_tmpl
    :language: fortran

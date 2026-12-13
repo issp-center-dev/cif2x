@@ -17,7 +17,7 @@ tasks
 template と content (``mode: respack``)
 ----------------------------------------
 
-テンプレートには RESPACK の namelist ``&param_chiqw``, ``&param_wannier``, ``&param_interpolation``, ``&param_visualization``, ``&param_calc_int`` を書きます。これ以外の namelist はエラーになります。namelist の外側に書けるのは、 ``&param_wannier`` の直後に置く Wannier 関数の初期推定の行だけです (:ref:`sec-cif2x-respack-initial-guess`)。それ以外の場所のテキスト (k 点ブロックなど) はエラーになります。k 経路のブロックは cif2x が生成するためです。
+テンプレートには RESPACK の namelist ``&param_chiqw``, ``&param_wannier``, ``&param_interpolation``, ``&param_visualization``, ``&param_calc_int`` を書きます。これ以外の namelist はエラーになります。namelist の外側に書けるのは、 ``&param_wannier`` の直後に置く Wannier 関数の初期推定の行 (:ref:`sec-cif2x-respack-initial-guess`) と、 ``&param_visualization`` の直後に置く Wannier 関数の番号の一覧だけです。それ以外の場所のテキスト (k 点ブロックなど) はエラーになります。k 経路のブロックは cif2x が生成するためです。
 
 ``content`` には同じ namelist をマッピングとして記述します。値はテンプレートの値の上に重ねられ、同じキーについては ``content`` の値が優先されます。namelist 名とパラメータ名の大文字小文字は区別しません。 ``content`` にはこのほかに、初期推定を指定する ``initial_guess`` を書けます。
 
@@ -36,15 +36,19 @@ template と content (``mode: respack``)
 
 - ``&param_wannier`` の ``N_wannier`` は正の整数でなければなりません。Wannier 関数の数はユーザが決める物理量で、自動的には導出されません。
 
-- ``&param_wannier`` の ``Lower_energy_window`` と ``Upper_energy_window`` は数値で、 ``Lower_energy_window < Upper_energy_window`` でなければなりません。
+- ``&param_wannier`` の ``Lower_energy_window`` と ``Upper_energy_window`` は数値で、 ``Lower_energy_window < Upper_energy_window`` でなければなりません。バンドを番号で選ぶ場合 (``flg_specify_energywindow = .false.`` かつ ``flg_specify_bandindices = .true.``) は、エネルギー窓の代わりに ``bandindex_min`` と ``bandindex_max`` を正の整数で ``bandindex_min <= bandindex_max`` となるように指定します。この 2 つのフラグは、一方だけを真にします。
 
 - ``&param_wannier`` の ``N_initial_guess`` を書く場合は、初期推定の行数と一致していなければなりません。省略すると行数から決まります ( ``flg_BMAT = 1`` のときは省略できません)。
 
 - ``&param_wannier`` の ``flg_BMAT`` が ``0`` (デフォルト値) のとき、初期推定の行数は ``N_wannier`` と等しくなければなりません。
 
-- ``&param_interpolation`` の ``dense`` は整数 :math:`n` (:math:`n \times n \times n` として扱われます) または 3 つの整数のリストでなければなりません。
+- ``&param_interpolation`` の ``dense`` を書く場合は、整数 :math:`n` (:math:`n \times n \times n` として扱われます) または 3 つの整数のリストでなければなりません。省略できます (RESPACK は ``0, 0, 0`` として扱います)。
 
 - ``&param_interpolation`` の ``reading_sk_format`` は ``0`` (デフォルト値) でなければなりません。
+
+- ``&param_visualization`` の ``N_write_wannier`` を ``0`` 以外にする場合は、テンプレートの ``&param_visualization`` を閉じる ``/`` の次の行に、書き出す Wannier 関数の番号 (1 から ``N_wannier`` まで) を ``N_write_wannier`` 個書きます。cif2x は個数と値を検査して、そのまま出力します。
+
+このほか、RESPACK (バージョン 20240804) の各 namelist にない変数名があると、cif2x は警告を出します。変数名の綴りを間違えた入力は、RESPACK の各プログラムが読み取りの段階で停止するためです。値はそのまま出力されます。
 
 以下は cif2x が生成して出力に書き込みます: ``&param_interpolation`` の ``N_sym_points`` (経路の各区間に含まれる高対称点の数) と、 ``&param_interpolation`` の直後に続く高対称 k 点座標のブロック (pymatgen の ``HighSymmKpath`` から取得)。namelist は ``&param_chiqw``, ``&param_wannier``, ``&param_interpolation``, ``&param_visualization``, ``&param_calc_int`` の順に出力されます。 ``&param_visualization`` は RESPACK の ``calc_wannier`` が必ず読み取るため、指定がなくても空のブロックとして出力されます。 ``&param_chiqw`` と ``&param_calc_int`` は、テンプレートまたは ``content`` に現れた場合に出力されます。
 

@@ -41,6 +41,47 @@ _GUESS_FIELDS = {0: 5, 1: 14}
 
 _INITIAL_GUESS_KEYS = ("element", "orbitals", "exponent")
 
+# The namelists after which RESPACK reads further lines, and what they are.
+_LINES_AFTER = {
+    "param_wannier": "the initial guess",
+    "param_visualization": "the list for N_write_wannier",
+}
+
+# The variables of each namelist, from the namelist statements of RESPACK
+# 20240804 (src/wannier, src/chiqw, src/calc_int: m_rdinput.f90). A name that
+# is not declared there makes the Fortran read fail.
+_RESPACK_VERSION = "20240804"
+_KNOWN_KEYS = {
+    "param_chiqw": (
+        "n_calc_band", "ecut_for_eps", "shift_ef", "max_excitation_energy",
+        "green_func_delt", "ttrhdrn_dmna", "ttrhdrn_dmnr", "mpi_io_rank",
+        "mpi_num_proc_per_qcomm", "mpi_num_qcomm", "num_freq_grid",
+        "lower_bound_energy_window", "upper_bound_energy_window", "flg_crpa",
+        "flg_calc_type", "file_num_log_start", "file_num_chi_start",
+        "file_num_eps_start", "file_num_chi_base_start",
+        "file_num_eps_base_start", "n_calc_q",
+    ),
+    "param_wannier": (
+        "icell", "n_wannier", "n_initial_guess", "eps_spillage", "damp",
+        "eps_spread", "max_step_length", "lower_energy_window",
+        "upper_energy_window", "set_inner_window", "upper_inner_window",
+        "lower_inner_window", "flg_bmat", "reading_bmat_format",
+        "flg_initial_guess_direc", "flg_vis_bloch", "calc_k",
+        "electron_number_wannier_space", "flg_fermisurface", "flg_global_dos",
+        "flg_specify_energywindow", "flg_specify_bandindices",
+        "bandindex_min", "bandindex_max", "flg_spin_polarization",
+    ),
+    "param_interpolation": ("n_sym_points", "ndiv", "reading_sk_format", "dense"),
+    "param_visualization": (
+        "flg_vis_wannier", "n_write_wannier", "ix_vis_min", "ix_vis_max",
+        "iy_vis_min", "iy_vis_max", "iz_vis_min", "iz_vis_max",
+    ),
+    "param_calc_int": (
+        "calc_ifreq", "ix_intj_min", "ix_intj_max", "iy_intj_min",
+        "iy_intj_max", "iz_intj_min", "iz_intj_max",
+    ),
+}
+
 
 def _deepupdate(dst, src):
     for k, v in src.items():
@@ -69,11 +110,12 @@ def _first_unquoted_slash(text):
 
 
 def _split_template(text):
-    """Separate the namelists of a template from the lines after &param_wannier.
+    """Separate the namelists of a template from the lines RESPACK reads after them.
 
-    Returns ``(namelist_text, lines)``. ``lines`` are the non-blank lines
-    (comments removed) between the '/' that closes ``&param_wannier`` and the
-    next namelist: the initial guess, and the BMAT rows if there are any.
+    Returns ``(namelist_text, lines)``. ``lines`` maps ``param_wannier`` and
+    ``param_visualization`` to the non-blank lines (comments removed) between
+    the '/' that closes the namelist and the next one: the initial guess with
+    the BMAT rows if there are any, and the list for ``N_write_wannier``.
 
     A namelist terminates at the first unquoted '/'. Text after that
     terminator on the same line, and lines outside a namelist anywhere else,
@@ -84,7 +126,7 @@ def _split_template(text):
     inside = False
     current = None
     kept = []
-    lines = []
+    lines = {name: [] for name in _LINES_AFTER}
     for raw in text.splitlines():
         line = raw.split("!", 1)[0].strip()
         if not line:
@@ -92,12 +134,13 @@ def _split_template(text):
             continue
         if not inside:
             if not line.startswith("&"):
-                if current == "param_wannier":
-                    lines.append(line)
+                if current in lines:
+                    lines[current].append(line)
                     continue
                 raise InputValidationError(
                     "respack template: content outside &param_* namelists is "
-                    "allowed only after &param_wannier (the initial guess); "
+                    "allowed only after &param_wannier (the initial guess) and "
+                    "&param_visualization (the list for N_write_wannier); "
                     "cif2x generates the k-coords block. Found: "
                     f"'{line}'.")
             inside = True
@@ -172,6 +215,46 @@ def _check_template_guess(lines, nigs, n_wannier, direc, flg_bmat, bmat_format):
             raise InputValidationError(
                 f"respack template: the BMAT row '{line}' must have {n_cols} "
                 f"numbers (reading_bmat_format = {bmat_format}).")
+
+
+def _as_logical(value, *, key):
+    if not isinstance(value, bool):
+        raise InputValidationError(
+            "respack: '{}' must be true or false (got {!r}).".format(key, value))
+    return value
+
+
+def _is_positive_int(value):
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _check_write_list(lines, vis, n_wannier):
+    """The list after &param_visualization against N_write_wannier.
+
+    calc_wannier writes every Wannier function when N_write_wannier is 0 (or
+    left out), and otherwise reads N_write_wannier numbers of the functions
+    to write from the lines that follow the namelist.
+    """
+    n = vis.get("n_write_wannier")
+    if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n < 0):
+        raise InputValidationError(
+            "respack: 'N_write_wannier' must be a non-negative integer "
+            f"(got {n!r}).")
+    numbers = [f for line in lines for f in _fields(line)]
+    if not n:
+        if numbers:
+            raise InputValidationError(
+                "respack template: lines follow &param_visualization, but "
+                "N_write_wannier is not set. Set it to the number of Wannier "
+                "functions listed.")
+        return
+    bad = [f for f in numbers
+           if not f.isdigit() or not 1 <= int(f) <= n_wannier]
+    if len(numbers) != n or bad:
+        raise InputValidationError(
+            f"respack template: N_write_wannier = {n} needs {n} number(s) of "
+            f"Wannier functions (1 to {n_wannier}) after &param_visualization, "
+            f"found {' '.join(numbers) if numbers else 'none'}.")
 
 
 def _site_element(site):
@@ -283,7 +366,7 @@ class Struct2RESPACK:
         self.params = params
         self.struct = struct
         (self._data, self._n_sym_points, self._kpath_rows,
-         self._guess_lines) = self._build()
+         self._lines_after) = self._build()
 
     def _build(self):
         template = self.params.get("template")
@@ -325,6 +408,7 @@ class Struct2RESPACK:
                 raise InputValidationError(
                     "respack content: '{}' must be a mapping of namelist keys.".format(k))
         _deepupdate(data, norm)
+        self._warn_unknown_keys(data)
 
         wann = data.setdefault("param_wannier", {})
         n_wannier = wann.get("n_wannier")
@@ -332,17 +416,9 @@ class Struct2RESPACK:
             raise InputValidationError(
                 "respack: &param_wannier 'N_wannier' must be a positive integer "
                 f"(got {n_wannier!r}); it is user physics and is not auto-derived.")
-        guess_lines = self._initial_guess(wann, n_wannier, template_lines, guess_spec)
-        lo = wann.get("lower_energy_window")
-        hi = wann.get("upper_energy_window")
-        if (not isinstance(lo, (int, float)) or isinstance(lo, bool)
-                or not isinstance(hi, (int, float)) or isinstance(hi, bool)):
-            raise InputValidationError(
-                "respack: 'Lower_energy_window' and 'Upper_energy_window' are "
-                "required numeric values in &param_wannier.")
-        if lo >= hi:
-            raise InputValidationError(
-                f"respack: energy window must have lower < upper (got {lo} >= {hi}).")
+        guess_lines = self._initial_guess(
+            wann, n_wannier, template_lines["param_wannier"], guess_spec)
+        self._check_band_selection(wann)
 
         interp = data.setdefault("param_interpolation", {})
         rsf = interp.get("reading_sk_format", 0)
@@ -358,15 +434,68 @@ class Struct2RESPACK:
         if rsf != 0:
             raise InputValidationError(
                 "respack: only reading_sk_format = 0 is supported.")
-        interp["dense"] = _as_three_ints(interp.get("dense"), key="dense")
+        # dense is the k grid of the Fermi surface and the density of states;
+        # RESPACK takes 0, 0, 0 (none) when it is left out
+        if interp.get("dense") is None:
+            interp.pop("dense", None)
+        else:
+            interp["dense"] = _as_three_ints(interp["dense"], key="dense")
 
         n_sym_points, rows = _kpath(self.struct.structure)
         interp["n_sym_points"] = n_sym_points
 
         # calc_wannier reads &param_visualization whether or not anything is
         # set in it, so the block is always written.
-        data.setdefault("param_visualization", {})
-        return data, n_sym_points, rows, guess_lines
+        vis = data.setdefault("param_visualization", {})
+        _check_write_list(template_lines["param_visualization"], vis, n_wannier)
+        lines_after = {
+            "param_wannier": guess_lines,
+            "param_visualization": template_lines["param_visualization"],
+        }
+        return data, n_sym_points, rows, lines_after
+
+    @staticmethod
+    def _warn_unknown_keys(data):
+        for name, known in _KNOWN_KEYS.items():
+            unknown = [k for k in data.get(name, {}) if k not in known]
+            if unknown:
+                logger.warning(
+                    "respack: &%s has %s, which RESPACK (%s) does not have in "
+                    "that namelist; the program that reads it stops at an "
+                    "unknown name. Check the spelling.",
+                    name, ", ".join(f"'{k}'" for k in unknown), _RESPACK_VERSION)
+
+    @staticmethod
+    def _check_band_selection(wann):
+        """The bands of the Wannier functions: an energy window or band indices."""
+        by_window = _as_logical(wann.get("flg_specify_energywindow", True),
+                                key="flg_specify_energywindow")
+        by_index = _as_logical(wann.get("flg_specify_bandindices", False),
+                               key="flg_specify_bandindices")
+        if by_window == by_index:
+            raise InputValidationError(
+                "respack: one of 'flg_specify_energywindow' and "
+                "'flg_specify_bandindices' must be true and the other false "
+                f"(got {by_window} and {by_index}).")
+        if by_window:
+            lo = wann.get("lower_energy_window")
+            hi = wann.get("upper_energy_window")
+            if (not isinstance(lo, (int, float)) or isinstance(lo, bool)
+                    or not isinstance(hi, (int, float)) or isinstance(hi, bool)):
+                raise InputValidationError(
+                    "respack: 'Lower_energy_window' and 'Upper_energy_window' are "
+                    "required numeric values in &param_wannier.")
+            if lo >= hi:
+                raise InputValidationError(
+                    f"respack: energy window must have lower < upper (got {lo} >= {hi}).")
+        else:
+            first = wann.get("bandindex_min")
+            last = wann.get("bandindex_max")
+            if not _is_positive_int(first) or not _is_positive_int(last) or first > last:
+                raise InputValidationError(
+                    "respack: with flg_specify_bandindices, 'bandindex_min' and "
+                    "'bandindex_max' must be positive integers with "
+                    f"bandindex_min <= bandindex_max (got {first!r} and {last!r}).")
 
     def _initial_guess(self, wann, n_wannier, template_lines, guess_spec):
         """Settle N_initial_guess and the lines that follow &param_wannier."""
@@ -433,8 +562,7 @@ class Struct2RESPACK:
             buf = io.StringIO()
             f90nml.Namelist({name: self._data[name]}).write(buf)
             out.append(buf.getvalue())
-            if name == "param_wannier":
-                out.extend(line + "\n" for line in self._guess_lines)
+            out.extend(line + "\n" for line in self._lines_after.get(name, ()))
             if name == "param_interpolation":
                 for label, (x, y, z) in self._kpath_rows:
                     out.append("{:.6f} {:.6f} {:.6f}  ! {}\n".format(x, y, z, label))

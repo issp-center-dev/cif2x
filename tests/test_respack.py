@@ -495,3 +495,128 @@ def test_kpath_of_body_centred_cell_is_written_for_the_cell_in_use(tmp_path, cap
     assert len(rows) == sum(len(seg) for seg in kpath["path"])
     x = kpath["kpoints"]["X"]
     assert "{:.6f} {:.6f} {:.6f}  ! X".format(*x) in rows
+
+
+# --- dense may be left out ----------------------------------------------------
+
+def test_dense_may_be_left_out(tmp_path):
+    # RESPACK takes 0, 0, 0 then; two of its own samples do not set it
+    t = _TEMPLATE.replace("dense = 8, 8, 8\n", "")
+    out = _render(tmp_path, template=_write(tmp_path, t))
+    interp = f90nml.reads(out)["param_interpolation"]
+    assert "dense" not in interp
+    assert "n_sym_points" in interp
+
+
+def test_dense_single_integer_is_expanded(tmp_path):
+    out = _render(tmp_path, content={"param_interpolation": {"dense": 4}})
+    assert f90nml.reads(out)["param_interpolation"]["dense"] == [4, 4, 4]
+
+
+# --- bands chosen by index instead of an energy window -----------------------
+
+_BY_INDEX = _TEMPLATE.replace(
+    "Lower_energy_window = 11.0\nUpper_energy_window = 14.2\n",
+    "flg_specify_energywindow = .false.\nflg_specify_bandindices = .true.\n"
+    "bandindex_min = 21\nbandindex_max = 23\n")
+
+
+def test_band_indices_instead_of_energy_window(tmp_path):
+    out = _render(tmp_path, template=_write(tmp_path, _BY_INDEX))
+    wann = f90nml.reads(out)["param_wannier"]
+    assert wann["flg_specify_bandindices"] is True
+    assert (wann["bandindex_min"], wann["bandindex_max"]) == (21, 23)
+    assert "lower_energy_window" not in wann
+
+
+@pytest.mark.parametrize("old, new", [
+    ("bandindex_min = 21\n", ""),
+    ("bandindex_min = 21", "bandindex_min = 24"),
+    ("bandindex_min = 21", "bandindex_min = 0"),
+    ("bandindex_max = 23", "bandindex_max = 23.5"),
+])
+def test_bad_band_indices_rejected(tmp_path, old, new):
+    t = _BY_INDEX.replace(old, new)
+    with pytest.raises(InputValidationError, match="bandindex_min"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+@pytest.mark.parametrize("flags", [
+    "flg_specify_bandindices = .true.\n",                                   # both true
+    "flg_specify_energywindow = .false.\n",                                 # both false
+])
+def test_window_and_index_flags_must_differ(tmp_path, flags):
+    t = _TEMPLATE.replace("N_wannier = 3\n", "N_wannier = 3\n" + flags)
+    with pytest.raises(InputValidationError, match="one of 'flg_specify_energywindow'"):
+        _render(tmp_path, template=_write(tmp_path, t))
+
+
+def test_selection_flag_must_be_logical(tmp_path):
+    with pytest.raises(InputValidationError, match="flg_specify_bandindices.*true or false"):
+        _render(tmp_path, content={"param_wannier": {"flg_specify_bandindices": 1}})
+
+
+# --- the list of Wannier functions after &param_visualization ----------------
+
+def _with_write_list(lines, n="N_write_wannier = 2\n"):
+    return _TEMPLATE.replace(
+        "&param_calc_int",
+        "&param_visualization\nflg_vis_wannier = 1\n" + n + "/\n" + lines + "&param_calc_int")
+
+
+def test_write_list_is_passed_through(tmp_path):
+    out = _render(tmp_path, template=_write(tmp_path, _with_write_list("1 3  ! which ones\n")))
+    tail = out.split("&param_visualization", 1)[1].split("/\n", 1)[1]
+    assert tail.split("&", 1)[0].splitlines() == ["1 3"]
+    assert f90nml.reads(out)["param_visualization"]["n_write_wannier"] == 2
+
+
+@pytest.mark.parametrize("lines, n", [
+    ("", "N_write_wannier = 2\n"),          # the list is missing
+    ("1\n", "N_write_wannier = 2\n"),       # too short
+    ("1 2 3\n", "N_write_wannier = 2\n"),   # too long
+    ("1 4\n", "N_write_wannier = 2\n"),     # there are three Wannier functions
+    ("1 x\n", "N_write_wannier = 2\n"),
+])
+def test_bad_write_list_rejected(tmp_path, lines, n):
+    with pytest.raises(InputValidationError, match="N_write_wannier = 2 needs 2"):
+        _render(tmp_path, template=_write(tmp_path, _with_write_list(lines, n)))
+
+
+def test_write_list_without_n_write_wannier_rejected(tmp_path):
+    with pytest.raises(InputValidationError, match="N_write_wannier is not set"):
+        _render(tmp_path, template=_write(tmp_path, _with_write_list("1 3\n", n="")))
+
+
+def test_bad_n_write_wannier_rejected(tmp_path):
+    with pytest.raises(InputValidationError, match="N_write_wannier.*non-negative integer"):
+        _render(tmp_path, content={"param_visualization": {"N_write_wannier": -1}})
+
+
+# --- names RESPACK does not know ----------------------------------------------
+
+def test_unknown_name_in_a_namelist_warns(tmp_path, caplog):
+    # a misspelt name is written as it is and stops the Fortran read
+    t = _with_guess().replace("Ecut_for_eps = 5.0", "Ecut_for_esp = 5.0")
+    with caplog.at_level(logging.WARNING):
+        out = _render(tmp_path, content={"param_wannier": {"N_wanier": 3}},
+                      template=_write(tmp_path, t))
+    assert "ecut_for_esp" in out
+    messages = [r.getMessage() for r in caplog.records]
+    assert any("&param_chiqw has 'ecut_for_esp'" in m for m in messages)
+    assert any("&param_wannier has 'n_wanier'" in m for m in messages)
+
+
+def test_known_names_give_no_warning(tmp_path, caplog):
+    # every variable of the namelists, in the spelling of the RESPACK manual
+    content = {
+        "param_chiqw": {"Num_freq_grid": 70, "MPI_num_qcomm": 1, "flg_calc_type": 0},
+        "param_wannier": {"icell": 1, "EPS_SPREAD": 1.0e-4, "set_inner_window": False,
+                          "flg_fermisurface": 0, "calc_k": [0.0, 0.0, 0.0]},
+        "param_interpolation": {"Ndiv": 40},
+        "param_visualization": {"flg_vis_wannier": 0, "ix_vis_min": -1},
+        "param_calc_int": {"calc_ifreq": 1, "ix_intJ_min": 0, "iz_intJ_max": 0},
+    }
+    with caplog.at_level(logging.WARNING):
+        _render(tmp_path, content=content, template=_write(tmp_path, _with_guess()))
+    assert not caplog.records
