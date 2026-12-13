@@ -240,6 +240,61 @@ def _is_rotated_copy(structure, standard, dist_tol=0.05):
     return False
 
 
+def _kpath_in_cell(kpath, structure, standard, max_sites=200):
+    """The path of the standard primitive cell, in the basis of ``structure``.
+
+    pymatgen gives the high-symmetry points as fractional coordinates of the
+    reciprocal basis of its standardized primitive cell. Another primitive
+    cell of the same crystal (other basis vectors, as get_primitive_structure
+    often returns for centred lattices) has other reciprocal basis vectors,
+    so the same numbers mean other points there.
+
+    The two structures are matched atom by atom. That gives the integer
+    matrix M with (a1, a2, a3) of ``structure`` = M (a1, a2, a3) of
+    ``standard``, up to the rigid motion that carries one crystal onto the
+    other; a k-point with coordinates k in the standard cell then has the
+    coordinates M k in ``structure``.
+
+    Returns None when the cells do not hold the same crystal with the same
+    number of atoms (a conventional cell, a supercell), and for structure
+    data with magnetic moments: pymatgen sets up the path without them, and
+    a motion that matches the atoms need not match the moments.
+    """
+    if standard is None or len(structure) != len(standard) or len(structure) > max_sites:
+        return None
+    if "magmom" in structure.site_properties:
+        return None
+
+    from pymatgen.analysis.structure_matcher import StructureMatcher
+
+    matcher = StructureMatcher(ltol=0.05, stol=0.05, angle_tol=1.0,
+                               primitive_cell=False, scale=False,
+                               attempt_supercell=False)
+    found = matcher.get_transformation(structure, standard)
+    if found is None:
+        return None
+    matrix = np.rint(np.array(found[0], dtype=float))
+    if not np.isclose(abs(np.linalg.det(matrix)), 1.0):
+        return None
+
+    labels = list(kpath["kpoints"])
+    k_std = np.array([kpath["kpoints"][label] for label in labels], dtype=float)
+    k_new = k_std @ matrix.T
+    # the points are the same vectors in space, apart from the rigid motion:
+    # their lengths and mutual angles must not change
+    cart_std = k_std @ standard.lattice.reciprocal_lattice.matrix
+    cart_new = k_new @ structure.lattice.reciprocal_lattice.matrix
+    scale = max(1.0, float(np.abs(cart_std @ cart_std.T).max()))
+    if not np.allclose(cart_std @ cart_std.T, cart_new @ cart_new.T,
+                       atol=1.0e-3 * scale):
+        return None
+    k_new = np.round(k_new, 10) + 0.0       # no -0.0, no 1e-17
+    return {
+        "kpoints": {label: k for label, k in zip(labels, k_new)},
+        "path": kpath["path"],
+    }
+
+
 def high_symmetry_kpath(structure):
     """High-symmetry points and path of ``structure`` from pymatgen.
 
@@ -248,10 +303,13 @@ def high_symmetry_kpath(structure):
     pymatgen has no path for the cell (e.g. a triclinic cell with right
     angles, as for a molecule in a box).
 
-    The coordinates refer to the standardized primitive cell. For any other
-    cell (conventional cell, supercell) pymatgen warns that "the path may be
-    incorrect"; the warning is passed on through cif2x's logger, except when
-    the cell is the standard one in another orientation.
+    pymatgen's coordinates refer to its standardized primitive cell, and it
+    warns that "the path may be incorrect" for any other cell. Two cases are
+    settled here: the standard cell in another orientation, for which the
+    coordinates hold as they are, and another primitive cell of the same
+    crystal, for which they are converted (``_kpath_in_cell``). Otherwise
+    (conventional cell, supercell) the warning is passed on through cif2x's
+    logger.
     """
     import warnings
 
@@ -265,15 +323,24 @@ def high_symmetry_kpath(structure):
         # skip unrelated deprecation noise (e.g. spglib)
         if issubclass(w.category, DeprecationWarning):
             continue
-        if "standard primitive" in str(w.message) and \
-                _is_rotated_copy(structure, getattr(finder, "prim", None)):
-            # pymatgen compares the lattice vectors component by component.
-            # A cell read from a CIF file has no orientation of its own, so
-            # it differs from the standard cell by a rotation only: the
-            # fractional coordinates of the path hold for it as they are.
-            logger.info("band path: the cell is the standard primitive cell "
-                        "in another orientation; the path applies as it is")
-            continue
+        if "standard primitive" in str(w.message) and kpath:
+            standard = getattr(finder, "prim", None)
+            if _is_rotated_copy(structure, standard):
+                # pymatgen compares the lattice vectors component by
+                # component. A cell read from a CIF file has no orientation
+                # of its own, so it differs from the standard cell by a
+                # rotation only: the fractional coordinates of the path hold
+                # for it as they are.
+                logger.info("band path: the cell is the standard primitive cell "
+                            "in another orientation; the path applies as it is")
+                continue
+            converted = _kpath_in_cell(kpath, structure, standard)
+            if converted is not None:
+                kpath = converted
+                logger.info("band path: the cell is a primitive cell with other "
+                            "basis vectors than the standard one; the path is "
+                            "converted to this cell")
+                continue
         logger.warning("band path: %s", w.message)
     return kpath or None
 

@@ -263,11 +263,107 @@ def test_other_cells_still_get_the_warning(caplog):
                                      [[0, 0, 0], [0.5, 0.5, 0.5]])
     supercell = std.copy()
     supercell.make_supercell([2, 1, 1])
-    other_basis = std.copy()
-    other_basis.make_supercell([[1, 1, 0], [0, 1, 0], [0, 0, 1]])   # same crystal, a' = a + b
-    for s in (conv, supercell, other_basis):
+    for s in (conv, supercell):
         _, messages = _band_path_warnings(s, caplog)
         assert any("may be incorrect" in m for m in messages)
+
+
+# --- band path: a primitive cell with other basis vectors --------------------
+
+def _little_group_orders(structure, kpoints):
+    """For each k-point, how many operations of the point group (with and
+    without time reversal) leave it in place up to a reciprocal lattice vector.
+
+    The number belongs to the point as such: it does not depend on the basis
+    vectors or on the orientation of the crystal, so it tells whether the
+    coordinates name the same kind of point in two descriptions of a crystal.
+    """
+    from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
+
+    ops = SpacegroupAnalyzer(structure, symprec=0.01).get_symmetry_operations(cartesian=False)
+    rotations = {tuple(map(tuple, np.rint(op.rotation_matrix).astype(int))) for op in ops}
+    orders = []
+    for k in kpoints:
+        n = 0
+        for r in rotations:
+            image = np.linalg.inv(np.array(r)).T @ np.asarray(k, dtype=float)
+            for sign in (1, -1):
+                d = sign * image - k
+                n += bool(np.allclose(d, np.rint(d), atol=1.0e-5))
+        orders.append(n)
+    return orders
+
+
+_CENTRED = {
+    # body-centred tetragonal, as La2CuO4 (a sample of RESPACK)
+    "bct": ("I4/mmm", Lattice.tetragonal(3.78, 13.2), ["La", "Cu", "O", "O"],
+            [[0, 0, 0.361], [0, 0, 0], [0, 0.5, 0], [0, 0, 0.182]]),
+    "orcf": ("Fmmm", Lattice.orthorhombic(4.1, 5.2, 6.7), ["Cu", "O"],
+             [[0, 0, 0], [0, 0, 0.3]]),
+    "orcc": ("Cmcm", Lattice.orthorhombic(3.1, 9.2, 5.7), ["Cu", "O"],
+             [[0, 0.1, 0.25], [0, 0.4, 0.25]]),
+    "rhl": ("R-3m", Lattice.hexagonal(4.14, 28.6), ["Bi", "Se", "Se"],
+            [[0, 0, 0.4], [0, 0, 0], [0, 0, 0.21]]),
+    "mclc": ("C2/m", Lattice.monoclinic(9.6, 3.0, 5.2, 107.0), ["Cu", "O"],
+             [[0, 0, 0], [0.2, 0, 0.3]]),
+}
+
+
+@pytest.mark.parametrize("name", sorted(_CENTRED))
+def test_path_is_converted_to_a_primitive_cell_with_other_basis(name, caplog):
+    # use_primitive gives get_primitive_structure of pymatgen, whose basis
+    # vectors are not those of the standardized primitive cell for these
+    # lattices. The coordinates of pymatgen's path, written as they are, used
+    # to name other points of this cell.
+    from pymatgen.symmetry.bandstructure import HighSymmKpath
+
+    spacegroup, lattice, species, coords = _CENTRED[name]
+    cell = Structure.from_spacegroup(spacegroup, lattice, species, coords
+                                     ).get_primitive_structure(tolerance=0.01)
+    finder = HighSymmKpath(cell)
+    standard, raw = finder.prim, finder.kpath["kpoints"]
+    assert not np.allclose(cell.lattice.parameters, standard.lattice.parameters, atol=1.0e-2)
+
+    kpath, messages = _band_path_warnings(cell, caplog)
+    assert messages == []
+    assert kpath["path"] == finder.kpath["path"]
+    labels = list(raw)
+    converted = [kpath["kpoints"][label] for label in labels]
+    # the same vectors in space: lengths and mutual angles are kept ...
+    cart_std = np.array([raw[label] for label in labels]) @ standard.lattice.reciprocal_lattice.matrix
+    cart_new = np.array(converted) @ cell.lattice.reciprocal_lattice.matrix
+    assert np.allclose(cart_std @ cart_std.T, cart_new @ cart_new.T, atol=1.0e-6)
+    # ... and each point has the symmetry it has in the standard cell
+    expected = _little_group_orders(standard, [raw[label] for label in labels])
+    assert _little_group_orders(cell, converted) == expected
+    # which the coordinates of the standard cell, taken as they are, have not
+    assert _little_group_orders(cell, [raw[label] for label in labels]) != expected
+
+
+def test_path_is_converted_for_another_choice_of_basis_vectors(caplog):
+    std = _fcc_primitive()
+    other_basis = std.copy()
+    other_basis.make_supercell([[1, 1, 0], [0, 1, 0], [0, 0, 1]])   # same crystal, a' = a + b
+    plain, _ = _band_path_warnings(std, caplog)
+    kpath, messages = _band_path_warnings(other_basis, caplog)
+    assert messages == []
+    labels = list(plain["kpoints"])
+    cart_std = np.array([plain["kpoints"][l] for l in labels]) @ std.lattice.reciprocal_lattice.matrix
+    cart_new = np.array([kpath["kpoints"][l] for l in labels]) @ other_basis.lattice.reciprocal_lattice.matrix
+    assert np.allclose(cart_std @ cart_std.T, cart_new @ cart_new.T, atol=1.0e-6)
+    assert not np.allclose(np.array([plain["kpoints"][l] for l in labels]),
+                           np.array([kpath["kpoints"][l] for l in labels]))
+
+
+def test_path_is_not_converted_for_magnetic_structure_data(caplog):
+    # pymatgen sets up the path without the moments, and a motion that matches
+    # the atoms need not match the moments: the warning stays
+    std = _fcc_primitive()
+    other_basis = std.copy()
+    other_basis.make_supercell([[1, 1, 0], [0, 1, 0], [0, 0, 1]])
+    other_basis.add_site_property("magmom", [1.0, 0.0])
+    _, messages = _band_path_warnings(other_basis, caplog)
+    assert any("may be incorrect" in m for m in messages)
 
 
 def test_rotated_copy_is_told_from_other_cells():

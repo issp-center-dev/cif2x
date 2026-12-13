@@ -473,3 +473,25 @@ def test_param_visualization_from_template_kept(tmp_path):
     out = _render(tmp_path, template=_write(tmp_path, t))
     assert out.count("&param_visualization") == 1
     assert f90nml.reads(out)["param_visualization"]["flg_vis_wannier"] == 1
+
+
+# --- k-path of a cell that is not the standardized primitive cell ------------
+
+def test_kpath_of_body_centred_cell_is_written_for_the_cell_in_use(tmp_path, caplog):
+    # La2CuO4, a sample of RESPACK: use_primitive gives a cell with other
+    # basis vectors than the standardized one, for which pymatgen's path holds
+    from cif2x.qe.cards import high_symmetry_kpath
+
+    conv = Structure.from_spacegroup(
+        "I4/mmm", Lattice.tetragonal(3.78, 13.2), ["La", "Cu", "O", "O"],
+        [[0, 0, 0.361], [0, 0, 0], [0, 0.5, 0], [0, 0, 0.182]])
+    cell = conv.get_primitive_structure(tolerance=0.01)
+    with caplog.at_level(logging.WARNING):
+        out = _render(tmp_path, structure=cell, template=_write(tmp_path, _with_guess()))
+    assert not [r for r in caplog.records if "band path" in r.message]
+
+    kpath = high_symmetry_kpath(cell)
+    rows = [line for line in out.splitlines() if "  ! " in line]
+    assert len(rows) == sum(len(seg) for seg in kpath["path"])
+    x = kpath["kpoints"]["X"]
+    assert "{:.6f} {:.6f} {:.6f}  ! X".format(*x) in rows

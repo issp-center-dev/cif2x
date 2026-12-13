@@ -42,7 +42,7 @@ cif2x
 
     - ``AkaiKKR``: AkaiKKR向け入力ファイルを生成します。
 
-    - ``respack``: RESPACK ワークフロー一式を生成します。Quantum ESPRESSO 入力(``scf`` タスク、および任意で ``nscf``、``bands`` タスク)と RESPACK 制御ファイル ``input.in``(``mode: respack`` タスク)を出力します。構造は pymatgen の高対称 k 経路が前提とする**標準プリミティブセル**である必要があります(``structure.use_primitive: true``、``use_ibrav: false`` を指定し、標準プリミティブ構造を与えてください)。非立方系で不一致のセルを与えると、書き出される k 経路が QE のセルと不整合になります(cif2x は警告を出力します)。``N_wannier`` とエネルギー窓は ``content``/テンプレートで与える物理量です。Wannier 関数の初期推定は、テンプレートの ``&param_wannier`` の直後に書くか、``content.initial_guess`` で与えます。実行順序: ``scf`` → ``qe2respack`` → RESPACK(``calc_wannier`` など)。
+    - ``respack``: RESPACK ワークフロー一式を生成します。Quantum ESPRESSO 入力(``scf`` タスク、および任意で ``nscf``、``bands`` タスク)と RESPACK 制御ファイル ``input.in``(``mode: respack`` タスク)を出力します。``structure.use_primitive: true`` と ``use_ibrav: false`` の指定が必要です。高対称 k 経路は pymatgen が標準プリミティブセルについて与えるもので、cif2x は QE の入力に書き出すセルの座標に換算して出力します。換算できない場合(磁気モーメントを持つ構造データで、基本ベクトルの取り方が標準と違う場合)は警告を出力します。``N_wannier`` とエネルギー窓は ``content``/テンプレートで与える物理量です。Wannier 関数の初期推定は、テンプレートの ``&param_wannier`` の直後に書くか、``content.initial_guess`` で与えます。実行順序: ``scf`` → ``qe2respack`` → RESPACK(``calc_wannier`` など)。
 
   - ``--dry-run``
 

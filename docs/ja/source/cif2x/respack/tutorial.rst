@@ -13,7 +13,7 @@ cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロ
 
 ``tasks`` には ``scf`` と ``respack`` の 2 つのタスクを記述します。``scf`` タスクは Quantum ESPRESSO 向けと同じ書式 (``content.namelist`` と cards) で記述します。RESPACK 固有の注意点は次のとおりです。
 
-- ``structure.use_primitive: true`` と ``use_ibrav: false`` は必須です。RESPACK 用の高対称 k 経路 (pymatgen の ``HighSymmKpath``) が標準化された primitive cell を前提とするためです。
+- ``structure.use_primitive: true`` と ``use_ibrav: false`` は必須です。RESPACK 用の高対称 k 経路 (pymatgen の ``HighSymmKpath``) を primitive cell について求めるためです。
 - RESPACK は既約 k 点のデータを使うので、``qe2respack`` による変換は SCF 計算の直後に行います (RESPACK のマニュアルの指定です)。そのため ``scf`` タスクの ``K_POINTS`` は ``option: automatic`` とし、対称性はそのまま使います。
 - ``nbnd`` は Wannier 関数の構成と cRPA 遮蔽計算に必要な空バンド数を確保する物理パラメータで、ユーザーが ``scf`` タスクに指定します (この例では 60)。
 - SrVO3 は金属なので、``scf`` タスクの ``system`` に ``occupations: smearing`` 、``smearing: gaussian`` 、``degauss: 0.02`` を指定します (値は RESPACK に付属する SrVO3 のサンプルと同じです)。

@@ -3,7 +3,7 @@
 RESPACK 向けパラメータ
 ===============================
 
-``respack`` ターゲットは RESPACK ワークフローの入力一式、すなわち Quantum ESPRESSO の ``scf`` (および必要に応じて ``nscf``, ``bands``) の入力と、それに続く RESPACK の制御ファイルを生成します。RESPACK の入力に書き出される高対称 k 経路は標準基本格子で定義されるため、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。
+``respack`` ターゲットは RESPACK ワークフローの入力一式、すなわち Quantum ESPRESSO の ``scf`` (および必要に応じて ``nscf``, ``bands``) の入力と、それに続く RESPACK の制御ファイルを生成します。RESPACK の入力に書き出す高対称 k 経路は基本格子について求めるため、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。k 経路の座標は、Quantum ESPRESSO の入力に書き出すセルのものです。
 
 tasks
 -----

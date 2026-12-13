@@ -3,7 +3,7 @@
 Parameters for RESPACK
 ===============================
 
-The ``respack`` target generates the inputs of a RESPACK workflow: the ``scf`` (and optionally ``nscf`` and ``bands``) runs of Quantum ESPRESSO, followed by the RESPACK control file. The ``structure`` section must have ``use_primitive: true`` and ``use_ibrav: false``, because the high-symmetry k-path written to the RESPACK input is defined in the standardized primitive cell.
+The ``respack`` target generates the inputs of a RESPACK workflow: the ``scf`` (and optionally ``nscf`` and ``bands``) runs of Quantum ESPRESSO, followed by the RESPACK control file. The ``structure`` section must have ``use_primitive: true`` and ``use_ibrav: false``, because the high-symmetry k-path written to the RESPACK input is worked out for the primitive cell. Its coordinates are those of the cell written to the Quantum ESPRESSO inputs.
 
 tasks
 -----
