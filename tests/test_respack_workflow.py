@@ -1,9 +1,12 @@
-"""Integration regression test for the full `-t respack` 3-task flow.
+"""Integration regression test for the `-t respack` flow.
 
 Runs the shipped sample (sample/cif2x/respack/SrVO3/) end-to-end so the
-sample's content shape is actually exercised (issue #15: the scf/nscf tasks
+sample's content shape is actually exercised (issue #15: the QE tasks
 used to put `control:`/`system:` outside `namelist:`, which the QE generator
 treats as cards, producing an input without any namelists).
+
+The sample follows the procedure of the RESPACK manual: qe2respack converts
+the output of the scf run, with the symmetry on, so there is no nscf task.
 """
 
 import logging
@@ -35,7 +38,11 @@ def _run_cif2x(monkeypatch, workdir):
     main()
 
 
-def test_sample_three_task_flow_generates_valid_inputs(tmp_path, monkeypatch, caplog):
+def _input_warnings(caplog):
+    return [r.message for r in caplog.records if "pseudo_dir" not in r.message]
+
+
+def test_sample_flow_generates_valid_inputs(tmp_path, monkeypatch, caplog):
     _setup_case(tmp_path)
     with caplog.at_level(logging.WARNING):
         _run_cif2x(monkeypatch, tmp_path)
@@ -49,20 +56,15 @@ def test_sample_three_task_flow_generates_valid_inputs(tmp_path, monkeypatch, ca
     # SrVO3 is a metal with 41 valence electrons: pw.x needs smearing
     assert "occupations = 'smearing'" in scf
     assert "degauss = 0.02" in scf
+    assert "nbnd = 60" in scf            # empty bands for the cRPA screening
+    # RESPACK expands the irreducible k-points itself: the symmetry stays on
+    assert "nosym" not in scf and "noinv" not in scf
     assert "ATOMIC_SPECIES" in scf
     assert "Sr.ONCV_PBE-1.0.UPF" in scf  # pp.csv mapping reaches the card
     assert "ATOMIC_POSITIONS" in scf
     assert "K_POINTS {automatic}" in scf
     # the old broken shape leaked bare "control"/"system" card blocks
     assert "\ncontrol" not in scf
-
-    nscf = (tmp_path / "nscf.in").read_text()
-    assert "calculation = 'nscf'" in nscf
-    assert "nosym = .true." in nscf
-    assert "noinv = .true." in nscf
-    assert "occupations = 'smearing'" in nscf
-    assert "nbnd = 60" in nscf           # empty bands for the cRPA screening
-    assert "K_POINTS {crystal}" in nscf
 
     respack = (tmp_path / "input.in").read_text()
     assert "&param_chiqw" in respack
@@ -74,52 +76,23 @@ def test_sample_three_task_flow_generates_valid_inputs(tmp_path, monkeypatch, ca
     assert "n_sym_points" in respack
     assert "&param_visualization" in respack
 
-    # the nscf task DOES set nosym/noinv: the qe2respack advisory must not fire
-    assert not [r for r in caplog.records if "nosym" in r.message]
+    # nothing to warn about in the sample (the UPF files are not shipped,
+    # so the missing pseudo_dir is reported; that is not about the input)
+    assert not _input_warnings(caplog)
 
 
-def test_nscf_without_nosym_warns(tmp_path, monkeypatch, caplog):
-    # Drop nosym/noinv from the nscf task: the advisory (which must read the
-    # real content.namelist.system path) fires exactly then.
+def test_nscf_task_is_accepted_without_advice(tmp_path, monkeypatch, caplog):
+    # An nscf task may still be listed (e.g. for a density of states). cif2x
+    # used to ask for nosym/noinv "for qe2respack"; RESPACK needs neither.
     _setup_case(tmp_path)
     text = (tmp_path / "input.yaml").read_text()
-    text = text.replace("nosym: true", "nosym: false")
+    scf_task = text[text.index("  - mode: scf\n"):text.index("  - mode: respack\n")]
+    nscf_task = scf_task.replace("mode: scf", "mode: nscf").replace("scf.in", "nscf.in")
+    text = text.replace("  - mode: respack\n", nscf_task + "  - mode: respack\n")
     (tmp_path / "input.yaml").write_text(text)
 
     with caplog.at_level(logging.WARNING):
         _run_cif2x(monkeypatch, tmp_path)
 
-    assert [r for r in caplog.records if "nosym" in r.message]
-
-
-def test_nscf_without_noinv_warns(tmp_path, monkeypatch, caplog):
-    _setup_case(tmp_path)
-    text = (tmp_path / "input.yaml").read_text()
-    text = text.replace("noinv: true", "noinv: false")
-    (tmp_path / "input.yaml").write_text(text)
-
-    with caplog.at_level(logging.WARNING):
-        _run_cif2x(monkeypatch, tmp_path)
-
-    assert [r for r in caplog.records if "nosym" in r.message]
-
-
-def test_nscf_nosym_via_template_does_not_warn(tmp_path, monkeypatch, caplog):
-    # nosym/noinv supplied through a QE template (a supported input shape)
-    # must satisfy the qe2respack advisory: the check has to look at the
-    # merged template+content namelist, not only at the inline content.
-    _setup_case(tmp_path)
-    (tmp_path / "nscf.in_tmpl").write_text(
-        "&control\n/\n&system\n nosym = .true.\n noinv = .true.\n/\n")
-    text = (tmp_path / "input.yaml").read_text()
-    text = text.replace("          nosym: true\n          noinv: true\n", "")
-    assert "nosym" not in text
-    text = text.replace("  - mode: nscf\n",
-                        "  - mode: nscf\n    template: nscf.in_tmpl\n")
-    (tmp_path / "input.yaml").write_text(text)
-
-    with caplog.at_level(logging.WARNING):
-        _run_cif2x(monkeypatch, tmp_path)
-
-    assert "nosym = .true." in (tmp_path / "nscf.in").read_text()
-    assert not [r for r in caplog.records if "nosym" in r.message]
+    assert "calculation = 'nscf'" in (tmp_path / "nscf.in").read_text()
+    assert not _input_warnings(caplog)

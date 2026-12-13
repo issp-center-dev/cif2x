@@ -3,14 +3,14 @@
 RESPACK 向けパラメータ
 ===============================
 
-``respack`` ターゲットは RESPACK ワークフローの入力一式、すなわち Quantum ESPRESSO の ``scf`` と ``nscf`` (および必要に応じて ``bands``) の入力と、それに続く RESPACK の制御ファイルを生成します。RESPACK の入力に書き出される高対称 k 経路は標準基本格子で定義されるため、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。
+``respack`` ターゲットは RESPACK ワークフローの入力一式、すなわち Quantum ESPRESSO の ``scf`` (および必要に応じて ``nscf``, ``bands``) の入力と、それに続く RESPACK の制御ファイルを生成します。RESPACK の入力に書き出される高対称 k 経路は標準基本格子で定義されるため、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。
 
 tasks
 -----
 
 各タスクは ``mode`` で区別します。
 
-- ``scf``, ``nscf``, ``bands``: Quantum ESPRESSO ターゲットと全く同じ方法で生成されます。パラメータは :ref:`sec-cif2x-qe-parameters` の記述に従います (``optional`` の ``pp_file``, ``cutoff_file``, ``pseudo_dir`` と、 ``content`` の ``namelist`` および card)。 ``nscf`` タスクでは ``qe2respack`` が要求する ``nosym: true`` と ``noinv: true`` を ``content.namelist.system`` に指定してください。指定がない場合 cif2x は警告を出力します。
+- ``scf``, ``nscf``, ``bands``: Quantum ESPRESSO ターゲットと全く同じ方法で生成されます。パラメータは :ref:`sec-cif2x-qe-parameters` の記述に従います (``optional`` の ``pp_file``, ``cutoff_file``, ``pseudo_dir`` と、 ``content`` の ``namelist`` および card)。 RESPACK は既約 k 点のデータを使うので、 ``qe2respack`` による変換は ``scf`` の計算の直後に行います。Wannier 関数の構成と遮蔽の計算に使う空バンドの数 (``nbnd``) は ``scf`` タスクに指定してください。 ``nscf`` や ``bands`` の計算を同じ ``outdir`` で行う場合は、変換のあとに実行します (先に実行すると、変換元のデータが書き換わります)。
 
 - ``respack``: RESPACK の制御ファイルを生成します。 ``output_file`` と ``template`` が必須です。このタスクではパラメータセット指定 ``${...}`` は展開されません。
 

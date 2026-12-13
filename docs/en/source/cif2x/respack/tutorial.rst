@@ -3,7 +3,7 @@
 RESPACK workflow
 ================
 
-cif2x can generate the whole set of input files for a workflow that leads to the cRPA package RESPACK: SCF/NSCF calculations with Quantum ESPRESSO, conversion with ``qe2respack``, and the RESPACK run itself. cif2x's role ends with generating the input files; it does not run any calculation. This section walks through the SrVO3 (cubic perovskite) example in the ``docs/tutorial/cif2x/respack`` directory and generates the three input files ``scf/scf.in``, ``nscf/nscf.in``, and ``input.in``.
+cif2x can generate the whole set of input files for a workflow that leads to the cRPA package RESPACK: an SCF calculation with Quantum ESPRESSO, conversion with ``qe2respack``, and the RESPACK run itself. cif2x's role ends with generating the input files; it does not run any calculation. This section walks through the SrVO3 (cubic perovskite) example in the ``docs/tutorial/cif2x/respack`` directory and generates the two input files ``scf/scf.in`` and ``input.in``.
 
 Input parameter file
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -11,12 +11,12 @@ Input parameter file
 .. literalinclude:: ../../../../tutorial/cif2x/respack/input.yaml
    :language: yaml
 
-The ``tasks`` list holds three tasks: ``scf``, ``nscf``, and ``respack``. The ``scf`` / ``nscf`` tasks use the same format as the Quantum ESPRESSO target (``content.namelist`` plus cards). The RESPACK-specific points are:
+The ``tasks`` list holds two tasks: ``scf`` and ``respack``. The ``scf`` task uses the same format as the Quantum ESPRESSO target (``content.namelist`` plus cards). The RESPACK-specific points are:
 
 - ``structure.use_primitive: true`` and ``use_ibrav: false`` are required: the high-symmetry k-path for RESPACK (pymatgen's ``HighSymmKpath``) assumes the standardized primitive cell.
-- The ``nscf`` task sets ``nosym: true`` / ``noinv: true`` in ``system``, because ``qe2respack`` requires a uniform k-mesh that is not folded by symmetry; accordingly ``K_POINTS`` uses ``option: crystal``, which lists every k-point explicitly.
-- ``nbnd`` is a physics parameter that reserves enough empty bands for the Wannier construction and the cRPA screening; the user chooses it (60 in this example).
-- SrVO3 is a metal, so the ``scf`` / ``nscf`` tasks set ``occupations: smearing``, ``smearing: gaussian``, and ``degauss: 0.02`` in ``system`` (the values of the SrVO3 sample that comes with RESPACK).
+- RESPACK works on the data of the irreducible k-points, so the conversion with ``qe2respack`` is done right after the SCF calculation (as the RESPACK manual specifies). The ``scf`` task therefore uses ``K_POINTS`` with ``option: automatic``, and the symmetry is left on.
+- ``nbnd`` is a physics parameter that reserves enough empty bands for the Wannier construction and the cRPA screening; the user sets it in the ``scf`` task (60 in this example).
+- SrVO3 is a metal, so the ``scf`` task sets ``occupations: smearing``, ``smearing: gaussian``, and ``degauss: 0.02`` in ``system`` (the values of the SrVO3 sample that comes with RESPACK).
 
 RESPACK template
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,8 +65,6 @@ The SCF input file is written to ``scf/scf.in``:
    :language: fortran
    :force:
 
-In the NSCF input file ``nscf/nscf.in``, ``calculation = 'nscf'`` is set together with ``nosym``, ``noinv``, and ``nbnd``, and ``K_POINTS crystal`` lists all k-points explicitly (the k-point list is omitted here for brevity).
-
 The RESPACK control file is written to ``input.in``. Note the three lines of the initial guess right after the terminator (``/``) of the ``&param_wannier`` namelist, and the coordinate block of the high-symmetry k-path right after ``&param_interpolation``:
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/input.in
@@ -80,7 +78,6 @@ The downstream calculation runs in the following order (commands only; see the Q
 .. code-block:: bash
 
   $ pw.x -in scf/scf.in > scf.out                # SCF calculation
-  $ pw.x -in nscf/nscf.in > nscf.out             # NSCF calculation
   $ qe2respack.py work/pwscf.save                # convert the QE output for RESPACK
   $ calc_wannier < input.in > log.wannier        # Wannier functions
   $ calc_chiqw < input.in > log.chiqw            # cRPA polarization

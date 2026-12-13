@@ -3,14 +3,14 @@
 Parameters for RESPACK
 ===============================
 
-The ``respack`` target generates the inputs of a RESPACK workflow: the ``scf`` and ``nscf`` (and optionally ``bands``) runs of Quantum ESPRESSO, followed by the RESPACK control file. The ``structure`` section must have ``use_primitive: true`` and ``use_ibrav: false``, because the high-symmetry k-path written to the RESPACK input is defined in the standardized primitive cell.
+The ``respack`` target generates the inputs of a RESPACK workflow: the ``scf`` (and optionally ``nscf`` and ``bands``) runs of Quantum ESPRESSO, followed by the RESPACK control file. The ``structure`` section must have ``use_primitive: true`` and ``use_ibrav: false``, because the high-symmetry k-path written to the RESPACK input is defined in the standardized primitive cell.
 
 tasks
 -----
 
 Each task is distinguished by ``mode``:
 
-- ``scf``, ``nscf``, ``bands``: generated exactly as for the Quantum ESPRESSO target, with the parameters described in :ref:`sec-cif2x-qe-parameters` (``optional`` with ``pp_file``, ``cutoff_file``, ``pseudo_dir`` and ``content`` with ``namelist`` and the cards). The ``nscf`` task should set ``nosym: true`` and ``noinv: true`` in ``content.namelist.system``, as required by ``qe2respack``; ``cif2x`` warns when they are missing.
+- ``scf``, ``nscf``, ``bands``: generated exactly as for the Quantum ESPRESSO target, with the parameters described in :ref:`sec-cif2x-qe-parameters` (``optional`` with ``pp_file``, ``cutoff_file``, ``pseudo_dir`` and ``content`` with ``namelist`` and the cards). RESPACK works on the data of the irreducible k-points, so the conversion with ``qe2respack`` is done right after the ``scf`` run. Set the number of bands (``nbnd``), which has to include the empty bands used for the Wannier construction and the screening, in the ``scf`` task. When ``nscf`` or ``bands`` runs use the same ``outdir``, run them after the conversion (run earlier, they overwrite the data to be converted).
 
 - ``respack``: generates the RESPACK control file. ``output_file`` and ``template`` are required. The parameter-set syntax ``${...}`` is not expanded for this task.
 

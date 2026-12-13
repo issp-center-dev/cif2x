@@ -15,6 +15,7 @@
     occupations = 'smearing'
     smearing = 'gaussian'
     degauss = 0.02
+    nbnd = 60
 /
 
 &electrons

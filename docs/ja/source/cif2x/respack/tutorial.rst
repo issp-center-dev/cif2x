@@ -3,7 +3,7 @@
 RESPACK ワークフロー
 ====================
 
-cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロー (Quantum ESPRESSO による SCF/NSCF 計算 → ``qe2respack`` による変換 → RESPACK 実行) のための入力ファイルをまとめて生成できます。cif2x の役割は入力ファイルの生成までで、計算の実行そのものは行いません。以下では ``docs/tutorial/cif2x/respack`` ディレクトリにある SrVO3 (立方晶ペロブスカイト) のサンプルを例に、3 つの入力ファイル (``scf/scf.in``, ``nscf/nscf.in``, ``input.in``) を生成します。
+cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロー (Quantum ESPRESSO による SCF 計算 → ``qe2respack`` による変換 → RESPACK 実行) のための入力ファイルをまとめて生成できます。cif2x の役割は入力ファイルの生成までで、計算の実行そのものは行いません。以下では ``docs/tutorial/cif2x/respack`` ディレクトリにある SrVO3 (立方晶ペロブスカイト) のサンプルを例に、2 つの入力ファイル (``scf/scf.in``, ``input.in``) を生成します。
 
 入力パラメータファイル
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -11,12 +11,12 @@ cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロ
 .. literalinclude:: ../../../../tutorial/cif2x/respack/input.yaml
    :language: yaml
 
-``tasks`` には ``scf``, ``nscf``, ``respack`` の 3 つのタスクを記述します。``scf`` / ``nscf`` タスクは Quantum ESPRESSO 向けと同じ書式 (``content.namelist`` と cards) で記述します。RESPACK 固有の注意点は次のとおりです。
+``tasks`` には ``scf`` と ``respack`` の 2 つのタスクを記述します。``scf`` タスクは Quantum ESPRESSO 向けと同じ書式 (``content.namelist`` と cards) で記述します。RESPACK 固有の注意点は次のとおりです。
 
 - ``structure.use_primitive: true`` と ``use_ibrav: false`` は必須です。RESPACK 用の高対称 k 経路 (pymatgen の ``HighSymmKpath``) が標準化された primitive cell を前提とするためです。
-- ``nscf`` タスクでは ``system`` に ``nosym: true`` / ``noinv: true`` を指定します。``qe2respack`` が対称性で畳まれていない一様 k メッシュを要求するためで、``K_POINTS`` も ``option: crystal`` により全 k 点を列挙する形式にします。
-- ``nbnd`` は Wannier 関数の構成と cRPA 遮蔽計算に必要な空バンド数を確保する物理パラメータで、ユーザーが指定します (この例では 60)。
-- SrVO3 は金属なので、``scf`` / ``nscf`` タスクの ``system`` に ``occupations: smearing`` 、``smearing: gaussian`` 、``degauss: 0.02`` を指定します (値は RESPACK に付属する SrVO3 のサンプルと同じです)。
+- RESPACK は既約 k 点のデータを使うので、``qe2respack`` による変換は SCF 計算の直後に行います (RESPACK のマニュアルの指定です)。そのため ``scf`` タスクの ``K_POINTS`` は ``option: automatic`` とし、対称性はそのまま使います。
+- ``nbnd`` は Wannier 関数の構成と cRPA 遮蔽計算に必要な空バンド数を確保する物理パラメータで、ユーザーが ``scf`` タスクに指定します (この例では 60)。
+- SrVO3 は金属なので、``scf`` タスクの ``system`` に ``occupations: smearing`` 、``smearing: gaussian`` 、``degauss: 0.02`` を指定します (値は RESPACK に付属する SrVO3 のサンプルと同じです)。
 
 RESPACK テンプレート
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -65,8 +65,6 @@ SCF 計算用の入力ファイルが ``scf/scf.in`` に書き出されます。
    :language: fortran
    :force:
 
-NSCF 計算用の入力ファイル ``nscf/nscf.in`` では、``calculation = 'nscf'`` に加えて ``nosym``, ``noinv``, ``nbnd`` が設定され、``K_POINTS crystal`` に全 k 点が列挙されます (紙面の都合で k 点リストは省略します)。
-
 RESPACK 用の制御ファイルは ``input.in`` に書き出されます。``&param_wannier`` の namelist 終端 (``/``) の直後に初期推定の 3 行が、``&param_interpolation`` の直後に高対称 k 経路の座標ブロックが生成されている点に注意してください。
 
 .. literalinclude:: ../../../../tutorial/cif2x/respack/input.in
@@ -80,7 +78,6 @@ RESPACK 用の制御ファイルは ``input.in`` に書き出されます。``&p
 .. code-block:: bash
 
   $ pw.x -in scf/scf.in > scf.out                # SCF 計算
-  $ pw.x -in nscf/nscf.in > nscf.out             # NSCF 計算
   $ qe2respack.py work/pwscf.save                # QE 出力を RESPACK 形式に変換
   $ calc_wannier < input.in > log.wannier        # Wannier 関数の構成
   $ calc_chiqw < input.in > log.chiqw            # cRPA 分極関数

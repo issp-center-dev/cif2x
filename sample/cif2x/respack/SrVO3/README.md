@@ -1,6 +1,6 @@
 # SrVO3 RESPACK sample
 
-`cif2x -t respack input.yaml SrVO3.cif` emits `scf.in`, `nscf.in`, and
+`cif2x -t respack input.yaml SrVO3.cif` emits `scf.in` and
 `input.in`. The structure (`SrVO3.cif`), the pseudopotential mapping
 (`pp.csv`), and the cutoffs (`cutoff.csv`: ecutwfc 80 Ry / ecutrho 320 Ry —
 ONCV UPF headers carry no usable cutoff metadata) are included; only the
@@ -15,14 +15,15 @@ for el in Sr V O; do
 done
 ```
 
-SrVO3 is a metal, so the `scf` and `nscf` tasks set Gaussian smearing
-(`degauss = 0.02` Ry, as in the SrVO3 sample that comes with RESPACK).
+SrVO3 is a metal, so the `scf` task sets Gaussian smearing (`degauss = 0.02`
+Ry, as in the SrVO3 sample that comes with RESPACK), and `nbnd = 60` for the
+empty bands RESPACK uses.
 
 `N_wannier = 3` (t2g) and the energy windows are physics choices in
 `respack.in_tmpl`. The initial guess of the three Wannier functions (Gaussians
 of dxy, dyz and dzx symmetry on V) is given under `content.initial_guess` of
 the `respack` task in `input.yaml`; cif2x writes the lines that follow
-`&param_wannier` from the position of V. Run order: scf → nscf → `qe2respack`
+`&param_wannier` from the position of V. Run order: scf → `qe2respack`
 → RESPACK (`calc_wannier`, `calc_chiqw`, `calc_w3d`, `calc_j3d`). See the manual's
 "RESPACK workflow" tutorial (`docs/tutorial/cif2x/respack/`) for a walkthrough
 with the generated outputs included.
