@@ -1,22 +1,19 @@
 scf.XcType                     GGA-PBE
 scf.SpinPolarization           off
-scf.ElectronicTemperature      200.000000
+scf.ElectronicTemperature      300.000000
 scf.energycutoff               170
-scf.maxIter                    40
-scf.EigenvalueSolver           cluster
-scf.Kgrid                      1 1 1
+scf.maxIter                    100
+scf.EigenvalueSolver           band
+scf.Kgrid                      4 4 3
 scf.Mixing.Type                rmm-diisk
-scf.Init.Mixing.Weight         0.100000
-scf.Min.Mixing.Weight          0.001000
-scf.Max.Mixing.Weight          0.200000
-scf.Mixing.History             10
-scf.Mixing.StartPulay          5
-scf.criterion                  1.000000e-10
+scf.Init.Mixing.Weight         0.020000
+scf.Min.Mixing.Weight          0.010000
+scf.Max.Mixing.Weight          0.300000
+scf.Mixing.History             30
+scf.Mixing.StartPulay          15
+scf.Mixing.EveryPulay          1
+scf.criterion                  1.000000e-07
 MD.Type                        nomd
-MD.maxIter                     1
-MD.TimeStep                    1.000000
-MD.Opt.criterion               1.000000e-14
-MD.Opt.DIIS_Mixing             0.100000
 DATA.PATH                      ../openmx3.9/DFT_DATA19
 system.name                    Nd2Fe14B
 Species.Number                 3
