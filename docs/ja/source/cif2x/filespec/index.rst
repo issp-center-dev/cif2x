@@ -22,7 +22,7 @@ structure
 
   ``use_primitive`` (デフォルト値: ``false``)
 
-    ``true`` の場合、入力ファイルを生成する前に結晶構造を基本格子 (primitive cell) に変換します (pymatgen の ``get_primitive_structure`` を使用)。高対称 k 経路が標準基本格子で定義されるため、 ``respack`` ターゲットでは必須、Quantum ESPRESSO の ``bands`` モードでは強く推奨されます。 ``bands`` で指定しない場合は警告を出して処理を続けますが、k 経路が誤っている可能性があります。
+    ``true`` の場合、入力ファイルを生成する前に結晶構造を基本格子 (primitive cell) に変換します (pymatgen の ``get_primitive_structure`` を使用)。高対称 k 経路は基本格子について求めるため、 ``respack`` ターゲットでは必須、Quantum ESPRESSO の ``bands`` モードでは強く推奨されます。 ``bands`` で指定しない場合は警告を出して処理を続けますが、k 経路が誤っている可能性があります。
 
   ``tolerance`` (デフォルト値: 0.01)
 

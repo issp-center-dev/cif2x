@@ -87,11 +87,15 @@ Quantum ESPRESSO computes only the occupied (valence) bands by default, so set
 ``nbnd`` explicitly in ``content.namelist.system`` to include conduction bands in
 the band structure.
 
-The high-symmetry coordinates are defined in the **standardized primitive cell**,
-so ``bands`` requires the structure to be that cell — use ``use_primitive: true``
-(and ``use_ibrav: false``). If the input is a conventional cell, a supercell, or
-otherwise non-standard, ``cif2x`` logs a warning ("band path: ... the path may be
-incorrect") and the sampled path will not match the written ``CELL_PARAMETERS``.
+The high-symmetry coordinates are those pymatgen gives for the **standardized
+primitive cell**. For ``bands``, use ``use_primitive: true`` (and ``use_ibrav: false``).
+The primitive cell obtained that way may have other basis vectors than the
+standardized one (body-, face- and base-centred lattices, rhombohedral lattices);
+``cif2x`` then converts the coordinates to the cell of the written ``CELL_PARAMETERS``.
+For a conventional cell or a supercell, and for structure data with magnetic moments
+whose basis vectors differ, the coordinates cannot be converted: ``cif2x`` logs a
+warning ("band path: ... the path may be incorrect") and the sampled path will not
+match the written ``CELL_PARAMETERS``.
 
 There is no ``calculation='dos'`` in pw.x. A density-of-states run is the
 chain ``scf`` -> ``nscf`` (a dense mesh) -> ``dos`` (a ``dos.x`` input). The

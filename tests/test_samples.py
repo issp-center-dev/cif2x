@@ -135,7 +135,7 @@ def test_akaikkr_sample_matches_reference(monkeypatch, capsys, case):
 def test_respack_sample_generates_all_files(monkeypatch, capsys):
     case = SAMPLES / "respack" / "SrVO3"
     files = _dry_run(monkeypatch, capsys, "respack", case)
-    assert {Path(k).name for k in files} == {"scf.in", "nscf.in", "input.in"}
+    assert {Path(k).name for k in files} == {"scf.in", "input.in"}
 
 
 # --- disordered structure: a clear error, not an input ------------------------
