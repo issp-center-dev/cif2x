@@ -2,7 +2,7 @@ scf.XcType                     GGA-PBE
 scf.SpinPolarization           off
 scf.ElectronicTemperature      300.000000
 scf.energycutoff               170
-scf.maxIter                    100
+scf.maxIter                    300
 scf.EigenvalueSolver           band
 scf.Kgrid                      4 4 3
 scf.Mixing.Type                rmm-diisk
