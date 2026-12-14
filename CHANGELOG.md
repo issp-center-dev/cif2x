@@ -259,6 +259,17 @@ revised manual of December 2026.
   tutorial names the same version for Cl. Both indexes are examples: for
   elements that no sample uses, they still name versions that are not
   offered for download.
+- Four OpenMX samples did not reach SCF convergence when run with OpenMX
+  4.0, because all samples shared one template with settings for small
+  molecules. Pt63 and Pt63_xyz now set, in `input.yaml`, the SCF parameters
+  of the Pt63 example that comes with OpenMX, and the box of `Pt63.cif` is
+  18 angstrom instead of 10, in which the periodic images of the cluster
+  were 2.2 angstrom apart. Co3SnS2 and Nd2Fe14B, which were run as molecules
+  at the Gamma point, have a template for crystals (the band solver, a k
+  grid set in `input.yaml`). Pt63, Pt63_xyz and Co3SnS2 converge now.
+  Nd2Fe14B, whose input is without spin polarization, does not within 100
+  iterations, and its `input.yaml` says so. The reference outputs of the
+  four samples are regenerated.
 - getcif: the appendix says that its tables list what getcif accepts, that
   their source is the source code of mp-api, and which version of mp-api
   they follow. The extension guide describes how the lists are maintained.

@@ -1,3 +1,10 @@
+# Nd2Fe14B as an example of generating the input for a large cell.
+# The structure data carry no magnetic moments, so the input is for a
+# calculation without spin polarization, and its SCF does not converge
+# within the 100 iterations of the template: run with OpenMX 4.0, the
+# residual decreases, but the energy still changes by 4e-4 Hartree at the
+# last step. A calculation of this magnet needs spin polarization and a
+# choice for the 4f states of Nd.
 structure:
   cell_shape: auto
 optional:
@@ -7,4 +14,6 @@ tasks:
     template: template.in
     content:
       system.name: Nd2Fe14B
+      # the k grid for this cell (a = 8.78, c = 12.12 angstrom)
+      scf.Kgrid: [4, 4, 3]
     precision: precise
