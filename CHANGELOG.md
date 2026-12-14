@@ -277,7 +277,7 @@ revised manual of December 2026.
   were 2.2 angstrom apart. Co3SnS2 and Nd2Fe14B, which were run as molecules
   at the Gamma point, have a template for crystals (the band solver, a k
   grid set in `input.yaml`). All four converge now. Nd2Fe14B, whose input
-  is without spin polarization, takes about 240 iterations, so its
+  is without spin polarization, takes about 250 iterations, so its
   `input.yaml` raises the maximum to 300. The reference outputs of the four
   samples are regenerated.
 - VASP samples, after a run with VASP 5.4.4: the box of `Pt63.cif` is 20

@@ -1,10 +1,10 @@
 # Nd2Fe14B as an example of generating the input for a large cell.
 # The structure data carry no magnetic moments, so the input is for a
 # calculation without spin polarization. Its SCF takes more than the 100
-# iterations of the template: a run with OpenMX 4.0 and these settings
-# converged in 242 iterations (about 50 minutes on 128 processes), so the
-# maximum is raised below. A calculation of this magnet needs spin
-# polarization and a choice for the 4f states of Nd.
+# iterations of the template: run with OpenMX 4.0, this input converges in
+# 251 iterations (about 50 minutes on 128 processes), so the maximum is
+# raised below. A calculation of this magnet needs spin polarization and a
+# choice for the 4f states of Nd.
 structure:
   cell_shape: auto
 optional:
