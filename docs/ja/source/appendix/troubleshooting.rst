@@ -329,14 +329,14 @@ Quantum ESPRESSO の警告
 
 - **band path: The input structure does not match the expected standard primitive! The path may be incorrect. Use at your own risk.**
 
-  バンド経路 (``option: crystal_b``) を生成するときに、pymatgen が出す警告です。 ``respack`` ターゲットでも表示されます。高対称点の座標は pymatgen が定める標準の基本格子に対して決められているので、与えた構造がそのセルでないと、出力された経路は ``CELL_PARAMETERS`` の格子に対して正しいとは限りません。
+  バンド経路 (``option: crystal_b``) を生成するときに、pymatgen が出す警告です。 ``respack`` ターゲットでも表示されます。高対称点の座標は、pymatgen が定める標準の基本格子に対して決められています。与えた構造が標準の基本格子と向きだけ違う場合、cif2x は座標をそのまま使います。基本ベクトルの取り方が違う基本格子の場合は、座標を出力するセルのものに換算します。この警告が表示されるのは、そのどちらでもない場合で、出力された経路は ``CELL_PARAMETERS`` の格子に対して正しいとは限りません。
 
   - 慣用セルを与えている場合は、 ``structure`` セクションに ``use_primitive: true`` を指定してください。 ``sample/cif2x/qe/NaCl`` の ``NaCl.cif`` (慣用セル) では、この指定で警告が出なくなります。
   - スーパーセルでは、この警告は避けられません。経路は元の基本格子に対するものになります。
-  - 磁性構造データで、磁気的な単位胞が非磁性の基本格子より大きい場合も、警告が表示されます。経路は磁気モーメントを無視した構造に対して求められるためです。
-  - ``use_primitive: true`` を指定しても警告が残る場合は、基本格子のベクトルの選び方が標準と異なっています。pymatgen の標準の基本格子 (``SpacegroupAnalyzer`` の ``get_primitive_standard_structure(international_monoclinic=False)`` で得られます) を構造データとして与えてください。
+  - 磁気モーメントを持つ構造データでは、磁気的な単位胞が非磁性の基本格子より大きい場合と、基本格子の基本ベクトルの取り方が標準と違う場合に、警告が表示されます。経路は磁気モーメントを無視した構造に対して求められ、座標の換算も行われないためです。
+  - ``use_primitive: true`` を指定しても警告が残る場合 (磁気モーメントを持つ構造データなど) は、pymatgen の標準の基本格子 (``SpacegroupAnalyzer`` の ``get_primitive_standard_structure(international_monoclinic=False)`` で得られます) を構造データとして与えてください。
 
-  標準の基本格子と向きだけが違うセルには、警告は表示されません。CIF ファイルは格子ベクトルの向きを持たないので、読み込んだセルの向きは pymatgen の標準と一致しないことがありますが、辺の長さと角度、原子の配置が一致していれば、経路はそのまま使えます。このとき ``-v`` を付けると、 **band path: the cell is the standard primitive cell in another orientation** と表示されます。
+  標準の基本格子と向きだけが違うセルには、警告は表示されません。CIF ファイルは格子ベクトルの向きを持たないので、読み込んだセルの向きは pymatgen の標準と一致しないことがありますが、辺の長さと角度、原子の配置が一致していれば、経路はそのまま使えます。このとき ``-v`` を付けると、 **band path: the cell is the standard primitive cell in another orientation** と表示されます。 基本ベクトルの取り方が違う基本格子 (体心・面心・底心の格子や菱面体格子などで、 ``use_primitive: true`` を指定したときに得られます) にも、警告は表示されません。このときは **band path: the cell is a primitive cell with other basis vectors than the standard one; the path is converted to this cell** と表示されます。
 
 - **band path: 'magmom' entry found in site properties but will be ignored for the Setyawan and Curtarolo convention.**
 
@@ -432,11 +432,19 @@ RESPACK
 
 - **target 'respack' requires structure.use_primitive: true and use_ibrav: false** (RESPACK)
 
-  ``respack`` ターゲットでは、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。高対称 k 点の経路が、標準化した基本格子に対して定義されるためです。
+  ``respack`` ターゲットでは、 ``structure`` セクションに ``use_primitive: true`` と ``use_ibrav: false`` を指定する必要があります。高対称 k 点の経路を、基本格子について求めるためです。
 
 - **respack: ...** / **respack template: ...** / **respack content: ...** (RESPACK)
 
-  RESPACK の入力のテンプレートまたは ``content`` に誤りがあります。テンプレートに ``&param_*`` 以外の namelist や namelist の外側の内容がある、 ``N_wannier`` が正の整数でない、エネルギー窓の指定がない、または下限が上限以上である、 ``dense`` が整数 3 つでない、などの場合に出力されます。条件は :ref:`sec-cif2x-filespec-respack` を参照してください。構造に対して高対称点の経路を求められない場合 (no high-symmetry path could be determined) も、この形のエラーになります。
+  RESPACK の入力のテンプレートまたは ``content`` に誤りがあります。次のような場合に出力されます。条件は :ref:`sec-cif2x-filespec-respack` を参照してください。
+
+  - テンプレートに ``&param_*`` 以外の namelist がある。namelist の外側の内容が、 ``&param_wannier`` の直後 (初期推定) と ``&param_visualization`` の直後 (``N_write_wannier`` の番号の一覧) 以外の場所にある。
+  - ``N_wannier`` が正の整数でない。エネルギー窓の指定がない、または下限が上限以上である。バンドを番号で選ぶ指定 (``flg_specify_bandindices``) で、 ``bandindex_min`` と ``bandindex_max`` が正しくない。
+  - 初期推定の行数が ``N_initial_guess`` や ``N_wannier`` と合わない。軌道名が ``s`` 、 ``px`` 、 ``py`` 、 ``pz`` 、 ``dxy`` 、 ``dyz`` 、 ``dz2`` 、 ``dzx`` 、 ``dx2`` のどれでもない。行の項目の数が合わない。初期推定を、テンプレートと ``content`` の ``initial_guess`` の両方で与えている。
+  - ``content`` の ``initial_guess`` の書き方が正しくない (``element`` 、 ``orbitals`` 、 ``exponent`` の 3 つのキーが要ります)。指定した元素が構造にない。
+  - ``dense`` が整数 3 つでない。 ``N_write_wannier`` と、番号の一覧の個数や値が合わない。
+
+  構造に対して高対称点の経路を求められない場合 (no high-symmetry path could be determined) も、この形のエラーになります。
 
 - **task N: unsupported mode '...' for target 'respack' (use scf, nscf, bands, or respack).** (RESPACK)
 
@@ -446,9 +454,17 @@ RESPACK
 
   ``mode: respack`` のタスクには、RESPACK の入力のテンプレートが必要です。タスクに ``template`` が指定されていない、指定したファイルがない、または namelist として読み取れない場合に出力されます。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。読み取れない場合は、引用符の対応と、各 namelist が ``/`` で閉じているかを確認してください。
 
-- **respack: the nscf task should set content.namelist.system.nosym: true and noinv: true (required by qe2respack).** (RESPACK)
+- **respack: no initial guess is given, so N_initial_guess = 0 is written. ...** (RESPACK)
 
-  警告です。 ``mode: nscf`` のタスクの ``&system`` に、 ``nosym`` と ``noinv`` がどちらも ``true`` で指定されていません。この 2 つは qe2respack が必要とする設定ですが、cif2x は補いません。 ``content`` またはテンプレートに書いてください (:ref:`sec-cif2x-respack-generated`)。
+  警告です。Wannier 関数の初期推定が、テンプレートにも ``content`` の ``initial_guess`` にもありません。入力は ``N_initial_guess = 0`` として出力されますが、RESPACK の ``calc_wannier`` はこの入力を受け付けません。初期推定を与えてください (:ref:`sec-cif2x-respack-initial-guess`)。
+
+- **respack: &... has '...', which RESPACK (20240804) does not have in that namelist; ...** (RESPACK)
+
+  警告です。テンプレートまたは ``content`` に、RESPACK (バージョン 20240804) のその namelist にない変数名があります。値はそのまま出力されますが、RESPACK のプログラムは、知らない変数名のある namelist を読み取るところで停止します。変数名の綴りを確かめてください。
+
+- **calc_wannier が wrong input: nigs/=n_occ で停止する** (RESPACK)
+
+  RESPACK の ``calc_wannier`` のメッセージです。 ``N_initial_guess`` が ``N_wannier`` と一致していません。cif2x の出力では、初期推定を与えなかった場合 (``N_initial_guess = 0``) にこうなります。このとき cif2x は上の警告を出しています。初期推定を与えてください (:ref:`sec-cif2x-respack-initial-guess`)。
 
 テンプレート、パラメータセット、出力
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

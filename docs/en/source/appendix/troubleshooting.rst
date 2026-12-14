@@ -329,14 +329,14 @@ The input files are generated even when a warning is shown. The end of each entr
 
 - **band path: The input structure does not match the expected standard primitive! The path may be incorrect. Use at your own risk.**
 
-  This is a warning of pymatgen, given when a band path (``option: crystal_b``) is generated. It is shown for the ``respack`` target as well. The coordinates of the high-symmetry points are defined for the standard primitive cell of pymatgen, so the path that is written is not necessarily right for the lattice of ``CELL_PARAMETERS`` when the structure given is not that cell.
+  This is a warning of pymatgen, given when a band path (``option: crystal_b``) is generated. It is shown for the ``respack`` target as well. The coordinates of the high-symmetry points are defined for the standard primitive cell of pymatgen. When the structure given differs from that cell in its orientation only, cif2x uses the coordinates as they are. When it is a primitive cell with other basis vectors, cif2x converts the coordinates to the cell that is written. The warning is shown in neither of these cases, and then the path that is written is not necessarily right for the lattice of ``CELL_PARAMETERS``.
 
   - For a conventional cell, give ``use_primitive: true`` in the ``structure`` section. With ``NaCl.cif`` of ``sample/cif2x/qe/NaCl`` (a conventional cell), this removes the warning.
   - For a supercell, the warning cannot be avoided. The path is that of the original primitive cell.
-  - The warning is also shown for magnetic structure data whose magnetic unit cell is larger than the non-magnetic primitive cell, because the path is found for the structure without its magnetic moments.
-  - If the warning remains with ``use_primitive: true``, the vectors of the primitive cell are chosen in another way than in the standard cell. Give the standard primitive cell of pymatgen as the structure data (it is obtained with ``get_primitive_standard_structure(international_monoclinic=False)`` of ``SpacegroupAnalyzer``).
+  - For structure data with magnetic moments, the warning is shown when the magnetic unit cell is larger than the non-magnetic primitive cell, and when the basis vectors of the primitive cell are chosen in another way than in the standard cell. The path is found for the structure without its magnetic moments, and the coordinates are not converted.
+  - If the warning remains with ``use_primitive: true`` (structure data with magnetic moments, for example), give the standard primitive cell of pymatgen as the structure data (it is obtained with ``get_primitive_standard_structure(international_monoclinic=False)`` of ``SpacegroupAnalyzer``).
 
-  No warning is given for a cell that differs from the standard primitive cell in its orientation only. A CIF file does not hold the orientation of the lattice vectors, so the cell that is read may be oriented differently from the standard cell of pymatgen; when the edge lengths, the angles, and the arrangement of the atoms agree, the path applies as it is. With ``-v``, the line **band path: the cell is the standard primitive cell in another orientation** is shown in that case.
+  No warning is given for a cell that differs from the standard primitive cell in its orientation only. A CIF file does not hold the orientation of the lattice vectors, so the cell that is read may be oriented differently from the standard cell of pymatgen; when the edge lengths, the angles, and the arrangement of the atoms agree, the path applies as it is. With ``-v``, the line **band path: the cell is the standard primitive cell in another orientation** is shown in that case. No warning is given either for a primitive cell with other basis vectors (which ``use_primitive: true`` gives for body-, face- and base-centred lattices and for rhombohedral lattices); the line **band path: the cell is a primitive cell with other basis vectors than the standard one; the path is converted to this cell** is shown then.
 
 - **band path: 'magmom' entry found in site properties but will be ignored for the Setyawan and Curtarolo convention.**
 
@@ -432,11 +432,19 @@ RESPACK
 
 - **target 'respack' requires structure.use_primitive: true and use_ibrav: false** (RESPACK)
 
-  The ``respack`` target needs ``use_primitive: true`` and ``use_ibrav: false`` in the ``structure`` section, because the path through the high-symmetry k points is defined for the standardized primitive cell.
+  The ``respack`` target needs ``use_primitive: true`` and ``use_ibrav: false`` in the ``structure`` section, because the path through the high-symmetry k points is worked out for the primitive cell.
 
 - **respack: ...** / **respack template: ...** / **respack content: ...** (RESPACK)
 
-  The template or ``content`` of the RESPACK input has a fault: the template holds a namelist other than ``&param_*`` or something outside the namelists, ``N_wannier`` is not a positive integer, the energy window is missing or its lower bound is not below its upper bound, ``dense`` is not three integers, and the like. For the conditions, see :ref:`sec-cif2x-filespec-respack`. An error of this form is also reported when no path through the high-symmetry points can be found for the structure (no high-symmetry path could be determined).
+  The template or ``content`` of the RESPACK input has a fault. The errors are reported in cases such as the following. For the conditions, see :ref:`sec-cif2x-filespec-respack`.
+
+  - The template holds a namelist other than ``&param_*``. There is something outside the namelists elsewhere than right after ``&param_wannier`` (the initial guess) and right after ``&param_visualization`` (the list of numbers for ``N_write_wannier``).
+  - ``N_wannier`` is not a positive integer. The energy window is missing, or its lower bound is not below its upper bound. With the bands chosen by index (``flg_specify_bandindices``), ``bandindex_min`` and ``bandindex_max`` are not right.
+  - The number of lines of the initial guess does not agree with ``N_initial_guess`` or ``N_wannier``. An orbital name is none of ``s``, ``px``, ``py``, ``pz``, ``dxy``, ``dyz``, ``dz2``, ``dzx``, ``dx2``. A line has the wrong number of items. The initial guess is given both in the template and in ``initial_guess`` of ``content``.
+  - ``initial_guess`` of ``content`` is not written correctly (the three keys ``element``, ``orbitals``, ``exponent`` are needed). The element given is not in the structure.
+  - ``dense`` is not three integers. ``N_write_wannier`` and the count or the values of the list of numbers do not agree.
+
+  An error of this form is also reported when no path through the high-symmetry points can be found for the structure (no high-symmetry path could be determined).
 
 - **task N: unsupported mode '...' for target 'respack' (use scf, nscf, bands, or respack).** (RESPACK)
 
@@ -446,9 +454,17 @@ RESPACK
 
   A task with ``mode: respack`` needs a template of the RESPACK input. The errors are reported when ``template`` is not given for the task, when the file named there does not exist, and when it cannot be read as namelists. The path is taken relative to the directory in which cif2x is run. If the file cannot be read, check that the quotes are paired and that every namelist is closed by ``/``.
 
-- **respack: the nscf task should set content.namelist.system.nosym: true and noinv: true (required by qe2respack).** (RESPACK)
+- **respack: no initial guess is given, so N_initial_guess = 0 is written. ...** (RESPACK)
 
-  This is a warning. ``&system`` of the task with ``mode: nscf`` does not have both ``nosym`` and ``noinv`` set to ``true``. qe2respack needs the two settings, but cif2x does not fill them in. Write them in ``content`` or in the template (:ref:`sec-cif2x-respack-generated`).
+  This is a warning. The initial guess of the Wannier functions is neither in the template nor in ``initial_guess`` of ``content``. The input is written with ``N_initial_guess = 0``, which ``calc_wannier`` of RESPACK does not accept. Give the initial guess (:ref:`sec-cif2x-respack-initial-guess`).
+
+- **respack: &... has '...', which RESPACK (20240804) does not have in that namelist; ...** (RESPACK)
+
+  This is a warning. The template or ``content`` has a variable name that the namelist does not have in RESPACK (version 20240804). The value is written as it is, but the RESPACK programs stop while reading a namelist with a name they do not know. Check the spelling of the name.
+
+- **calc_wannier stops with wrong input: nigs/=n_occ** (RESPACK)
+
+  This is a message of ``calc_wannier`` of RESPACK: ``N_initial_guess`` is not equal to ``N_wannier``. With an input from cif2x this happens when no initial guess was given (``N_initial_guess = 0``), in which case cif2x gave the warning above. Give the initial guess (:ref:`sec-cif2x-respack-initial-guess`).
 
 Templates, parameter sets, and output
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
