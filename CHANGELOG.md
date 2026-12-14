@@ -280,6 +280,15 @@ revised manual of December 2026.
   is without spin polarization, takes about 240 iterations, so its
   `input.yaml` raises the maximum to 300. The reference outputs of the four
   samples are regenerated.
+- VASP samples, after a run with VASP 5.4.4: the box of `Pt63.cif` is 20
+  angstrom instead of 10, the same as for the xyz variant (with 10
+  angstrom the periodic images of the cluster were 2.2 angstrom apart, and
+  the two variants differed by 1.3 eV); Co3SnS2, GaAs and Nd2Fe14B, which
+  are crystals but were run at one k-point, set a k mesh and a smearing
+  that suits them. Nd2Fe14B, whose input is without spin polarization, does
+  not converge within the 60 electronic steps VASP allows by default, and
+  its `input.yaml` says so. The reference outputs of the four samples are
+  regenerated.
 - getcif: the appendix says that its tables list what getcif accepts, that
   their source is the source code of mp-api, and which version of mp-api
   they follow. The extension guide describes how the lists are maintained.
