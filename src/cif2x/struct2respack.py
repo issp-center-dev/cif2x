@@ -283,11 +283,10 @@ def _generate_guess(spec, structure):
     site_elements = [_site_element(site) for site in structure]
     lines = []
     for idx, entry in enumerate(spec, start=1):
-        where = f"respack content: initial_guess entry {idx}"
         if not isinstance(entry, dict):
             raise InputValidationError(
-                f"{where} must be a mapping with the keys element, orbitals "
-                "and exponent.")
+                f"respack content: initial_guess entry {idx} must be a mapping "
+                "with the keys element, orbitals and exponent.")
         unknown = sorted(str(k) for k in entry if k not in _INITIAL_GUESS_KEYS)
         missing = [k for k in _INITIAL_GUESS_KEYS if entry.get(k) is None]
         if unknown or missing:
@@ -297,8 +296,8 @@ def _generate_guess(spec, structure):
             if missing:
                 what.append("missing " + ", ".join(f"'{k}'" for k in missing))
             raise InputValidationError(
-                f"{where}: {'; '.join(what)} (the keys are element, orbitals "
-                "and exponent).")
+                f"respack content: initial_guess entry {idx}: {'; '.join(what)} "
+                "(the keys are element, orbitals and exponent).")
         element = str(entry["element"])
         orbitals = entry["orbitals"]
         if isinstance(orbitals, str):
@@ -306,18 +305,19 @@ def _generate_guess(spec, structure):
         if (not isinstance(orbitals, list) or not orbitals
                 or any(o not in _ORBITALS for o in orbitals)):
             raise InputValidationError(
-                f"{where}: 'orbitals' must be taken from "
-                f"{', '.join(_ORBITALS)} (got {entry['orbitals']!r}).")
+                f"respack content: initial_guess entry {idx}: 'orbitals' must "
+                f"be taken from {', '.join(_ORBITALS)} (got {entry['orbitals']!r}).")
         exponent = entry["exponent"]
         if (isinstance(exponent, bool) or not isinstance(exponent, (int, float))
                 or exponent <= 0):
             raise InputValidationError(
-                f"{where}: 'exponent' must be a positive number "
-                f"(got {exponent!r}).")
+                f"respack content: initial_guess entry {idx}: 'exponent' must "
+                f"be a positive number (got {exponent!r}).")
         sites = [site for site, el in zip(structure, site_elements) if el == element]
         if not sites:
             raise InputValidationError(
-                f"{where}: element '{element}' is not in the structure "
+                f"respack content: initial_guess entry {idx}: element "
+                f"'{element}' is not in the structure "
                 f"(elements: {', '.join(dict.fromkeys(site_elements))}).")
         for site in sites:
             # '+ 0.0' turns a negative zero into zero
