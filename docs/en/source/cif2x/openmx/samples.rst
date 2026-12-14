@@ -14,9 +14,9 @@ The samples of the OpenMX target are found in ``sample/cif2x/openmx/`` of the re
    * - ``NaCl``
      - A crystal structure from a CIF file. Combines a template with ``content`` (:ref:`sec-cif2x-openmx-tutorial`)
    * - ``Co3SnS2``, ``Nd2Fe14B``
-     - Crystal structures from CIF files. They contain elements with two pseudo-potentials (Co, Fe); nothing is chosen, so the hard ones are used
+     - Crystal structures from CIF files. They contain elements with two pseudo-potentials (Co, Fe); nothing is chosen, so the hard ones are used. They use a template for crystals and give the k grid in ``content``
    * - ``Glycine``, ``Methane``, ``Pt63``
-     - CIF files of a molecule or a cluster placed in a cubic cell with an edge of 10 angstrom
+     - CIF files of a molecule or a cluster placed in a cubic cell. The edge of the cell is 10 angstrom for ``Glycine`` and ``Methane``, and 18 angstrom for ``Pt63``
    * - ``Glycine_xyz``, ``Methane_xyz``, ``Pt63_xyz``
      - Structure data of a molecule or a cluster in XYZ format. With ``cell_shape: auto``, no ``Atoms.UnitVectors`` is written
    * - ``FeRh05Pt05``
@@ -34,5 +34,7 @@ The input file ``test.dat`` is written to the directory in which cif2x is run. C
 Note the following when using the samples.
 
 - Change ``data_path`` of the ``optional`` section to where the directory ``DFT_DATA19`` is in the environment in which the calculation is run.
-- All samples but ``NaCl`` use the same template. Its calculation conditions suit a molecule: ``scf.EigenvalueSolver`` is ``cluster`` and ``scf.Kgrid`` is ``1 1 1``. Change them when using the template for a crystal.
+- All samples but ``NaCl``, ``Co3SnS2`` and ``Nd2Fe14B`` use the same template. Its calculation conditions suit a small molecule: ``scf.EigenvalueSolver`` is ``cluster`` and ``scf.Kgrid`` is ``1 1 1``. Change them when using the template for a crystal.
+- ``Pt63`` and ``Pt63_xyz`` are a metallic cluster, for which the SCF does not converge with the conditions for molecules. Their ``input.yaml`` gives the electronic temperature, the maximum number of SCF iterations and the mixing parameters in ``content``. The values are those of the Pt63 input example that comes with OpenMX.
+- ``Co3SnS2`` and ``Nd2Fe14B`` use a template for crystals (``scf.EigenvalueSolver`` is ``band``) and give ``scf.Kgrid`` in ``content`` of ``input.yaml``. Their structure data carry no magnetic moments, so the inputs are without spin polarization. With these conditions the SCF of ``Nd2Fe14B`` does not converge within the maximum of 100 iterations; the sample is there as an example of generating the input.
 - The values of the keywords in the templates are there to show how cif2x is used. For a real calculation, choose the calculation conditions that suit the system.
