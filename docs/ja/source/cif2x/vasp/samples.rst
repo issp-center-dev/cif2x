@@ -16,9 +16,9 @@ VASP ターゲットのサンプルは、リポジトリの ``sample/cif2x/vasp/
    * - ``NiO``
      - 磁性構造データ (mCIF ファイル)。構造データのモーメントから ``MAGMOM`` と ``ISPIN`` が決まる例
    * - ``Co3SnS2`` 、 ``GaAs`` 、 ``Nd2Fe14B``
-     - CIF ファイルの結晶構造。テンプレートを使わず、 ``content`` だけから ``INCAR`` を生成する例
+     - CIF ファイルの結晶構造。テンプレートを使わず、 ``content`` だけから ``INCAR`` を生成する例。k 点のメッシュとスメアリングを ``content`` で与える
    * - ``Glycine`` 、 ``Methane`` 、 ``Pt63``
-     - 分子やクラスターを一辺 10 angstrom の立方体のセルに置いた CIF ファイル
+     - 分子やクラスターを立方体のセルに置いた CIF ファイル。セルの一辺は ``Glycine`` と ``Methane`` が 10 angstrom、 ``Pt63`` が 20 angstrom
    * - ``Glycine_xyz`` 、 ``Methane_xyz`` 、 ``Pt63_xyz``
      - XYZ 形式の分子やクラスターの構造データ。 ``structure`` セクションの ``cell_shape`` でセルの大きさを指定する例
    * - ``FeRh05Pt05``
@@ -37,3 +37,4 @@ VASP ターゲットのサンプルは、リポジトリの ``sample/cif2x/vasp/
 
 - どのサンプルも ``content.potcar`` に ``skip: true`` を指定してあり、 ``POTCAR`` は生成されません。 ``POTCAR`` を生成するには、この指定を削除し、 ``optional`` セクションの ``pseudo_dir`` などを POTCAR ファイルの場所に合わせて書き換えます (:ref:`sec-cif2x-vasp-tutorial-potcar`)。
 - ``INCAR`` のタグや k 点メッシュの値は、cif2x の使い方を示すためのものです。実際の計算では、対象に合わせて計算条件を決めてください。
+- ``Co3SnS2`` と ``Nd2Fe14B`` は、構造データが磁気モーメントを持たないので、スピン分極なしの入力になります。 ``Nd2Fe14B`` は、この条件では電子状態の計算が VASP の既定の上限 (60 ステップ) までに収束しません。入力を生成する例として置いています。
