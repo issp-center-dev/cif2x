@@ -1,3 +1,10 @@
+# Nd2Fe14B as an example of generating the input for a large cell.
+# The structure data carry no magnetic moments, so the input is for a
+# calculation without spin polarization, and its electronic steps are not
+# known to converge: with the settings this sample had before (one k-point,
+# Gaussian smearing), VASP 5.4.4 had not converged after the 60 steps it
+# allows by default. A calculation of this magnet needs spin polarization
+# and a choice for the 4f states of Nd.
 structure:
   use_ibrav: false
   tolerance: 0.05
@@ -16,10 +23,14 @@ tasks:
         encut: 600
         prec: accurate
         ediff: 1e-5
-        ismear: 0
+        # a metal: Methfessel-Paxton smearing
+        ismear: 1
+        sigma: 0.2
         lreal: auto
       kpoints:
         type: gamma_automatic
+        # the k mesh for this cell (a = 8.78, c = 12.12 angstrom)
+        kpoints: [2, 2, 2]
       #poscar:
       potcar:
         skip: true   # no POTCAR files ship with the sample; remove this to generate POTCAR
