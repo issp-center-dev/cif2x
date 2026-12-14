@@ -16,9 +16,13 @@ tasks:
         encut: 600
         prec: accurate
         ediff: 1e-5
+        # a semiconductor: Gaussian smearing with a small width
         ismear: 0
+        sigma: 0.05
       kpoints:
         type: gamma_automatic
+        # the k mesh for this cell (cubic, a = 5.65 angstrom)
+        kpoints: [6, 6, 6]
       #poscar:
       potcar:
         skip: true   # no POTCAR files ship with the sample; remove this to generate POTCAR
