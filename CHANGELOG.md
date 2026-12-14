@@ -15,21 +15,32 @@ revised manual of December 2026.
   Materials Project code.
 - `cif2x --dry-run` prints the generated input files to standard output,
   each preceded by its path, and writes nothing. Works for every target.
-- `-t respack` generates a RESPACK (cRPA/Wannier) workflow: the Quantum
-  ESPRESSO `scf`/`nscf` (optionally `bands`) inputs and the RESPACK control
-  file `input.in` with the high-symmetry k-path filled in. `N_wannier` and the
-  energy windows come from the template. Requires `use_primitive: true` and
-  `use_ibrav: false`. A SrVO3 sample ships under `sample/cif2x/respack/`, and
-  the tutorial walks through the whole workflow with a pinned pseudopotential
-  set.
+- `-t respack` generates the inputs of a RESPACK (cRPA/Wannier) workflow:
+  the Quantum ESPRESSO `scf` input (optionally `nscf` and `bands`) and the
+  RESPACK control file `input.in`, with the high-symmetry k-path filled in
+  and `&param_visualization` always present. `N_wannier` and the energy
+  window (or the band indices) come from the template. The initial guess of
+  the Wannier functions is written in the template after `&param_wannier`,
+  as in a RESPACK input, or given as `content.initial_guess` by element,
+  orbitals and exponent, from which the lines are generated with the atomic
+  positions. A name that a namelist does not have in RESPACK gives a
+  warning. Requires `use_primitive: true` and `use_ibrav: false`. A SrVO3
+  sample ships under `sample/cif2x/respack/`, and the tutorial walks through
+  the workflow (the scf run, `qe2respack` right after it, the RESPACK
+  programs) with a pinned pseudopotential set; it was run to the end with
+  pw.x 7.6 and RESPACK 20240804.
 - Quantum ESPRESSO: `relax`, `vc-relax` and `bands` modes generate the
   structure cards and set `calculation` like `scf`/`nscf` do. `K_POINTS`
   takes the `crystal_b` option, which writes the band path from the crystal
   symmetry (`line_npoints` per segment, `path` to override the labels); an
   unknown or hand-written `K_POINTS` block is passed through verbatim. The
-  path refers to the standard primitive cell: a warning is given for any
-  other cell (a conventional cell, a supercell), but not for the standard
-  cell in another orientation, which is what a CIF file gives.
+  path is the one pymatgen gives for its standardized primitive cell. Its
+  coordinates hold for that cell in another orientation, which is what a
+  CIF file gives, and are converted for a primitive cell with other basis
+  vectors, which is what `use_primitive` gives for centred, rhombohedral
+  and monoclinic lattices. A warning is given for a conventional cell, a
+  supercell, and structure data with magnetic moments in a cell with other
+  basis vectors.
 - `input.yaml` and the `-t` target are validated before anything is
   generated: an unknown target, a missing or misspelled task key, or a wrong
   value type ends with a one-line message naming the task and the allowed
@@ -128,9 +139,8 @@ revised manual of December 2026.
 - AkaiKKR: a user-given `kpath` was overwritten instead of completed, and the
   `option` card was never written; both are restored, and the AkaiKKR input
   reader parses the `option` block back.
-- The RESPACK sample's `scf`/`nscf` tasks had the namelists at the wrong
-  level and generated inputs without `&system`; the `nosym`/`noinv` advisory
-  read the same wrong path and warned spuriously.
+- The Quantum ESPRESSO tasks of the RESPACK sample had the namelists at the
+  wrong level and generated inputs without `&system`.
 - `cif2x -h`, `cif2x --version` and the getcif equivalents return at once:
   the generators and pymatgen are imported on first use instead of at
   start-up (issue #1; help took about 4 s before).
