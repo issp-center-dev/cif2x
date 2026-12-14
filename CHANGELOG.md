@@ -276,10 +276,10 @@ revised manual of December 2026.
   18 angstrom instead of 10, in which the periodic images of the cluster
   were 2.2 angstrom apart. Co3SnS2 and Nd2Fe14B, which were run as molecules
   at the Gamma point, have a template for crystals (the band solver, a k
-  grid set in `input.yaml`). Pt63, Pt63_xyz and Co3SnS2 converge now.
-  Nd2Fe14B, whose input is without spin polarization, does not within 100
-  iterations, and its `input.yaml` says so. The reference outputs of the
-  four samples are regenerated.
+  grid set in `input.yaml`). All four converge now. Nd2Fe14B, whose input
+  is without spin polarization, takes about 240 iterations, so its
+  `input.yaml` raises the maximum to 300. The reference outputs of the four
+  samples are regenerated.
 - getcif: the appendix says that its tables list what getcif accepts, that
   their source is the source code of mp-api, and which version of mp-api
   they follow. The extension guide describes how the lists are maintained.
