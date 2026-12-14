@@ -22,7 +22,7 @@ structure
 
   ``use_primitive`` (default value: ``false``)
 
-    When it is set to ``true``, the structure is reduced to the primitive cell (by ``get_primitive_structure`` of pymatgen) before the input files are generated. It is required for the ``respack`` target and strongly recommended for the ``bands`` mode of Quantum ESPRESSO, because the high-symmetry k-path is defined in the standardized primitive cell: for ``bands`` without it, the run proceeds with a warning, but the k-path may be wrong.
+    When it is set to ``true``, the structure is reduced to the primitive cell (by ``get_primitive_structure`` of pymatgen) before the input files are generated. It is required for the ``respack`` target and strongly recommended for the ``bands`` mode of Quantum ESPRESSO, because the high-symmetry k-path is worked out for the primitive cell: for ``bands`` without it, the run proceeds with a warning, but the k-path may be wrong.
 
   ``tolerance`` (default value: 0.01)
 
