@@ -200,8 +200,9 @@ revised manual of December 2026.
   grid such as `[4, 4, x]` used to be written as it is); a cutoff that is not
   a number (`ecutwfc: abc` was written as `'abc'` when `ecutrho` was given);
   a `mode` or `template` that is not a string; an unclosed quote in a
-  template; and a structure for which no high-symmetry path exists (a
-  molecule in a box), for `crystal_b` and for `-t respack`. A card left blank
+  template; and a structure for which pymatgen has no high-symmetry path
+  (with some of its versions, a molecule in a box), for `crystal_b` and for
+  `-t respack`. A card left blank
   under a mode other than the pw.x ones is skipped with a warning, and a
   blank `control:` is written with `calculation`.
 - `cif2x -h` described `-q`/`--quiet` as "increase output verbosity"; it

@@ -390,23 +390,57 @@ def test_inverted_arrangement_counts_only_without_magnetic_moments():
     assert not _is_rotated_copy(magnetic, std)
 
 
-def _no_path_structure():
-    # no symmetry, right angles: pymatgen has no path for this cell
+def _box_structure():
+    # no symmetry, right angles: a molecule in a box
     return Structure(Lattice.cubic(10.0), ["H", "O", "N"],
                      [[0.1, 0.2, 0.3], [0.4, 0.1, 0.7], [0.8, 0.6, 0.2]])
 
 
-def test_structure_without_a_path_is_an_input_error():
-    s = _no_path_structure()
+def _pymatgen_without_a_path(monkeypatch):
+    """Make pymatgen return no path, whatever the structure.
+
+    Whether it has a path for a cell depends on its version: for a triclinic
+    cell with right angles, pymatgen-core 2026.10.16 gives none and
+    2026.10.31 gives the triclinic one. What cif2x does without a path is
+    tested here independently of that.
+    """
+    import pymatgen.symmetry.bandstructure as bandstructure
+
+    class _NoPath:
+        def __init__(self, structure, *args, **kwargs):
+            self.kpath = None
+            self.prim = None
+
+    monkeypatch.setattr(bandstructure, "HighSymmKpath", _NoPath)
+
+
+def test_structure_without_a_path_is_an_input_error(monkeypatch):
+    _pymatgen_without_a_path(monkeypatch)
+    s = _box_structure()
     assert high_symmetry_kpath(s) is None
     with pytest.raises(InputValidationError, match="no high-symmetry path"):
         generate_k_points(_FakeQE(s, mode="bands"), {"option": "crystal_b"})
 
 
-def test_structure_without_a_path_is_an_input_error_for_respack():
+def test_structure_without_a_path_is_an_input_error_for_respack(monkeypatch):
     from cif2x.struct2respack import _kpath
+    _pymatgen_without_a_path(monkeypatch)
     with pytest.raises(InputValidationError, match="respack: no high-symmetry path"):
-        _kpath(_no_path_structure())
+        _kpath(_box_structure())
+
+
+def test_cell_with_right_angles_gives_a_path_or_a_clear_error():
+    # with the pymatgen that is installed: either a path that can be written,
+    # or the one-line error, never a traceback or an empty K_POINTS card
+    s = _box_structure()
+    kpath = high_symmetry_kpath(s)
+    if kpath is None:
+        with pytest.raises(InputValidationError, match="no high-symmetry path"):
+            generate_k_points(_FakeQE(s, mode="bands"), {"option": "crystal_b"})
+    else:
+        assert kpath["path"] and all(len(segment) >= 2 for segment in kpath["path"])
+        card = generate_k_points(_FakeQE(s, mode="bands"), {"option": "crystal_b"})
+        assert card["option"] == "crystal_b" and card["data"]
 
 
 # --- template --------------------------------------------------------------

@@ -242,7 +242,7 @@ The entries are in this order: pseudo-potentials and cutoffs, namelists, k point
 
 - **K_POINTS: no high-symmetry path could be determined for this structure; ...**
 
-  No path through the high-symmetry points could be found for the structure. The path is chosen from the table that pymatgen holds for each type of lattice, and a rectangular cell without symmetry (a molecule placed in a box, for example) has no path there. Write the lines of the k points in ``data`` of ``K_POINTS``; the lines are written out as they are.
+  No path through the high-symmetry points could be found for the structure. The path is chosen from the table that pymatgen holds for each type of lattice, and some structures have no path there. A rectangular cell without symmetry (a molecule placed in a box, for example) has a path or not, depending on the version of pymatgen. Write the lines of the k points in ``data`` of ``K_POINTS``; the lines are written out as they are.
 
 - **K_POINTS option 'tpiba_b' is not generated automatically; ...**
 

@@ -242,7 +242,7 @@ Quantum ESPRESSO
 
 - **K_POINTS: no high-symmetry path could be determined for this structure; ...**
 
-  その構造に対して、高対称点の経路を求められませんでした。経路は pymatgen が格子の種類ごとに持っている表から選ばれますが、対称性のない直方体のセル (箱の中に置いた分子など) には、該当する経路がありません。 ``K_POINTS`` の ``data`` に k 点の行を書いてください。書いた行はそのまま出力されます。
+  その構造に対して、高対称点の経路を求められませんでした。経路は pymatgen が格子の種類ごとに持っている表から選ばれますが、構造によっては該当する経路がありません。たとえば、対称性のない直方体のセル (箱の中に置いた分子など) は、pymatgen のバージョンによって、経路がある場合とない場合があります。 ``K_POINTS`` の ``data`` に k 点の行を書いてください。書いた行はそのまま出力されます。
 
 - **K_POINTS option 'tpiba_b' is not generated automatically; ...**
 

@@ -300,8 +300,10 @@ def high_symmetry_kpath(structure):
 
     Returns the ``kpath`` dictionary of HighSymmKpath (``kpoints``: label to
     fractional coordinates, ``path``: list of label sequences), or None when
-    pymatgen has no path for the cell (e.g. a triclinic cell with right
-    angles, as for a molecule in a box).
+    pymatgen has no path for the cell. That depends on its version: for a
+    triclinic cell with right angles, as for a molecule in a box,
+    pymatgen-core 2026.10.16 has none and 2026.10.31 gives the triclinic
+    path.
 
     pymatgen's coordinates refer to its standardized primitive cell, and it
     warns that "the path may be incorrect" for any other cell. Two cases are
