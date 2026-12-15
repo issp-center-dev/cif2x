@@ -135,7 +135,16 @@ latex_elements = {
     # Latex figure (float) alignment
     #
     # 'figure_align': 'htbp',
-    'extraclassoptions': 'openany'
+    'extraclassoptions': 'openany',
+
+    # avoid array version mismatch in Sphinx 9.1.1/9.2.0 and TeX Live 2026:
+    # Sphinx asks for array "v2.6" when array-2024-06-01.sty exists, but that
+    # file is also found (under latex-dev) with a LaTeX older than 2026-06,
+    # whose array.sty has no release of that name. There, array is loaded
+    # first, so that the request is ignored; with a newer LaTeX it is left to
+    # Sphinx.
+    'passoptionstopackages':
+        r'\IfFormatAtLeastTF{2026-06-01}{}{\RequirePackage{array}}'
 }
 
 # Grouping the document tree into LaTeX files. List of tuples
