@@ -1,24 +1,15 @@
 scf.XcType                     GGA-PBE
 scf.SpinPolarization           off
-scf.ElectronicTemperature      200.000000
-scf.energycutoff               170
-scf.maxIter                    40
-scf.EigenvalueSolver           cluster
-scf.Kgrid                      1 1 1
+scf.ElectronicTemperature      300.000000
+scf.energycutoff               200
+scf.maxIter                    100
+scf.EigenvalueSolver           band
+scf.Kgrid                      6 6 6
 scf.Mixing.Type                rmm-diisk
-scf.Init.Mixing.Weight         0.100000
-scf.Min.Mixing.Weight          0.001000
-scf.Max.Mixing.Weight          0.200000
-scf.Mixing.History             10
-scf.Mixing.StartPulay          5
-scf.criterion                  1.000000e-10
+scf.criterion                  1.000000e-06
 MD.Type                        nomd
-MD.maxIter                     1
-MD.TimeStep                    1.000000
-MD.Opt.criterion               1.000000e-14
-MD.Opt.DIIS_Mixing             0.100000
 DATA.PATH                      ../openmx3.9/DFT_DATA19
-system.name                    NaCl
+System.Name                    NaCl
 Species.Number                 2
 <Definition.of.Atomic.Species
 Na  Na9.0-s3p2d2  Na_PBE19
