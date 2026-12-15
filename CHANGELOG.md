@@ -242,6 +242,33 @@ revised manual of December 2026.
 - A "Parameters for RESPACK" section, the RESPACK tutorial, parameter sweep
   examples for VASP, OpenMX and AkaiKKR, and corrected VASP `kpoints` keys,
   QE card options, appendix examples, and structure keys.
+- Every target chapter has the same four kinds of pages: a worked example,
+  the parameters, what cif2x determines automatically (which items come
+  from the structure data, which are filled in when left blank, which are
+  written as given), and the samples with what each one shows. The worked
+  examples of VASP, OpenMX and AkaiKKR are new; they use NaCl and are
+  quoted from `sample/`, and add what is characteristic of the target (the
+  POTCAR and magnetic structure data for VASP, the size of the basis set
+  and a molecule for OpenMX, a disordered alloy for AkaiKKR). There is a
+  `vc-relax` example for Quantum ESPRESSO and a `supercell` example on the
+  input-file page.
+- The NaCl samples of VASP, OpenMX and AkaiKKR, which the worked examples
+  quote, are rewritten as inputs a user would write: a static-calculation
+  `INCAR` of eight lines and a 6x6x6 mesh for VASP (it was a relaxation
+  template with a 1x1x1 mesh), a short SCF template for a crystal for
+  OpenMX (it was the template for molecules), a template of its own for
+  AkaiKKR (it was derived from bcc Fe). Only the calculation settings
+  change; the reference outputs are regenerated.
+- The troubleshooting page has an entry for every message of cif2x and
+  getcif (115 entries; it had 13). It starts with how to investigate
+  (`--dry-run`, `-v`, `-q`, what a traceback means), is divided by subject
+  (installation, the input parameter file, the structure data, each target,
+  templates and parameter sets, `cif2x-pp-cutoff`, getcif), says for each
+  warning whether it can be ignored, and has entries by symptom for the
+  cases that give no message, and for the warnings of pymatgen.
+- The installation page starts from a virtual environment and ends with
+  `cif2x --version`, and has sections on a computer without access to the
+  outside and on updating and uninstalling.
 - The HTML manual uses the Read the Docs theme and has a copy button on code
   blocks; the shell prompts of command examples are not copied.
 - The Quantum ESPRESSO tutorial can be followed to the end: it named a Co
@@ -311,6 +338,10 @@ revised manual of December 2026.
   identical to the tables of the program, and reports differences from the
   installed mp-api as a warning (`GETCIF_STRICT_MP_API=1` makes them a
   failure, for the check before a release).
+- A test takes every message from the source (exceptions raised with a
+  message, warnings and errors logged) and looks for it among the entries
+  of the troubleshooting page, in both languages; a new message without an
+  entry fails it.
 - README badges and usage/documentation sections; the repository URL in the
   package metadata was wrong.
 
