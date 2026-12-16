@@ -133,6 +133,13 @@ revised manual of December 2026.
   expanded to JSON-escaped values (`\"a\"`). Both give the intended values.
 - Quantum ESPRESSO `ibrav = 14` (triclinic): the second lattice vector used
   `b cos(ab)` instead of `b sin(ab)`.
+- Quantum ESPRESSO: the numbers in the cards (`CELL_PARAMETERS`,
+  `ATOMIC_POSITIONS`, `K_POINTS` and the masses in `ATOMIC_SPECIES`) are
+  written with ten decimals instead of six. With six, coordinates such as 1/3
+  were too far from the symmetric position for programs run after pw.x: for
+  MgB2, ph.x stopped with `unknown mode symmetry` or crashed, and wannier90
+  rejected the k-points of `option: crystal` (`Eq. (B1) not satisfied in
+  kmesh_get`).
 - The spin-orbit pseudopotential file name was built and looked up
   differently; both go through one function.
 - VASP `automatic_linemode` k-points crashed on an undefined variable.

@@ -88,9 +88,9 @@ Quantum ESPRESSO ターゲットで、cif2x が決める項目と、書かれた
     /
 
     ATOMIC_SPECIES
-    Ni0  58.693400  Ni.pbe-n-rrkjus_psl.0.1.UPF
-    Ni1  58.693400  Ni.pbe-n-rrkjus_psl.0.1.UPF
-    O0  15.999400  O.pbe-n-rrkjus_psl.0.1.UPF
+    Ni0  58.6934000000  Ni.pbe-n-rrkjus_psl.0.1.UPF
+    Ni1  58.6934000000  Ni.pbe-n-rrkjus_psl.0.1.UPF
+    O0  15.9994000000  O.pbe-n-rrkjus_psl.0.1.UPF
 
 - 同じ元素でも、モーメントが異なる原子は別の原子種になります (``Ni0`` と ``Ni1``)。
 - ``nspin`` や ``noncolin`` が指定されていなければ、モーメントが共線なら ``nspin = 2`` 、非共線なら ``noncolin`` が選ばれます。

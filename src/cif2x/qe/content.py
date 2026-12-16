@@ -112,7 +112,7 @@ def to_string_block(cardinfo):
         if isinstance(x, str):
             return x
         elif isinstance(x, float) or isinstance(x, np.float64):
-            return "{:.6f}".format(x)
+            return "{:.10f}".format(x)
         else:
             return str(x)
 

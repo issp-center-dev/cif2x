@@ -88,9 +88,9 @@ When structure data with magnetic moments (an mCIF file, for example) are given,
     /
 
     ATOMIC_SPECIES
-    Ni0  58.693400  Ni.pbe-n-rrkjus_psl.0.1.UPF
-    Ni1  58.693400  Ni.pbe-n-rrkjus_psl.0.1.UPF
-    O0  15.999400  O.pbe-n-rrkjus_psl.0.1.UPF
+    Ni0  58.6934000000  Ni.pbe-n-rrkjus_psl.0.1.UPF
+    Ni1  58.6934000000  Ni.pbe-n-rrkjus_psl.0.1.UPF
+    O0  15.9994000000  O.pbe-n-rrkjus_psl.0.1.UPF
 
 - Atoms of the same element with different moments become separate species (``Ni0`` and ``Ni1``).
 - When neither ``nspin`` nor ``noncolin`` is given, ``nspin = 2`` is chosen for collinear moments and ``noncolin`` for non-collinear ones.
