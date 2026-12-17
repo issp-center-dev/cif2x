@@ -23,12 +23,12 @@
     conv_thr = 1e-08
 /
 ATOMIC_SPECIES
-Cl  35.453000  Cl.pbe-n-rrkjus_psl.1.0.0.UPF
-Na  22.989769  Na.pbe-spn-rrkjus_psl.0.2.UPF
+Cl  35.4530000000  Cl.pbe-n-rrkjus_psl.1.0.0.UPF
+Na  22.9897692800  Na.pbe-spn-rrkjus_psl.0.2.UPF
 
 ATOMIC_POSITIONS {crystal}
-Cl  0.500000  0.500000  0.500000
-Na  0.000000  0.000000  0.000000
+Cl  0.5000000000  0.5000000000  0.5000000000
+Na  0.0000000000  0.0000000000  0.0000000000
 
 K_POINTS {automatic}
 16  16  16  0  0  0
