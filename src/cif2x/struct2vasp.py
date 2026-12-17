@@ -1,16 +1,14 @@
-from typing import Any, Dict, List, Tuple, Union
 
-import os, sys
 from pathlib import Path
-from pymatgen.io.vasp import VaspInput, Incar, Poscar, Potcar, Kpoints
+from pymatgen.io.vasp import VaspInput, Incar, Poscar, Potcar, PotcarSingle, Kpoints
 from pymatgen.symmetry.bandstructure import HighSymmKpath
 from pymatgen.core import SETTINGS
 from monty.io import zopen
 from monty.os.path import zpath
-from pandas import read_csv, DataFrame
+from pandas import read_csv
 
-from cif2x.cif2struct import Cif2Struct
-from cif2x.utils import *
+from cif2x.input_validator import InputValidationError
+from cif2x.utils import dryrun_emit, inflate, serializer, deserializer
 
 import logging
 logger = logging.getLogger(__name__)
@@ -38,21 +36,84 @@ class Content:
         d = deserializer(str)
         return Content.from_dict(d)
 
-def write_content(vsp, content, output_dir):
+def _fill_magmom(vsp, incar):
+    """Set MAGMOM (and ISPIN / LNONCOLLINEAR) from the structure's moments.
 
-    incar = Incar.from_dict(content["incar"])
-
-    if "@optional" in content["kpoints"]:
-        kpoints = generate_kpoints(vsp, content["kpoints"]["@optional"])
+    Collinear moments give one value per site in POSCAR order; non-collinear
+    moments give one 3-vector per site. A MAGMOM given by the user is kept.
+    """
+    struct = vsp.struct
+    if not getattr(struct, "is_mag", False) or "MAGMOM" in incar:
+        return
+    # VASP reads MAGMOM as 3 values per atom whenever LNONCOLLINEAR or LSORBIT
+    # is on, so follow the user's INCAR, not only the shape of the moments
+    user_noncollinear = _incar_true(incar.get("LNONCOLLINEAR")) or _incar_true(incar.get("LSORBIT"))
+    if struct._are_collinear() and not user_noncollinear:
+        incar["MAGMOM"] = [ round(m, 6) for m in struct.collinear_moments() ]
+        incar.setdefault("ISPIN", 2)
+        logger.info("MAGMOM and ISPIN = 2 set from the magnetic structure data")
     else:
-        kpoints = Kpoints.from_dict(content["kpoints"])
+        incar["MAGMOM"] = [ [ round(x, 6) for x in v ] for v in struct.vector_moments() ]
+        if not user_noncollinear:
+            incar.setdefault("LNONCOLLINEAR", True)
+        logger.info("MAGMOM (3 per site) set from the magnetic structure data")
+        if "SAXIS" in incar:
+            logger.warning("MAGMOM vectors are written in cartesian coordinates of the "
+                           "POSCAR cell, but SAXIS is set: VASP interprets them relative "
+                           "to SAXIS. Check the orientation or give MAGMOM explicitly.")
+
+
+def _incar_true(value):
+    """Truth of an INCAR logical given as bool or as a Fortran-style string."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str):
+        return value.strip().lstrip(".").upper().startswith("T")
+    return False
+
+
+def _resolve_kpoints(vsp, content, incar_dict):
+    """KPOINTS of the input set, or None when VASP derives the mesh itself.
+
+    The source is content.kpoints when given, otherwise the KPOINTS file of
+    template_dir. With neither, VASP can still run when the INCAR sets
+    KSPACING, and then no KPOINTS file is written; otherwise the input set
+    would be unusable, so that is an error rather than a silent default.
+    """
+    spec = content["kpoints"]
+    if "@optional" in spec:
+        return generate_kpoints(vsp, spec["@optional"])
+    if spec:
+        return Kpoints.from_dict(spec)
+    if incar_dict.get("KSPACING") is not None:
+        logger.info("no KPOINTS is written: the k mesh is left to KSPACING in the INCAR")
+        return None
+    raise InputValidationError(
+        "KPOINTS: no k-point setting is given. Add content.kpoints (for example "
+        "'type: gamma_automatic' with 'kpoints: [nx, ny, nz]'), put a KPOINTS "
+        "file in template_dir, or set KSPACING in the INCAR.")
+
+
+def build_vaspinput(vsp, content):
+    incar_dict = dict(content["incar"])
+    _fill_magmom(vsp, incar_dict)
+    incar = Incar.from_dict(incar_dict)
+
+    kpoints = _resolve_kpoints(vsp, content, incar_dict)
 
     poscar = generate_poscar(vsp, content["poscar"].get("@optional", {}))
+    _report_repeated_groups(vsp, poscar.site_symbols, incar_dict)
 
-    potcar = generate_potcar(vsp, content["potcar"].get("@optional", {}))
+    # the POTCAR is assembled for the species line of this very POSCAR, one
+    # data set per group, so that the two files have the same species
+    potcar = generate_potcar(vsp, content["potcar"].get("@optional", {}),
+                             elements=poscar.site_symbols)
 
-    vsp = VaspInput(incar, kpoints, poscar, potcar)
-    vsp.write_input(output_dir)
+    return VaspInput(incar, kpoints, poscar, potcar)
+
+
+def write_content(vsp, content, output_dir):
+    build_vaspinput(vsp, content).write_input(output_dir)
 
 
 class Struct2Vasp:
@@ -62,8 +123,10 @@ class Struct2Vasp:
         self.struct = struct
 
         if struct.is_composite:
-            logger.error("init: composite material is not supported")
-            raise ValueError("unsupported material type")
+            raise InputValidationError(
+                "the structure has partially occupied (disordered) sites, which "
+                "VASP input generation does not support; use an ordered "
+                "structure or the akaikkr target.")
 
         # setup content from input params and template
         self.content = self._setup_content()
@@ -73,10 +136,17 @@ class Struct2Vasp:
         for key, content in self.contents:
             logger.debug("content {}: {}".format(key, content.content))
 
-    def write_input(self, filename, dirname):
+    def write_input(self, filename, dirname, dry_run=False):
         for key, content in self.contents:
             logger.debug(f"write_input: key=\"{key}\"")
-            write_content(self, content, Path(dirname, key))
+            if dry_run:
+                vaspinput = build_vaspinput(self, content)
+                # mirror VaspInput.write_input(), which skips None components
+                for fname, fcontent in vaspinput.items():
+                    if fcontent is not None:
+                        dryrun_emit(Path(dirname, key, fname), str(fcontent))
+            else:
+                write_content(self, content, Path(dirname, key))
 
     def _read_input(self, dirname):
         sub_d = {}
@@ -91,22 +161,22 @@ class Struct2Vasp:
         except FileNotFoundError:
             sub_d["incar"] = None
 
-        # POSCAR
+        # KPOINTS
         try:
-            fullzpath = zpath(Path(dirname, "POSCAR"))
-            sub_d["poscar"] = Poscar.from_file(fullzpath, check_for_POTCAR=False)
-            logger.info("read_input: read {} from {}".format("POSCAR", fullzpath))
+            fullzpath = zpath(Path(dirname, "KPOINTS"))
+            sub_d["kpoints"] = Kpoints.from_file(fullzpath)
+            logger.info("read_input: read {} from {}".format("KPOINTS", fullzpath))
         except FileNotFoundError:
-            sub_d["poscar"] = None
+            sub_d["kpoints"] = None
 
-        # KPOINTS, POTCAR
-        for fname, ftype in [("KPOINTS", Kpoints),("POTCAR", Potcar)]:
-            try:
-                fullzpath = zpath(Path(dirname, fname))
-                sub_d[fname.lower()] = ftype.from_file(fullzpath)
-                logger.info("read_input: read {} from {}".format(fname, fullzpath))
-            except FileNotFoundError:
-                sub_d[fname.lower()] = None
+        # POSCAR and POTCAR are always generated (from the structure and from
+        # the optional section); template files of these names are not read,
+        # so a stale or invalid one cannot break the run
+        for fname in ("POSCAR", "POTCAR"):
+            if Path(dirname, fname).exists() or Path(dirname, fname + ".gz").exists():
+                logger.info("read_input: {} in template_dir is ignored (always generated)".format(fname))
+        sub_d["poscar"] = None
+        sub_d["potcar"] = None
 
         return VaspInput(**sub_d)
 
@@ -117,7 +187,9 @@ class Struct2Vasp:
             return t in cnt and cnt[t] is not None
 
         if "template_dir" in self.info:
-            # infile = VaspInput.from_directory(Path(self.info["template_dir"]))
+            if not Path(self.info["template_dir"]).is_dir():
+                raise InputValidationError(
+                    f"template_dir not found: {self.info['template_dir']}")
             infile = self._read_input(Path(self.info["template_dir"]))
         else:
             infile = None
@@ -196,11 +268,11 @@ class Struct2Vasp:
                     def _as_number(s):
                         try:
                             return int(s)
-                        except ValueError as e:
+                        except ValueError:
                             pass
                         try:
                             return float(s)
-                        except ValueError as e:
+                        except ValueError:
                             pass
                         return s
 
@@ -292,13 +364,15 @@ def generate_kpoints(vsp, params):
             ibz = HighSymmKpath(vsp.struct.structure, path_type=path_type)
         else:
             ibz = HighSymmKpath(vsp.struct.structure)
-        logger.debug(f"mode={mode}, division={division}, path_type={path_type}")
+        logger.debug(f"mode={mode}, division={div}, path_type={path_type}")
         kpt = Kpoints.automatic_linemode(div, ibz)
 
     else:
-        kpt = None
-        logger.error(f"generate_kpoints: unknown type {mode}")
-        raise ValueError(f"unknown kpoints type {mode}")
+        raise InputValidationError(
+            f"kpoints: unknown type '{mode}'. Choose from automatic, "
+            "gamma_automatic, monkhorst_automatic, automatic_density, "
+            "automatic_gamma_density, automatic_density_by_vol, "
+            "automatic_density_by_lengths, or automatic_linemode.")
 
     return kpt
 
@@ -324,7 +398,10 @@ def generate_poscar(vsp, params):
                 pos = Poscar(vsp.struct.structure)
 
         else:
-            seldyn = [ [False,False,False] if t.symbol in fix_species else [True,True,True] for t in vsp.struct.atoms ]
+            # structure.species rather than struct.atoms: the latter holds
+            # (species, magmom) pairs for magnetic structure data
+            seldyn = [ [False,False,False] if t.symbol in fix_species else [True,True,True]
+                       for t in vsp.struct.structure.species ]
             logger.debug(f"fix_species = {fix_species}")
             logger.debug(f"seldyn = {seldyn}")
 
@@ -338,12 +415,96 @@ def generate_poscar(vsp, params):
 
     return pos
 
-def generate_potcar(vsp, params):
+# INCAR tags that take one value per species, i.e. per group of the POSCAR
+_PER_SPECIES_TAGS = ("LDAUL", "LDAUU", "LDAUJ", "RWIGS", "ROPT", "POMASS", "ZVAL",
+                     "NGYROMAG", "QUAD_EFG", "VDW_C6", "VDW_R0", "VDW_ALPHA")
+
+
+def _report_repeated_groups(vsp, symbols, incar):
+    """Warn, once per task, when an element is in more than one POSCAR group.
+
+    That happens when the atoms of an element are not contiguous in the
+    structure data. The input set is consistent (the POTCAR repeats the
+    entries), but VASP then counts every group as a species, which changes
+    how many values the per-species INCAR tags need.
+    """
+    if len(set(symbols)) == len(symbols) or getattr(vsp, "_repeated_groups_reported", False):
+        return
+    vsp._repeated_groups_reported = True
+    tags = [ tag for tag in _PER_SPECIES_TAGS if tag in incar ]
+    logger.warning(
+        "POSCAR: the species line is '{}': an element is in more than one group, "
+        "because its atoms are not contiguous in the structure data. VASP counts "
+        "every group as a species of its own, and the POTCAR repeats the entries "
+        "accordingly. INCAR tags that take one value per species need one value "
+        "per group{}".format(
+            " ".join(symbols),
+            " (this INCAR sets {}).".format(", ".join(tags)) if tags else "."))
+
+
+def _read_index(path, option, column):
+    """Read a CSV index of the optional section that maps elements to ``column``.
+
+    A fault of the file is an InputValidationError: none of them may end in a
+    traceback or, worse, in a POTCAR other than the one that was asked for.
+    """
+    try:
+        table = read_csv(path, index_col=0)
+    except Exception as e:
+        raise InputValidationError(
+            f"POTCAR: cannot read optional.{option} '{path}': {e}") from e
+    if column not in table.columns:
+        raise InputValidationError(
+            f"POTCAR: optional.{option} '{path}' has no '{column}' column. "
+            f"The file needs the header line 'element,{column}'.")
+    repeated = list(dict.fromkeys(str(el) for el in table.index[table.index.duplicated()]))
+    if repeated:
+        raise InputValidationError(
+            f"POTCAR: optional.{option} '{path}' lists an element more than "
+            f"once: {', '.join(repeated)}.")
+    return table
+
+
+def _index_entry(table, element, column, option, path):
+    """The entry of ``element`` in a table read by _read_index, as a string."""
+    value = table.at[element, column]
+    if not isinstance(value, str) or not value.strip():
+        raise InputValidationError(
+            f"POTCAR: optional.{option} '{path}' has no entry for '{element}' "
+            f"in the '{column}' column.")
+    return value.strip()
+
+
+def _dataset_count(data):
+    """Number of POTCAR data sets in the text of a file.
+
+    The criterion is the one of pymatgen's Potcar.from_str. PotcarSingle takes
+    a text with several data sets without complaint and writes all of it out.
+    """
+    return sum(1 for part in data.split("End of Dataset") if part.strip())
+
+
+def generate_potcar(vsp, params, elements=None):
+    """Build the POTCAR, or return None only when the user asked to skip it.
+
+    ``elements`` are the element symbols of the species line of the POSCAR
+    (``Poscar.site_symbols``); the POTCAR gets one entry for each, in that
+    order. They are taken from the structure when not given.
+
+    Every failure to assemble a POTCAR raises InputValidationError, so that a
+    VASP input set is never written without its POTCAR by accident. Set
+    ``content.potcar.skip: true`` to omit it deliberately.
+    """
     logger.debug("generate_potcar")
 
+    if params.get("SKIP"):
+        logger.info("POTCAR skipped as requested (content.potcar.skip)")
+        return None
+
     def _find_option(key, default=None):
-        if "optional" in vsp.info:
-            return vsp.info["optional"].get(key)
+        optional = vsp.info.get("optional")
+        if optional is not None:
+            return optional.get(key)
         else:
             return default
 
@@ -353,22 +514,35 @@ def generate_potcar(vsp, params):
     pp_dir = _find_option("pseudo_dir")
 
     pp_list = None
-    try:
-        pp_list = read_csv(pp_file, index_col=0)
-    except Exception as e:
-        logger.warning("generate_potcar: {}".format(e))
+    if pp_file is not None:
+        pp_list = _read_index(pp_file, "pp_file", "pseudopotential")
 
     logger.debug(f"generate_potcar: pp_file = {pp_file}, pseudo_dir = {pp_dir}")
 
+    # VASP reads one POTCAR entry per species group of the POSCAR. pymatgen
+    # writes a group for every run of equal elements, so a structure whose
+    # atoms of one element are not contiguous ("Na Cl Na Cl") has more groups
+    # than elements, and the POTCAR must repeat the entries accordingly.
+    # Magnetic structure data split the atom types by moment, but the POSCAR
+    # groups (and the POTCAR) go by element.
+    if elements is None:
+        elements = Poscar(vsp.struct.structure).site_symbols
+
     if pp_list is not None:
-        # read POTCAR files for elements
-        potcar_map = {}
-        for el in vsp.struct.elem_names:
-            # p = _find_potcar_file(el)
+        unique = list(dict.fromkeys(elements))
+
+        # the index file is checked for every element before a file is opened
+        for el in unique:
             if el not in pp_list.index:
-                logger.warning(f"generate_potcar: element {el} not found in pp_list")
-                return None
-            p = pp_list.at[el, "pseudopotential"]
+                raise InputValidationError(
+                    f"POTCAR: element '{el}' is not listed in optional.pp_file "
+                    f"'{pp_file}'. Add a row for it, or set content.potcar.skip: "
+                    "true to omit the POTCAR.")
+
+        # read the POTCAR file of each element once
+        potcar_map = {}
+        for el in unique:
+            p = _index_entry(pp_list, el, "pseudopotential", "pp_file", pp_file)
             if pp_dir:
                 p = Path(pp_dir, p)
             logger.debug(f"generate_potcar: read POTCAR for {el} from {p}")
@@ -376,11 +550,30 @@ def generate_potcar(vsp, params):
                 with zopen(p, "rt") as f:
                     dat = f.read()
             except Exception as e:
-                logger.warning("{}".format(e))
-                return None
-            potcar_map[el] = dat
+                raise InputValidationError(
+                    f"POTCAR: cannot read the POTCAR file for '{el}' ({p}): {e}. "
+                    "Check optional.pseudo_dir and pp_file, or set "
+                    "content.potcar.skip: true to omit the POTCAR.") from e
+            # one row of pp_file stands for one species group of the POSCAR,
+            # so its file must hold the POTCAR of one element
+            if (count := _dataset_count(dat)) > 1:
+                raise InputValidationError(
+                    f"POTCAR: the file for '{el}' ({p}) holds {count} POTCAR data "
+                    "sets. optional.pp_file needs a file with the POTCAR of one "
+                    "element in each row.")
+            # parse here, per file, so that a file that is not a POTCAR is
+            # reported with its element and path instead of a traceback
+            try:
+                potcar_map[el] = PotcarSingle(dat)
+            except Exception as e:
+                raise InputValidationError(
+                    f"POTCAR: the file for '{el}' ({p}) is not a valid POTCAR "
+                    f"file (pymatgen could not parse it: {type(e).__name__}: {e}). "
+                    "Check optional.pseudo_dir and pp_file, or set "
+                    "content.potcar.skip: true to omit the POTCAR.") from e
 
-        potcar = Potcar(vsp.struct.elem_names, sym_potcar_map=potcar_map)
+        potcar = Potcar()
+        potcar.extend(potcar_map[el] for el in elements)
 
     else:
         # pymatgen-way of POTCAR handling
@@ -389,109 +582,45 @@ def generate_potcar(vsp, params):
 
         logger.debug(f"generate_potcar: pseudo_functional = {pseudo_functional}, pseudo_map = {pseudo_map_file}")
 
+        # a pseudo_map that cannot be used is an error, not a warning: going
+        # on without it would silently pick other POTCARs than the user chose
         elem_map = None
         if pseudo_map_file:
-            try:
-                elem_map = read_csv(pseudo_map_file, index_col=0)
-            except Exception as e:
-                logger.warning("read pseudo_map: {}".format(e))
+            elem_map = _read_index(pseudo_map_file, "pseudo_map", "symbol")
 
-        if not "PMG_VASP_PSP_DIR" in SETTINGS:
-            logger.error("Path to pseudo-potential directory is not specified. Specify pseudo_dir parameter, or set PMG_VASP_PSP_DIR through .config/.pmgrc.yaml or environment variable")
-            return None
+        if "PMG_VASP_PSP_DIR" not in SETTINGS:
+            raise InputValidationError(
+                "POTCAR: no pseudopotential source. Give optional.pp_file (with "
+                "optional.pseudo_dir), or set PMG_VASP_PSP_DIR in "
+                "~/.config/.pmgrc.yaml or the environment for pymatgen, or set "
+                "content.potcar.skip: true to omit the POTCAR.")
 
-        logger.debug(f"atom_types = {vsp.struct.elem_names}")
+        logger.debug(f"atom_types = {elements}")
         logger.debug("psp_dir = {}, functional = {}, default = {}".format(
             SETTINGS.get("PMG_VASP_PSP_DIR", None),
             pseudo_functional,
             SETTINGS.get("PMG_DEFAULT_FUNCTIONAL", "PBE")
         ))
 
-        elem_list = vsp.struct.elem_names
+        elem_list = elements
         if elem_map is not None:
-            elem_list = [ elem_map.at[el, "symbol"] if el in elem_map.index else el for el in elem_list ]
+            elem_list = [ _index_entry(elem_map, el, "symbol", "pseudo_map", pseudo_map_file)
+                          if el in elem_map.index else el for el in elem_list ]
         logger.debug("element list = {}".format(elem_list))
 
         try:
             potcar = Potcar(elem_list, functional=pseudo_functional)
         except Exception as e:
-            logger.error("{}".format(e))
-            return None
+            raise InputValidationError(
+                f"POTCAR: pymatgen could not assemble the POTCAR for {elem_list}: "
+                f"{e}. Check PMG_VASP_PSP_DIR and optional.pseudo_functional, or "
+                "set content.potcar.skip: true to omit the POTCAR.") from e
+
+        for single in potcar:
+            if (count := _dataset_count(single.data)) > 1:
+                raise InputValidationError(
+                    f"POTCAR: the file that pymatgen found for '{single.symbol}' "
+                    f"holds {count} POTCAR data sets; it must hold the POTCAR of "
+                    "one element. Check the files under PMG_VASP_PSP_DIR.")
 
     return potcar
-
-
-if __name__ == '__main__':
-    logging.basicConfig(level=logging.DEBUG)
-
-    cif_file = 'NaCl.cif'
-
-    struct = Cif2Struct(cif_file, {
-        'use_ibrav': False,
-        'tolerance': 0.01,
-    })
-
-    vsp = Struct2Vasp({}, struct)
-
-    # KPOINTS tests
-    if False:
-        for params in [
-                { "type": "automatic" },
-                { "type": "gamma_automatic", "kpoints": [4,4,4] },
-                { "type": "gamma_automatic", "kpoints": [4,4,4] },
-                { "type": "monkhorst_automatic", "kpoints": [4,4,4] },
-                { "type": "automatic_density", "grid_density": 0.2 },
-                { "type": "automatic_gamma_density", "grid_density": 0.2 },
-                { "type": "automatic_density_by_vol", "grid_density": 4 },
-                { "type": "automatic_density_by_lengths", "length_density": [12.0,12.0,12.0] },
-                { "type": "automatic_linemode", "division": 40 },
-                { "type": "automatic_linemode", "division": 40, "path_type": "latimer_munro" },
-        ]:
-            print(f"param = {params}")
-            x = generate_kpoints(vsp, params)
-            print(str(x))
-            print()
-            # x.write_file(Path("KPATH" + params["type"]))
-
-    # POSCAR tests
-    if False:
-        for params in [
-                {},
-                { "fix_species": [] },
-                { "fix_species": "Na" },
-                { "fix_species": ["Na"] },
-                { "fix_species": ["Na","Cl"] },
-        ]:
-            print(f"seldyn = empty, param = {params}")
-            y = generate_poscar(vsp, params)
-            print(str(y))
-            print()
-
-        vsp.struct.structure.add_site_property("selective_dynamics", [[False,False,False],[True,True,True]])
-        for params in [
-                {},
-                { "fix_species": [] },
-                { "fix_species": "Na" },
-                { "fix_species": ["Na"] },
-                { "fix_species": ["Na","Cl"] },
-        ]:
-            print(f"seldyn = F,T, param = {params}")
-            y = generate_poscar(vsp, params)
-            print(str(y))
-            print()
-
-    # POTCAR tests
-    if False:
-        for params in [
-                {},
-                { "pseudo_dir": "/home/issp/vasp/vasp5/pot" },
-                { "pseudo_dir": "/home/issp/vasp/vasp5/pot", "pseudo_functional": "LDA" },
-        ]:
-            print(f"param = {params}")
-            try:
-                z = generate_potcar(vsp, params)
-                print(str(z))
-            except Exception as e:
-                print(e)
-            print()
-

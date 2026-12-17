@@ -21,7 +21,7 @@ The API key is made available to getcif by one of the following ways:
 
           $ pmg config --add PMG_MAPI_KEY <API_KEY>
 
-      or editing the file ``~/.config/.pmgrc`` to include the following:
+      or editing the file ``~/.config/.pmgrc.yaml`` to include the following:
       
         .. code:: bash
 
@@ -35,7 +35,7 @@ The API key is made available to getcif by one of the following ways:
 	  $ export MP_API_KEY
 
   (c) storing the API key to a file located in the directory where getcif is run.
-      The default value of the file name is ``materials_project.key``. Otherwise, it is given in the input parameter file. The file name must end with ``.key``.
+      The default value of the file name is ``materials_project.key``. Otherwise, it is given in the input parameter file. Any file name may be used; the ``.key`` suffix is a convention that makes the file easy to exclude from version control.
 
         .. code:: yaml
 
@@ -61,7 +61,7 @@ For the search conditions and data fields, a list may be given by a space-separa
 
 The input parameter file consists of ``database``, ``option``, ``properties``, and ``fields`` sections.
 The ``database`` section describes settings about connecting to databases.
-In the example, ``target`` is set to Materials Project, though this term is not considered at present. ``api_key`` can be used to set the API key. The key may also be set in the pymatgen configuration file or in the environment variable. The latter is assumed in the tutorial.
+In the example, ``target`` is set to Materials Project, though this term is not considered at present. To read the API key from a file, ``api_key_file`` specifies the file name; the default file name is ``materials_project.key``. Note that there is no entry in the ``database`` section to set the API key value directly. Besides ``api_key_file``, the API key can be provided through the environment variable ``MP_API_KEY`` or registered as ``PMG_MAPI_KEY`` in the pymatgen configuration file (``~/.config/.pmgrc.yaml``); see "Getting an API key" above. In this tutorial, ``api_key_file`` is not specified, and the key is assumed to be provided via the environment variable or the pymatgen configuration file.
 
 The ``option`` section describes optional settings for the command execution.
 ``output_dir`` specifies the directory to place the obtained data. The default is the current directory. If ``dry_run`` is set to ``true``, getcif does not connect to the database; instead, it just prints the search conditions and exits. ``dry_run`` may be specified in the command-line option.
@@ -69,12 +69,12 @@ The ``option`` section describes optional settings for the command execution.
 The ``properties`` section describes search conditions. They are given in the form of ``keyword: value`` and treated as AND conditions.
 In the example, the search condition is specified to find materials with band gap less than or equal to 1.0, stable insulator, having composition formula of ABO3 (where A and B are arbitrary species), that belong to the space group ``Pm-3m`` (perovskite).
 The ``band_gap`` takes a pair of values for the lower and upper limits, as well as the description such as ``< 1.0``.
-The available terms for specifying search conditions are listed in the Appendix.
+The available terms for specifying search conditions are listed in :ref:`sec-getcif-params`.
 
-The ``fields`` section describes the data items to obtain. It is given as a YAML list, or a space-sparated list.
+The ``fields`` section describes the data items to obtain. It is given as a YAML list, or a space-separated list.
 ``structure`` specifies the crystal structure data that will be stored in CIF format.
 ``band_gap`` specifies the value of band gap, and ``symmetry`` specifies the information on the symmetry. ``material_id`` that refers to the index of material data in the Materials Project, and ``formula_pretty`` that refers to the composition formula are automatically obtained.
-The available items are listed in the Appendix, or can be found in the help message of getcif command.
+The available items are listed in :ref:`sec-getcif-params`, or can be found in the help message of getcif command.
 	      
 Obtaining data
 ----------------------------------------------------------------
