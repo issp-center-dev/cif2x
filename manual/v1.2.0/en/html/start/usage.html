@@ -1,0 +1,190 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.3. Basic usage &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="2. Input file generator for first-principles calculations (cif2x)" href="../cif2x/index.html" />
+    <link rel="prev" title="1.2. Installation" href="install.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">1. Getting started</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">1.1. Introduction</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html">1.2. Installation</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.3. Basic usage</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#generating-from-a-structure-obtained-by-getcif">1.3.1. Generating from a structure obtained by getcif</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. Input file generator for first-principles calculations (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">1. </span>Getting started</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1.3. </span>Basic usage</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/usage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="basic-usage">
+<h1><span class="section-number">1.3. </span>Basic usage<a class="headerlink" href="#basic-usage" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">cif2x</span></code> is a tool to generate a set of input files for first-principles calculation software. It takes an input parameter file as a template, and generates parameter items that may vary by materials and calculation conditions from crystallographic data. In the present version, <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> supports Quantum ESPRESSO, VASP, OpenMX, and AkaiKKR, and the RESPACK workflow (Quantum ESPRESSO and RESPACK inputs).</p>
+<ol class="arabic">
+<li><p>Prepare input parameter file</p>
+<blockquote>
+<div><p>First, you need to create an input parameter file in YAML format that describes contents of the input file to be generated for the first-principles calculation software.</p>
+</div></blockquote>
+</li>
+<li><p>Prepare crystal structure files and pseudo-potential files</p>
+<blockquote>
+<div><p>The crystal structure data need to be prepared for the target materials. The file format is CIF, POSCAR, xsf, or those supported by pymatgen.</p>
+<p>For Quantum ESPRESSO, the pseudo-potential files and the index file in CSV format need to be placed. Their locations are specified in the input parameter file.</p>
+<p>For VASP, the location of the pseudo-potential files will be specified in a file <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code> or by an environment variable. It may be specified in the input parameter file.</p>
+</div></blockquote>
+</li>
+<li><p>Run command</p>
+<blockquote>
+<div><p>Run <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> command with the input parameter file and the crystal structure data as arguments. To generate input files for Quantum ESPRESSO, the target option <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">QE</span></code> should be specified. The option turns to <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">VASP</span></code> for VASP, <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">OpenMX</span></code> for OpenMX, <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">AkaiKKR</span></code> for AkaiKKR, and <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">respack</span></code> for the RESPACK workflow.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>input.yaml<span class="w"> </span>material.cif
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+<p>How <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> works is described in <a class="reference internal" href="../cif2x/concepts.html#sec-cif2x-concepts"><span class="std std-ref">Basic concepts</span></a>, and how the input is written for each target in the chapter of that target.</p>
+<section id="generating-from-a-structure-obtained-by-getcif">
+<span id="sec-usage-getcif"></span><h2><span class="section-number">1.3.1. </span>Generating from a structure obtained by getcif<a class="headerlink" href="#generating-from-a-structure-obtained-by-getcif" title="Link to this heading"></a></h2>
+<p>This section shows the steps when the crystal structure data are taken from the Materials Project. An API key is needed to use the Materials Project; see <a class="reference internal" href="../getcif/tutorial/index.html#sec-getcif-tutorial"><span class="std std-ref">Tutorial</span></a> for how to prepare it.</p>
+<ol class="arabic">
+<li><p>Obtain the structure data by getcif</p>
+<blockquote>
+<div><p>Prepare an input parameter file for <code class="docutils literal notranslate"><span class="pre">getcif</span></code> that describes the search conditions and the items to retrieve, and run <code class="docutils literal notranslate"><span class="pre">getcif</span></code>. Include <code class="docutils literal notranslate"><span class="pre">structure</span></code> in the items to retrieve (<code class="docutils literal notranslate"><span class="pre">fields</span></code>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>getcif<span class="w"> </span>query.yaml
+</pre></div>
+</div>
+<p>For every material that matches the conditions, a directory named after the material id is created under the directory given by <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> (<code class="docutils literal notranslate"><span class="pre">result</span></code> in this example), and the crystal structure is stored in it as <code class="docutils literal notranslate"><span class="pre">structure.cif</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>result/
+  mp-3163/
+    structure.cif
+    ...
+  mp-4126/
+    structure.cif
+    ...
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>Generate the input files by cif2x</p>
+<blockquote>
+<div><p>Give the <code class="docutils literal notranslate"><span class="pre">structure.cif</span></code> obtained to <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> as the crystal structure data.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>input.yaml<span class="w"> </span>result/mp-3163/structure.cif
+</pre></div>
+</div>
+<p>To use one input parameter file for several materials, run <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> in the directory of each material, so that the output is collected there. Relative paths are taken from the directory in which <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> is run; write the location of the pseudo-potentials and the like in the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section as absolute paths.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span>result/mp-*<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+&gt;<span class="w">   </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="nv">$d</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>../../input.yaml<span class="w"> </span>structure.cif<span class="o">)</span>
+&gt;<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+<p>When the material is already known, its material id can be given directly to <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> with the <code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> option, without using <code class="docutils literal notranslate"><span class="pre">getcif</span></code>. The API key is handled in the same way as by <code class="docutils literal notranslate"><span class="pre">getcif</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>--mp-id<span class="w"> </span>mp-3163<span class="w"> </span>input.yaml
+</pre></div>
+</div>
+<p>See the <a class="reference internal" href="../cif2x/command/index.html#sec-cif2x-command"><span class="std std-ref">command reference</span></a> for the details of <code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> and the points to note.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="1.2. Installation" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../cif2x/index.html" class="btn btn-neutral float-right" title="2. Input file generator for first-principles calculations (cif2x)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

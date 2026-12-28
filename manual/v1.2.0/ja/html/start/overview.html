@@ -1,0 +1,139 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.1. 概要 &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="1.2. インストール" href="install.html" />
+    <link rel="prev" title="1. はじめに" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">1. はじめに</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.1. 概要</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x">1.1.1. cif2xとは?</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="install.html">1.2. インストール</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html">1.3. 基本的な使用方法</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">1. </span>はじめに</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1.1. </span>概要</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/overview.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">1.1. </span>概要<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="cif2x">
+<h2><span class="section-number">1.1.1. </span>cif2xとは?<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
+<p>近年、機械学習を活用した物性予測や物質設計(マテリアルズインフォマティクス)が注目されています。
+機械学習の精度は、適切な教師データの準備に大きく依存しています。
+そのため、迅速に教師データを生成するためのツールや環境の整備は、
+マテリアルズインフォマティクスの研究進展に大きく貢献すると期待されます。</p>
+<p>cif2xは、cifファイルから第一原理計算用の入力ファイルを生成するツールです。
+入力パラメータを雛形として、物質の種類や計算条件によって変わる箇所を結晶構造データなどから構成します。
+特定の計算条件に応じた複数の入力ファイルを生成することが可能です。
+現在は、
+<a class="reference external" href="https://www.vasp.at">VASP</a>, <a class="reference external" href="https://www.quantum-espresso.org">Quantum ESPRESSO</a>, <a class="reference external" href="http://www.openmx-square.org">OpenMX</a>, <a class="reference external" href="http://kkr.issp.u-tokyo.ac.jp">AkaiKKR</a> に対応しているほか、 <a class="reference external" href="https://sites.google.com/view/kazuma7k6r">RESPACK</a> ワークフロー向けに Quantum ESPRESSO と RESPACK の入力を生成できます。
+結晶構造はファイルから読み込むほか、Materials Project の material ID を指定して直接取得することもできます (<code class="docutils literal notranslate"><span class="pre">--mp-id</span></code>)。生成結果をファイルに書き出さずに確認することもできます (<code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>)。</p>
+<p>付属プログラムとして、物質材料データベースから結晶構造データ等を取得するツール getcif を用意しています。現在は Materials Project からのデータ取得に対応しています。物質の組成や対称性、バンドギャップなどの物性値をもとにデータベースを検索し、データを取得することができます。</p>
+<p>ライセンス、開発貢献者、バージョン履歴は <a class="reference internal" href="../appendix/about.html#sec-about"><span class="std std-ref">ライセンス・開発貢献者・バージョン履歴</span></a> に記載しています。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="1. はじめに" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="install.html" class="btn btn-neutral float-right" title="1.2. インストール" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

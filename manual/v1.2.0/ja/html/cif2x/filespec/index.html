@@ -1,0 +1,217 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2. 入力パラメータファイル &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.3. パラメータセットを指定する" href="../sweep.html" />
+    <link rel="prev" title="2.1. 基本の考え方" href="../concepts.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.2. 入力パラメータファイル</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#structure">2.2.1. structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optional">2.2.2. optional</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tasks">2.2.3. tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.2. </span>入力パラメータファイル</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/filespec/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-cif2x-fileformat">
+<span id="id1"></span><h1><span class="section-number">2.2. </span>入力パラメータファイル<a class="headerlink" href="#sec-cif2x-fileformat" title="Link to this heading"></a></h1>
+<p>入力パラメータファイルでは、cif2x で第一原理計算入力ファイルを生成するための設定情報を YAML形式で記述します。本ファイルは以下の部分から構成されます。</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>structureセクション: 結晶構造データの扱いについてのオプションを記述します。</p></li>
+<li><p>optionalセクション: 擬ポテンシャルファイルの指定や、YAMLの参照機能を利用する場合のシンボル定義を行います。</p></li>
+<li><p>tasksセクション: 入力ファイルの内容を記述します。</p></li>
+</ol>
+</div></blockquote>
+<p>具体例は <a class="reference internal" href="../qe/tutorial.html#sec-cif2x-tutorial"><span class="std std-ref">チュートリアル</span></a> (Quantum ESPRESSO) を参照してください。ターゲットごとのパラメータは、各ターゲットの章で説明します。</p>
+<section id="structure">
+<h2><span class="section-number">2.2.1. </span>structure<a class="headerlink" href="#structure" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> (デフォルト値: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+<blockquote>
+<div><p>結晶構造の入力に Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> パラメータを利用します。 <code class="docutils literal notranslate"><span class="pre">true</span></code> の場合、格子のとり方を Quantum ESPRESSO の convention に合うように変換します。入力ファイルにはあわせて格子に関するパラメータ <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">cosab</span></code>, <code class="docutils literal notranslate"><span class="pre">cosac</span></code>, <code class="docutils literal notranslate"><span class="pre">cosbc</span></code> が(必要に応じて)書き出されます。再構成した構造と元の構造との一致は固定の許容度 <code class="docutils literal notranslate"><span class="pre">0.01</span></code> で評価され、下記の <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> パラメータはこの評価には影響しません。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">use_primitive</span></code> (デフォルト値: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">true</span></code> の場合、入力ファイルを生成する前に結晶構造を基本格子 (primitive cell) に変換します (pymatgen の <code class="docutils literal notranslate"><span class="pre">get_primitive_structure</span></code> を使用)。高対称 k 経路は基本格子について求めるため、 <code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲットでは必須、Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">bands</span></code> モードでは強く推奨されます。 <code class="docutils literal notranslate"><span class="pre">bands</span></code> で指定しない場合は警告を出して処理を続けますが、k 経路が誤っている可能性があります。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">tolerance</span></code> (デフォルト値: 0.01)</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">use_primitive</span> <span class="pre">=</span> <span class="pre">true</span></code> の場合に、基本格子への変換で用いる許容度を指定します。それ以外の場合は影響しません。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">supercell</span></code> (デフォルト値: なし)</p>
+<blockquote>
+<div><p>supercell を設定する場合に supercell のサイズを [<span class="math notranslate nohighlight">\(n_x\)</span>, <span class="math notranslate nohighlight">\(n_y\)</span>, <span class="math notranslate nohighlight">\(n_z\)</span>] で指定します。例えば各軸方向に 2倍の supercell を作成する場合は次のように指定します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">supercell</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>NaCl の慣用セル (原子 8 個、一辺 5.62 angstrom) にこの指定をすると、原子 64 個、一辺 11.24 angstrom のセルになります。 <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> を併せて指定した場合は、基本格子 (原子 2 個) に変換してからスーパーセルを作るので、原子 16 個のセルになります。Quantum ESPRESSO で k 点メッシュを <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> から決めている場合は、セルが大きくなった分だけメッシュの分割数が小さくなります (この例では <span class="math notranslate nohighlight">\(8 \times 8 \times 8\)</span> が <span class="math notranslate nohighlight">\(4 \times 4 \times 4\)</span> になります)。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> (分子構造データの場合は必須)</p>
+<blockquote>
+<div><p>結晶構造ではなく孤立分子の構造データ (XYZ ファイルなど) を入力する場合に、分子を配置する箱の大きさを指定します。分子は、重心が箱の原点に来るように置かれます。スカラー値 <code class="docutils literal notranslate"><span class="pre">L</span></code> (一辺 <code class="docutils literal notranslate"><span class="pre">L</span></code> angstrom の立方体)、リスト <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> (各辺の長さ、単位は angstrom)、または <code class="docutils literal notranslate"><span class="pre">auto</span></code> を指定します。 <code class="docutils literal notranslate"><span class="pre">auto</span></code> の場合は仮に一辺 10 angstrom の立方体が使われ、OpenMX では <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> ブロックを出力せず、セルの決定を OpenMX に任せます。分子構造データに対して <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> を指定しない場合はエラーで停止します。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">tol_deg</span></code> (デフォルト値: 5.0)</p>
+<blockquote>
+<div><p>結晶構造データが磁気モーメントを持つ場合 (mCIF ファイルなど) に、モーメントが共線 (collinear) かどうかを判定する角度の許容度を度単位で指定します。共線でない場合、Quantum ESPRESSO では <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> が指定されていても非共線計算に切り替えられます。</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="optional">
+<h2><span class="section-number">2.2.2. </span>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h2>
+<p>第一原理計算プログラムごとに必要な global な設定を行います。記述する内容は各ターゲットの章に記述します。各タスクにも同じキーを持つ <code class="docutils literal notranslate"><span class="pre">optional</span></code> ブロックを置くことができ、タスク側の指定が global の指定より優先されます。例えばあるタスクだけ別の <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> を使うことができます。値がマッピングの項目 (<code class="docutils literal notranslate"><span class="pre">vps_variant</span></code> など) は全体を置き換えるのではなくキー単位で統合されます。</p>
+</section>
+<section id="tasks">
+<h2><span class="section-number">2.2.3. </span>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<p>入力ファイルの内容を記述します。複数の入力ファイルに対応するため、 <code class="docutils literal notranslate"><span class="pre">tasks</span></code> には各入力ファイルごとのブロックからなるリスト形式をとります。各ブロックに記述する項目は以下のとおりです。</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">mode</span></code> (Quantum ESPRESSO, RESPACK)</p>
+<blockquote>
+<div><p>入力ファイルの計算内容を指定します。
+Quantum ESPRESSO の pw.x 向けには <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code> に対応しており、値は <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">calculation</span></code> パラメータに書き出されます。対応していない mode については、 <code class="docutils literal notranslate"><span class="pre">content</span></code> の内容をそのまま出力します。 <code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲットでは、 <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">bands</span></code> のタスクは Quantum ESPRESSO の入力として生成され、 <code class="docutils literal notranslate"><span class="pre">respack</span></code> のタスクが RESPACK の入力を生成します (<a class="reference internal" href="../respack/parameters.html#sec-cif2x-filespec-respack"><span class="std std-ref">RESPACK 向けパラメータ</span></a> 参照)。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">output_file</span></code> (Quantum ESPRESSO, OpenMX, AkaiKKR, RESPACK では必須)</p>
+<blockquote>
+<div><p>出力ファイル名を指定します。VASP ではファイル名が固定 (<code class="docutils literal notranslate"><span class="pre">INCAR</span></code>, <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code>, <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code>, <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code>) のため使用しません。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">output_dir</span></code></p>
+<blockquote>
+<div><p>出力先のディレクトリ名を指定します。デフォルト値はカレントディレクトリです。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code></p>
+<blockquote>
+<div><p>出力内容を指定します。Quantum ESPRESSO の場合は <code class="docutils literal notranslate"><span class="pre">namelist</span></code> ブロックに namelist データ (<code class="docutils literal notranslate"><span class="pre">&amp;system</span></code> や <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> など) を記述し、 <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> 等の card データを個別のブロックとして記述します。card データはパラメータをとるものがあります。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">template</span></code> (Quantum ESPRESSO, OpenMX, AkaiKKR, RESPACK)</p>
+<p><code class="docutils literal notranslate"><span class="pre">template_dir</span></code> (VASP)</p>
+<blockquote>
+<div><p>出力内容のテンプレートファイルを指定します。指定がない場合はテンプレートを利用しません。
+このファイルの内容を <code class="docutils literal notranslate"><span class="pre">content</span></code> に追加します。同じデータがある場合は後者を優先します。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">precision</span></code> (OpenMX)</p>
+<blockquote>
+<div><p>擬原子軌道を OpenMXマニュアル 10.6 章の Table 1, 2 にしたがって選択します。 <code class="docutils literal notranslate"><span class="pre">quick</span></code>, <code class="docutils literal notranslate"><span class="pre">standard</span></code>, <code class="docutils literal notranslate"><span class="pre">precise</span></code> のいずれかの値を取ります。デフォルト値は <code class="docutils literal notranslate"><span class="pre">quick</span></code> です。 <code class="docutils literal notranslate"><span class="pre">content</span></code> の中ではなく、タスク自体のパラメータとして記述します。</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code></p>
+<blockquote>
+<div><p>global な <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクション (上記) をタスク単位で上書きします。キーは同じで、ここに記述した項目はこのタスクに限って global の指定より優先されます。</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../concepts.html" class="btn btn-neutral float-left" title="2.1. 基本の考え方" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../sweep.html" class="btn btn-neutral float-right" title="2.3. パラメータセットを指定する" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

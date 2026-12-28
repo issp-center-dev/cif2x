@@ -1,0 +1,232 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.8.3. What is determined automatically &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.8.4. Samples" href="samples.html" />
+    <link rel="prev" title="2.8.2. Parameters for RESPACK" href="parameters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.8. RESPACK</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK workflow</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.8.2. Parameters for RESPACK</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.8.3. What is determined automatically</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#conditions-on-the-structure-data">Conditions on the structure data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quantum-espresso-tasks">Quantum ESPRESSO tasks</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#path-through-the-high-symmetry-k-points">Path through the high-symmetry k points</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#initial-guess-of-the-wannier-functions">Initial guess of the Wannier functions</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#items-the-user-decides">Items the user decides</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#format-of-the-output">Format of the output</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-the-files-are-written">Where the files are written</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.8.4. Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.8. </span>RESPACK</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.8.3. </span>What is determined automatically</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/respack/generated.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-is-determined-automatically">
+<span id="sec-cif2x-respack-generated"></span><h1><span class="section-number">2.8.3. </span>What is determined automatically<a class="headerlink" href="#what-is-determined-automatically" title="Link to this heading"></a></h1>
+<p>This page summarizes what cif2x decides for the <code class="docutils literal notranslate"><span class="pre">respack</span></code> target and what it writes out as given. For the ideas common to all targets, see <a class="reference internal" href="../concepts.html#sec-cif2x-concepts"><span class="std std-ref">Basic concepts</span></a>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>How it is determined</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>The input files of the <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, and <code class="docutils literal notranslate"><span class="pre">bands</span></code> tasks</p></td>
+<td><p>As for the Quantum ESPRESSO target (<a class="reference internal" href="../qe/generated.html#sec-cif2x-qe-generated"><span class="std std-ref">What is determined automatically</span></a>).</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> of the RESPACK input, and the block of the coordinates of the high-symmetry k points</p></td>
+<td><p>Generated from the crystal structure data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">N_initial_guess</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, and the lines of the initial guess</p></td>
+<td><p>With <code class="docutils literal notranslate"><span class="pre">initial_guess</span></code> in <code class="docutils literal notranslate"><span class="pre">content</span></code>, the lines of the initial guess are generated from the crystal structure data. Lines written in the template are written out as they are. <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span></code> is set from the number of lines, and 0 is written when there are none.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code></p></td>
+<td><p>Written as an empty block even when it is not given.</p></td>
+</tr>
+<tr class="row-even"><td><p>The other parameters of the RESPACK input</p></td>
+<td><p>Written out as given in the template and <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="conditions-on-the-structure-data">
+<h2>Conditions on the structure data<a class="headerlink" href="#conditions-on-the-structure-data" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code> must be given in the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section, because the path through the high-symmetry k points is worked out for the primitive cell. Without them, cif2x stops with an error.</p>
+</section>
+<section id="quantum-espresso-tasks">
+<h2>Quantum ESPRESSO tasks<a class="headerlink" href="#quantum-espresso-tasks" title="Link to this heading"></a></h2>
+<p>The tasks whose <code class="docutils literal notranslate"><span class="pre">mode</span></code> is <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, or <code class="docutils literal notranslate"><span class="pre">bands</span></code> are generated in the same way as for the Quantum ESPRESSO target. RESPACK works on the data of the irreducible k points, so the conversion with <code class="docutils literal notranslate"><span class="pre">qe2respack</span></code> is done right after the <code class="docutils literal notranslate"><span class="pre">scf</span></code> run. Set the number of bands (<code class="docutils literal notranslate"><span class="pre">nbnd</span></code>), which has to include the empty bands used for the Wannier construction and the screening, in the <code class="docutils literal notranslate"><span class="pre">scf</span></code> task.</p>
+</section>
+<section id="path-through-the-high-symmetry-k-points">
+<h2>Path through the high-symmetry k points<a class="headerlink" href="#path-through-the-high-symmetry-k-points" title="Link to this heading"></a></h2>
+<p>For the task with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>, cif2x generates <code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> and the block of the coordinates of the high-symmetry k points, which follows that namelist, from the crystal structure data. For <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/SrVO3</span></code>, the output is as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&amp;param_interpolation
+    dense = 8, 8, 8
+    n_sym_points = 6, 2
+/
+0.000000 0.000000 0.000000  ! \Gamma
+0.000000 0.500000 0.000000  ! X
+0.500000 0.500000 0.000000  ! M
+0.000000 0.000000 0.000000  ! \Gamma
+0.500000 0.500000 0.500000  ! R
+0.000000 0.500000 0.000000  ! X
+0.500000 0.500000 0.000000  ! M
+0.500000 0.500000 0.500000  ! R
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> is the number of high-symmetry points in each segment of the path; this example has a segment of six points and a segment of two points. The coordinates of the k points cannot be given in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p>
+<p>The coordinates of the k points refer to the reciprocal lattice vectors of the cell written to the Quantum ESPRESSO inputs (<code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code>). pymatgen gives the path for its standardized primitive cell. The primitive cell obtained with <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> may have other basis vectors than the standardized one (body-, face- and base-centred lattices, rhombohedral lattices); cif2x then converts the coordinates to the cell that is written.</p>
+</section>
+<section id="initial-guess-of-the-wannier-functions">
+<h2>Initial guess of the Wannier functions<a class="headerlink" href="#initial-guess-of-the-wannier-functions" title="Link to this heading"></a></h2>
+<p>With <code class="docutils literal notranslate"><span class="pre">initial_guess</span></code> in <code class="docutils literal notranslate"><span class="pre">content</span></code> of the task with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>, cif2x takes the positions of the atoms of the given element from the crystal structure data, generates the lines of the initial guess, and writes them right after <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>. For <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/SrVO3</span></code> the output is as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&amp;param_wannier
+    lower_energy_window = 11.0
+    n_initial_guess = 3
+    n_wannier = 3
+    upper_energy_window = 14.2
+/
+dxy 0.5 0.500000 0.500000 0.500000
+dyz 0.5 0.500000 0.500000 0.500000
+dzx 0.5 0.500000 0.500000 0.500000
+</pre></div>
+</div>
+<p>A line holds the orbital name, the exponent of the Gaussian, and the position of its centre (fractional coordinates). The centres are the positions written to <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> of the Quantum ESPRESSO inputs. The lines of the initial guess can also be written in the template, right after <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> (<a class="reference internal" href="parameters.html#sec-cif2x-respack-initial-guess"><span class="std std-ref">Initial guess of the Wannier functions</span></a>).</p>
+</section>
+<section id="items-the-user-decides">
+<h2>Items the user decides<a class="headerlink" href="#items-the-user-decides" title="Link to this heading"></a></h2>
+<p>The number of Wannier functions (<code class="docutils literal notranslate"><span class="pre">N_wannier</span></code>), the energy window (<code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span></code>, <code class="docutils literal notranslate"><span class="pre">Upper_energy_window</span></code>), the orbitals and Gaussian exponents of the initial guess, the k mesh of the interpolation (<code class="docutils literal notranslate"><span class="pre">dense</span></code>), and the like are given by the user in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>. cif2x does not derive them from the structure data. It only checks the values, and stops with an error when a condition is not met (<a class="reference internal" href="parameters.html#sec-cif2x-filespec-respack"><span class="std std-ref">Parameters for RESPACK</span></a>).</p>
+</section>
+<section id="format-of-the-output">
+<h2>Format of the output<a class="headerlink" href="#format-of-the-output" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The namelists are written in the order <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;param_calc_int</span></code>. <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code> is written even when it is not given. <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code> and <code class="docutils literal notranslate"><span class="pre">&amp;param_calc_int</span></code> are written when they appear in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
+<li><p>The lines of the initial guess are written right after <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code>, and the list of numbers for <code class="docutils literal notranslate"><span class="pre">N_write_wannier</span></code> right after <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code>.</p></li>
+<li><p>The parameters in a namelist are written with their names in lower case, in alphabetical order.</p></li>
+<li><p>A parameter set (<code class="docutils literal notranslate"><span class="pre">${...}</span></code>) is not expanded in the task with <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>.</p></li>
+</ul>
+</section>
+<section id="where-the-files-are-written">
+<h2>Where the files are written<a class="headerlink" href="#where-the-files-are-written" title="Link to this heading"></a></h2>
+<p>The input file of each task is written to the directory given as <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> of the task, under the name given as <code class="docutils literal notranslate"><span class="pre">output_file</span></code>. Without <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>, it is written to the directory in which cif2x is run.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameters.html" class="btn btn-neutral float-left" title="2.8.2. Parameters for RESPACK" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="samples.html" class="btn btn-neutral float-right" title="2.8.4. Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

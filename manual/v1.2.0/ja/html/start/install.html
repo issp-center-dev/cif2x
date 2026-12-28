@@ -1,0 +1,216 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.2. インストール &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="1.3. 基本的な使用方法" href="usage.html" />
+    <link rel="prev" title="1.1. 概要" href="overview.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">1. はじめに</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">1.1. 概要</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.2. インストール</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#sec-install-offline">1.2.1. 外部に接続できない計算機へのインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id3">1.2.2. 更新とアンインストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id4">1.2.3. 動作環境</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html">1.3. 基本的な使用方法</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">1. </span>はじめに</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1.2. </span>インストール</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/install.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-install">
+<span id="id1"></span><h1><span class="section-number">1.2. </span>インストール<a class="headerlink" href="#sec-install" title="Link to this heading"></a></h1>
+<p><strong>必要なライブラリ・環境</strong></p>
+<blockquote>
+<div><p>HTP-tools に含まれる第一原理計算入力ファイル生成ツール cif2x および CIFデータ取得ツール getcif を利用するには、以下のプログラムとライブラリが必要です。
+(これらは <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> に記載されており、インストール時に自動的に導入されます。)</p>
+<ul class="simple">
+<li><p>Python 3.11 以上</p></li>
+<li><p>numpy モジュール</p></li>
+<li><p>pandas モジュール</p></li>
+<li><p>pymatgen モジュール</p></li>
+<li><p>f90nml モジュール</p></li>
+<li><p>mp_api モジュール</p></li>
+<li><p>ruamel.yaml モジュール</p></li>
+</ul>
+<p>本バージョンは Python 3.11〜3.14、pymatgen 2026.10、f90nml 1.5、mp-api 0.47 で動作を確認しています。</p>
+<p>getcif の検索条件と出力項目の一覧は、mp-api 0.47.0 に準拠しています (<a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">パラメータリスト</span></a>)。mp-api は 0.47.0 から Python 3.12 以上を必要とするので、Python 3.11 では mp-api 0.46 系が導入されます。その場合、mp-api 0.47.0 で加わった検索条件や出力項目は、mp-api が受け付けないことがあります。</p>
+<p>AkaiKKR 向けの構造変換は cif2x に含まれています (<a class="reference external" href="https://github.com/AkaiKKRteam/AkaiKKRPythonUtil">AkaiKKRPythonUtil</a> から移植、Apache License 2.0)。AkaiKKRPythonUtil パッケージのインストールは不要になりました。</p>
+</div></blockquote>
+<p><strong>ソースコード配布サイト</strong></p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="https://github.com/issp-center-dev/cif2x">GitHubリポジトリ</a></p></li>
+</ul>
+</div></blockquote>
+<p><strong>ダウンロード方法</strong></p>
+<blockquote>
+<div><p>gitを利用できる場合は、以下のコマンドでcif2xをダウンロードできます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/issp-center-dev/cif2x.git
+</pre></div>
+</div>
+</div></blockquote>
+<p><strong>インストール方法</strong></p>
+<blockquote>
+<div><p>cif2x は、専用の仮想環境に入れることを勧めます。Homebrew の Python や最近の Debian / Ubuntu の Python は、仮想環境の外への <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> を受け付けません。また、cif2x が必要とする pymatgen や numpy の版が、ほかのツールが使っている版と入れ替わることも避けられます。</p>
+<p>cif2xをダウンロード後、以下のコマンドを実行してインストールします。cif2xが利用するライブラリも必要に応じてインストールされます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>./cif2x
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/cif2x-env
+$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
+</pre></div>
+</div>
+<p>2 行目で仮想環境を作り (<code class="docutils literal notranslate"><span class="pre">~/cif2x-env</span></code> は任意の場所でかまいません)、3 行目で有効にしています。インストールにはネットワークへの接続が必要で、依存するパッケージが約 70 個導入されます。仮想環境の大きさは 800 MB ほどになります。</p>
+<p>実行プログラム <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>, <code class="docutils literal notranslate"><span class="pre">getcif</span></code>, <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code> がインストールされます。次のようにバージョンが表示されれば、インストールできています。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>--version
+cif2x<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.2.0
+</pre></div>
+</div>
+<p>仮想環境は、新しいシェルを開くたびに有効にします。有効にしていないシェルでは、 <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> コマンドが見つかりません。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
+</pre></div>
+</div>
+<p>インストールがうまくいかない場合は、 <a class="reference internal" href="../appendix/troubleshooting.html#sec-troubleshooting-install"><span class="std std-ref">インストール</span></a> を参照してください。</p>
+</div></blockquote>
+<section id="sec-install-offline">
+<span id="id2"></span><h2><span class="section-number">1.2.1. </span>外部に接続できない計算機へのインストール<a class="headerlink" href="#sec-install-offline" title="Link to this heading"></a></h2>
+<p>インストール先の計算機が外部のネットワークに接続できない場合は、接続できる計算機で必要なファイルをまとめて取得し、持ち込みます。取得するファイルは Python のバージョンと OS、CPU の種類ごとに異なるので、取得に使う計算機は、インストール先と同じ OS、同じ種類の CPU、同じバージョンの Python (3.12 と 3.14 のような違いも不可) のものを用意してください。</p>
+<p>接続できる計算機で、cif2x のソースコードを取得し、cif2x と依存するパッケージの wheel ファイルを 1 つのディレクトリに集めます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/issp-center-dev/cif2x.git
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>./cif2x
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>wheel<span class="w"> </span>-w<span class="w"> </span>../wheels<span class="w"> </span>.
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">../wheels</span></code> に、cif2x の wheel ファイル (<code class="docutils literal notranslate"><span class="pre">htp_tools_cif2x-1.2.0-py3-none-any.whl</span></code>) と、依存するパッケージの wheel ファイルが作られます。全部で約 70 個、200 MB ほどです。このディレクトリをインストール先の計算機にコピーし、そこから導入します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/cif2x-env
+$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-index<span class="w"> </span>--find-links<span class="w"> </span>wheels<span class="w"> </span>HTP-tools-cif2x
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--no-index</span></code> は、パッケージをネットワークから探さないようにする指定です。 <code class="docutils literal notranslate"><span class="pre">--find-links</span></code> に、コピーしたディレクトリを指定します。この方法では、インストール先に cif2x のソースコードを置く必要はありません。</p>
+<p>なお、getcif と <code class="docutils literal notranslate"><span class="pre">cif2x</span> <span class="pre">--mp-id</span></code> は、実行のたびに Materials Project に問い合わせるので、外部に接続できない計算機では使えません。それ以外の cif2x の機能は、接続なしで使えます。</p>
+</section>
+<section id="id3">
+<h2><span class="section-number">1.2.2. </span>更新とアンインストール<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<ul>
+<li><p>ソースコードを更新した場合 (<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code> など) は、仮想環境を有効にして <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code> をもう一度実行します。インストールされるのはその時点のソースコードの写しなので、実行し直すまで、更新は反映されません。</p></li>
+<li><p>以前のバージョンから更新する場合は、新しい仮想環境を作って入れ直すのが確実です。バージョン 1.2.0 で依存するパッケージが減ったので、古い環境には使われなくなったパッケージが残ります。</p></li>
+<li><p>アンインストールは、次のコマンドで行います。パッケージの名前は <code class="docutils literal notranslate"><span class="pre">HTP-tools-cif2x</span></code> です。仮想環境ごと不要であれば、仮想環境のディレクトリ (<code class="docutils literal notranslate"><span class="pre">~/cif2x-env</span></code>) を削除するだけでかまいません。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>HTP-tools-cif2x
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="id4">
+<h2><span class="section-number">1.2.3. </span>動作環境<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>以下の環境で動作することを確認しています。</p>
+<ul class="simple">
+<li><p>Ubuntu Linux + Python 3.11〜3.14 (テストスイートをこの環境で実行しています)</p></li>
+<li><p>macOS + Python 3.14</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="overview.html" class="btn btn-neutral float-left" title="1.1. 概要" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="usage.html" class="btn btn-neutral float-right" title="1.3. 基本的な使用方法" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

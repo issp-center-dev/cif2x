@@ -1,0 +1,215 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.2. Input parameter file &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.3. Specifying parameter sets" href="../sweep.html" />
+    <link rel="prev" title="2.1. Basic concepts" href="../concepts.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.2. Input parameter file</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#structure">2.2.1. structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#optional">2.2.2. optional</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#tasks">2.2.3. tasks</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.2. </span>Input parameter file</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/filespec/index.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="input-parameter-file">
+<span id="sec-cif2x-fileformat"></span><h1><span class="section-number">2.2. </span>Input parameter file<a class="headerlink" href="#input-parameter-file" title="Link to this heading"></a></h1>
+<p>An input parameter file describes information necessary to generate input files for first-principles calculation software by <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>. It should be given in YAML format, and consist of the following sections.</p>
+<blockquote>
+<div><ol class="arabic simple">
+<li><p>structure section: describes how to handle crystal structure data.</p></li>
+<li><p>optional section: describes pseudo-potential files, and symbol definitions for reference feature of YAML.</p></li>
+<li><p>tasks section: describes contents of input files.</p></li>
+</ol>
+</div></blockquote>
+<p>A worked example is given in <a class="reference internal" href="../qe/tutorial.html#sec-cif2x-tutorial"><span class="std std-ref">Tutorial</span></a> (Quantum ESPRESSO). The parameters specific to each target application are described in the chapter of that target.</p>
+<section id="structure">
+<h2><span class="section-number">2.2.1. </span>structure<a class="headerlink" href="#structure" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> (default value: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+<blockquote>
+<div><p>This parameter specifies whether <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> parameter is used for Quantum ESPRESSO as the input of the crystal structure. When it is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the lattice is transformed to match the convention of Quantum ESPRESSO, and the lattice parameters <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">cosab</span></code>, <code class="docutils literal notranslate"><span class="pre">cosac</span></code>, and <code class="docutils literal notranslate"><span class="pre">cosbc</span></code> are written to the input file as needed. The reconstructed structure is checked against the original one with a fixed tolerance of <code class="docutils literal notranslate"><span class="pre">0.01</span></code>; the <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> parameter below does not affect this check.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">use_primitive</span></code> (default value: <code class="docutils literal notranslate"><span class="pre">false</span></code>)</p>
+<blockquote>
+<div><p>When it is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>, the structure is reduced to the primitive cell (by <code class="docutils literal notranslate"><span class="pre">get_primitive_structure</span></code> of pymatgen) before the input files are generated. It is required for the <code class="docutils literal notranslate"><span class="pre">respack</span></code> target and strongly recommended for the <code class="docutils literal notranslate"><span class="pre">bands</span></code> mode of Quantum ESPRESSO, because the high-symmetry k-path is worked out for the primitive cell: for <code class="docutils literal notranslate"><span class="pre">bands</span></code> without it, the run proceeds with a warning, but the k-path may be wrong.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">tolerance</span></code> (default value: 0.01)</p>
+<blockquote>
+<div><p>This parameter specifies the tolerance used in the primitive-cell reduction when <code class="docutils literal notranslate"><span class="pre">use_primitive</span></code> is set to <code class="docutils literal notranslate"><span class="pre">true</span></code>. It has no effect otherwise.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">supercell</span></code> (default value: none)</p>
+<blockquote>
+<div><p>This parameter specifies the size of supercell, when it is adopted, in the form of  [<span class="math notranslate nohighlight">\(n_x\)</span>, <span class="math notranslate nohighlight">\(n_y\)</span>, <span class="math notranslate nohighlight">\(n_z\)</span>]. For example, to build a supercell doubled along each axis:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">supercell</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">2</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>Applied to the conventional cell of NaCl (eight atoms, an edge of 5.62 angstrom), this gives a cell with 64 atoms and an edge of 11.24 angstrom. When <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> is given as well, the structure is reduced to the primitive cell (two atoms) before the supercell is built, which gives a cell with 16 atoms. When the k-point mesh of Quantum ESPRESSO is derived from <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code>, the mesh gets coarser as the cell gets larger (<span class="math notranslate nohighlight">\(8 \times 8 \times 8\)</span> becomes <span class="math notranslate nohighlight">\(4 \times 4 \times 4\)</span> in this example).</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> (required for molecular structure data)</p>
+<blockquote>
+<div><p>When the structure file holds an isolated molecule (for example an XYZ file) instead of a periodic structure, this parameter specifies the box in which the molecule is placed. The molecule is placed with its center of mass at the origin of the box. It takes a scalar <code class="docutils literal notranslate"><span class="pre">L</span></code> (a cubic box of side <code class="docutils literal notranslate"><span class="pre">L</span></code> angstrom), a list <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> (box lengths in angstrom), or <code class="docutils literal notranslate"><span class="pre">auto</span></code>. With <code class="docutils literal notranslate"><span class="pre">auto</span></code>, a tentative cubic box of 10 angstrom is used and, for OpenMX, the <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> block is omitted so that OpenMX determines the cell automatically. <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> stops with an error when a molecular structure is given without <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code>.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">tol_deg</span></code> (default value: 5.0)</p>
+<blockquote>
+<div><p>When the structure data carries magnetic moments (for example an mCIF file), this parameter specifies the angle tolerance in degrees used to decide whether the moments are collinear. If they are not collinear, a noncollinear calculation is enforced for Quantum ESPRESSO even when <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> is given.</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="optional">
+<h2><span class="section-number">2.2.2. </span>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h2>
+<p>This section contains global settings needed for the first-principles calculation software. The available parameters are described in the chapter of each target. A task may carry its own <code class="docutils literal notranslate"><span class="pre">optional</span></code> block with the same keys; a task-level entry overrides the global one, so one task can use, for example, a different <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>. Entries whose value is a mapping (such as <code class="docutils literal notranslate"><span class="pre">vps_variant</span></code>) are merged key by key rather than replaced as a whole.</p>
+</section>
+<section id="tasks">
+<h2><span class="section-number">2.2.3. </span>tasks<a class="headerlink" href="#tasks" title="Link to this heading"></a></h2>
+<p>This section defines contents of the input files. It is organized as a list of blocks, each corresponding to an input file, to allow for generating a set of input files for an input. The terms described in each block are explained in the following.</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">mode</span></code> (Quantum ESPRESSO, RESPACK)</p>
+<blockquote>
+<div><p>This parameter specifies the type of calculation. For pw.x of Quantum ESPRESSO, <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">relax</span></code>, <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>, and <code class="docutils literal notranslate"><span class="pre">bands</span></code> are supported; the value is written to the <code class="docutils literal notranslate"><span class="pre">calculation</span></code> parameter of <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code>. If an unsupported mode is specified, the settings in <code class="docutils literal notranslate"><span class="pre">content</span></code> will be exported as is. For the <code class="docutils literal notranslate"><span class="pre">respack</span></code> target, the tasks with <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, and <code class="docutils literal notranslate"><span class="pre">bands</span></code> are generated as Quantum ESPRESSO inputs, and a task with <code class="docutils literal notranslate"><span class="pre">respack</span></code> generates the RESPACK input (see <a class="reference internal" href="../respack/parameters.html#sec-cif2x-filespec-respack"><span class="std std-ref">Parameters for RESPACK</span></a>).</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">output_file</span></code> (required for Quantum ESPRESSO, OpenMX, AkaiKKR, and RESPACK)</p>
+<blockquote>
+<div><p>This parameter specifies the file name of the output. For VASP, the file names are fixed (<code class="docutils literal notranslate"><span class="pre">INCAR</span></code>, <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code>, <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code>, <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code>) and this parameter is not used.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">output_dir</span></code></p>
+<blockquote>
+<div><p>This parameter specifies the directory name of the output. The default value is the current directory.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code></p>
+<blockquote>
+<div><p>This parameter describes the content of the output.
+For Quantum ESPRESSO, it contains the namelist data (blocks starting from <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code>, etc.) in <code class="docutils literal notranslate"><span class="pre">namelist</span></code> block, and other card data (such as <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code>) as individual blocks. Some card data may take parameters.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">template</span></code> (Quantum ESPRESSO, OpenMX, AkaiKKR, RESPACK)</p>
+<p><code class="docutils literal notranslate"><span class="pre">template_dir</span></code> (VASP)</p>
+<blockquote>
+<div><p>These parameters specify the template file and the template directory for the input files, respectively. If they are not given, templates will not be used. The content of the template file is merged with those of <code class="docutils literal notranslate"><span class="pre">content</span></code>. The entries in the template file will be superseded by those of <code class="docutils literal notranslate"><span class="pre">content</span></code> if the entries of the same keys appear both.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">precision</span></code> (OpenMX)</p>
+<blockquote>
+<div><p>This parameter specifies the set of pseudo-atomic orbitals listed in Tables 1 and 2 of Section 10.6 of the OpenMX manual. It is one of <code class="docutils literal notranslate"><span class="pre">quick</span></code>, <code class="docutils literal notranslate"><span class="pre">standard</span></code>, or <code class="docutils literal notranslate"><span class="pre">precise</span></code>. The default value is <code class="docutils literal notranslate"><span class="pre">quick</span></code>. Note that it is a parameter of the task itself, not of <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code></p>
+<blockquote>
+<div><p>Task-level overrides of the global <code class="docutils literal notranslate"><span class="pre">optional</span></code> section (see above). The keys are the same; an entry given here takes precedence over the global one for this task only.</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="../concepts.html" class="btn btn-neutral float-left" title="2.1. Basic concepts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../sweep.html" class="btn btn-neutral float-right" title="2.3. Specifying parameter sets" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
