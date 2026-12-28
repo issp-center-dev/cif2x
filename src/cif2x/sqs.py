@@ -331,7 +331,7 @@ def cluster_distances(structure, shells=None):
     disordered.remove_sites([i for i, site in enumerate(disordered) if site.is_ordered])
 
     finder = MinimumDistanceNN()
-    distances = {}
+    reach = {}
     try:
         for size, shell in shells.items():
             longest = 0.0
@@ -339,13 +339,17 @@ def cluster_distances(structure, shells=None):
                 for entry in finder.get_nn_shell_info(disordered, idx, shell):
                     d = site.distance(disordered[entry["site_index"]], jimage=entry["image"])
                     longest = max(longest, d)
-            distances[size] = float(longest) + 0.01   # a small margin, to include the shell
-    except ValueError as e:
-        # pymatgen finds no neighbour at all within its cutoff
+            reach[size] = float(longest)
+    except ValueError:
+        # no neighbour at all within the cutoff of pymatgen: some versions
+        # fail here (min() of nothing), others return no neighbours
+        reach = {size: 0.0 for size in shells}
+    if max(reach.values(), default=0.0) <= 0.0:
         raise InputValidationError(
             "no partially occupied site has another one within {:g} angstrom, so "
-            "that there are no clusters to match.".format(finder.cutoff)) from e
-    return distances
+            "that there are no clusters to match.".format(getattr(finder, "cutoff", 10.0)))
+    # a small margin, to include the shell
+    return {size: longest + 0.01 for size, longest in reach.items()}
 
 
 def _report_missing(sizes_found, distances, clusters, explicit):

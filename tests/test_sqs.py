@@ -191,7 +191,21 @@ def test_cluster_distances_reach_the_shells_of_the_disordered_sites(alloy):
     assert set(sqs.cluster_distances(alloy)) == {2, 3, 4}
 
 
-def test_sites_too_far_apart_for_any_cluster():
+@pytest.mark.parametrize("neighbours", ["as pymatgen finds them", "none", "ValueError"])
+def test_sites_too_far_apart_for_any_cluster(monkeypatch, neighbours):
+    # pymatgen-core 2026.10.16 fails with a ValueError when a site has no
+    # neighbour within its cutoff, 2026.10.31 and later return none: the
+    # message must not depend on which is installed (it did, and the search
+    # went on with a range of 0.01 angstrom)
+    from pymatgen.analysis.local_env import MinimumDistanceNN
+
+    def no_neighbours(self, structure, site_idx, shell):
+        if neighbours == "ValueError":
+            raise ValueError("min() iterable argument is empty")
+        return []
+
+    if neighbours != "as pymatgen finds them":
+        monkeypatch.setattr(MinimumDistanceNN, "get_nn_shell_info", no_neighbours)
     dilute = Structure(Lattice.cubic(10.5), [{"Cu": 0.5, "Au": 0.5}, "O"], [[0, 0, 0], [0.5, 0.5, 0.5]])
     with pytest.raises(InputValidationError, match="no partially occupied site has another one within 10 angstrom"):
         sqs.make_sqs(dilute, 2, max_steps=10)
