@@ -10,8 +10,8 @@
     ibrav = 2
     nat = 2
     ntyp = 2
-    ecutwfc = 40.7227652304711
-    ecutrho = 162.891060921884
+    ecutwfc = 45.3311790730129
+    ecutrho = 223.209382781261
     occupations = 'smearing'
     smearing = 'm-p'
     degauss = 0.01
@@ -23,13 +23,13 @@
     conv_thr = 1e-08
 /
 ATOMIC_SPECIES
-Cl  35.453000  Cl.pbe-n-rrkjus_psl.0.3.0.UPF
-Na  22.989769  Na.pbe-spn-rrkjus_psl.0.2.UPF
+Cl  35.4530000000  Cl.pbe-n-rrkjus_psl.1.0.0.UPF
+Na  22.9897692800  Na.pbe-spn-rrkjus_psl.0.2.UPF
 
 ATOMIC_POSITIONS {crystal}
-Cl  0.500000  0.500000  0.500000
-Na  0.000000  0.000000  0.000000
+Cl  0.5000000000  0.5000000000  0.5000000000
+Na  0.0000000000  0.0000000000  0.0000000000
 
 K_POINTS {automatic}
-11  11  11  0  0  0
+13  13  13  0  0  0
 

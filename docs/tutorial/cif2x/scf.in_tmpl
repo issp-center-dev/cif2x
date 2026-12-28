@@ -16,11 +16,11 @@
     occupations = 'smearing'
     smearing = 'm-p'
     degauss = 0.01
-    noncolin = .true.
     nspin = 2
+    starting_magnetization(1) = 0.5
 /
 
 &electrons
-    missing_beta = 0.1
+    mixing_beta = 0.1
     conv_thr = 1e-08
 /

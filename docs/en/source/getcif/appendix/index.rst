@@ -1,3 +1,5 @@
+.. _sec-getcif-params:
+
 ================================================================
 Parameter List
 ================================================================
@@ -7,7 +9,10 @@ Search conditions (properties)
 
 Table :ref:`getcif-cond-table` summarizes condition terms available in the properties section.
 
-``getcif`` uses the ``mp-api`` library provided by Materials Project as a client for accessing the database via Materials Project API. The condition terms correspond to the parameters for the ``materials.summary.search`` method of MPRester class in ``mp-api``. (The content of the table is taken and reformatted from the comments of the source file in ``mpi-api``.)
+``getcif`` uses the ``mp-api`` library provided by Materials Project as a client for accessing the database via Materials Project API. The table lists the condition terms that ``getcif`` accepts. The terms correspond to the parameters for the ``materials.summary.search`` method of MPRester class in ``mp-api``.
+The source of the table is the source code of ``mp-api``: the types and the descriptions are taken and reformatted from the comments of ``materials.summary.search`` in its source file. The table follows mp-api 0.47.0.
+
+The same list (the keywords and the types) is shown by ``getcif -h``. Depending on the version of ``mp-api`` that is installed, the parameters that ``mp-api`` accepts may differ from this table. What can be given to ``getcif`` is what is listed here.
 
 The types of the parameter values denote as follows:
 
@@ -15,11 +20,13 @@ The types of the parameter values denote as follows:
 - ``List[str]``: a list of strings
 - ``str | List[str]``: a string or a list of strings
 - ``int``: an integer
+- ``int | List[int]``: an integer or a list of integers
 - ``bool``: a boolean value (``true`` or ``false``)
 - ``Tuple[float,float]``: a pair of two floating point numbers (as a list)
 - ``Tuple[int,int]``: a pair of two integers (as a list)
+- ``int | Tuple[int,int]``: an integer, or a pair of two integers (as a list)
 - ``CrystalSystem``: a string representing the crystal system, one of the following: Triclinic, Monoclinic, Orthorhombic, Tetragonal, Trigonal, Hexagonal, Cubic
-- ``List[HasProps]``: a list of strings representing the properties defined in ``emmet.core.summary``. The available terms include:
+- ``List[HasProps] | List[str]``: a list of strings representing the properties defined in ``emmet.core.summary``. The available terms include:
 
     absorption,
     bandstructure,
@@ -45,16 +52,22 @@ The types of the parameter values denote as follows:
 
 - ``Ordering``: a string representing the magnetic ordering, one of the following: FM, AFM, FiM, NM
 
-A list of the values is described in an indented style or in a comma-separated bracketted style in YAML notation. It is also available that it is described as a space-separated list.
+A list of the values is described in an indented style or in a comma-separated bracketed style in YAML notation. It is also available that it is described as a space-separated list.
 
 A ``Tuple`` is used to denote a range of values by ``min`` and ``max``. It is described by a list of two numbers, as well as by a space-separated list as ``min max``.
 The following notation is also available:
 
-  ``< max``
+  ``<= max``
     less than or equal to ``max``
 
-  ``> min``
+  ``< max``
+    less than ``max`` (for a real number, the same as ``<= max``; for an integer, ``<= max-1``)
+
+  ``>= min``
     more than or equal to ``min``
+
+  ``> min``
+    more than ``min`` (for a real number, the same as ``>= min``; for an integer, ``>= min+1``)
 
   ``min ~ max``
     between ``min`` and ``max``
@@ -74,10 +87,13 @@ The following notation is also available:
       - Minimum and maximum band gap in eV to consider.
     * - chemsys
       - str | List[str]
-      - A chemical system, list of chemical systems (e.g., Li-Fe-O, Si-\*, [Si-O, Li-Fe-P]), or single formula (e.g., Fe2O3, Si\*).
+      - A chemical system or list of chemical systems (e.g., Li-Fe-O, Si-\*, [Si-O, Li-Fe-P]).
     * - crystal_system
       - CrystalSystem
-      - Crystal system of material.
+      - Crystal system(s) of the materials.
+    * - db_version
+      - str
+      - Database version to download when no filters are given (full dataset), e.g. "2026.04.13" or "latest". Defaults to the rester's version.
     * - density
       - Tuple[float,float]
       - Minimum and maximum density to consider.
@@ -103,7 +119,7 @@ The following notation is also available:
       - List[str]
       - A list of elements.
     * - energy_above_hull
-      - Tuple[int,int]
+      - Tuple[float,float]
       - Minimum and maximum energy above the hull in eV/atom to consider.
     * - equilibrium_reaction_energy
       - Tuple[float,float]
@@ -112,7 +128,7 @@ The following notation is also available:
       - List[str]
       - List of elements to exclude.
     * - formation_energy
-      - Tuple[int,int]
+      - Tuple[float,float]
       - Minimum and maximum formation energy in eV/atom to consider.
     * - formula
       - str | List[str]
@@ -127,11 +143,14 @@ The following notation is also available:
       - Tuple[float,float]
       - Minimum and maximum value in GPa to consider for the Voigt-Reuss-Hill average of the shear modulus.
     * - has_props
-      - List[HasProps]
+      - List[HasProps] | List[str]
       - The calculated properties available for the material.
     * - has_reconstructed
       - bool
       - Whether the entry has any reconstructed surfaces.
+    * - include_gnome
+      - bool
+      - Whether to include materials from GNoMe dataset.
     * - is_gap_direct
       - bool
       - Whether the material has a direct band gap.
@@ -154,16 +173,16 @@ The following notation is also available:
       - Ordering
       - Magnetic ordering of the material.
     * - material_ids
-      - List[str]
-      - List of Materials Project IDs to return data for.
+      - str | List[str]
+      - A single Material ID string or list of strings (e.g., mp-149, [mp-149, mp-13]).
     * - n
       - Tuple[float,float]
       - Minimum and maximum refractive index to consider.
     * - num_elements
-      - Tuple[int,int]
-      - Minimum and maximum number of elements to consider.
+      - int | Tuple[int,int]
+      - Alias for nelements, deprecated. Minimum and maximum number of elements to consider.
     * - num_sites
-      - Tuple[int,int]
+      - int | Tuple[int,int]
       - Minimum and maximum number of sites to consider.
     * - num_magnetic_sites
       - Tuple[int,int]
@@ -184,11 +203,11 @@ The following notation is also available:
       - Tuple[float,float]
       - Minimum and maximum shape factor values to consider.
     * - spacegroup_number
-      - int
-      - Space group number of material.
+      - int | List[int]
+      - Space group number(s) of materials.
     * - spacegroup_symbol
-      - str
-      - Space group symbol of the material in international short symbol notation.
+      - str | List[str]
+      - Space group symbol(s) of the materials in international short symbol notation.
     * - surface_energy_anisotropy
       - Tuple[float,float]
       - Minimum and maximum surface energy anisotropy values to consider.
@@ -196,7 +215,7 @@ The following notation is also available:
       - bool
       - Whether the material is theoretical.
     * - total_energy
-      - Tuple[int,int]
+      - Tuple[float,float]
       - Minimum and maximum corrected total energy in eV/atom to consider.
     * - total_magnetization
       - Tuple[float,float]
@@ -208,7 +227,7 @@ The following notation is also available:
       - Tuple[float,float]
       - Minimum and maximum total magnetization values normalized by volume to consider.
     * - uncorrected_energy
-      - Tuple[int,int]
+      - Tuple[float,float]
       - Minimum and maximum uncorrected total energy in eV/atom to consider.
     * - volume
       - Tuple[float,float]
@@ -242,10 +261,10 @@ The following notation is also available:
 ..      - List of fields in SearchDoc to return data for. Default is material_id if all_fields is False.
 ..    
     
-Data to retrive (fields)
+Data to retrieve (fields)
 ----------------------------------------------------------------
 
-The items available for the ``fields`` section for retrieving from the database are listed below.
+The items available for the ``fields`` section for retrieving from the database are listed below. This is the list of the items that ``getcif`` accepts, and it is also shown by ``getcif -h``. Its source is the list of the fields of the data that ``materials.summary`` of ``mp-api`` returns (``available_fields``), and the list follows mp-api 0.47.0. Depending on the version of ``mp-api`` that is installed, the fields that ``mp-api`` returns may differ from this list.
 
 .. code:: text
 
@@ -275,7 +294,6 @@ The items available for the ``fields`` section for retrieving from the database 
     energy_above_hull
     energy_per_atom
     equilibrium_reaction_energy_per_atom
-    es_source_calc_id
     formation_energy_per_atom
     formula_anonymous
     formula_pretty
@@ -296,7 +314,9 @@ The items available for the ``fields`` section for retrieving from the database 
     num_unique_magnetic_sites
     ordering
     origins
+    phonon_IDs
     possible_species
+    prop_origins
     property_name
     shape_factor
     shear_modulus

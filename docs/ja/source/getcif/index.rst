@@ -4,10 +4,9 @@ CIFデータ取得ツール (getcif)
 
 .. toctree::
    :maxdepth: 2
-   :numbered: 2
 
    about/index
    tutorial/index
-   command/index
    filespec/index
+   command/index
    appendix/index

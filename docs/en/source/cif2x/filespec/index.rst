@@ -1,9 +1,5 @@
 .. _sec-cif2x-fileformat:
 
-======================
-File format
-======================
-
 Input parameter file
 ======================
 
@@ -15,40 +11,60 @@ An input parameter file describes information necessary to generate input files 
 
   3. tasks section: describes contents of input files.
 
-     
+A worked example is given in :ref:`sec-cif2x-tutorial` (Quantum ESPRESSO). The parameters specific to each target application are described in the chapter of that target.
+
 structure
 ---------
 
   ``use_ibrav`` (default value: ``false``)
 
-    This parameter specifies whether ``ibrav`` parameter is used for Quantum ESPRESSO as the input of the crystal structure. When it is set to ``true``, the lattice is transformed to match the convention of Quantum ESPRESSO, and the lattice parameters ``a``, ``b``, ``c``, ``cosab``, ``cosac``, and ``cosbc`` are written to the input file as needed.
+    This parameter specifies whether ``ibrav`` parameter is used for Quantum ESPRESSO as the input of the crystal structure. When it is set to ``true``, the lattice is transformed to match the convention of Quantum ESPRESSO, and the lattice parameters ``a``, ``b``, ``c``, ``cosab``, ``cosac``, and ``cosbc`` are written to the input file as needed. The reconstructed structure is checked against the original one with a fixed tolerance of ``0.01``; the ``tolerance`` parameter below does not affect this check.
+
+  ``use_primitive`` (default value: ``false``)
+
+    When it is set to ``true``, the structure is reduced to the primitive cell (by ``get_primitive_structure`` of pymatgen) before the input files are generated. It is required for the ``respack`` target and strongly recommended for the ``bands`` mode of Quantum ESPRESSO, because the high-symmetry k-path is worked out for the primitive cell: for ``bands`` without it, the run proceeds with a warning, but the k-path may be wrong.
 
   ``tolerance`` (default value: 0.01)
 
-    This parameter specifies the tolerance in the difference between the reconstructed Structure data and the original data when ``use_ibrav`` is set to ``true``.
+    This parameter specifies the tolerance used in the primitive-cell reduction when ``use_primitive`` is set to ``true``. It has no effect otherwise.
 
   ``supercell`` (default value: none)
 
-    This parameter specifies the size of supercell, when it is adopted, in the form of  [:math:`n_x`, :math:`n_y`, :math:`n_z`].
-    
+    This parameter specifies the size of supercell, when it is adopted, in the form of  [:math:`n_x`, :math:`n_y`, :math:`n_z`]. For example, to build a supercell doubled along each axis:
+
+    .. code-block:: yaml
+
+      structure:
+        supercell: [2, 2, 2]
+
+    Applied to the conventional cell of NaCl (eight atoms, an edge of 5.62 angstrom), this gives a cell with 64 atoms and an edge of 11.24 angstrom. When ``use_primitive: true`` is given as well, the structure is reduced to the primitive cell (two atoms) before the supercell is built, which gives a cell with 16 atoms. When the k-point mesh of Quantum ESPRESSO is derived from ``k_resolution``, the mesh gets coarser as the cell gets larger (:math:`8 \times 8 \times 8` becomes :math:`4 \times 4 \times 4` in this example).
+
+  ``cell_shape`` (required for molecular structure data)
+
+    When the structure file holds an isolated molecule (for example an XYZ file) instead of a periodic structure, this parameter specifies the box in which the molecule is placed. The molecule is placed with its center of mass at the origin of the box. It takes a scalar ``L`` (a cubic box of side ``L`` angstrom), a list ``[Lx, Ly, Lz]`` (box lengths in angstrom), or ``auto``. With ``auto``, a tentative cubic box of 10 angstrom is used and, for OpenMX, the ``Atoms.UnitVectors`` block is omitted so that OpenMX determines the cell automatically. ``cif2x`` stops with an error when a molecular structure is given without ``cell_shape``.
+
+  ``tol_deg`` (default value: 5.0)
+
+    When the structure data carries magnetic moments (for example an mCIF file), this parameter specifies the angle tolerance in degrees used to decide whether the moments are collinear. If they are not collinear, a noncollinear calculation is enforced for Quantum ESPRESSO even when ``nspin = 2`` is given.
+
 
 optional
 --------
-This section contains global settings needed for the first-principles calculation software. The available parameters are described in the corresponding sections below.
-    
+This section contains global settings needed for the first-principles calculation software. The available parameters are described in the chapter of each target. A task may carry its own ``optional`` block with the same keys; a task-level entry overrides the global one, so one task can use, for example, a different ``pseudo_dir``. Entries whose value is a mapping (such as ``vps_variant``) are merged key by key rather than replaced as a whole.
+
 tasks
 -----
 This section defines contents of the input files. It is organized as a list of blocks, each corresponding to an input file, to allow for generating a set of input files for an input. The terms described in each block are explained in the following.
 
 
-  ``mode`` (Quantum ESPRESSO)
+  ``mode`` (Quantum ESPRESSO, RESPACK)
 
-    This parameter specifies the type of calculation. In the current version, the supported mode includes ``scf`` and ``nscf`` for pw.x of Quantum ESPRESSO. If an unsupported mode is specified, the settings in ``content`` will be exported as is.
+    This parameter specifies the type of calculation. For pw.x of Quantum ESPRESSO, ``scf``, ``nscf``, ``relax``, ``vc-relax``, and ``bands`` are supported; the value is written to the ``calculation`` parameter of ``&control``. If an unsupported mode is specified, the settings in ``content`` will be exported as is. For the ``respack`` target, the tasks with ``scf``, ``nscf``, and ``bands`` are generated as Quantum ESPRESSO inputs, and a task with ``respack`` generates the RESPACK input (see :ref:`sec-cif2x-filespec-respack`).
 
-  ``output_file`` (Quantum ESPRESSO)
+  ``output_file`` (required for Quantum ESPRESSO, OpenMX, AkaiKKR, and RESPACK)
 
-    This parameter specifies the file name of the output.
-    
+    This parameter specifies the file name of the output. For VASP, the file names are fixed (``INCAR``, ``KPOINTS``, ``POSCAR``, ``POTCAR``) and this parameter is not used.
+
   ``output_dir``
 
     This parameter specifies the directory name of the output. The default value is the current directory.
@@ -58,243 +74,16 @@ This section defines contents of the input files. It is organized as a list of b
     This parameter describes the content of the output.
     For Quantum ESPRESSO, it contains the namelist data (blocks starting from ``&system``, ``&control``, etc.) in ``namelist`` block, and other card data (such as ``K_POINTS``) as individual blocks. Some card data may take parameters.
 
-  ``template`` (Quantum ESPRESSO)
+  ``template`` (Quantum ESPRESSO, OpenMX, AkaiKKR, RESPACK)
 
   ``template_dir`` (VASP)
 
-    These parameters specifies the template file and the template directory for the input files, respectively. If they are not given, templates will not be used. The content of the template file is merged with those of ``content``. The entries in the template file will be superseded by those of ``content`` if the entries of the same keys appear both.
-    
+    These parameters specify the template file and the template directory for the input files, respectively. If they are not given, templates will not be used. The content of the template file is merged with those of ``content``. The entries in the template file will be superseded by those of ``content`` if the entries of the same keys appear both.
 
-Specifying parameter set
-----------------------------------------
-An input parameter may be given a list or range of parameters. In this case, a separate directory is created for every combination of parameters to store the generated input files. A special syntax ``${...}`` is used to specify the parameter set as follows:
+  ``precision`` (OpenMX)
 
-- a list: ``${[ A, B, ... ]}``
+    This parameter specifies the set of pseudo-atomic orbitals listed in Tables 1 and 2 of Section 10.6 of the OpenMX manual. It is one of ``quick``, ``standard``, or ``precise``. The default value is ``quick``. Note that it is a parameter of the task itself, not of ``content``.
 
-  a set of parameter values is described as a Python list. Each entry may be a scalar value, or a list of values.
+  ``optional``
 
-- a range: ``${range(N)}``, ``${range(start, end, step)}``
-
-  a range of parameter is given by the keyword ``range``. The former specifies the values from ``0`` to ``N-1``, and the latter from ``start`` to ``end`` with every ``step``. (If ``step`` is omitted, it is assumed to be ``1``.)
-  
-
-Parameters for Quantum ESPRESSO
-===============================
-
-The entries of ``optional`` section and ``content`` part of the ``tasks`` section specific to Quantum ESPRESSO are explained below.
-In the current version, ``scf`` mode and ``nscf`` mode of ``pw.x`` are supported.
-
-optional section
-------------------
-
-  ``pp_file``
-
-    This parameter specifies the index file in CSV format that relates the element type and the pseudo-potential file. This file contains the following columns: element name, type of pseudo-potential, nexclude, orbitals. An example line is given as:
-
-    .. code-block::
-
-      Fe,pbe-spn-rrkjus_psl.0.2.1,4,spd
-
-    The name of the pseudo-potential file corresponding to the above example reads
-    Fe.pbe-spn-rrkjus_psl.0.2.1.UPF .
-      
-  ``cutoff_file``
-
-    This parameter specifies the index file in CSV format that relates the pseudo-potential file and the cutoff values. This file contains the following columns: name of pseudo-potential file, ``ecutwfc`` value, ``ecutrho`` value.
-
-  ``pseudo_dir``
-
-    This parameter specifies the name of the directory that holds pseudo-potential files. It is used when the cutoff values are obtained from the pseudo-potential files.
-    It is indenepent from the ``pseudo_dir`` parameter in the input files for Quantum ESPRESSO.
-    
-
-content
---------
-
-  **namelist**
-
-  - The lattice specifications in ``&system`` block will be superseded according to ``use_ibrav`` parameter in the ``structure`` section.
-
-    - ``use_ibrav = false``:
-      ``ibrav`` is set to ``0``, and the lattice parameters including ``a``, ``b``, ``c``, ``cosab``, ``cosac``, ``cosbc``, ``celldm`` are removed.
-
-    - ``use_ibrav = true``:
-      ``ibrab`` is set to the index of Bravais lattices obtained from the crystal structure data. The Structure data will be reconstructed to match the convention of Quantum ESPRESSO.
-
-  - ``nat`` (the number of atoms) and ``ntyp`` (the number of element types) will be superseded by the values obtained from the crystal structure data.
-
-  - The cutoff values ``ecutwfc`` and ``ecutrho`` are obtained from the pseudo-potential files if these parameters are left blank.
-
-  **CELL_PARAMETERS**
-
-  - This block will not be generated if ``use_ibrav`` is set to ``true``. Otherwise, the lattice vectors are exported in units of angstrom.
-
-  - The information of the lattice vectors are obtained from the crystal structure data. When the ``data`` field is defined and contains a 3x3 matrix, that value will be used for the set of lattice vectors instead.
-
-  **ATOMIC_SPECIES**
-
-  - This block exports a list of atom species, atomic mass, and the file name of the pseudo-potential data.
-
-  - The information of the atoms are obtained from the crystal structure data. The file names of the pseudo-potential data are referred from the CSV-formatted index file specified by ``pp_list`` parameter.
-
-  - When the ``data`` field is defined and contains the required data, these values will be used instead.
-
-  **ATOMIC_POSITIONS**
-
-  - This block exports the atomic species and their fractional coordinates.
-
-  - When ``ignore_species`` is given to specify an atomic species or a list of species, the values of ``if_pos`` for these species will be set to ``0``. It is used for MD or structure relaxations.
-
-  - When the ``data`` field is defined and contains the required data, these values will be used instead.
-
-  **K_POINTS**
-
-  - This block exports the information of k points. The type of the output is specified by the ``option`` parameter that takes one of the following:
-
-    - ``gamma``: uses :math:`\Gamma` point.
-
-    - ``crystal``: generates a list of k points in mesh pattern. The mesh width is given by the ``grid`` parameter, or derived from the ``vol_density`` or ``k_resolution`` parameters.
-
-    - ``automatic``: generates a mesh of k points. It is given by the ``grid`` parameter, or derived from the ``vol_density`` or ``k_resolution`` parameters. The shift is obtained from the ``kshifts`` parameter.
-
-  - The mesh width is determined in the following order:
-
-    - the ``grid`` parameter, specified by a list of :math:`n_x, n_y, n_z`, or a scalar value :math:`n`. For the latter, :math:`n_x = n_y = n_z = n` is assumed.
-    - derived from the ``vol_density`` parameter.
-    - derived from the ``k_resolution`` parameter, whose default value is 0.15.
-
-  - When the ``data`` field is defined and contains the required data, these values will be used.
-
-
-Parameters for VASP
-===============================
-
-The entries of ``optional`` section and ``content`` part of the ``tasks`` section specific to VASP are explained below.
-
-optional
---------
-
-The type and the location of pseudo-potential files are specified.
-
-According to pymatgen, the pseudo-potential files are obtained from 
-``PMG_VASP_PSP_DIR``/*functional*/POTCAR.{element}(.gz) or
-``PMG_VASP_PSP_DIR``/*functional*/{element}/POTCAR,
-where
-``PMG_VASP_PSP_DIR`` points to the directory and it is given in the configuration file
-``~/.config/.pmgrc.yaml`` or by the environment variable of the same name.
-*functional* refers to the type of the pseudo-potential, whose value is predefined as
-``POT_GGA_PAW_PBE``, ``POT_LDA_PAW``, etc.
-
-
-  ``pseudo_functional``
-
-    This parameter specifies the type of the pseudo-potential. The relation to the *functional* value above is defined in the table of pymatgen, for example, by ``PBE`` to ``POT_GGA_PAW_PBE``, or by ``LDA`` to ``POT_LDA_PAW``, or in a similar manner.
-    
-
-When the ``pseudo_dir`` parameter is specified, it is used as the directory that holds the pseudo-potential files, ignoring the convention of pymatgen.
-    
-  ``psuedo_dir``
-
-    This parameter specifies the directory that holds the pseudo-potential files. The paths to the pseudo-potential file turn to ``pseudo_dir``/POTCAR.{element}(.gz), or ``pseudo_dir``/{element}/POTCAR.
-
-tasks
------
-
-The template files are assumed to be placed in the directory specified by the ``template_dir`` parameter by the names ``INCAR``, ``KPOINTS``, ``POSCAR``, and ``POTCAR``. The missing files will be ignored.
-
-
-
-content
--------
-
-  **incar**
-
-  - This block contains parameters described in the INCAR file
-
-  **kpoints**
-
-  - ``type``
-
-    The ``type`` parameter describes how KPOINTS are specified. The following values are allowed, with some types accepting parameters. See pymatgen.io.vasp manual for further details.
-
-    - ``automatic``
-
-      parameter: ``grid``
-
-    - ``gamma_automatic``
-
-      parameter: ``grid``, ``shift``
-
-    - ``monkhorst_automatic``
-
-      parameter: ``grid``, ``shift``
-
-    - ``automatic_density``
-
-      parameter: ``kppa``, ``force_gamma``
-
-    - ``automatic_gamma_density``
-
-      parameter: ``grid_density``
-
-    - ``automatic_density_by_vol``
-
-      parameter: ``grid_density``, ``force_gamma``
-
-    - ``automatic_density_by_lengths``
-
-      parameter: ``length_density``, ``force_gamma``
-
-    - ``automatic_linemode``
-
-      parameter: ``division``, ``path_type`` (corresponding to the ``path_type`` parameter of HighSymmKpath.)
-
-
-Parameters for OpenMX
-===============================
-
-The entries of ``optional`` section and ``content`` part of the ``tasks`` section specific to OpenMX are explained below.
-
-optional
---------
-
-  ``data_path``
-
-    This parameter specifies the name of directory that holds files for pseudo-atomic orbitals and pseudo-potentials. It corresponds to the ``DATA.PATH`` parameter.
-
-content
---------
-
-  ``precision``
-
-    This parameter specifies the set of pseudo-atomic orbitals listed in Tables 1 and 2 of Section 10.6 of the OpenMX manual. It is one of ``quick``, ``standard``, or ``precise``. The default value is ``quick``.
-
-Parameters for AkaiKKR
-===============================
-
-The entries of ``optional`` section and ``content`` part of the ``tasks`` section specific to AkaiKKR are explained below.
-
-optional
---------
-
-  ``workdir``
-
-    This parameter specifies the directory in which temporal files are stored. If it is not given, ``/tmp`` or the value of the environment variable ``TMPDIR`` is used.
-
-
-content
---------
-
-The ``content`` part contains the input parameters of AkaiKKR.
-A blank is written to the input file for an unspecified parameter, to which the default value defined in AkaiKKR will be assumed.
-The parameter values listed below are replaced by the values obtained from the crystal structure data.
-
-- ``brvtyp``, except when it is set to ``aux`` (or a string that contains ``aux``).
-
-- lattice parameters, ``a``, ``c/a``, ``b/a``, ``alpha``, ``beta``, ``gamma``, ``r1``, ``r2``, ``r3``.
-
-- type information, ``ntyp``, ``type``, ``ncmp``, ``rmt``, ``field``, ``mxl``, ``anclr``, ``conc``.
-
-- element information, ``natm``, ``atmicx``, ``atmtyp``.
-
-For ``rmt`` and ``field``, the values specified in the input parameter file will be used only when they are lists having the same number of elements as ``ntyp``.
+    Task-level overrides of the global ``optional`` section (see above). The keys are the same; an entry given here takes precedence over the global one for this task only.
