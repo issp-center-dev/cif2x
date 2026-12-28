@@ -20,7 +20,7 @@ The samples of the OpenMX target are found in ``sample/cif2x/openmx/`` of the re
    * - ``Glycine_xyz``, ``Methane_xyz``, ``Pt63_xyz``
      - Structure data of a molecule or a cluster in XYZ format. With ``cell_shape: auto``, no ``Atoms.UnitVectors`` is written
    * - ``FeRh05Pt05``
-     - Structure data with partially occupied (disordered) sites. The OpenMX target cannot generate input from them and stops with an error
+     - Structure data with partially occupied (disordered) sites. The OpenMX target cannot generate input from them and stops with an error; ``cif2x-sqs`` makes an ordered structure from them (:ref:`sec-cif2x-sqs`)
 
 To run a sample, run cif2x in its directory.
 

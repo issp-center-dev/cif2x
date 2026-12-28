@@ -620,7 +620,7 @@ cif2x-pp-cutoff
 cif2x-sqs
 ---------
 
-``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) のメッセージは、cif2x と同じ形 (``ERROR:cif2x-sqs:...``) で表示されます。エラーの場合の終了ステータスは 1 で、CIF ファイルは出力されません。 ``usage:`` で始まるメッセージは、オプションに受け付けない値が指定されたことを、オプションの名前とともに示します。この場合の終了ステータスは 2 です。
+``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) のメッセージは、cif2x と同じ形 (``ERROR:cif2x-sqs:...``) で表示されます。エラーの場合の終了ステータスは 1 で、CIF ファイルは出力されません。 ``usage:`` で始まるメッセージは、必要なオプションがないこと、またはオプションに受け付けない値が指定されたことを、オプションの名前とともに示します。この場合の終了ステータスは 2 です。 ``--workdir`` を指定すると、 ``mcsqs`` の出力の全体が、そのディレクトリの ``clusters.log`` と ``search1.log`` (探索ごとに 1 つ) に残ります。
 
 - **... not found: the programs of ATAT (mcsqs, corrdump and getclus) must be in PATH.**
 
@@ -632,15 +632,43 @@ cif2x-sqs
 
 - **site N (...) has a total occupancy of ...; vacancies are not supported.**
 
-  サイトの占有率の合計が 1 になっていません。空孔には対応していません。丸めのために合計がずれている場合 (``0.33`` が 3 つなど) は、占有率の桁数を増やして書いてください。
+  サイトの占有率の合計が 1 になっていません。空孔には対応していません。丸めのために合計がずれている場合 (``0.33`` が 3 つなど) は、占有率の桁数を増やして書いてください。0.001 までのずれは受け付けます。
+
+- **the sites shared by ... are equivalent apart from their occupancies, which differ; ...**
+
+  構造が部分的に規則化しています。占有率のほかに違いのない 2 つのサイトで、占有率が違っています (例えば L1\ :sub:`0` のセルの 2 つのサイトが Fe0.75Pt0.25 と Fe0.25Pt0.75 である場合)。 ``mcsqs`` でも icet でもこの構造の SQS は作れないので、対応していません。
 
 - **cannot read '...' as a crystal structure: ...**
 
-  ファイルを結晶の構造データとして読めません。コロンのあとに、pymatgen が示した理由が表示されます。ファイルがない場合は ``structure file not found: ...`` と表示されます。
+  ファイルを結晶の構造データとして読めません。コロンのあとに、pymatgen が示した理由が表示されます。部分占有サイトを持つ磁気構造データ (mCIF) は、この形で報告されます (``Disordered magnetic structures not currently supported``)。ファイルがない場合は ``structure file not found: ...`` と表示されます。
+
+- **the output file '...' is the structure file itself; ...** / **the output file '...' cannot be written: ...**
+
+  ``-o`` に指定したファイルが、読み込む構造データ自身です。または、そのディレクトリがないか、書き込めません。探索の結果を失わないように、探索の前に確かめています。 ``-o`` に別の名前を指定してください。
+
+- **--tolerance cannot be used without --use-primitive.**
+
+  ``--tolerance`` は基本格子への変換で使う許容度で、 ``--use-primitive`` がなければ意味を持ちません。 ``--use-primitive`` を加えるか、 ``--tolerance`` を外してください。
 
 - **unknown clusters ...: give size:shell pairs separated by commas, ...**
 
   ``--clusters`` の値が ``2:3,3:2,4:1`` の形になっていません。点の数は 2 から 6 で、それぞれ 1 回だけ指定できます。シェルは 1 以上です。
+
+- **the clusters (...) do not include the pairs: ...**
+
+  ``--clusters`` に指定した一覧はデフォルトの一覧を置き換えますが、その中にペアの項目がありません。ペアがないと、同じ元素が並んだ配置が完全な一致として報告されます。 ``2:3`` のような項目を加えてください。
+
+- **no cluster of N points lies within ... angstrom: the entry ... of the clusters has no effect.** (警告)
+
+  部分占有サイトが作る格子には、その項目の範囲の中に、その点の数のクラスターがありません。この項目は探索に入りません。CIF ファイルは出力されます。この大きさのクラスターを合わせたい場合は、範囲を広げてください (コロンのあとの数を大きくします)。
+
+- **no partially occupied site has another one within ... angstrom, ...**
+
+  部分占有サイトどうしが離れすぎていて、ペアが 1 つも見つかりません。このような構造には、SQS で合わせる相関がありません。
+
+- **the composition does not fit a cell of this size: ...**
+
+  ``-n`` に指定した大きさのスーパーセルでは、等価なサイトの組の中で、表示された元素の原子数が整数になりません。大きさを変えてください。2 つの元素が半分ずつ占めるサイトでは、SQS に含まれるそのサイトの数を偶数にします。ファイルの占有率の丸めが粗く、近い原子数がない場合 (多くのサイトで 3 分の 1 を ``0.33`` と書いた場合など) は、桁数を増やして書いてください。
 
 - **work directory '...' exists and is not empty; ...**
 
@@ -648,15 +676,19 @@ cif2x-sqs
 
 - **mcsqs could not generate the clusters: ...**
 
-  ``mcsqs`` がクラスターの一覧を出力しませんでした。コロンのあとに、 ``mcsqs`` の出力の最後の行が表示されます。 ``--workdir`` を指定して実行すると、そのディレクトリの ``clusters.log`` で出力の全体を確認できます。
+  ``mcsqs`` がクラスターの一覧を出力しませんでした。コロンのあとに、 ``mcsqs`` の出力の末尾が表示されます。
 
 - **mcsqs stopped with an error: ...**
 
-  ``mcsqs`` が探索の途中でエラーになりました。コロンのあとに、 ``mcsqs`` のメッセージが表示されます。 ``Impossible to match point correlations due to incompatible supercell size.`` は、 ``-n`` に指定した大きさのスーパーセルでは組成を実現できないことを示します。各元素の原子数が整数になる必要があります。2 つの元素が半分ずつ占めるサイトでは、セルの数を偶数にしてください。
+  ``mcsqs`` がエラーで終了しました。コロンのあとに、 ``mcsqs`` の出力の末尾が表示されます。理由は、ふつう最後の語 (``Aborting.``) の前にあります。
 
 - **mcsqs found no structure within the search time of ... min; ...** / **mcsqs wrote no structure: ...**
 
   構造が得られないまま探索が終わりました。 ``--search-time`` の時間を延ばすか、 ``--max-steps`` のステップ数を増やしてください。大きなセルでは、最初の構造が出力されるまでに時間がかかります。
+
+- **the structure found ...**
+
+  探索が返した構造が、構造データと合っていません。原子数が指定と違う、原子が構造データのサイトの上にない、または等価なサイトの組に占有率どおりの原子が入っていない (``the structure found does not keep the occupancies: ...``) のいずれかです。CIF ファイルは出力されません。 ``mcsqs`` では、 ``--match-tol`` が大きすぎて、違う組成が一致と判定された場合に起こります。小さい値を使ってください。icet では、非等価なサイトを同じ元素の組が占めている場合に起こります。icet はそれらの組成を全体で固定し、サイトごとには固定しません。 ``mcsqs`` を使うか、大きさを変えてください。
 
 - **icet not found: ...**
 
@@ -670,17 +702,25 @@ cif2x-sqs
 
   構造データに酸化数つきの元素があります。酸化数を保つ ``mcsqs`` を使うか、構造データから酸化数を除いてください。
 
-- **the sites shared by ... have different occupancies, which icet cannot express ...**
+- **the sites shared by ... have different occupancies, which icet cannot express ...** / **... is on two kinds of partially occupied sites (...), which icet cannot express; ...**
 
-  同じ元素の組が占める 2 つのサイトで、占有率が違っています。icet は、同じ元素の組が占めるサイトの全体を、1 つの組成を持つ 1 つの副格子として扱います。このような構造データには ``mcsqs`` を使ってください。
+  icet は、同じ元素の組が占めるサイトの全体を、1 つの組成を持つ 1 つの副格子として扱います。元素の原子数は全体で固定し、サイトの種類ごとには固定しません。同じ元素の組で占有率が違うサイトと、2 種類の部分占有サイトにまたがる元素は、この形で表せません。このような構造データには ``mcsqs`` を使ってください。
 
-- **the composition does not fit a cell of this size: ...**
+- **icet goes through all the supercell shapes of ... primitive cells and has no time limit; ...** (警告)
 
-  (icet) ``-n`` に指定した大きさのスーパーセルでは、表示された元素の原子数が整数になりません。大きさを変えてください。2 つの元素が半分ずつ占めるサイトでは、セルの数を偶数にします。
+  icet の焼きなまし法は、その大きさのスーパーセルのすべての形について実行され、形の数は大きさとともに急に増えます。警告のあとも探索は続き、非常に長くかかることがあります。この大きさでは、形を固定する (``-n 2x2x2``) か、 ``mcsqs`` を使うほうが速く済みます。
 
 - **icet stopped with an error: ...**
 
-  icet がエラーで終了しました。コロンのあとに、icet のメッセージの最後の行が表示されます。
+  icet がエラーで終了しました。コロンのあとに、icet のメッセージが表示されます。
+
+- **the search was stopped by the time limit of ... min; ...** (警告)
+
+  ``mcsqs`` を制限時間 (``--search-time`` も ``--max-steps`` も指定しなければ 1 分) で止め、それまでに見つかった最良の構造を出力しました。探索を長くすると、より良い構造が得られることがあります。 ``--search-time`` を延ばすか ``--max-steps`` を指定して探索を繰り返し、目的関数の値を比べてください。
+
+- **the search was interrupted; the best structure found so far is taken.** (警告) / **the run was interrupted; no structure is written.**
+
+  キーボードから実行を中断しました (Ctrl-C)。 ``mcsqs`` の探索の途中であれば、制限時間のときと同じく、それまでに見つかった最良の構造を出力します。それ以外 (icet の探索の途中など) では何も出力せず、終了ステータスは 130 です。
 
 - **a seed is given without max_steps: ...** (警告)
 

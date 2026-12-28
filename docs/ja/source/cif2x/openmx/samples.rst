@@ -20,7 +20,7 @@ OpenMX ターゲットのサンプルは、リポジトリの ``sample/cif2x/ope
    * - ``Glycine_xyz`` 、 ``Methane_xyz`` 、 ``Pt63_xyz``
      - XYZ 形式の分子やクラスターの構造データ。 ``cell_shape: auto`` を指定し、 ``Atoms.UnitVectors`` を出力しない例
    * - ``FeRh05Pt05``
-     - 部分占有 (不規則) サイトを持つ構造データ。OpenMX ターゲットでは生成できず、エラーで停止する例
+     - 部分占有 (不規則) サイトを持つ構造データ。OpenMX ターゲットでは生成できず、エラーで停止する例。 ``cif2x-sqs`` で規則構造を作成できる (:ref:`sec-cif2x-sqs`)
 
 サンプルを実行するには、そのディレクトリで cif2x を実行します。
 

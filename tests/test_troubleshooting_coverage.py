@@ -88,6 +88,13 @@ NOT_DOCUMENTED = {
         "not reachable from the command line: -n is checked by the argument parser",
     "unknown method …: use ….":
         "not reachable from the command line: --method is checked by the argument parser",
+    "unknown reduction …: use LLL, niggli or None.":
+        "not reachable from the command line: --reduction is checked by the argument parser",
+    "unknown seed …: give 0 or a positive integer.":
+        "not reachable from the command line: --seed is checked by the argument parser",
+    "unknown instances …: give 1 or more.":
+        "not reachable from the command line: --instances is checked by the argument parser",
+    "… is not an integer of 0 or more": "usage error of cif2x-sqs, shown with the option",
 }
 
 

@@ -620,7 +620,7 @@ The messages of ``cif2x-pp-cutoff`` (:ref:`sec-cif2x-pp-cutoff`) are written to 
 cif2x-sqs
 ---------
 
-The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those of cif2x (``ERROR:cif2x-sqs:...``). The exit status is 1 for an error, and no CIF file is written. A message that starts with ``usage:`` reports an option that was given a value it does not take, with the name of the option; the exit status is then 2.
+The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those of cif2x (``ERROR:cif2x-sqs:...``). The exit status is 1 for an error, and no CIF file is written. A message that starts with ``usage:`` reports an option that is missing or was given a value it does not take, with the name of the option; the exit status is then 2. With ``--workdir``, the whole output of ``mcsqs`` is kept in ``clusters.log`` and ``search1.log`` (one file for each instance) in that directory.
 
 - **... not found: the programs of ATAT (mcsqs, corrdump and getclus) must be in PATH.**
 
@@ -632,15 +632,43 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
 - **site N (...) has a total occupancy of ...; vacancies are not supported.**
 
-  The occupancies of the site do not add up to 1. Vacancies are not supported. When the sum is off only by rounding (``0.33`` three times, for example), write the occupancies with more digits.
+  The occupancies of the site do not add up to 1. Vacancies are not supported. When the sum is off only by rounding (``0.33`` three times, for example), write the occupancies with more digits; a difference of up to 0.001 is accepted.
+
+- **the sites shared by ... are equivalent apart from their occupancies, which differ; ...**
+
+  The structure is partially ordered: two sites differ in nothing but the occupancies (Fe0.75Pt0.25 and Fe0.25Pt0.75 on the two sites of an L1\ :sub:`0` cell, for example). Neither ``mcsqs`` nor icet can make an SQS of it, and it is not supported.
 
 - **cannot read '...' as a crystal structure: ...**
 
-  The file could not be read as structure data of a crystal. The reason given by pymatgen follows the colon. For a file that does not exist, ``structure file not found: ...`` is shown.
+  The file could not be read as structure data of a crystal. The reason given by pymatgen follows the colon. Magnetic structure data (mCIF) with partially occupied sites are reported in this way (``Disordered magnetic structures not currently supported``). For a file that does not exist, ``structure file not found: ...`` is shown.
+
+- **the output file '...' is the structure file itself; ...** / **the output file '...' cannot be written: ...**
+
+  The file given by ``-o`` is the structure data that are read, or its directory does not exist or cannot be written to. This is checked before the search, so that a result is not lost. Give another name by ``-o``.
+
+- **--tolerance cannot be used without --use-primitive.**
+
+  ``--tolerance`` is the tolerance of the reduction to the primitive cell and has no meaning without ``--use-primitive``. Add ``--use-primitive``, or remove ``--tolerance``.
 
 - **unknown clusters ...: give size:shell pairs separated by commas, ...**
 
   The value of ``--clusters`` is not of the form ``2:3,3:2,4:1``. The number of points is from 2 to 6 and may be given once; the shell is 1 or more.
+
+- **the clusters (...) do not include the pairs: ...**
+
+  The list given by ``--clusters`` replaces the default one, and it has no entry for the pairs. Without the pairs, an arrangement in which like atoms line up is reported as a perfect match. Add an entry such as ``2:3``.
+
+- **no cluster of N points lies within ... angstrom: the entry ... of the clusters has no effect.** (warning)
+
+  The lattice of the partially occupied sites has no cluster of that many points within the range of the entry, so that the entry does not enter the search. The CIF file is written. Give a wider range (a larger number after the colon) if clusters of this size are to be matched.
+
+- **no partially occupied site has another one within ... angstrom, ...**
+
+  The partially occupied sites are so far apart that no pair of them is found. There is nothing for an SQS to match in such a structure.
+
+- **the composition does not fit a cell of this size: ...**
+
+  On a group of equivalent sites, the number of atoms of the species that is named does not come out as an integer in a supercell of the size given by ``-n``. Change the size: where two species share a site half and half, the SQS must hold an even number of these sites. When the occupancies of the file are rounded so much that no number of atoms is near (``0.33`` for a third on many sites), write them with more digits.
 
 - **work directory '...' exists and is not empty; ...**
 
@@ -648,15 +676,19 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
 - **mcsqs could not generate the clusters: ...**
 
-  ``mcsqs`` did not write the list of clusters. The last line of its output follows the colon. Run with ``--workdir`` and see ``clusters.log`` in that directory for the whole output.
+  ``mcsqs`` did not write the list of clusters. The end of its output follows the colon.
 
 - **mcsqs stopped with an error: ...**
 
-  ``mcsqs`` ended with an error during the search; its message follows the colon. ``Impossible to match point correlations due to incompatible supercell size.`` means that the composition cannot be realized in a supercell of the size given by ``-n``: the number of atoms of each species must be an integer. For a site shared half and half, give an even number of cells.
+  ``mcsqs`` ended with an error; the end of its output follows the colon, with the reason usually before the last word (``Aborting.``).
 
 - **mcsqs found no structure within the search time of ... min; ...** / **mcsqs wrote no structure: ...**
 
   The search ended without a structure. Give a longer time by ``--search-time``, or a larger number of steps by ``--max-steps``. A large cell needs more time before the first structure is written.
+
+- **the structure found ...**
+
+  The structure that the search returned does not agree with the structure data: its number of atoms is not the one asked for, an atom is not on a site of the structure data, or a group of equivalent sites does not hold the atoms that the occupancies ask for (``the structure found does not keep the occupancies: ...``). No CIF file is written. With ``mcsqs``, this happens when ``--match-tol`` is so large that a wrong composition counts as a match; use a smaller value. With icet, it happens when inequivalent sites share the same species: icet fixes their composition in all, not on each of them; use ``mcsqs``, or another size.
 
 - **icet not found: ...**
 
@@ -670,17 +702,25 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
   The structure data hold species with oxidation states. Use ``mcsqs``, which keeps them, or remove the oxidation states from the structure data.
 
-- **the sites shared by ... have different occupancies, which icet cannot express ...**
+- **the sites shared by ... have different occupancies, which icet cannot express ...** / **... is on two kinds of partially occupied sites (...), which icet cannot express; ...**
 
-  Two sites share the same species with different occupancies. icet takes all the sites that share the same species as one sublattice with one composition. Use ``mcsqs`` for such structure data.
+  icet takes all the sites that share the same species as one sublattice with one composition, and fixes the number of atoms of a species in all, not on each kind of site. Sites that share the same species with different occupancies, and a species that is on two kinds of partially occupied sites, cannot be expressed in this way. Use ``mcsqs`` for such structure data.
 
-- **the composition does not fit a cell of this size: ...**
+- **icet goes through all the supercell shapes of ... primitive cells and has no time limit; ...** (warning)
 
-  (icet) The number of atoms of the species that is named does not come out as an integer in a supercell of the size given by ``-n``. Change the size; for a site shared half and half, give an even number of cells.
+  The annealing of icet is run in every shape of supercell of the size, and the number of shapes grows quickly with the size. The search goes on after this warning and may take very long. A fixed shape (``-n 2x2x2``) or ``mcsqs`` is quicker for a size like this.
 
 - **icet stopped with an error: ...**
 
-  icet ended with an error; the last line of its message follows the colon.
+  icet ended with an error; its message follows the colon.
+
+- **the search was stopped by the time limit of ... min; ...** (warning)
+
+  ``mcsqs`` was stopped at the time limit (one minute unless ``--search-time`` or ``--max-steps`` is given), and the best structure found so far was written. A longer search may give a better structure: repeat it with a longer ``--search-time`` or with ``--max-steps`` and compare the values of the objective function.
+
+- **the search was interrupted; the best structure found so far is taken.** (warning) / **the run was interrupted; no structure is written.**
+
+  The run was interrupted from the keyboard (Ctrl-C). During the search of ``mcsqs``, the best structure found so far is written, as at the time limit. Otherwise (during the search of icet, for example) nothing is written and the exit status is 130.
 
 - **a seed is given without max_steps: ...** (warning)
 

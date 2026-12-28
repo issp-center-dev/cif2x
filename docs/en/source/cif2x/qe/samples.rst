@@ -24,7 +24,7 @@ The samples of the Quantum ESPRESSO target are found in ``sample/cif2x/qe/`` of 
    * - ``Glycine_xyz``, ``Methane_xyz``, ``Pt63_xyz``
      - Structure data of a molecule or a cluster in XYZ format. ``cell_shape`` of the ``structure`` section gives the size of the cell
    * - ``FeRh05Pt05``
-     - Structure data with partially occupied (disordered) sites. The Quantum ESPRESSO target cannot generate input from them and stops with an error
+     - Structure data with partially occupied (disordered) sites. The Quantum ESPRESSO target cannot generate input from them and stops with an error; ``cif2x-sqs`` makes an ordered structure from them (:ref:`sec-cif2x-sqs`)
 
 There is also the directory ``pseudo`` with the index files that the samples share. ``pp_psl_pbe_rrkjus.csv`` maps the elements to the pseudo-potentials (``pp_file``), and ``cutoff_psl_pbe_rrkjus.csv`` and ``cutoff_psl_pbe_kjpaw.csv`` give the cutoffs of each pseudo-potential (``cutoff_file``).
 
