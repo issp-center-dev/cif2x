@@ -696,7 +696,7 @@ cif2x-sqs
 
 - **... cannot be used with the method '...'.**
 
-  表示されたオプションに対応する機能が icet にありません。 ``icet`` と ``icet-enum`` では ``--search-time`` 、 ``--instances`` 、 ``--temperature`` 、 ``--wn`` 、 ``--wd`` 、 ``--workdir`` を使えません。 ``icet-enum`` では、さらに ``--seed`` 、 ``--max-steps`` と、整数 3 つによる大きさの指定 (``-n 2x2x2``) を使えません。これらを外すか、 ``mcsqs`` を使ってください。
+  表示されたオプションに対応する機能が icet にありません。 ``icet`` と ``icet-enum`` では ``--instances`` 、 ``--temperature`` 、 ``--wn`` 、 ``--wd`` 、 ``--workdir`` を使えません。 ``icet-enum`` では、さらに ``--search-time`` 、 ``--seed`` 、 ``--max-steps`` と、整数 3 つによる大きさの指定 (``-n 2x2x2``) を使えません。これらを外すか、 ``mcsqs`` を使ってください。
 
 - **species with oxidation states (...) are not supported with icet; ...**
 
@@ -706,9 +706,21 @@ cif2x-sqs
 
   icet は、同じ元素の組が占めるサイトの全体を、1 つの組成を持つ 1 つの副格子として扱います。元素の原子数は全体で固定し、サイトの種類ごとには固定しません。同じ元素の組で占有率が違うサイトと、2 種類の部分占有サイトにまたがる元素は、この形で表せません。このような構造データには ``mcsqs`` を使ってください。
 
-- **icet goes through all the supercell shapes of ... primitive cells and has no time limit; ...** (警告)
+- **icet goes through all the supercell shapes of ... primitive cells and has no time limit unless --search-time is given; ...** (警告)
 
-  icet の焼きなまし法は、その大きさのスーパーセルのすべての形について実行され、形の数は大きさとともに急に増えます。警告のあとも探索は続き、非常に長くかかることがあります。この大きさでは、形を固定する (``-n 2x2x2``) か、 ``mcsqs`` を使うほうが速く済みます。
+  icet の焼きなまし法は、その大きさのスーパーセルのすべての形について実行され、形の数は大きさとともに急に増えます。警告のあとも探索は続き、非常に長くかかることがあります。 ``--search-time`` で時間の制限を指定するか、形を固定する (``-n 2x2x2``) か、 ``mcsqs`` を使ってください。この大きさでは、あとの 2 つのほうが速く済みます。
+
+- **finding the supercell shapes was stopped at half of the time limit: ...** (警告)
+
+  ``--search-time`` を指定した実行で、icet が、時間の半分のうちにその大きさのスーパーセルの形をすべては見つけられませんでした。焼きなまし法は、そこまでに見つかった形で行います。より良い形が含まれていない可能性があります。時間を延ばすか、形を固定してください (``-n 2x2x2``)。
+
+- **the time limit of ... min allows ... of the ... steps of the annealing; ...** (警告)
+
+  ``--search-time`` の時間に収まるように、icet の焼きなまし法を、 ``--max-steps`` の指定 (デフォルトは形 1 つにつき 3000) より少ないステップ数で実行しました。CIF ファイルは出力されます。ステップ数は計算機の速さで決まるので、同じ種でも同じ構造になるとは限りません。形 1 つあたりのステップ数がわずかしか残らない場合、得られる構造の質は良くありません。時間を延ばすか、大きさを小さくしてください。
+
+- **the time limit cannot be applied with this version of icet; ...** (警告)
+
+  インストールされている icet に、cif2x が焼きなまし法を自前の手順で実行するために使う関数がありません。探索は、表示されたステップ数で、時間の制限なしに icet にまとめて任せます。この場合、中断しても構造は出力されません。
 
 - **icet stopped with an error: ...**
 
@@ -720,7 +732,7 @@ cif2x-sqs
 
 - **the search was interrupted; the best structure found so far is taken.** (警告) / **the run was interrupted; no structure is written.**
 
-  キーボードから実行を中断しました (Ctrl-C)。 ``mcsqs`` の探索の途中であれば、制限時間のときと同じく、それまでに見つかった最良の構造を出力します。それ以外 (icet の探索の途中など) では何も出力せず、終了ステータスは 130 です。
+  キーボードから実行を中断しました (Ctrl-C)。 ``mcsqs`` の探索の途中と、 ``icet`` の焼きなまし法の途中であれば、それまでに見つかった最良の構造を出力します。それ以外 (icet がスーパーセルの形を探している途中や、配置を列挙している途中など) では何も出力せず、終了ステータスは 130 です。
 
 - **a seed is given without max_steps: ...** (警告)
 

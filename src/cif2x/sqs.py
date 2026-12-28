@@ -82,16 +82,23 @@ STOP_CHECK_STEPS = 100
 # seconds mcsqs is given to stop by itself (file "stopsqs") before it is killed
 STOP_GRACE = 10.0
 
-# icet goes through every shape of the supercell and has no time limit: above
-# this many primitive cells the user is told so before the search starts
+# icet goes through every shape of the supercell and has no time limit of its
+# own: above this many primitive cells the user is told so before a search
+# without a time limit starts
 ICET_LARGE = 32
+
+# steps of the annealing of icet that are timed to see how many fit a time
+# limit, and the part of the time they are then given (the rest is margin)
+ICET_TRIAL_STEPS = 200
+ICET_TIME_SHARE = 0.9
 
 # what icet has no counterpart for, with the option of the command (make_sqs
 # takes the same names without the dashes)
-_MCSQS_ONLY = {"search_time": "--search-time", "instances": "--instances",
-               "temperature": "--temperature", "wn": "--wn", "wd": "--wd",
-               "workdir": "--workdir"}
-_NOT_FOR_ENUMERATION = {"max_steps": "--max-steps", "seed": "--seed"}
+_MCSQS_ONLY = {"instances": "--instances", "temperature": "--temperature",
+               "wn": "--wn", "wd": "--wd", "workdir": "--workdir"}
+# an enumeration that is cut short is no longer the best of all arrangements
+_NOT_FOR_ENUMERATION = {"search_time": "--search-time", "max_steps": "--max-steps",
+                        "seed": "--seed"}
 
 # how the search ended, as said on the line of the result
 _ENDINGS = {"perfect_match": None,
@@ -604,14 +611,93 @@ def _icet_objective(space, concentrations, atoms, wr, tol):
         return None
 
 
+def _icet_shapes(primitive, n_primitive, deadline):
+    """The supercells of ``n_primitive`` primitive cells, and whether the list
+    is complete. icet finds them one by one, slowly for a large size: after
+    ``deadline`` the search goes on with those found so far."""
+    from icet.tools import enumerate_supercells
+
+    supercells = []
+    for supercell in enumerate_supercells(primitive, [n_primitive]):
+        supercell.set_pbc(True)
+        supercells.append(supercell)
+        if deadline is not None and time.monotonic() > deadline:
+            return supercells, False
+    return supercells, True
+
+
+def _icet_anneal(space, supercells, concentrations, *, max_steps, seed, wr, tol,
+                 search_time, deadline):
+    """Simulated annealing of icet in ``supercells``: (structure, what ended it).
+
+    The annealing is put together here from the parts of icet, as its
+    generate_sqs_from_supercells does, so that the structure found so far can
+    be taken when the run is interrupted, and the number of steps be set to
+    what the time limit allows.
+    """
+    from icet.tools.structure_generation import (
+        generate_sqs_from_supercells, occupy_structure_randomly)
+    from mchammer.calculators import TargetVectorCalculator
+    from mchammer.ensembles import TargetClusterVectorAnnealing
+
+    # icet takes the number of steps for all the shapes together; its default
+    # is 3000 for each
+    steps = (3000 if max_steps is None else max_steps) * len(supercells)
+    try:
+        # the cluster vector of the random state: a function icet keeps private
+        from icet.tools.structure_generation import _get_sqs_cluster_vector
+        target = _get_sqs_cluster_vector(space, concentrations)
+    except Exception as e:
+        logger.info("the parts of icet could not be put together: {}".format(e))
+        if deadline is not None:
+            logger.warning("the time limit cannot be applied with this version of icet; "
+                           f"the search runs for its {steps} steps.")
+        found = generate_sqs_from_supercells(
+            space, supercells, target_concentrations=concentrations, n_steps=steps,
+            random_seed=seed, optimality_weight=wr, tol=tol)
+        return found, "max_steps"
+
+    cells, calculators = [], []
+    for supercell in supercells:
+        cell = supercell.copy()
+        occupy_structure_randomly(cell, space, concentrations, seed)
+        cells.append(cell)
+        calculators.append(TargetVectorCalculator(cell, space, target,
+                                                  optimality_weight=wr, optimality_tol=tol))
+    ensemble = TargetClusterVectorAnnealing(structure=cells, calculators=calculators,
+                                            random_seed=seed)
+    ended_by = "max_steps"
+    try:
+        if deadline is not None:
+            # time a short annealing, then give the rest of the time to one
+            # that runs its whole cooling schedule in the steps that fit
+            trial = min(steps, ICET_TRIAL_STEPS)
+            start = time.monotonic()
+            ensemble.generate_structure(number_of_trial_steps=trial)
+            per_step = max(time.monotonic() - start, 1.0e-6) / trial
+            fitting = int((deadline - time.monotonic()) * ICET_TIME_SHARE / per_step)
+            if fitting < steps:
+                ended_by = "search_time"
+                logger.warning(
+                    f"the time limit of {search_time:g} min allows {max(fitting, 0)} of the "
+                    f"{steps} steps of the annealing; a longer search may give a better "
+                    "structure, and the result is not reproduced by the seed.")
+                steps = fitting
+        if steps > 0:
+            ensemble.generate_structure(number_of_trial_steps=steps)
+    except KeyboardInterrupt:
+        # take what has been found so far, as with mcsqs
+        ended_by = "interrupt"
+        logger.warning("the search was interrupted; the best structure found so far is taken.")
+    return ensemble.best_structure, ended_by
+
+
 def _icet(structure, n_cells, repeats, distances, clusters, explicit, *, enumerate_all,
-          max_steps, seed, wr, tol):
+          max_steps, seed, wr, tol, search_time):
     """SQS by icet: (structure, objective or None, what ended the search)."""
     try:
         from icet import ClusterSpace
-        from icet.tools import enumerate_supercells
-        from icet.tools.structure_generation import (
-            generate_sqs_by_enumeration, generate_sqs_from_supercells)
+        from icet.tools.structure_generation import generate_sqs_by_enumeration
     except ImportError as e:
         raise InputValidationError(
             "icet not found: the methods icet and icet-enum need the Python "
@@ -644,6 +730,10 @@ def _icet(structure, n_cells, repeats, distances, clusters, explicit, *, enumera
 
     host = Structure(structure.lattice, [allowed[0] for allowed in symbols], structure.frac_coords)
     atoms = AseAtomsAdaptor.get_atoms(host)
+    # the time limit covers finding the shapes as well as the annealing
+    start = time.monotonic()
+    deadline = None if search_time is None else start + search_time * 60.0
+    ended_by = "enumeration"
     cutoffs = [distances.get(size, 0.0) for size in range(2, max(distances) + 1)]
 
     try:
@@ -666,22 +756,25 @@ def _icet(structure, n_cells, repeats, distances, clusters, explicit, *, enumera
                 supercells = [atoms.repeat(repeats)]
             else:
                 n_primitive = n_cells * round(len(structure) / len(primitive))
-                if n_primitive > ICET_LARGE:
+                if n_primitive > ICET_LARGE and deadline is None:
                     logger.warning(
                         f"icet goes through all the supercell shapes of {n_primitive} primitive "
-                        "cells and has no time limit; this can take very long. A fixed "
-                        "shape (-n NAxNBxNC) or the method mcsqs is quicker.")
-                supercells = list(enumerate_supercells(primitive, [n_primitive]))
-                for supercell in supercells:
-                    supercell.set_pbc(True)
-            # icet takes the number of steps for all the shapes together; its
-            # default is 3000 for each
-            n_steps = None if max_steps is None else max_steps * len(supercells)
-            logger.info("icet: annealing in {} supercell shape(s), {} steps, concentrations {}".format(
-                len(supercells), 3000 * len(supercells) if n_steps is None else n_steps,
-                concentrations))
-            found = generate_sqs_from_supercells(space, supercells, n_steps=n_steps,
-                                                 random_seed=seed, **common)
+                        "cells and has no time limit unless --search-time is given; this can "
+                        "take very long. A fixed shape (-n NAxNBxNC) or the method mcsqs is "
+                        "quicker.")
+                # at most half of the time for finding the shapes
+                supercells, complete = _icet_shapes(
+                    primitive, n_primitive, None if deadline is None else (start + deadline) / 2.0)
+                if not complete:
+                    logger.warning(
+                        f"finding the supercell shapes was stopped at half of the time limit: "
+                        f"the search is done in the {len(supercells)} shapes found so far, "
+                        "which need not be all of them.")
+            logger.info("icet: annealing in {} supercell shape(s), concentrations {}".format(
+                len(supercells), concentrations))
+            found, ended_by = _icet_anneal(
+                space, supercells, concentrations, max_steps=max_steps, seed=seed,
+                wr=wr, tol=tol, search_time=search_time, deadline=deadline)
     except InputValidationError:
         raise
     except Exception as e:
@@ -689,8 +782,7 @@ def _icet(structure, n_cells, repeats, distances, clusters, explicit, *, enumera
             "icet stopped with an error: {}".format(_reason(str(e)))) from e
 
     objective = _icet_objective(space, concentrations, found, wr, tol)
-    return AseAtomsAdaptor.get_structure(found), objective, \
-        "enumeration" if enumerate_all else "max_steps"
+    return AseAtomsAdaptor.get_structure(found), objective, ended_by
 
 
 # --- the entry -------------------------------------------------------------------
@@ -710,10 +802,12 @@ def make_sqs(structure, scaling, *, method="mcsqs", clusters=None, search_time=N
             "icet-enum" (icet, all the arrangements; for small cells).
         clusters: {number of points: neighbour shell}; DEFAULT_CLUSTERS if
             None. The pairs (2) must be among them.
-        search_time: mcsqs only. Minutes after which the search is stopped and
-            the best structure so far is taken. DEFAULT_SEARCH_TIME when
-            neither this nor ``max_steps`` is given; no limit when only
-            ``max_steps`` is.
+        search_time: minutes for the search. mcsqs is stopped after them and
+            the best structure so far is taken; DEFAULT_SEARCH_TIME when
+            neither this nor ``max_steps`` is given, no limit when only
+            ``max_steps`` is. With "icet" there is no limit unless this is
+            given; the annealing then gets the number of steps that fit, and
+            finding the supercell shapes at most half of the time.
         max_steps: Monte Carlo steps after which the search stops; with icet,
             for each shape of the supercell (3000 if None).
         seed: seed of the random numbers, 0 or more (the clock if None). With
@@ -732,7 +826,8 @@ def make_sqs(structure, scaling, *, method="mcsqs", clusters=None, search_time=N
             temporary directory that is removed afterwards if None.
 
     The options marked "mcsqs only" are refused with the other methods, as
-    are ``max_steps``, ``seed`` and three repetitions with "icet-enum".
+    are ``search_time``, ``max_steps``, ``seed`` and three repetitions with
+    "icet-enum".
 
     Returns:
         SQSResult
@@ -777,7 +872,7 @@ def make_sqs(structure, scaling, *, method="mcsqs", clusters=None, search_time=N
         sqs, objective, stopped_by = _icet(
             fitted, n_cells, repeats, distances, clusters, explicit,
             enumerate_all=(method == "icet-enum"), max_steps=max_steps, seed=seed,
-            wr=wr, tol=1.0e-5 if tol is None else tol)
+            wr=wr, tol=1.0e-5 if tol is None else tol, search_time=search_time)
 
     if reduction == "auto":
         # three repetitions fix the cell: its axes are kept
@@ -940,8 +1035,8 @@ def main():
                              "in steps between nearest neighbours; replaces the default set, "
                              "and the pairs (2:...) must be given (default: 2:3,3:2,4:1)")
     parser.add_argument("--search-time", type=_positive_float, default=None, metavar="MIN",
-                        help="mcsqs: minutes after which the search is stopped "
-                             "(default: 1, or no limit when --max-steps is given)")
+                        help="minutes after which the search is stopped (default with mcsqs: 1, "
+                             "or no limit when --max-steps is given; with icet: no limit)")
     parser.add_argument("--max-steps", type=_positive_int, default=None, metavar="N",
                         help="Monte Carlo steps after which the search is stopped; with icet, "
                              "the steps for each shape of the supercell (default: 3000)")

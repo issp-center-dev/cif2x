@@ -696,7 +696,7 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
 - **... cannot be used with the method '...'.**
 
-  The options that are named have no counterpart in icet: ``--search-time``, ``--instances``, ``--temperature``, ``--wn``, ``--wd``, and ``--workdir`` with ``icet`` and ``icet-enum``, and also ``--seed``, ``--max-steps``, and a size of three integers (``-n 2x2x2``) with ``icet-enum``. Remove them, or use ``mcsqs``.
+  The options that are named have no counterpart in icet: ``--instances``, ``--temperature``, ``--wn``, ``--wd``, and ``--workdir`` with ``icet`` and ``icet-enum``, and also ``--search-time``, ``--seed``, ``--max-steps``, and a size of three integers (``-n 2x2x2``) with ``icet-enum``. Remove them, or use ``mcsqs``.
 
 - **species with oxidation states (...) are not supported with icet; ...**
 
@@ -706,9 +706,21 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
   icet takes all the sites that share the same species as one sublattice with one composition, and fixes the number of atoms of a species in all, not on each kind of site. Sites that share the same species with different occupancies, and a species that is on two kinds of partially occupied sites, cannot be expressed in this way. Use ``mcsqs`` for such structure data.
 
-- **icet goes through all the supercell shapes of ... primitive cells and has no time limit; ...** (warning)
+- **icet goes through all the supercell shapes of ... primitive cells and has no time limit unless --search-time is given; ...** (warning)
 
-  The annealing of icet is run in every shape of supercell of the size, and the number of shapes grows quickly with the size. The search goes on after this warning and may take very long. A fixed shape (``-n 2x2x2``) or ``mcsqs`` is quicker for a size like this.
+  The annealing of icet is run in every shape of supercell of the size, and the number of shapes grows quickly with the size. The search goes on after this warning and may take very long. Give a time limit by ``--search-time``, or use a fixed shape (``-n 2x2x2``) or ``mcsqs``, which are quicker for a size like this.
+
+- **finding the supercell shapes was stopped at half of the time limit: ...** (warning)
+
+  With ``--search-time``, icet did not find all the shapes of supercell of the size in half of the time. The annealing is done in the shapes found up to then, so that a better shape may have been left out. Give a longer time, or a fixed shape (``-n 2x2x2``).
+
+- **the time limit of ... min allows ... of the ... steps of the annealing; ...** (warning)
+
+  The annealing of icet was run with fewer steps than ``--max-steps`` asks for (3000 for each shape by default), so that it ends within the time given by ``--search-time``. The CIF file is written. The number of steps depends on the speed of the computer, so the same seed need not give the same structure; when only a few steps are left for each shape, the structure is a poor one. Give a longer time, or a smaller size.
+
+- **the time limit cannot be applied with this version of icet; ...** (warning)
+
+  The installed version of icet lacks a function that cif2x uses to run the annealing in steps of its own. The search is run by icet as a whole, for the number of steps shown, without a time limit; an interrupt then writes no structure.
 
 - **icet stopped with an error: ...**
 
@@ -720,7 +732,7 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
 - **the search was interrupted; the best structure found so far is taken.** (warning) / **the run was interrupted; no structure is written.**
 
-  The run was interrupted from the keyboard (Ctrl-C). During the search of ``mcsqs``, the best structure found so far is written, as at the time limit. Otherwise (during the search of icet, for example) nothing is written and the exit status is 130.
+  The run was interrupted from the keyboard (Ctrl-C). During the search of ``mcsqs`` and during the annealing of ``icet``, the best structure found so far is written. Otherwise (while icet finds the supercell shapes or enumerates the arrangements, for example) nothing is written and the exit status is 130.
 
 - **a seed is given without max_steps: ...** (warning)
 

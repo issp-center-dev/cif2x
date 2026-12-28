@@ -812,57 +812,179 @@ def test_icet_two_sublattices(icet):
     assert result.structure.composition.formula == "Fe2 Co2 Pd2 Pt2"
 
 
-def test_icet_is_passed_the_options(icet, alloy, monkeypatch):
+def _spy_on_icet(monkeypatch):
+    """Record how the parts of icet are used; what was seen."""
     import icet as icet_module
-    import icet.tools.structure_generation as generation
     import mchammer.calculators as calculators
+    import mchammer.ensembles as ensembles
 
-    seen = {}
-    real_space, real_generate, real_compare = (
-        icet_module.ClusterSpace, generation.generate_sqs_from_supercells, calculators.compare_cluster_vectors)
+    seen = {"runs": []}
+    real_space, real_calculator, real_compare, real_ensemble = (
+        icet_module.ClusterSpace, calculators.TargetVectorCalculator,
+        calculators.compare_cluster_vectors, ensembles.TargetClusterVectorAnnealing)
 
     def space(structure, cutoffs, chemical_symbols):
         seen["cutoffs"] = list(cutoffs)
         return real_space(structure, cutoffs, chemical_symbols)
 
-    def generate(cluster_space, supercells, **kwargs):
-        seen["shapes"] = len(supercells)
-        seen.update(kwargs)
-        return real_generate(cluster_space, supercells, **kwargs)
+    def calculator(structure, cluster_space, target_vector, **kwargs):
+        seen["calculator"] = kwargs
+        return real_calculator(structure, cluster_space, target_vector, **kwargs)
 
     def compare(*args, **kwargs):
         seen["objective"] = kwargs
         return real_compare(*args, **kwargs)
 
-    monkeypatch.setattr(icet_module, "ClusterSpace", space)
-    monkeypatch.setattr(generation, "generate_sqs_from_supercells", generate)
-    monkeypatch.setattr(calculators, "compare_cluster_vectors", compare)
+    class Ensemble(real_ensemble):
+        def __init__(self, structure, calculators, **kwargs):
+            seen["shapes"] = len(structure)
+            seen["ensemble"] = kwargs
+            super().__init__(structure=structure, calculators=calculators, **kwargs)
 
+        def generate_structure(self, number_of_trial_steps=None):
+            seen["runs"].append(number_of_trial_steps)
+            if seen.get("interrupt_after") == len(seen["runs"]):
+                super().generate_structure(number_of_trial_steps=30)
+                raise KeyboardInterrupt
+            return super().generate_structure(number_of_trial_steps=number_of_trial_steps)
+
+    monkeypatch.setattr(icet_module, "ClusterSpace", space)
+    monkeypatch.setattr(calculators, "TargetVectorCalculator", calculator)
+    monkeypatch.setattr(calculators, "compare_cluster_vectors", compare)
+    monkeypatch.setattr(ensembles, "TargetClusterVectorAnnealing", Ensemble)
+    return seen
+
+
+def test_icet_annealing_is_that_of_icets_own_function(icet, alloy):
+    # the annealing is put together from the parts of icet: for the same seed
+    # and steps it must give what generate_sqs_from_supercells gives
+    from icet import ClusterSpace
+    from icet.tools import enumerate_supercells
+    from icet.tools.structure_generation import generate_sqs_from_supercells
+    from pymatgen.io.ase import AseAtomsAdaptor
+
+    mine = sqs.make_sqs(alloy, 4, method="icet", seed=3, max_steps=100, reduction=None)
+
+    cutoffs = [mine.clusters[size] for size in (2, 3, 4)]
+    host = Structure(alloy.lattice, ["Fe", "Pt"], alloy.frac_coords)
+    space = ClusterSpace(AseAtomsAdaptor.get_atoms(host), cutoffs, [["Fe"], ["Pt", "Rh"]])
+    shapes = list(enumerate_supercells(space.primitive_structure, [4]))
+    for shape in shapes:
+        shape.set_pbc(True)
+    theirs = generate_sqs_from_supercells(space, shapes, {"A": {"Pt": 0.5, "Rh": 0.5}},
+                                          n_steps=100 * len(shapes), random_seed=3)
+    theirs = AseAtomsAdaptor.get_structure(theirs)
+    assert mine.structure.lattice.matrix == pytest.approx(theirs.lattice.matrix)
+
+    def occupation(structure):
+        return {tuple(float(round(x, 6) % 1.0) for x in site.frac_coords): site.specie.symbol
+                for site in structure}
+
+    assert occupation(mine.structure) == occupation(theirs)
+
+
+def test_icet_is_passed_the_options(icet, alloy, monkeypatch):
+    seen = _spy_on_icet(monkeypatch)
     result = sqs.make_sqs(alloy, 4, method="icet", seed=5, max_steps=40, wr=2.0, tol=1.0e-4,
                           clusters={2: 2, 3: 1})
     # one cutoff for each cluster size, from its own shell
     assert seen["cutoffs"] == pytest.approx([result.clusters[2], result.clusters[3]])
     assert seen["cutoffs"][0] > seen["cutoffs"][1]
     # the steps are for each shape; icet takes the total
-    assert seen["shapes"] > 1 and seen["n_steps"] == 40 * seen["shapes"]
-    assert seen["random_seed"] == 5 and seen["optimality_weight"] == 2.0 and seen["tol"] == 1.0e-4
+    assert seen["shapes"] > 1 and seen["runs"] == [40 * seen["shapes"]]
+    assert seen["ensemble"] == {"random_seed": 5}
+    assert seen["calculator"] == {"optimality_weight": 2.0, "optimality_tol": 1.0e-4}
     assert seen["objective"] == {"optimality_weight": 2.0, "tol": 1.0e-4}
+    assert result.stopped_by == "max_steps"
 
-    seen.clear()
+    seen = _spy_on_icet(monkeypatch)
     sqs.make_sqs(alloy, [1, 1, 4], method="icet")
-    assert seen["shapes"] == 1 and seen["n_steps"] is None and seen["random_seed"] is None
-    assert seen["optimality_weight"] == 1.0 and seen["tol"] == 1.0e-5
+    assert seen["shapes"] == 1 and seen["runs"] == [3000]            # icet's default, for one shape
+    assert seen["ensemble"] == {"random_seed": None}
+    assert seen["calculator"] == {"optimality_weight": 1.0, "optimality_tol": 1.0e-5}
+
+
+def test_icet_time_limit_sets_the_number_of_steps(icet, alloy, monkeypatch, caplog):
+    # the default of 3000 steps in each of the 51 shapes takes about a minute
+    seen = _spy_on_icet(monkeypatch)
+    with caplog.at_level("WARNING"):
+        result = sqs.make_sqs(alloy, 8, method="icet", seed=1, search_time=0.02)
+    total = 3000 * seen["shapes"]
+    assert result.stopped_by == "search_time" and result.structure.composition.formula == "Fe8 Pt4 Rh4"
+    # a short annealing that is timed, then one with the steps that fit
+    assert seen["runs"][0] == sqs.ICET_TRIAL_STEPS and len(seen["runs"]) == 2
+    assert 0 < seen["runs"][1] < total
+    assert f"the time limit of 0.02 min allows {seen['runs'][1]} of the {total} steps" in caplog.text
+    assert "not reproduced by the seed" in caplog.text
+
+
+def test_icet_time_limit_that_is_not_reached_changes_nothing(icet, alloy, monkeypatch, caplog):
+    seen = _spy_on_icet(monkeypatch)
+    with caplog.at_level("WARNING"):
+        result = sqs.make_sqs(alloy, 4, method="icet", seed=1, max_steps=20, search_time=10.0)
+    assert result.stopped_by == "max_steps" and caplog.text == ""
+    assert seen["runs"] == [sqs.ICET_TRIAL_STEPS, 20 * seen["shapes"]]
+
+
+def test_icet_time_limit_also_ends_the_search_for_shapes(icet, alloy, monkeypatch, caplog):
+    # icet finds the shapes one by one; past the time, the search goes on
+    # with those it has
+    real = sqs._icet_shapes
+    monkeypatch.setattr(sqs, "_icet_shapes", lambda primitive, n, deadline: real(primitive, n, 0.0))
+    seen = _spy_on_icet(monkeypatch)
+    with caplog.at_level("WARNING"):
+        result = sqs.make_sqs(alloy, 4, method="icet", seed=1, max_steps=20, search_time=10.0)
+    assert seen["shapes"] == 1
+    assert ("finding the supercell shapes was stopped at half of the time limit: the search is "
+            "done in the 1 shapes found so far") in caplog.text
+    assert result.structure.composition.formula == "Fe4 Pt2 Rh2"
+
+
+def test_icet_interrupt_takes_the_best_structure_so_far(icet, alloy, monkeypatch, caplog):
+    seen = _spy_on_icet(monkeypatch)
+    seen["interrupt_after"] = 1
+    with caplog.at_level("WARNING"):
+        result = sqs.make_sqs(alloy, 4, method="icet", seed=1)
+    assert result.stopped_by == "interrupt"
+    assert result.structure.is_ordered and result.structure.composition.formula == "Fe4 Pt2 Rh2"
+    assert "the search was interrupted; the best structure found so far is taken." in caplog.text
+
+
+def test_icet_without_its_private_function_still_searches(icet, alloy, monkeypatch, caplog):
+    # the cluster vector of the random state comes from a function icet keeps
+    # private; without it the public function is used, with no time limit
+    import icet.tools.structure_generation as generation
+    real = generation._get_sqs_cluster_vector
+
+    def changed(*args, **kwargs):
+        # as if icet had changed it: its own calls (by keyword) still work
+        if args:
+            raise TypeError("the function has changed")
+        return real(**kwargs)
+
+    monkeypatch.setattr(generation, "_get_sqs_cluster_vector", changed)
+    with caplog.at_level("WARNING"):
+        result = sqs.make_sqs(alloy, 4, method="icet", seed=1, max_steps=20, search_time=1.0)
+    assert result.structure.composition.formula == "Fe4 Pt2 Rh2"
+    assert result.stopped_by == "max_steps" and result.objective is None
+    assert "the time limit cannot be applied with this version of icet" in caplog.text
 
 
 def test_icet_warns_before_a_search_without_end(icet, alloy, monkeypatch, caplog):
     monkeypatch.setattr(sqs, "ICET_LARGE", 3)
     with caplog.at_level("WARNING"):
         sqs.make_sqs(alloy, 4, method="icet", seed=1, max_steps=10)
-    assert "icet goes through all the supercell shapes of 4 primitive cells and has no time limit" in caplog.text
+    assert ("icet goes through all the supercell shapes of 4 primitive cells and has no time limit "
+            "unless --search-time is given") in caplog.text
+    caplog.clear()
+    with caplog.at_level("WARNING"):
+        sqs.make_sqs(alloy, 4, method="icet", seed=1, max_steps=10, search_time=10.0)
+    assert caplog.text == ""
 
 
 @pytest.mark.parametrize("method, scaling, options, named", [
-    ("icet", 8, {"search_time": 1.0, "wd": 0.0, "workdir": "w"}, "--search-time, --wd, --workdir"),
+    ("icet", 8, {"wd": 0.0, "workdir": "w"}, "--wd, --workdir"),
+    ("icet-enum", 8, {"search_time": 1.0}, "--search-time"),
     ("icet", 8, {"instances": 2, "temperature": 2.0, "wn": 0.5}, "--instances, --temperature, --wn"),
     ("icet-enum", 8, {"seed": 1, "max_steps": 10}, "--max-steps, --seed"),
     ("icet-enum", [2, 2, 2], {}, "-n NAxNBxNC"),
@@ -969,6 +1091,9 @@ def test_command_with_icet_says_whose_objective_function_it_is(icet, tmp_path, m
     _command(monkeypatch, "--method", "icet", "-n", "4", "--seed", "1", "--max-steps", "20", "-o", "mc.cif", SAMPLE)
     assert capsys.readouterr().out.endswith(" (icet), stopped by the step limit\n")
 
+    _command(monkeypatch, "--method", "icet", "-n", "8", "--seed", "1", "--search-time", "0.02", "-o", "t.cif", SAMPLE)
+    assert capsys.readouterr().out.endswith(" (icet), stopped by the time limit\n")
+
     monkeypatch.setattr(sqs, "_icet_objective", lambda *args: None)
     _command(monkeypatch, "--method", "icet-enum", "-n", "8", "-o", "enum.cif", SAMPLE)
     assert capsys.readouterr().out == ("enum.cif: 16 atoms (Fe8 Pt4 Rh4), objective function not available, "
@@ -979,6 +1104,6 @@ def test_command_with_icet_refuses_the_options_of_mcsqs(tmp_path, monkeypatch, c
     monkeypatch.chdir(tmp_path)
     with caplog.at_level("ERROR"):
         with pytest.raises(SystemExit) as excinfo:
-            _command(monkeypatch, "--method", "icet", "-n", "8", "--search-time", "2", SAMPLE)
+            _command(monkeypatch, "--method", "icet", "-n", "8", "--instances", "2", SAMPLE)
     assert excinfo.value.code == 1
-    assert "--search-time cannot be used with the method 'icet'." in caplog.text
+    assert "--instances cannot be used with the method 'icet'." in caplog.text
