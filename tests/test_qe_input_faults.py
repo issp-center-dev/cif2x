@@ -446,7 +446,8 @@ def test_cell_with_right_angles_gives_a_path_or_a_clear_error():
 # --- template --------------------------------------------------------------
 
 def test_unclosed_quote_in_a_template_gives_a_short_message(capsys):
-    # f90nml fails with an empty message after printing its tokenizer table
+    # f90nml 1.5 fails with an empty message after printing its tokenizer
+    # table; 1.6 reports that the namelist does not end
     with pytest.raises(InputValidationError) as e:
         parse_namelists("&control\n prefix='a\n/\n&system\n ecutwfc=30\n/\n")
     assert "cannot parse namelists: check for a quote that is not closed" in str(e.value)

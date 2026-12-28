@@ -85,18 +85,55 @@ def read_namelists(text):
     """``f90nml.reads(text)``, with a failure turned into a ValueError that
     carries a reason fit to be shown.
 
-    On some faults (an unclosed quote) f90nml prints its tokenizer table to
-    stdout and then fails with an empty message. The table is kept out of the
-    output, and the reason says what to look for.
+    What f90nml says about a fault depends on its version and is often of no
+    use. For a quote that is not closed, 1.5 prints its tokenizer table to
+    stdout and fails with an empty message; 1.6 takes the rest of the text as
+    the string and reports, as for a missing '/', that the namelist does not
+    end. Other faults end in an assertion without a message or, with 1.6, in a
+    KeyError that holds one character. So the table is kept out of the output,
+    the quotes are checked here, and only a ValueError with a short message is
+    passed on as the reason.
     """
     try:
         with contextlib.redirect_stdout(io.StringIO()):
             return f90nml.reads(text)
     except Exception as e:
-        reason = str(e).strip()
-        if not reason or len(reason) > 200 or "\n" in reason:
-            reason = "check for a quote that is not closed"
-        raise ValueError(reason) from e
+        raise ValueError(_reason_of_failure(text, e)) from e
+
+
+def _reason_of_failure(text, error):
+    if _quote_left_open(text):
+        return "check for a quote that is not closed"
+    said = str(error).strip()
+    if len(said) > 200 or "\n" in said:
+        said = ""
+    if said and isinstance(error, ValueError):
+        return said
+    return "the syntax is not valid (f90nml: {}{})".format(
+        type(error).__name__, ": " + said if said else "")
+
+
+def _quote_left_open(text):
+    """True when a line of ``text`` ends inside a quoted string.
+
+    Outside a string, ``!`` starts a comment. Inside, the other kind of quote
+    and ``!`` are ordinary characters, and a doubled quote (``'it''s'``)
+    closes the string and opens it again. A string that goes on to the next
+    line counts as left open: a template of cif2x has no use for one.
+    """
+    for line in text.splitlines():
+        quote = None
+        for char in line:
+            if quote:
+                if char == quote:
+                    quote = None
+            elif char in "'\"":
+                quote = char
+            elif char == "!":
+                break
+        if quote:
+            return True
+    return False
 
 
 def _parse_namelist_text(namelist_txt):
