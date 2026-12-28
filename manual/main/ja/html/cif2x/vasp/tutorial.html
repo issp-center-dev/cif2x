@@ -1,0 +1,360 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.5.1. チュートリアル &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.5.2. VASP 向けパラメータ" href="parameters.html" />
+    <link rel="prev" title="2.5. VASP" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.5. VASP</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.5.1. チュートリアル</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">準備</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">入力パラメータファイル</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">テンプレート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">入力ファイルを生成する</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#potcar">POTCAR を生成する</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">磁性構造データを使う</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">次に読むところ</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.5.2. VASP 向けパラメータ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.5.3. 自動で決まる項目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.5.4. サンプル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.5. </span>VASP</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.5.1. </span>チュートリアル</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/vasp/tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-cif2x-vasp-tutorial">
+<span id="id1"></span><h1><span class="section-number">2.5.1. </span>チュートリアル<a class="headerlink" href="#sec-cif2x-vasp-tutorial" title="Link to this heading"></a></h1>
+<p>NaCl を例に、VASP の入力ファイル一式を生成する手順を説明します。使用するファイルは <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/NaCl</span></code> にあります。</p>
+<p>VASP ターゲットでは、1 つのタスクから次の 4 つのファイルが生成されます。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>ファイル</p></th>
+<th class="head"><p>内容の出どころ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INCAR</span></code></p></td>
+<td><p>テンプレートの <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> と、入力パラメータファイルの <code class="docutils literal notranslate"><span class="pre">content.incar</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code></p></td>
+<td><p>入力パラメータファイルの <code class="docutils literal notranslate"><span class="pre">content.kpoints</span></code> 。指定がなければテンプレートの <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POSCAR</span></code></p></td>
+<td><p>結晶構造データ</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POTCAR</span></code></p></td>
+<td><p>元素ごとの POTCAR ファイル。取得元を <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションで指定します</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id2">
+<h2>準備<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>次のものを用意します。</p>
+<ul class="simple">
+<li><p><strong>結晶構造データ</strong>: この例では <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> です。</p></li>
+<li><p><strong>入力パラメータファイル</strong>: この例では <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> です。</p></li>
+<li><p><strong>テンプレート</strong> (省略可): 計算条件を書いた <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> を置いたディレクトリです。この例では <code class="docutils literal notranslate"><span class="pre">base_input</span></code> です。</p></li>
+<li><p><strong>POTCAR ファイル</strong>: VASP とともに配布されるもので、cif2x やサンプルには含まれていません。</p></li>
+</ul>
+<p>このサンプルは、POTCAR ファイルがなくても試せるように、 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> の生成を省く設定になっています。 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> を含めて生成する方法は <a class="reference internal" href="#sec-cif2x-vasp-tutorial-potcar"><span class="std std-ref">POTCAR を生成する</span></a> で説明します。</p>
+</section>
+<section id="id3">
+<h2>入力パラメータファイル<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pseudo_functional</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBE</span>
+<span class="w">  </span><span class="nt">pseudo_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../element_map_PBE.csv</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="w">    </span><span class="nt">template_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base_input</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">incar</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">encut</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span>
+<span class="w">        </span><span class="nt">prec</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">accurate</span>
+<span class="w">      </span><span class="nt">kpoints</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gamma_automatic</span>
+<span class="w">        </span><span class="nt">kpoints</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">potcar</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># no POTCAR files ship with the sample; remove this to generate POTCAR</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションには、結晶構造データの扱い方を書きます。この例では何も指定していないので、 <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> に書かれたセル (原子 8 個の慣用セル) がそのまま使われます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションには、POTCAR ファイルの取得元を書きます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">tasks</span></code> セクションには、生成する入力ファイルの内容を書きます。VASP では出力のファイル名が決まっているので、出力先はディレクトリ (<code class="docutils literal notranslate"><span class="pre">output_dir</span></code>) で指定します。 <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> はテンプレートを置いたディレクトリです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> には、ファイルごとのブロックを書きます。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">incar</span></code>: INCAR のタグと値です。テンプレートの <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> に同じタグがあれば、ここに書いた値が優先されます。タグ名の大文字と小文字は区別しません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kpoints</span></code>: k 点の指定です。この例では <span class="math notranslate nohighlight">\(\Gamma\)</span> 点を中心とする <span class="math notranslate nohighlight">\(6 \times 6 \times 6\)</span> のメッシュです。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">potcar</span></code>: <code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code> を指定すると <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> を生成しません。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>テンプレート<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">template_dir</span></code> に指定したディレクトリ <code class="docutils literal notranslate"><span class="pre">base_input</span></code> には、次の <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> を置いてあります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SYSTEM = NaCl
+ENCUT = 400
+PREC = Normal
+EDIFF = 1e-5
+ISMEAR = 0
+SIGMA = 0.05
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+</pre></div>
+</div>
+<p>計算条件のうち、物質や計算ごとに変えない部分をテンプレートに書いておき、変える部分を <code class="docutils literal notranslate"><span class="pre">content</span></code> で上書きする使い方ができます。この例では <code class="docutils literal notranslate"><span class="pre">ENCUT</span></code> と <code class="docutils literal notranslate"><span class="pre">PREC</span></code> を <code class="docutils literal notranslate"><span class="pre">content.incar</span></code> で上書きしています。テンプレートを使わず、すべてのタグを <code class="docutils literal notranslate"><span class="pre">content.incar</span></code> に書いても構いません。</p>
+</section>
+<section id="id5">
+<h2>入力ファイルを生成する<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>入力パラメータファイルと結晶構造データを指定して cif2x を実行します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/vasp/NaCl
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>VASP<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">output_dir</span></code> に指定したディレクトリ <code class="docutils literal notranslate"><span class="pre">default</span></code> に、 <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> 、 <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> 、 <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> が書き出されます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">INCAR</span></code> は次のようになります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>EDIFF = 1e-05
+ENCUT = 600.0
+ISMEAR = 0
+LCHARG = False
+LWAVE = False
+PREC = Accurate
+SIGMA = 0.05
+SYSTEM = NaCl
+</pre></div>
+</div>
+<p>テンプレートの内容に <code class="docutils literal notranslate"><span class="pre">content.incar</span></code> の指定が重ねられ、 <code class="docutils literal notranslate"><span class="pre">ENCUT</span></code> と <code class="docutils literal notranslate"><span class="pre">PREC</span></code> が置き換わっています。出力は pymatgen の書式になるので、テンプレートとは見た目が変わります。タグはアルファベット順に並び、論理値は <code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code> と書かれます。 <code class="docutils literal notranslate"><span class="pre">600</span></code> が <code class="docutils literal notranslate"><span class="pre">600.0</span></code> になるなど、値の表記も変わることがあります。テンプレートに書いたコメントは出力されません。</p>
+<p><code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> は <code class="docutils literal notranslate"><span class="pre">content.kpoints</span></code> の指定から生成されます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Automatic kpoint scheme
+0
+Gamma
+6 6 6
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> は結晶構造データから生成されます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Na4 Cl4
+1.0
+   5.6200000000000001    0.0000000000000000    0.0000000000000003
+   0.0000000000000009    5.6200000000000001    0.0000000000000003
+   0.0000000000000000    0.0000000000000000    5.6200000000000001
+Na Cl
+4 4
+direct
+   0.0000000000000000    0.0000000000000000    0.0000000000000000 Na+
+   0.0000000000000000    0.5000000000000000    0.5000000000000000 Na+
+   0.5000000000000000    0.0000000000000000    0.5000000000000000 Na+
+   0.5000000000000000    0.5000000000000000    0.0000000000000000 Na+
+   0.5000000000000000    0.5000000000000000    0.5000000000000000 Cl-
+   0.5000000000000000    0.0000000000000000    0.0000000000000000 Cl-
+   0.0000000000000000    0.5000000000000000    0.0000000000000000 Cl-
+   0.0000000000000000    0.0000000000000000    0.5000000000000000 Cl-
+</pre></div>
+</div>
+<p>各行の末尾の <code class="docutils literal notranslate"><span class="pre">Na+</span></code> や <code class="docutils literal notranslate"><span class="pre">Cl-</span></code> は、結晶構造データに書かれた元素種 (この CIF ファイルでは酸化数つき) を pymatgen が注記として付けたものです。</p>
+<p>ファイルを書き出さずに内容だけを確かめるには <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> を付けます。生成される内容が、ファイルごとに <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">===</span> <span class="pre">default/INCAR</span> <span class="pre">===</span></code> のような見出しを付けて標準出力に表示されます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>VASP<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<section id="id6">
+<h3>基本格子を使う<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションに <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> を指定すると、構造を基本格子に変換してから入力ファイルを生成します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">use_primitive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>NaCl の場合、 <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> は原子 2 個のセルになります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Na1 Cl1
+1.0
+  -2.8100000000000001   -2.8100000000000001    0.0000000000000000
+  -2.8100000000000001    0.0000000000000000   -2.8100000000000001
+   0.0000000000000002   -2.8100000000000001   -2.8100000000000001
+Cl Na
+1 1
+direct
+   0.4999999999999999    0.5000000000000000    0.5000000000000000 Cl-
+   0.0000000000000000    0.0000000000000000    0.0000000000000000 Na+
+</pre></div>
+</div>
+<p>この例のように、変換によって元素の並び順が変わることがあります。 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> は <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> の元素の並びに合わせて生成されるので、順序を気にする必要はありません。 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションのほかのパラメータ (スーパーセルなど) は <a class="reference internal" href="../filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">入力パラメータファイル</span></a> を参照してください。</p>
+</section>
+</section>
+<section id="potcar">
+<span id="sec-cif2x-vasp-tutorial-potcar"></span><h2>POTCAR を生成する<a class="headerlink" href="#potcar" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> を含めて生成するには、 <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">potcar</span></code> ブロック (<code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code>) を削除し、POTCAR ファイルの取得元を <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションに指定します。指定の方法は 2 つあります。</p>
+<section id="id7">
+<h3>インデックスファイルで指定する<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<p>元素と POTCAR ファイルの対応を CSV ファイルに書き、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に指定します。ファイルのパスは <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> からの相対パスで書きます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>element,pseudopotential
+Na,PBE/Na/POTCAR
+Cl,PBE/Cl/POTCAR
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pp_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../list_PBE.csv</span>
+<span class="w">  </span><span class="nt">pseudo_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/potcar</span>
+</pre></div>
+</div>
+<p>この例では、Na の POTCAR ファイルとして <code class="docutils literal notranslate"><span class="pre">/path/to/potcar/PBE/Na/POTCAR</span></code> が使われます。 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> は、POTCAR ファイルを置いた場所に合わせて書き換えてください。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/list_PBE.csv</span></code> は、各元素を <code class="docutils literal notranslate"><span class="pre">PBE/&lt;元素記号&gt;/POTCAR</span></code> に対応させたインデックスファイルです。 <code class="docutils literal notranslate"><span class="pre">Na_pv</span></code> のような別の種類の POTCAR を使う場合は、その元素の行のパスを書き換えます。</p>
+</section>
+<section id="pymatgen">
+<h3>pymatgen の設定を使う<a class="headerlink" href="#pymatgen" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code> を指定しない場合は、pymatgen の設定に従って POTCAR ファイルを探します。POTCAR ファイルを pymatgen の形式で配置したディレクトリを、設定ファイル <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code> に <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> として書いておくか、同じ名前の環境変数で指定します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">PMG_VASP_PSP_DIR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/pymatgen_psp</span>
+</pre></div>
+</div>
+<p>入力パラメータファイルには、汎関数と、必要であれば元素ごとの POTCAR の種類を指定します。NaCl のサンプルの <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションは、この方法で書かれています。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pseudo_functional</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBE</span>
+<span class="w">  </span><span class="nt">pseudo_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../element_map_PBE.csv</span>
+</pre></div>
+</div>
+<p>この例では、 <code class="docutils literal notranslate"><span class="pre">/path/to/pymatgen_psp/POT_GGA_PAW_PBE/POTCAR.Na</span></code> などが使われます。 <code class="docutils literal notranslate"><span class="pre">pseudo_map</span></code> は元素と POTCAR の種類の対応を書いた CSV ファイルで、たとえば <code class="docutils literal notranslate"><span class="pre">Na,Na_pv</span></code> という行があれば <code class="docutils literal notranslate"><span class="pre">POTCAR.Na_pv</span></code> が使われます。行のない元素には、元素記号と同じ名前の POTCAR が使われます。</p>
+<p>どちらの方法でも、元素ごとの POTCAR ファイルが <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> の元素の並び順に連結され、 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> として書き出されます。POTCAR ファイルが見つからないなど <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> を組み立てられない場合は、エラーで停止します。パラメータの詳細は <a class="reference internal" href="parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">VASP 向けパラメータ</span></a> を参照してください。</p>
+</section>
+</section>
+<section id="id8">
+<h2>磁性構造データを使う<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>磁気モーメントを持つ構造データ (mCIF ファイルなど) を与えると、モーメントが <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> に反映されます。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/NiO</span></code> は、反強磁性 NiO の例です。入力パラメータファイルの書き方は NaCl の場合と変わりません。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/vasp/NiO
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>VASP<span class="w"> </span>input.yaml<span class="w"> </span>NiO_afm.mcif
+</pre></div>
+</div>
+<p>生成される <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> には、入力パラメータファイルにもテンプレートにも書かれていない次の 2 行が加わります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ISPIN = 2
+MAGMOM = 1*1.9 1*-1.9 2*0.0
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> の値は <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> の原子の順 (この例では Ni、Ni、O、O) に並びます。構造データのモーメントではなく自分で決めた値を使う場合は、 <code class="docutils literal notranslate"><span class="pre">content.incar</span></code> に <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> を書きます。その場合、cif2x は <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> も <code class="docutils literal notranslate"><span class="pre">ISPIN</span></code> も変更しません。非共線のモーメントの扱いは <a class="reference internal" href="parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">VASP 向けパラメータ</span></a> を参照してください。</p>
+</section>
+<section id="id9">
+<h2>次に読むところ<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>指定できるパラメータの一覧: <a class="reference internal" href="parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">VASP 向けパラメータ</span></a></p></li>
+<li><p>cif2x が決める項目のまとめ: <a class="reference internal" href="generated.html#sec-cif2x-vasp-generated"><span class="std std-ref">自動で決まる項目</span></a></p></li>
+<li><p>カットオフや k 点メッシュを変えた入力をまとめて生成する方法: <a class="reference internal" href="../sweep.html#sec-cif2x-sweep"><span class="std std-ref">パラメータセットを指定する</span></a></p></li>
+<li><p>エラーメッセージの意味と対処: <a class="reference internal" href="../../appendix/troubleshooting.html#sec-troubleshooting"><span class="std std-ref">トラブルシューティング</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="2.5. VASP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters.html" class="btn btn-neutral float-right" title="2.5.2. VASP 向けパラメータ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

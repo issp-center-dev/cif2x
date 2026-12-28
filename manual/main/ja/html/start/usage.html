@@ -1,0 +1,191 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1.3. 基本的な使用方法 &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="2. 第一原理計算入力ファイル生成ツール (cif2x)" href="../cif2x/index.html" />
+    <link rel="prev" title="1.2. インストール" href="install.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">1. はじめに</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="overview.html">1.1. 概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="install.html">1.2. インストール</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">1.3. 基本的な使用方法</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#getcif">1.3.1. getcif で取得した構造から生成する</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../cif2x/index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">1. </span>はじめに</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">1.3. </span>基本的な使用方法</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/start/usage.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1><span class="section-number">1.3. </span>基本的な使用方法<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>cif2xは第一原理計算プログラムのための入力ファイルを生成するツールです。入力パラメータを雛形として、物質の種類や計算条件によって変わる箇所を結晶構造データなどから構成します。現在は Quantum ESPRESSO, VASP, OpenMX, および AkaiKKR の入力ファイル形式に対応しているほか、RESPACK ワークフロー (Quantum ESPRESSO と RESPACK の入力) を生成できます。</p>
+<ol class="arabic">
+<li><p>入力パラメータファイルの作成</p>
+<blockquote>
+<div><p>cif2xを使用するには、まず、生成する入力ファイルの内容を記述したパラメータファイルをYAML形式で作成します。詳細については <a class="reference internal" href="../cif2x/filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">入力パラメータファイル</span></a> を参照してください。</p>
+</div></blockquote>
+</li>
+<li><p>結晶構造ファイルと擬ポテンシャルファイルの配置</p>
+<blockquote>
+<div><p>対象となる物質の結晶構造を記述したファイルを用意します。ファイル形式は CIF または pymatgen が扱える POSCAR や xsf 形式に対応しています。</p>
+<p>Quantum ESPRESSO の場合、利用する擬ポテンシャルファイルと、CSV形式のインデックスファイルを配置します。擬ポテンシャルファイルの配置先などは入力パラメータファイル内に指定します。</p>
+<p>VASP の場合、擬ポテンシャルファイルの格納場所を <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code> ファイルに記述するか環境変数にセットします。入力パラメータファイル内で指定することもできます。</p>
+</div></blockquote>
+</li>
+<li><p>コマンドの実行</p>
+<blockquote>
+<div><p>作成した入力パラメータファイルおよび結晶構造データファイルを入力としてcif2xプログラムを実行します。Quantum ESPRESSO用の入力ファイルを生成する場合はターゲットオプションに <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">QE</span></code> を指定します。VASPの場合は <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">VASP</span></code>, OpenMX の場合は <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">OpenMX</span></code>, AkaiKKR の場合は <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">akaikkr</span></code>, RESPACK ワークフローの場合は <code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">respack</span></code> を指定します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>input.yaml<span class="w"> </span>material.cif
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+<p>cif2x の仕組みは <a class="reference internal" href="../cif2x/concepts.html#sec-cif2x-concepts"><span class="std std-ref">基本の考え方</span></a> で、ターゲットごとの書き方は各ターゲットの章で説明します。</p>
+<section id="getcif">
+<span id="sec-usage-getcif"></span><h2><span class="section-number">1.3.1. </span>getcif で取得した構造から生成する<a class="headerlink" href="#getcif" title="Link to this heading"></a></h2>
+<p>結晶構造データを Materials Project から取得して使う場合の流れを示します。Materials Project の利用には API キーが必要です。準備の方法は <a class="reference internal" href="../getcif/tutorial/index.html#sec-getcif-tutorial"><span class="std std-ref">チュートリアル</span></a> を参照してください。</p>
+<ol class="arabic">
+<li><p>getcif で構造データを取得する</p>
+<blockquote>
+<div><p>検索条件と取得する項目を記述した getcif 用の入力パラメータファイルを用意し、getcif を実行します。取得する項目 (<code class="docutils literal notranslate"><span class="pre">fields</span></code>) には <code class="docutils literal notranslate"><span class="pre">structure</span></code> を含めます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>getcif<span class="w"> </span>query.yaml
+</pre></div>
+</div>
+<p>条件に合った物質ごとに、 <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> に指定したディレクトリ (ここでは <code class="docutils literal notranslate"><span class="pre">result</span></code> とします) の下に material ID の名前のディレクトリが作られ、結晶構造が <code class="docutils literal notranslate"><span class="pre">structure.cif</span></code> として保存されます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>result/
+  mp-3163/
+    structure.cif
+    ...
+  mp-4126/
+    structure.cif
+    ...
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+<li><p>cif2x で入力ファイルを生成する</p>
+<blockquote>
+<div><p>取得した <code class="docutils literal notranslate"><span class="pre">structure.cif</span></code> を結晶構造データとして cif2x に与えます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>input.yaml<span class="w"> </span>result/mp-3163/structure.cif
+</pre></div>
+</div>
+<p>複数の物質に同じ入力パラメータファイルを使う場合は、物質ごとのディレクトリで実行すると、出力がそのディレクトリにまとまります。相対パスは実行時のカレントディレクトリを基準に解釈されるので、 <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの擬ポテンシャルの場所などは絶対パスで書いておきます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="k">for</span><span class="w"> </span>d<span class="w"> </span><span class="k">in</span><span class="w"> </span>result/mp-*<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+&gt;<span class="w">   </span><span class="o">(</span><span class="nb">cd</span><span class="w"> </span><span class="nv">$d</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>../../input.yaml<span class="w"> </span>structure.cif<span class="o">)</span>
+&gt;<span class="w"> </span><span class="k">done</span>
+</pre></div>
+</div>
+</div></blockquote>
+</li>
+</ol>
+<p>取得する物質が決まっている場合は、getcif を使わずに、cif2x の <code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> オプションで material ID を直接指定することもできます。API キーの扱いは getcif と同じです。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>QE<span class="w"> </span>--mp-id<span class="w"> </span>mp-3163<span class="w"> </span>input.yaml
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> の詳細と注意点は <a class="reference internal" href="../cif2x/command/index.html#sec-cif2x-command"><span class="std std-ref">コマンドリファレンス</span></a> を参照してください。</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="install.html" class="btn btn-neutral float-left" title="1.2. インストール" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../cif2x/index.html" class="btn btn-neutral float-right" title="2. 第一原理計算入力ファイル生成ツール (cif2x)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,256 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.4.4. What is determined automatically &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.4.5. Samples" href="samples.html" />
+    <link rel="prev" title="2.4.3. Parameters for Quantum ESPRESSO" href="parameters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.4. Quantum ESPRESSO</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.4.1. Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="bands.html">2.4.2. Supported calculation modes</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.4.3. Parameters for Quantum ESPRESSO</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.4. What is determined automatically</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#only-the-keys-that-are-written-are-generated">Only the keys that are written are generated</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#items-determined-by-the-structure-data">Items determined by the structure data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#items-filled-in-when-left-blank">Items filled in when left blank</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#magnetic-structure-data">Magnetic structure data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#all-other-items">All other items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-the-file-is-written">Where the file is written</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.4.5. Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.4. </span>Quantum ESPRESSO</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.4.4. </span>What is determined automatically</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/qe/generated.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-is-determined-automatically">
+<span id="sec-cif2x-qe-generated"></span><h1><span class="section-number">2.4.4. </span>What is determined automatically<a class="headerlink" href="#what-is-determined-automatically" title="Link to this heading"></a></h1>
+<p>This page summarizes what cif2x decides for the Quantum ESPRESSO target and what it writes out as given. For the ideas common to all targets, see <a class="reference internal" href="../concepts.html#sec-cif2x-concepts"><span class="std std-ref">Basic concepts</span></a>; for the details of the individual parameters, see <a class="reference internal" href="parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Parameters for Quantum ESPRESSO</span></a>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 45.0%" />
+<col style="width: 55.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>How it is determined</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">calculation</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code></p></td>
+<td><p>Set to the <code class="docutils literal notranslate"><span class="pre">mode</span></code> of the task.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ibrav</span></code> and the lattice constants, <code class="docutils literal notranslate"><span class="pre">nat</span></code>, and <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code></p></td>
+<td><p>Determined by the crystal structure data.</p></td>
+</tr>
+<tr class="row-even"><td><p>The cards <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code>, <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code>, <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code>, <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code></p></td>
+<td><p>Generated from the crystal structure data.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code>, <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code></p></td>
+<td><p>Left blank, filled in with the values of <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> or the UPF files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nbnd</span></code></p></td>
+<td><p>Left blank, estimated from the information in <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code></p></td>
+<td><p>Left blank, filled in with <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> of the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nspin</span></code>, <code class="docutils literal notranslate"><span class="pre">noncolin</span></code>, <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code>, and related keys</p></td>
+<td><p>Generated for magnetic structure data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>All other items</p></td>
+<td><p>Written out as given in the template and <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<section id="only-the-keys-that-are-written-are-generated">
+<h2>Only the keys that are written are generated<a class="headerlink" href="#only-the-keys-that-are-written-are-generated" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">ibrav</span></code>, <code class="docutils literal notranslate"><span class="pre">nat</span></code>, <code class="docutils literal notranslate"><span class="pre">ntyp</span></code>, and the cards such as <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> are written only when their keys (the card names) appear in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>. Otherwise no value is generated and nothing is written. All of them are needed to run pw.x, so list them, left blank, as follows.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">system</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ibrav</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">nat</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ntyp</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ecutwfc</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ecutrho</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
+<span class="w">  </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+</pre></div>
+</div>
+<p>Likewise, <code class="docutils literal notranslate"><span class="pre">calculation</span></code> and <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> are set only when <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> appears in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p>
+</section>
+<section id="items-determined-by-the-structure-data">
+<h2>Items determined by the structure data<a class="headerlink" href="#items-determined-by-the-structure-data" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Lattice</strong>: with <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> of the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section set to <code class="docutils literal notranslate"><span class="pre">false</span></code>, <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> is 0 and the lattice vectors are written to <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> in angstrom. With <code class="docutils literal notranslate"><span class="pre">true</span></code>, <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> gets the index of the Bravais lattice, <code class="docutils literal notranslate"><span class="pre">a</span></code> and the other lattice constants are written, and no <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> is written.</p></li>
+<li><p><strong>Atoms</strong>: <code class="docutils literal notranslate"><span class="pre">nat</span></code> and <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> are the numbers of atoms and of species in the structure. <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> holds the species and the coordinates.</p></li>
+<li><p><strong>Species</strong>: <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> holds the atomic mass and the name of the pseudo-potential file for each species. The file name follows from <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> of the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section.</p></li>
+<li><p><strong>k points</strong>: the mesh of <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> is the value of <code class="docutils literal notranslate"><span class="pre">grid</span></code> if given; otherwise it follows from <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> or <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> (default 0.15) and the size of the cell.</p></li>
+</ul>
+<p>These values are replaced by the values that cif2x obtains, whatever is written in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>. The settings of the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section (<code class="docutils literal notranslate"><span class="pre">use_primitive</span></code>, <code class="docutils literal notranslate"><span class="pre">supercell</span></code>, and <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> for the structure data of a molecule) are applied to the structure before the values are obtained. Input cannot be generated from structure data with partially occupied (disordered) sites; cif2x stops with an error.</p>
+</section>
+<section id="items-filled-in-when-left-blank">
+<h2>Items filled in when left blank<a class="headerlink" href="#items-filled-in-when-left-blank" title="Link to this heading"></a></h2>
+<p>For the following items, a value that is given is used as it is, and a blank is filled in by cif2x.</p>
+<ul class="simple">
+<li><p><strong>Cutoffs</strong> (<code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code>, <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code>): for each element, <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> is looked up first and then the UPF file in <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>; the largest value over the elements is written. When <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> cannot be found, cif2x stops with an error. When <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> cannot be found, the key is not written and the default of pw.x (four times <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code>) applies. An <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> found in this way that is below four times <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> is raised to that value.</p></li>
+<li><p><strong>Number of bands</strong> (<code class="docutils literal notranslate"><span class="pre">nbnd</span></code>): estimated from the <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> and <code class="docutils literal notranslate"><span class="pre">orbitals</span></code> columns of <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>.</p></li>
+<li><p><strong>Directory of the pseudo-potentials</strong> (<code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> of <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code>): gets the value of <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> of the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> is filled in also when the key itself is not written.</p>
+</section>
+<section id="magnetic-structure-data">
+<h2>Magnetic structure data<a class="headerlink" href="#magnetic-structure-data" title="Link to this heading"></a></h2>
+<p>When structure data with magnetic moments (an mCIF file, for example) are given, the items related to spin are generated. For <code class="docutils literal notranslate"><span class="pre">sample/cif2x/qe/NiO</span></code> (antiferromagnetic NiO), the result is as follows (only the relevant lines are shown).</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&amp;system
+    ntyp = 3
+    nspin = 2
+    starting_magnetization(1) = 0.19
+    starting_magnetization(2) = -0.19
+/
+
+ATOMIC_SPECIES
+Ni0  58.6934000000  Ni.pbe-n-rrkjus_psl.0.1.UPF
+Ni1  58.6934000000  Ni.pbe-n-rrkjus_psl.0.1.UPF
+O0  15.9994000000  O.pbe-n-rrkjus_psl.0.1.UPF
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Atoms of the same element with different moments become separate species (<code class="docutils literal notranslate"><span class="pre">Ni0</span></code> and <code class="docutils literal notranslate"><span class="pre">Ni1</span></code>).</p></li>
+<li><p>When neither <code class="docutils literal notranslate"><span class="pre">nspin</span></code> nor <code class="docutils literal notranslate"><span class="pre">noncolin</span></code> is given, <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> is chosen for collinear moments and <code class="docutils literal notranslate"><span class="pre">noncolin</span></code> for non-collinear ones.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> is the moment divided by the valence charge of the pseudo-potential. The valence charge is taken from the <code class="docutils literal notranslate"><span class="pre">zval</span></code> column of <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> or from the UPF file.</p></li>
+</ul>
+</section>
+<section id="all-other-items">
+<h2>All other items<a class="headerlink" href="#all-other-items" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The template with <code class="docutils literal notranslate"><span class="pre">content</span></code> laid over it is written out. When both have the same key, the value of <code class="docutils literal notranslate"><span class="pre">content</span></code> is used. The namelists are written in the order in which they appear in the template and <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
+<li><p>A key that is left blank and is not among the items above is not written. A warning is given.</p></li>
+<li><p>The output starts with the comment line <code class="docutils literal notranslate"><span class="pre">!</span> <span class="pre">generated</span> <span class="pre">by</span> <span class="pre">cif2x.py</span></code>.</p></li>
+<li><p>For the input of a program other than pw.x (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">dos</span></code>, for example), the namelists written in <code class="docutils literal notranslate"><span class="pre">content</span></code> are written out as they are (<a class="reference internal" href="bands.html#sec-cif2x-qe-bands"><span class="std std-ref">Supported calculation modes</span></a>).</p></li>
+</ul>
+</section>
+<section id="where-the-file-is-written">
+<h2>Where the file is written<a class="headerlink" href="#where-the-file-is-written" title="Link to this heading"></a></h2>
+<p>The input file is written to the directory given as <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> of the task, under the name given as <code class="docutils literal notranslate"><span class="pre">output_file</span></code>. Without <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>, it is written to the directory in which cif2x is run. When <code class="docutils literal notranslate"><span class="pre">content</span></code> uses a parameter set (<a class="reference internal" href="../sweep.html#sec-cif2x-sweep"><span class="std std-ref">Specifying parameter sets</span></a>), a subdirectory is made for each value. With <code class="docutils literal notranslate"><span class="pre">degauss:</span> <span class="pre">${[0.01,</span> <span class="pre">0.02]}</span></code> in a task with <code class="docutils literal notranslate"><span class="pre">output_dir:</span> <span class="pre">scf</span></code>, for example, <code class="docutils literal notranslate"><span class="pre">scf/0.01/scf.in</span></code> and <code class="docutils literal notranslate"><span class="pre">scf/0.02/scf.in</span></code> are made.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameters.html" class="btn btn-neutral float-left" title="2.4.3. Parameters for Quantum ESPRESSO" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="samples.html" class="btn btn-neutral float-right" title="2.4.5. Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

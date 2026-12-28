@@ -1,0 +1,200 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.7.2. Parameters for AkaiKKR &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.7.3. What is determined automatically" href="generated.html" />
+    <link rel="prev" title="2.7.1. Tutorial" href="tutorial.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.7. AkaiKKR</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.7.1. Tutorial</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.7.2. Parameters for AkaiKKR</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#optional">optional</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#template">template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#content">content</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.7.3. What is determined automatically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.7.4. Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.7. </span>AkaiKKR</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.7.2. </span>Parameters for AkaiKKR</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/akaikkr/parameters.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="parameters-for-akaikkr">
+<span id="sec-cif2x-akaikkr-parameters"></span><h1><span class="section-number">2.7.2. </span>Parameters for AkaiKKR<a class="headerlink" href="#parameters-for-akaikkr" title="Link to this heading"></a></h1>
+<p>The entries of <code class="docutils literal notranslate"><span class="pre">optional</span></code> section, and of <code class="docutils literal notranslate"><span class="pre">template</span></code> and <code class="docutils literal notranslate"><span class="pre">content</span></code> of the <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section, specific to AkaiKKR are explained below.</p>
+<section id="optional">
+<h2>optional<a class="headerlink" href="#optional" title="Link to this heading"></a></h2>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">workdir</span></code></p>
+<blockquote>
+<div><p>Accepted for compatibility with earlier versions and ignored: the structure used to be passed to the converter through a temporary file in this directory, and is now converted in memory.</p>
+</div></blockquote>
+</div></blockquote>
+</section>
+<section id="template">
+<h2>template<a class="headerlink" href="#template" title="Link to this heading"></a></h2>
+<p>The template is an input file of AkaiKKR. It is read by the following rules.</p>
+<ul class="simple">
+<li><p>A line that starts with <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">C</span></code>, or <code class="docutils literal notranslate"><span class="pre">#</span></code> is a comment and is skipped. A line of a type whose name starts with <code class="docutils literal notranslate"><span class="pre">Co</span></code> or <code class="docutils literal notranslate"><span class="pre">Cl</span></code> becomes a comment too when it is placed at the beginning of the line, so indent the data lines.</p></li>
+<li><p>The values are separated by blanks or commas and are read in the order of the AkaiKKR input: <code class="docutils literal notranslate"><span class="pre">go</span></code>, <code class="docutils literal notranslate"><span class="pre">potentialfile</span></code>, <code class="docutils literal notranslate"><span class="pre">brvtyp</span></code>, the lattice parameters, <code class="docutils literal notranslate"><span class="pre">edelt</span></code>, <code class="docutils literal notranslate"><span class="pre">ewidth</span></code>, <code class="docutils literal notranslate"><span class="pre">reltyp</span></code>, <code class="docutils literal notranslate"><span class="pre">sdftyp</span></code>, <code class="docutils literal notranslate"><span class="pre">magtyp</span></code>, <code class="docutils literal notranslate"><span class="pre">record</span></code>, <code class="docutils literal notranslate"><span class="pre">outtyp</span></code>, <code class="docutils literal notranslate"><span class="pre">bzqlty</span></code>, <code class="docutils literal notranslate"><span class="pre">maxitr</span></code>, <code class="docutils literal notranslate"><span class="pre">pmix</span></code>, <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> and the type information, <code class="docutils literal notranslate"><span class="pre">natm</span></code> and the atomic positions. No item in between may be left out.</p></li>
+<li><p>The option block from <code class="docutils literal notranslate"><span class="pre">begin_option</span></code> to <code class="docutils literal notranslate"><span class="pre">end_option</span></code>, and the k-path data placed after <code class="docutils literal notranslate"><span class="pre">end</span></code>, are read as well.</p></li>
+</ul>
+<p>The values of the lattice, the types, and the atomic positions are replaced by those obtained from the crystal structure data, so that placeholder values are sufficient for them in the template.</p>
+</section>
+<section id="content">
+<h2>content<a class="headerlink" href="#content" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">content</span></code> part contains the input parameters of AkaiKKR, with the item names above as keys.
+A blank is written to the input file for an unspecified parameter, to which the default value defined in AkaiKKR will be assumed.
+The parameter values listed below are replaced by the values obtained from the crystal structure data.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">brvtyp</span></code>, except when it is set to <code class="docutils literal notranslate"><span class="pre">aux</span></code> (or a string that contains <code class="docutils literal notranslate"><span class="pre">aux</span></code>).</p></li>
+<li><p>lattice parameters, <code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">c/a</span></code>, <code class="docutils literal notranslate"><span class="pre">b/a</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code>, <code class="docutils literal notranslate"><span class="pre">r1</span></code>, <code class="docutils literal notranslate"><span class="pre">r2</span></code>, <code class="docutils literal notranslate"><span class="pre">r3</span></code>.</p></li>
+<li><p>type information, <code class="docutils literal notranslate"><span class="pre">ntyp</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code>, <code class="docutils literal notranslate"><span class="pre">ncmp</span></code>, <code class="docutils literal notranslate"><span class="pre">rmt</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span></code>, <code class="docutils literal notranslate"><span class="pre">mxl</span></code>, <code class="docutils literal notranslate"><span class="pre">anclr</span></code>, <code class="docutils literal notranslate"><span class="pre">conc</span></code>.</p></li>
+<li><p>element information, <code class="docutils literal notranslate"><span class="pre">natm</span></code>, <code class="docutils literal notranslate"><span class="pre">atmicx</span></code>, <code class="docutils literal notranslate"><span class="pre">atmtyp</span></code>.</p></li>
+</ul>
+<p>For <code class="docutils literal notranslate"><span class="pre">rmt</span></code> and <code class="docutils literal notranslate"><span class="pre">field</span></code>, the values specified in the input parameter file will be used only when they are lists having the same number of elements as <code class="docutils literal notranslate"><span class="pre">ntyp</span></code>. The elements of the list correspond to the types in their order. A list with a different number of elements, or a value that is not a list, is not used, and a warning is given.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">rmt</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.1</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">1.2</span><span class="p p-Indicator">]</span><span class="w">       </span><span class="c1"># in the order Fe_1a_0, Pt0.5Rh0.5_1d_1</span>
+<span class="w">  </span><span class="nt">field</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>The following keys can be given in addition.</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">option</span></code></p>
+<blockquote>
+<div><p>The contents of the option block of AkaiKKR, as a mapping. An entry is written as a line <code class="docutils literal notranslate"><span class="pre">key</span> <span class="pre">=</span> <span class="pre">value</span></code>, and an entry whose value is a list as a block from <code class="docutils literal notranslate"><span class="pre">begin_&lt;key&gt;</span></code> to <code class="docutils literal notranslate"><span class="pre">end_&lt;key&gt;</span></code>. Without this key, no option block is written.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">option</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ewidth_fine</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+</pre></div>
+</div>
+</div></blockquote>
+<p><code class="docutils literal notranslate"><span class="pre">kpath</span></code>, <code class="docutils literal notranslate"><span class="pre">kdiv</span></code></p>
+<blockquote>
+<div><p>The k-path used, for example, in a band calculation. <code class="docutils literal notranslate"><span class="pre">kpath</span></code> is a list with one k point per row, and <code class="docutils literal notranslate"><span class="pre">kdiv</span></code> is the number of divisions. When the value of <code class="docutils literal notranslate"><span class="pre">go</span></code> contains <code class="docutils literal notranslate"><span class="pre">spc</span></code>, they are written at the end of the input file (after <code class="docutils literal notranslate"><span class="pre">end</span></code>), <code class="docutils literal notranslate"><span class="pre">kdiv</span></code> first and then the k points. The k-path is not generated from the crystal structure data; give it in <code class="docutils literal notranslate"><span class="pre">content</span></code> or in the template when it is needed.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">go</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">spc</span>
+<span class="w">  </span><span class="nt">kdiv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">100</span>
+<span class="w">  </span><span class="nt">kpath</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">0.5</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">0.0</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+</div></blockquote>
+</div></blockquote>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorial.html" class="btn btn-neutral float-left" title="2.7.1. Tutorial" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="generated.html" class="btn btn-neutral float-right" title="2.7.3. What is determined automatically" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

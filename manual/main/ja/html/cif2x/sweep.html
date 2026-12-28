@@ -1,0 +1,183 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.3. パラメータセットを指定する &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../_static/translations.js?v=4755f45a"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="2.4. Quantum ESPRESSO" href="qe/index.html" />
+    <link rel="prev" title="2.2. 入力パラメータファイル" href="filespec/index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">2.3. パラメータセットを指定する</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#id2">2.3.1. 書式と規則</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.3. </span>パラメータセットを指定する</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../_sources/cif2x/sweep.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-cif2x-sweep">
+<span id="id1"></span><h1><span class="section-number">2.3. </span>パラメータセットを指定する<a class="headerlink" href="#sec-cif2x-sweep" title="Link to this heading"></a></h1>
+<p>入力パラメータ内の値をいくつか変えながら一連の入力ファイルを生成したいことがあります。例えばカットオフの値やk点の数を変えて収束性を評価するなどの場合です。入力パラメータには値のリストや範囲を指定することができ、値の組み合わせごとに個別のディレクトリを作成して入力ファイルを生成します。
+パラメータセットの指定は特別な構文 <code class="docutils literal notranslate"><span class="pre">${...}</span></code> を用います。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+<span class="w">    </span><span class="nt">grid</span><span class="p">:</span><span class="w">   </span><span class="l l-Scalar l-Scalar-Plain">${ [ [4,4,4], [8,8,8], [12,12,12] ] }</span>
+</pre></div>
+</div>
+<p>例えば上記のように <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> を指定すると、 <code class="docutils literal notranslate"><span class="pre">grid</span></code> の値が <code class="docutils literal notranslate"><span class="pre">[4,4,4]</span></code>, <code class="docutils literal notranslate"><span class="pre">[8,8,8]</span></code>, <code class="docutils literal notranslate"><span class="pre">[12,12,12]</span></code> の入力ファイルがそれぞれ <code class="docutils literal notranslate"><span class="pre">4x4x4/</span></code>, <code class="docutils literal notranslate"><span class="pre">8x8x8/</span></code>, <code class="docutils literal notranslate"><span class="pre">12x12x12/</span></code> サブディレクトリ内に作成されます。</p>
+<p>同じ <code class="docutils literal notranslate"><span class="pre">${...}</span></code> 構文は Quantum ESPRESSO だけでなく全ターゲットで利用でき、出力
+サブディレクトリ名はスイープ値から生成されます。以下の各 <code class="docutils literal notranslate"><span class="pre">content:</span></code> ブロックは、
+前述の例と同様に <code class="docutils literal notranslate"><span class="pre">tasks:</span></code> の各エントリ配下に置かれます。スイープ対象のキーは
+<code class="docutils literal notranslate"><span class="pre">content</span></code> 内でそのパラメータが定義される階層に記述します。VASP では <code class="docutils literal notranslate"><span class="pre">incar</span></code>
+(または <code class="docutils literal notranslate"><span class="pre">kpoints</span></code>/<code class="docutils literal notranslate"><span class="pre">poscar</span></code>/<code class="docutils literal notranslate"><span class="pre">potcar</span></code>)の下、OpenMX と AkaiKKR では <code class="docutils literal notranslate"><span class="pre">content</span></code>
+直下のフラットなキーです。</p>
+<p>VASP(カットオフ収束):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">incar</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">ENCUT</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${ [400, 600, 800] }</span>
+</pre></div>
+</div>
+<p>により <code class="docutils literal notranslate"><span class="pre">400/</span></code>, <code class="docutils literal notranslate"><span class="pre">600/</span></code>, <code class="docutils literal notranslate"><span class="pre">800/</span></code> に入力ファイルが生成されます。</p>
+<p>OpenMX(エネルギーカットオフ収束):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">scf.energycutoff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${ [150, 200, 250] }</span>
+</pre></div>
+</div>
+<p>により <code class="docutils literal notranslate"><span class="pre">150/</span></code>, <code class="docutils literal notranslate"><span class="pre">200/</span></code>, <code class="docutils literal notranslate"><span class="pre">250/</span></code> に入力ファイルが生成されます。</p>
+<p>AkaiKKR(ブリルアンゾーン品質の収束):</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">content</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">bzqlty</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">${ [12, 16, 20] }</span>
+</pre></div>
+</div>
+<p>により <code class="docutils literal notranslate"><span class="pre">12/</span></code>, <code class="docutils literal notranslate"><span class="pre">16/</span></code>, <code class="docutils literal notranslate"><span class="pre">20/</span></code> に入力ファイルが生成されます。</p>
+<section id="id2">
+<h2><span class="section-number">2.3.1. </span>書式と規則<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>入力パラメータには値のリストや範囲を指定することができ、値の組み合わせごとに個別のディレクトリを作成して入力ファイルを生成します。パラメータセットの指定には特別な構文 <code class="docutils literal notranslate"><span class="pre">${...}</span></code> を用います。
+指定方法は次の通りです:</p>
+<ul>
+<li><p>リスト <code class="docutils literal notranslate"><span class="pre">${[</span> <span class="pre">A,</span> <span class="pre">B,</span> <span class="pre">...</span> <span class="pre">]}</span></code></p>
+<p>パラメータセットを Python のリストとして列挙します。各項目はスカラー値やリストを指定できます。引用符のない語は文字列として扱われます (<code class="docutils literal notranslate"><span class="pre">${[</span> <span class="pre">pbe,</span> <span class="pre">lda</span> <span class="pre">]}</span></code>)。</p>
+</li>
+<li><p>範囲指定 <code class="docutils literal notranslate"><span class="pre">${range(N)}</span></code>, <code class="docutils literal notranslate"><span class="pre">${range(start,</span> <span class="pre">end,</span> <span class="pre">step)}</span></code></p>
+<p>パラメータの範囲を指定します。前者は 0〜N-1、後者は start から step 刻みで end の <strong>直前まで</strong> (end は含みません。Python の <code class="docutils literal notranslate"><span class="pre">range</span></code> と同じ) です。step を省略した場合は 1 です。 <code class="docutils literal notranslate"><span class="pre">N</span></code>, <code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code> は int または float で、float の刻みでは値が (小数第 10 位で) 丸められるため、 <code class="docutils literal notranslate"><span class="pre">${range(0.1,</span> <span class="pre">0.4,</span> <span class="pre">0.1)}</span></code> はちょうど <code class="docutils literal notranslate"><span class="pre">0.1</span></code>, <code class="docutils literal notranslate"><span class="pre">0.2</span></code>, <code class="docutils literal notranslate"><span class="pre">0.3</span></code> になります。</p>
+</li>
+</ul>
+<p>以下の規則があります。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">${...}</span></code> はパラメータの値全体でなければなりません (<code class="docutils literal notranslate"><span class="pre">ecutwfc:</span> <span class="pre">${range(30,</span> <span class="pre">60,</span> <span class="pre">10)}</span></code>)。文字列の一部に <code class="docutils literal notranslate"><span class="pre">${...}</span></code> を含めること (<code class="docutils literal notranslate"><span class="pre">prefix:</span> <span class="pre">run_${[1,</span> <span class="pre">2]}</span></code>) はエラーになります。</p></li>
+<li><p>タスク内の各 <code class="docutils literal notranslate"><span class="pre">${...}</span></code> は独立に展開され、すべての組み合わせについて入力ファイルが生成されます。各組み合わせのファイルは <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> 直下に、値を出現順に <code class="docutils literal notranslate"><span class="pre">_</span></code> で連結した名前のサブディレクトリに書き出されます。リスト値の要素は <code class="docutils literal notranslate"><span class="pre">x</span></code> で連結されます (例: <code class="docutils literal notranslate"><span class="pre">ecutwfc:</span> <span class="pre">40</span></code> と <code class="docutils literal notranslate"><span class="pre">grid:</span> <span class="pre">[8,</span> <span class="pre">8,</span> <span class="pre">8]</span></code> の組み合わせは <code class="docutils literal notranslate"><span class="pre">40_8x8x8</span></code>)。</p></li>
+<li><p>展開は Quantum ESPRESSO、VASP、OpenMX、AkaiKKR のタスクの <code class="docutils literal notranslate"><span class="pre">content</span></code> に適用されます。 <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code> のタスクには適用されません。</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="filespec/index.html" class="btn btn-neutral float-left" title="2.2. 入力パラメータファイル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="qe/index.html" class="btn btn-neutral float-right" title="2.4. Quantum ESPRESSO" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
