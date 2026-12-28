@@ -164,7 +164,7 @@ Structure data
 
 - **the structure has partially occupied (disordered) sites**
 
-  Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation.
+  Quantum ESPRESSO, VASP, and OpenMX input generation needs an ordered structure. Use an ordered (supercell) model of the alloy, or the ``akaikkr`` target, which handles disordered sites through the coherent potential approximation. ``cif2x-sqs`` makes such a model, a special quasirandom structure, from the structure data (:ref:`sec-cif2x-sqs`).
 
 Quantum ESPRESSO
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -614,6 +614,57 @@ The messages of ``cif2x-pp-cutoff`` (:ref:`sec-cif2x-pp-cutoff`) are written to 
 - **...: rho_cutoff not found; leaving the CSV cell blank**
 
   There is no suggested value of ``ecutrho``. The row is written to the table with an empty ``ecutrho`` cell. With this row, cif2x does not write ``ecutrho`` and leaves it to the default of pw.x (four times ``ecutwfc``). For ultrasoft and PAW pseudo-potentials the default may not be enough, so add the value by hand.
+
+.. _sec-troubleshooting-sqs:
+
+cif2x-sqs
+---------
+
+The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those of cif2x (``ERROR:cif2x-sqs:...``). The exit status is 1 for an error, and no CIF file is written. A message that starts with ``usage:`` reports an option that was given a value it does not take, with the name of the option; the exit status is then 2.
+
+- **... not found: the programs of ATAT (mcsqs, corrdump and getclus) must be in PATH.**
+
+  The programs of ATAT that are named were not found. ATAT is not installed together with cif2x. Install it, and add the directory that holds ``mcsqs`` to ``PATH``. ``corrdump`` and ``getclus`` are called by ``mcsqs`` and are in the same directory.
+
+- **the structure has no partially occupied site; ...**
+
+  The structure data are an ordered structure, for which there is nothing to arrange. Such data can be given to cif2x as they are.
+
+- **site N (...) has a total occupancy of ...; vacancies are not supported.**
+
+  The occupancies of the site do not add up to 1. Vacancies are not supported. When the sum is off only by rounding (``0.33`` three times, for example), write the occupancies with more digits.
+
+- **cannot read '...' as a crystal structure: ...**
+
+  The file could not be read as structure data of a crystal. The reason given by pymatgen follows the colon. For a file that does not exist, ``structure file not found: ...`` is shown.
+
+- **unknown clusters ...: give size:shell pairs separated by commas, ...**
+
+  The value of ``--clusters`` is not of the form ``2:3,3:2,4:1``. The number of points is from 2 to 6 and may be given once; the shell is 1 or more.
+
+- **work directory '...' exists and is not empty; ...**
+
+  The directory given by ``--workdir`` holds files. Files of an earlier run could be taken for the result, so the search is not started. Give a new directory or an empty one.
+
+- **mcsqs could not generate the clusters: ...**
+
+  ``mcsqs`` did not write the list of clusters. The last line of its output follows the colon. Run with ``--workdir`` and see ``clusters.log`` in that directory for the whole output.
+
+- **mcsqs stopped with an error: ...**
+
+  ``mcsqs`` ended with an error during the search; its message follows the colon. ``Impossible to match point correlations due to incompatible supercell size.`` means that the composition cannot be realized in a supercell of the size given by ``-n``: the number of atoms of each species must be an integer. For a site shared half and half, give an even number of cells.
+
+- **mcsqs found no structure within the search time of ... min; ...** / **mcsqs wrote no structure: ...**
+
+  The search ended without a structure. Give a longer time by ``--search-time``, or a larger number of steps by ``--max-steps``. A large cell needs more time before the first structure is written.
+
+- **a seed is given without max_steps: ...** (warning)
+
+  ``--seed`` was given without ``--max-steps``. The search is then stopped by the time limit, at a step that differs from run to run, so the same seed need not give the same structure. To obtain the same structure again, give ``--max-steps`` as well. The CIF file is written.
+
+- **the magnetic moments of the structure are not carried over to the special quasirandom structure.** (warning)
+
+  The structure data hold magnetic moments, which the search does not keep. The CIF file is written without them.
 
 getcif
 ------

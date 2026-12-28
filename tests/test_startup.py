@@ -23,13 +23,13 @@ def _fresh(code):
 
 
 def test_importing_the_cli_modules_does_not_load_heavy_packages():
-    out = _fresh("import sys, cif2x.main, getcif.main\n"
+    out = _fresh("import sys, cif2x.main, cif2x.sqs, getcif.main\n"
                  f"print(sorted(m for m in {HEAVY!r} if m in sys.modules))")
     assert out == "[]"
 
 
 def test_help_and_version_do_not_load_pymatgen():
-    for module in ("cif2x.main", "getcif.main"):
+    for module in ("cif2x.main", "cif2x.sqs", "getcif.main"):
         for flag in ("-h", "--version"):
             out = _fresh(
                 "import sys, runpy\n"

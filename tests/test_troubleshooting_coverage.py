@@ -78,6 +78,14 @@ NOT_DOCUMENTED = {
         "not reachable: moments that are all zero are treated as non-magnetic",
     "unknown query type …": "internal: the types of getcif's own table",
     "unknown format …": "internal: the command line always asks for text",
+    # cif2x-sqs: shown by the argument parser as a usage error, with the option
+    "… is not a positive integer": "usage error of cif2x-sqs, shown with the option",
+    "… is not a positive number": "usage error of cif2x-sqs, shown with the option",
+    "… is neither a positive integer nor three of them as in 2x2x2":
+        "usage error of cif2x-sqs, shown with the option",
+    "unknown scaling …: give the number of cells (one positive integer) or the "
+    "repetitions along a, b and c (three).":
+        "not reachable from the command line: -n is checked by the argument parser",
 }
 
 

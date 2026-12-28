@@ -37,6 +37,7 @@ jobs:
           cif2x --version | grep -v develop
           getcif --version | grep -v develop
           cif2x-pp-cutoff -h
+          cif2x-sqs -h
 
       - name: Lint
         # one matrix leg is enough; pinned so that a new ruff rule cannot

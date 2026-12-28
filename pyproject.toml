@@ -33,6 +33,7 @@ pytest = "*"
 cif2x = "cif2x.main:main"
 getcif = "getcif.main:main"
 cif2x-pp-cutoff = "cif2x.pp_cutoff:main"
+cif2x-sqs = "cif2x.sqs:main"
 
 [build-system]
 requires = ["poetry-core>=1.0.0"]

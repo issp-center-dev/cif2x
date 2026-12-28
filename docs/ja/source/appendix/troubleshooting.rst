@@ -164,7 +164,7 @@ cif2x は入力ファイルを生成する前に、ターゲット名と ``input
 
 - **the structure has partially occupied (disordered) sites**
 
-  Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。
+  Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える ``akaikkr`` ターゲットを使用してください。スーパーセルモデル (Special Quasirandom Structure) は、 ``cif2x-sqs`` で構造データから作成できます (:ref:`sec-cif2x-sqs`)。
 
 Quantum ESPRESSO
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -614,6 +614,57 @@ cif2x-pp-cutoff
 - **...: rho_cutoff not found; leaving the CSV cell blank**
 
   ``ecutrho`` の推奨値がありません。表の行は出力され、 ``ecutrho`` の欄は空になります。この行を使うと、cif2x は ``ecutrho`` を出力せず、pw.x の既定値 (``ecutwfc`` の 4 倍) に任せます。ウルトラソフト型や PAW の擬ポテンシャルでは既定値では足りないことがあるので、値を手で書き足してください。
+
+.. _sec-troubleshooting-sqs:
+
+cif2x-sqs
+---------
+
+``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) のメッセージは、cif2x と同じ形 (``ERROR:cif2x-sqs:...``) で表示されます。エラーの場合の終了ステータスは 1 で、CIF ファイルは出力されません。 ``usage:`` で始まるメッセージは、オプションに受け付けない値が指定されたことを、オプションの名前とともに示します。この場合の終了ステータスは 2 です。
+
+- **... not found: the programs of ATAT (mcsqs, corrdump and getclus) must be in PATH.**
+
+  表示された ATAT のプログラムが見つかりません。ATAT は cif2x と一緒にはインストールされません。ATAT をインストールし、 ``mcsqs`` のあるディレクトリを ``PATH`` に加えてください。 ``corrdump`` と ``getclus`` は ``mcsqs`` が呼び出すプログラムで、同じディレクトリにあります。
+
+- **the structure has no partially occupied site; ...**
+
+  構造データが規則構造で、配置を決めるサイトがありません。このデータは、そのまま cif2x に指定できます。
+
+- **site N (...) has a total occupancy of ...; vacancies are not supported.**
+
+  サイトの占有率の合計が 1 になっていません。空孔には対応していません。丸めのために合計がずれている場合 (``0.33`` が 3 つなど) は、占有率の桁数を増やして書いてください。
+
+- **cannot read '...' as a crystal structure: ...**
+
+  ファイルを結晶の構造データとして読めません。コロンのあとに、pymatgen が示した理由が表示されます。ファイルがない場合は ``structure file not found: ...`` と表示されます。
+
+- **unknown clusters ...: give size:shell pairs separated by commas, ...**
+
+  ``--clusters`` の値が ``2:3,3:2,4:1`` の形になっていません。点の数は 2 から 6 で、それぞれ 1 回だけ指定できます。シェルは 1 以上です。
+
+- **work directory '...' exists and is not empty; ...**
+
+  ``--workdir`` に指定したディレクトリにファイルがあります。以前の実行のファイルを結果と取り違えるおそれがあるので、探索を始めません。新しいディレクトリか、空のディレクトリを指定してください。
+
+- **mcsqs could not generate the clusters: ...**
+
+  ``mcsqs`` がクラスターの一覧を出力しませんでした。コロンのあとに、 ``mcsqs`` の出力の最後の行が表示されます。 ``--workdir`` を指定して実行すると、そのディレクトリの ``clusters.log`` で出力の全体を確認できます。
+
+- **mcsqs stopped with an error: ...**
+
+  ``mcsqs`` が探索の途中でエラーになりました。コロンのあとに、 ``mcsqs`` のメッセージが表示されます。 ``Impossible to match point correlations due to incompatible supercell size.`` は、 ``-n`` に指定した大きさのスーパーセルでは組成を実現できないことを示します。各元素の原子数が整数になる必要があります。2 つの元素が半分ずつ占めるサイトでは、セルの数を偶数にしてください。
+
+- **mcsqs found no structure within the search time of ... min; ...** / **mcsqs wrote no structure: ...**
+
+  構造が得られないまま探索が終わりました。 ``--search-time`` の時間を延ばすか、 ``--max-steps`` のステップ数を増やしてください。大きなセルでは、最初の構造が出力されるまでに時間がかかります。
+
+- **a seed is given without max_steps: ...** (警告)
+
+  ``--seed`` を指定し、 ``--max-steps`` を指定していません。この場合、探索は制限時間で止まり、止まるステップが実行のたびに変わるので、同じ種でも同じ構造になるとは限りません。同じ構造をもう一度得るには、 ``--max-steps`` も指定してください。CIF ファイルは出力されます。
+
+- **the magnetic moments of the structure are not carried over to the special quasirandom structure.** (警告)
+
+  構造データに磁気モーメントがありますが、探索では保持されません。CIF ファイルは、磁気モーメントなしで出力されます。
 
 getcif
 ------

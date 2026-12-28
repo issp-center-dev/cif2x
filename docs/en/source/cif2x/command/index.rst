@@ -130,3 +130,113 @@ DESCRIPTION:
   .. code-block:: bash
 
     $ cif2x-pp-cutoff -o cutoff.csv pseudo/*.UPF
+
+
+.. _sec-cif2x-sqs:
+
+cif2x-sqs
+----------------------------------------------------------------
+
+  Make a special quasirandom structure of a disordered structure
+
+SYNOPSIS:
+
+  .. code-block:: bash
+
+    cif2x-sqs -n N [-o output_cif] [--seed N] [--max-steps N] [--search-time MIN] [options] structure_file
+    cif2x-sqs -h
+    cif2x-sqs --version
+
+DESCRIPTION:
+
+  This program reads structure data with partially occupied (disordered) sites, such as an alloy or a mixed crystal, and writes a special quasirandom structure (SQS): an ordered supercell in which the atoms are placed so that the correlations between nearby sites come close to those of the random occupation. The result is a CIF file that ``cif2x`` reads like any other structure data. With it, input files can be generated for Quantum ESPRESSO, VASP, and OpenMX, which need an ordered structure (see :ref:`sec-cif2x-concepts`).
+
+  The search is done by ``mcsqs`` of the Alloy Theoretic Automated Toolkit (ATAT). ATAT is not installed together with cif2x. Install it separately, and put the directory of its programs in ``PATH``; ``mcsqs``, ``corrdump``, and ``getclus`` are used.
+
+  ``mcsqs`` searches by a Monte Carlo method. The search ends when a structure is found whose correlations all match those of the random occupation, when the number of steps of ``--max-steps`` is reached, or at the time limit of ``--search-time``; in the last two cases the best structure found so far is written. Two runs give different structures in general. The same structure is obtained again only when both ``--seed`` and ``--max-steps`` are given, with the same ATAT. Make the structure once, keep the CIF file, and use this file for all the calculations that are to be compared.
+
+  On completion, one line is written to standard output with the name of the CIF file, the number of atoms, the composition, and the value of the objective function of ``mcsqs`` (the lower, the closer to the random occupation), or ``perfect match``. In the CIF file, the atoms are ordered by species.
+
+  The following points should be noted.
+
+  - Vacancies (sites whose occupancies add up to less than 1) are not supported.
+
+  - The magnetic moments of the structure data are not carried over. The oxidation states are kept.
+
+  - The number of atoms of each species must come out as an integer for the size given by ``-n``. A site shared half and half, for example, needs an even number of cells.
+
+  - For AkaiKKR, the structure data with partially occupied sites can be used as they are (coherent potential approximation); an SQS is not needed.
+
+  It takes the following command line options.
+
+  - ``structure_file``
+
+    specifies the structure data with partially occupied sites, in CIF format or another format supported by pymatgen.
+
+  - ``-n`` *N*, ``--scaling`` *N*
+
+    specifies the size of the SQS, and is required. With one integer (``-n 8``), the SQS holds that many cells of the structure data, and ``mcsqs`` chooses the shape of the supercell. With three integers (``-n 2x2x2``), the cell is repeated that many times along the a, b, and c axes, and the shape is fixed.
+
+  - ``-o`` *output_cif*, ``--output`` *output_cif*
+
+    writes the SQS to *output_cif*. The default is ``sqs.cif``.
+
+  - ``--seed`` *N*
+
+    specifies the seed of the random numbers. Without this option, the seed is taken from the clock.
+
+  - ``--max-steps`` *N*
+
+    stops the search after *N* Monte Carlo steps.
+
+  - ``--search-time`` *MIN*
+
+    stops the search after *MIN* minutes. The default is 1 minute; when ``--max-steps`` is given, there is no time limit unless this option is given as well.
+
+  - ``--instances`` *N*
+
+    runs *N* searches side by side, as separate processes, and takes the best of their results. With ``--seed``, the searches use the seeds *seed*, *seed* + 1, and so on. The default is 1.
+
+  - ``--clusters`` *SIZE:SHELL,...*
+
+    specifies the clusters whose correlations are matched, as the range for each number of points. The default ``2:3,3:2,4:1`` takes the pairs within shell 3, the triplets within shell 2, and the quadruplets within shell 1. Shell *n* of a site is the set of sites reached in *n* steps between nearest neighbours on the lattice of the partially occupied sites; the clusters are taken up to the longest distance in the shell. The distances are shown with ``-v``.
+
+  - ``--use-primitive``
+
+    reduces the structure data to the primitive cell before the search. The number of cells of ``-n`` then counts primitive cells.
+
+  - ``--tolerance`` *TOL*
+
+    specifies the tolerance used by ``--use-primitive``. The default is 0.01.
+
+  - ``--temperature`` *T*, ``--wr`` *WR*, ``--wn`` *WN*, ``--wd`` *WD*, ``--match-tol`` *TOL*
+
+    are passed to ``mcsqs`` as its options ``-T``, ``-wr``, ``-wn``, ``-wd``, and ``-tol`` (the temperature of the Monte Carlo search, the weights of the objective function, and the tolerance for matching the correlations). The defaults are 1, 1, 1, 0.5, and 0.001.
+
+  - ``--reduction`` *ALGO*
+
+    specifies the lattice reduction applied to the cell of the SQS: ``LLL`` (default), ``niggli``, or ``none``.
+
+  - ``--workdir`` *DIR*
+
+    runs ``mcsqs`` in *DIR* and keeps its files there (``rndstr.in``, ``clusters.out``, ``bestsqs.out``, ``bestcorr.out``, and the logs). The directory must be new or empty. Without this option, a temporary directory is used and removed afterwards.
+
+  - ``-v``, ``--verbose``, ``-q``, ``--quiet``
+
+    increase and decrease the verbosity of the runtime messages, as for ``cif2x``.
+
+  - ``-h``, ``--help``
+
+    displays help and exits.
+
+  - ``--version``
+
+    displays version information.
+
+  For example, an SQS of 8 cells (16 atoms) is made from the structure data of ``sample/cif2x/qe/FeRh05Pt05``, in which Rh and Pt each occupy half of one site, and is then given to ``cif2x``:
+
+  .. code-block:: bash
+
+    $ cif2x-sqs -n 8 --seed 1 --max-steps 100000 -o FeRhPt_sqs.cif FeRh0.5Pt0.5.cif
+    FeRhPt_sqs.cif: 16 atoms (Fe8 Pt4 Rh4), objective function -4.780762
+    $ cif2x -t qe input.yaml FeRhPt_sqs.cif

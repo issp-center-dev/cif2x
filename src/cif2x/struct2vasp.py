@@ -126,7 +126,8 @@ class Struct2Vasp:
             raise InputValidationError(
                 "the structure has partially occupied (disordered) sites, which "
                 "VASP input generation does not support; use an ordered "
-                "structure or the akaikkr target.")
+                "structure (cif2x-sqs makes one from this structure) or the "
+                "akaikkr target.")
 
         # setup content from input params and template
         self.content = self._setup_content()

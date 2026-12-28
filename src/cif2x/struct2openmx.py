@@ -177,7 +177,8 @@ class Struct2OpenMX:
             raise InputValidationError(
                 "the structure has partially occupied (disordered) sites, which "
                 "OpenMX input generation does not support; use an ordered "
-                "structure or the akaikkr target.")
+                "structure (cif2x-sqs makes one from this structure) or the "
+                "akaikkr target.")
 
         # optional.vps_variant: {element: "H" | "S" | full VPS name}
         optional = self.info.get("optional") or {}
