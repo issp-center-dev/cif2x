@@ -3,12 +3,13 @@ end in a one-line error and exit status 1, not in a traceback."""
 
 import sys
 
+import f90nml
 import pytest
 
 import getcif.main as getcif_main
 from cif2x import pp_cutoff
 from cif2x.input_validator import InputValidationError
-from cif2x.qe.qeutil import read_namelists
+from cif2x.qe.qeutil import _quote_left_open, read_namelists
 
 
 # --- getcif ------------------------------------------------------------------
@@ -86,6 +87,80 @@ def test_read_namelists_gives_a_reason_and_prints_nothing(capsys):
         read_namelists(UNCLOSED)
     assert capsys.readouterr().out == ""
     assert read_namelists("&a\n x = 1\n/\n")["a"]["x"] == 1
+
+
+def _f90nml_fails_with(monkeypatch, error, printed=""):
+    def reads(text):
+        if printed:
+            print(printed)
+        raise error
+    monkeypatch.setattr(f90nml, "reads", reads)
+
+
+# what f90nml does with a quote that is not closed depends on its version;
+# the reason is the same whichever is installed
+@pytest.mark.parametrize("error, printed", [
+    # 1.5: the tokenizer table on stdout, then an assertion without a message
+    (AssertionError(), "{'a': 'str_a', 'b': 'str_a', 'c': 'str_a'}"),
+    # 1.6: the string takes the rest of the text, the '/' included
+    (ValueError("End-of-file reached before end of namelist."), ""),
+    (ValueError("End-of-file before end of namelist group: '&a\n x = 1'"), ""),
+    (ValueError("f90nml: error: Namelist group '&a' was not closed before "
+                "the start of a new group or EOF."), ""),
+    (KeyError("'"), ""),
+])
+def test_unclosed_quote_has_one_reason_for_every_f90nml(monkeypatch, capsys, error, printed):
+    _f90nml_fails_with(monkeypatch, error, printed)
+    with pytest.raises(ValueError) as e:
+        read_namelists(UNCLOSED)
+    assert str(e.value) == "check for a quote that is not closed"
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("error, reason", [
+    # a message of f90nml that can be shown is passed on
+    (ValueError("celldm index cannot be empty."), "celldm index cannot be empty."),
+    # an assertion of f90nml has no message
+    (AssertionError(), "the syntax is not valid (f90nml: AssertionError)"),
+    # 1.6: the character that the scanner does not accept, as a KeyError
+    (KeyError("_"), "the syntax is not valid (f90nml: KeyError: '_')"),
+    (ValueError("first line\nsecond line"), "the syntax is not valid (f90nml: ValueError)"),
+    (ValueError("x" * 201), "the syntax is not valid (f90nml: ValueError)"),
+])
+def test_reason_for_a_fault_that_is_not_a_quote(monkeypatch, error, reason):
+    _f90nml_fails_with(monkeypatch, error)
+    with pytest.raises(ValueError) as e:
+        read_namelists("&a\n s = 'abc'\n x = 1\n/\n")
+    assert str(e.value) == reason
+
+
+@pytest.mark.parametrize("text", [
+    "&a\n x = 1\n",              # no '/': the message of f90nml
+    "&a\n x = 1\n y(1) 2\n/\n",  # no '=': an assertion of f90nml
+])
+def test_fault_that_is_not_a_quote_is_not_called_one(text, capsys):
+    # with the f90nml that is installed
+    with pytest.raises(ValueError) as e:
+        read_namelists(text)
+    reason = str(e.value)
+    assert reason and "\n" not in reason and "quote" not in reason
+    assert capsys.readouterr().out == ""
+
+
+@pytest.mark.parametrize("text, left_open", [
+    ("&a\n s = 'abc'\n t = \"def\"\n/\n", False),
+    ("&a\n s = 'it''s'\n/\n", False),
+    ("&a\n s = 'say \"a\"', \"it's\"\n/\n", False),
+    ("&a\n s = 'a ! b'\n/\n", False),
+    ("&a\n x = 1 ! it's a comment\n/\n", False),
+    ("", False),
+    ("&a\n s = 'abc\n/\n", True),
+    ("&a\n s = \"abc'\n/\n", True),
+    ("&a\n s = 'abc' ! fine\n t = 'it''s\n/\n", True),
+    ("&a\n s = 'abc", True),
+])
+def test_quote_left_open(text, left_open):
+    assert _quote_left_open(text) is left_open
 
 
 def test_respack_template_with_an_unclosed_quote(tmp_path, capsys):
