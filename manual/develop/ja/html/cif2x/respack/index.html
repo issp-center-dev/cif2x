@@ -24,7 +24,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
     <link rel="next" title="2.8.1. RESPACK ワークフロー" href="tutorial.html" />
-    <link rel="prev" title="2.7. AkaiKKR" href="../akaikkr/index.html" /> 
+    <link rel="prev" title="2.7.4. サンプル" href="../akaikkr/samples.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -59,6 +59,8 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">2.8. RESPACK</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK ワークフロー</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameters.html">2.8.2. RESPACK 向けパラメータ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.8.3. 自動で決まる項目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.8.4. サンプル</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
@@ -95,7 +97,7 @@
              
   <section id="respack">
 <span id="sec-cif2x-respack"></span><h1><span class="section-number">2.8. </span>RESPACK<a class="headerlink" href="#respack" title="Link to this heading"></a></h1>
-<p>この章では、RESPACK ワークフローの入力一式を生成する <code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲット (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">respack</span></code>) について、具体例、パラメータの順に説明します。ワークフロー中の Quantum ESPRESSO のタスクは <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a> のパラメータに従います。サンプルはリポジトリの <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/</span></code> にあります。</p>
+<p>この章では、RESPACK ワークフローの入力一式を生成する <code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲット (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">respack</span></code>) について、具体例、パラメータ、自動で決まる項目、サンプルの順に説明します。ワークフロー中の Quantum ESPRESSO のタスクは <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a> のパラメータに従います。サンプルはリポジトリの <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/</span></code> にあります。</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK ワークフロー</a><ul>
@@ -109,8 +111,20 @@
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">2.8.2. RESPACK 向けパラメータ</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="parameters.html#tasks">tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parameters.html#template-content-mode-respack">template と content (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#wannier">Wannier 関数の初期推定</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="generated.html">2.8.3. 自動で決まる項目</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#id2">構造データの条件</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#quantum-espresso">Quantum ESPRESSO のタスク</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#k">高対称 k 点の経路</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#wannier">Wannier 関数の初期推定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#id3">利用者が決める項目</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#id4">出力の書式</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#id5">出力先</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="samples.html">2.8.4. サンプル</a></li>
 </ul>
 </div>
 </section>
@@ -119,7 +133,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../akaikkr/index.html" class="btn btn-neutral float-left" title="2.7. AkaiKKR" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../akaikkr/samples.html" class="btn btn-neutral float-left" title="2.7.4. サンプル" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="tutorial.html" class="btn btn-neutral float-right" title="2.8.1. RESPACK ワークフロー" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

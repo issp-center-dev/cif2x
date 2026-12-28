@@ -55,6 +55,8 @@
 <li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.4.1. Tutorial</a></li>
 <li class="toctree-l3"><a class="reference internal" href="bands.html">2.4.2. Supported calculation modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameters.html">2.4.3. Parameters for Quantum ESPRESSO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.4.4. What is determined automatically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.4.5. Samples</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
@@ -95,12 +97,13 @@
              
   <section id="quantum-espresso">
 <span id="sec-cif2x-qe"></span><h1><span class="section-number">2.4. </span>Quantum ESPRESSO<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h1>
-<p>This chapter describes the Quantum ESPRESSO target (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">QE</span></code>): a worked example, the inputs for band-structure and density-of-states calculations, and the parameters. Samples are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/qe/</span></code> of the repository.</p>
+<p>This chapter describes the Quantum ESPRESSO target (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">QE</span></code>): a worked example, the inputs for band-structure and density-of-states calculations, the parameters, what is determined automatically, and the samples. Samples are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/qe/</span></code> of the repository.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">2.4.1. Tutorial</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="tutorial.html#prepare-an-input-parameter-file">Prepare an input parameter file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="tutorial.html#generating-input-files">Generating input files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorial.html#building-a-cutoff-table">Building a cutoff table</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="bands.html">2.4.2. Supported calculation modes</a></li>
@@ -109,6 +112,16 @@
 <li class="toctree-l2"><a class="reference internal" href="parameters.html#content">content</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="generated.html">2.4.4. What is determined automatically</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#only-the-keys-that-are-written-are-generated">Only the keys that are written are generated</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#items-determined-by-the-structure-data">Items determined by the structure data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#items-filled-in-when-left-blank">Items filled in when left blank</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#magnetic-structure-data">Magnetic structure data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#all-other-items">All other items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#where-the-file-is-written">Where the file is written</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="samples.html">2.4.5. Samples</a></li>
 </ul>
 </div>
 </section>

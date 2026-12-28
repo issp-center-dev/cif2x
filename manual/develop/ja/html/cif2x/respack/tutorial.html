@@ -66,6 +66,8 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="parameters.html">2.8.2. RESPACK 向けパラメータ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.8.3. 自動で決まる項目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.8.4. サンプル</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
@@ -103,7 +105,7 @@
              
   <section id="respack">
 <span id="sec-cif2x-respack-tutorial"></span><h1><span class="section-number">2.8.1. </span>RESPACK ワークフロー<a class="headerlink" href="#respack" title="Link to this heading"></a></h1>
-<p>cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロー (Quantum ESPRESSO による SCF/NSCF 計算 → <code class="docutils literal notranslate"><span class="pre">qe2respack</span></code> による変換 → RESPACK 実行) のための入力ファイルをまとめて生成できます。cif2x の役割は入力ファイルの生成までで、計算の実行そのものは行いません。以下では <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x/respack</span></code> ディレクトリにある SrVO3 (立方晶ペロブスカイト) のサンプルを例に、3 つの入力ファイル (<code class="docutils literal notranslate"><span class="pre">scf/scf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf/nscf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">input.in</span></code>) を生成します。</p>
+<p>cif2x は、cRPA 計算パッケージ RESPACK に至る一連のワークフロー (Quantum ESPRESSO による SCF 計算 → <code class="docutils literal notranslate"><span class="pre">qe2respack</span></code> による変換 → RESPACK 実行) のための入力ファイルをまとめて生成できます。cif2x の役割は入力ファイルの生成までで、計算の実行そのものは行いません。以下では <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x/respack</span></code> ディレクトリにある SrVO3 (立方晶ペロブスカイト) のサンプルを例に、2 つの入力ファイル (<code class="docutils literal notranslate"><span class="pre">scf/scf.in</span></code>, <code class="docutils literal notranslate"><span class="pre">input.in</span></code>) を生成します。</p>
 <section id="id1">
 <h2>入力パラメータファイル<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
@@ -131,6 +133,10 @@
 <span class="w">          </span><span class="nt">ntyp</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">ecutwfc</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">ecutrho</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">occupations</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">smearing</span>
+<span class="w">          </span><span class="nt">smearing</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gaussian</span>
+<span class="w">          </span><span class="nt">degauss</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.02</span>
+<span class="w">          </span><span class="nt">nbnd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
 <span class="w">        </span><span class="nt">electrons</span><span class="p">:</span>
 <span class="w">          </span><span class="nt">conv_thr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.e-8</span>
 <span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
@@ -140,48 +146,27 @@
 <span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
 <span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
 <span class="w">        </span><span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
-<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nscf</span>
-<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nscf.in</span>
-<span class="w">    </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">nscf</span>
-<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">namelist</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">control</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">prefix</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pwscf</span>
-<span class="w">          </span><span class="nt">pseudo_dir</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">outdir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./work</span>
-<span class="w">        </span><span class="nt">system</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">ibrav</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">nat</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">ntyp</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">ecutwfc</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">ecutrho</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">nbnd</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">60</span>
-<span class="w">          </span><span class="nt">nosym</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">          </span><span class="nt">noinv</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
-<span class="w">        </span><span class="nt">electrons</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">conv_thr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.e-8</span>
-<span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
-<span class="w">      </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
-<span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
-<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
-<span class="w">        </span><span class="nt">grid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">respack</span>
 <span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">input.in</span>
 <span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">respack.in_tmpl</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">initial_guess</span><span class="p">:</span>
+<span class="w">        </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">element</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">V</span>
+<span class="w">          </span><span class="nt">orbitals</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">dxy</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">dyz</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">dzx</span><span class="p p-Indicator">]</span>
+<span class="w">          </span><span class="nt">exponent</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">tasks</span></code> には <code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code>, <code class="docutils literal notranslate"><span class="pre">respack</span></code> の 3 つのタスクを記述します。<code class="docutils literal notranslate"><span class="pre">scf</span></code> / <code class="docutils literal notranslate"><span class="pre">nscf</span></code> タスクは Quantum ESPRESSO 向けと同じ書式 (<code class="docutils literal notranslate"><span class="pre">content.namelist</span></code> と cards) で記述します。RESPACK 固有の注意点は次のとおりです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">tasks</span></code> には <code class="docutils literal notranslate"><span class="pre">scf</span></code> と <code class="docutils literal notranslate"><span class="pre">respack</span></code> の 2 つのタスクを記述します。<code class="docutils literal notranslate"><span class="pre">scf</span></code> タスクは Quantum ESPRESSO 向けと同じ書式 (<code class="docutils literal notranslate"><span class="pre">content.namelist</span></code> と cards) で記述します。RESPACK 固有の注意点は次のとおりです。</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">structure.use_primitive:</span> <span class="pre">true</span></code> と <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code> は必須です。RESPACK 用の高対称 k 経路 (pymatgen の <code class="docutils literal notranslate"><span class="pre">HighSymmKpath</span></code>) が標準化された primitive cell を前提とするためです。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nscf</span></code> タスクでは <code class="docutils literal notranslate"><span class="pre">system</span></code> に <code class="docutils literal notranslate"><span class="pre">nosym:</span> <span class="pre">true</span></code> / <code class="docutils literal notranslate"><span class="pre">noinv:</span> <span class="pre">true</span></code> を指定します。<code class="docutils literal notranslate"><span class="pre">qe2respack</span></code> が対称性で畳まれていない一様 k メッシュを要求するためで、<code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> も <code class="docutils literal notranslate"><span class="pre">option:</span> <span class="pre">crystal</span></code> により全 k 点を列挙する形式にします。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nbnd</span></code> は Wannier 関数の構成と cRPA 遮蔽計算に必要な空バンド数を確保する物理パラメータで、ユーザーが指定します (この例では 60)。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">structure.use_primitive:</span> <span class="pre">true</span></code> と <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code> は必須です。RESPACK 用の高対称 k 経路 (pymatgen の <code class="docutils literal notranslate"><span class="pre">HighSymmKpath</span></code>) を primitive cell について求めるためです。</p></li>
+<li><p>RESPACK は既約 k 点のデータを使うので、<code class="docutils literal notranslate"><span class="pre">qe2respack</span></code> による変換は SCF 計算の直後に行います (RESPACK のマニュアルの指定です)。そのため <code class="docutils literal notranslate"><span class="pre">scf</span></code> タスクの <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> は <code class="docutils literal notranslate"><span class="pre">option:</span> <span class="pre">automatic</span></code> とし、対称性はそのまま使います。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nbnd</span></code> は Wannier 関数の構成と cRPA 遮蔽計算に必要な空バンド数を確保する物理パラメータで、ユーザーが <code class="docutils literal notranslate"><span class="pre">scf</span></code> タスクに指定します (この例では 60)。</p></li>
+<li><p>SrVO3 は金属なので、<code class="docutils literal notranslate"><span class="pre">scf</span></code> タスクの <code class="docutils literal notranslate"><span class="pre">system</span></code> に <code class="docutils literal notranslate"><span class="pre">occupations:</span> <span class="pre">smearing</span></code> 、<code class="docutils literal notranslate"><span class="pre">smearing:</span> <span class="pre">gaussian</span></code> 、<code class="docutils literal notranslate"><span class="pre">degauss:</span> <span class="pre">0.02</span></code> を指定します (値は RESPACK に付属する SrVO3 のサンプルと同じです)。</p></li>
 </ul>
 </section>
 <section id="id2">
 <h2>RESPACK テンプレート<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">respack</span></code> タスクは、<code class="docutils literal notranslate"><span class="pre">template</span></code> に指定した RESPACK の namelist 雛形と結晶構造から <code class="docutils literal notranslate"><span class="pre">input.in</span></code> を生成します。テンプレートは <code class="docutils literal notranslate"><span class="pre">&amp;param_*</span></code> namelist のみで構成します (namelist の外側に内容を書くことはできません)。</p>
+<p><code class="docutils literal notranslate"><span class="pre">respack</span></code> タスクは、<code class="docutils literal notranslate"><span class="pre">template</span></code> に指定した RESPACK の namelist 雛形と結晶構造から <code class="docutils literal notranslate"><span class="pre">input.in</span></code> を生成します。テンプレートには <code class="docutils literal notranslate"><span class="pre">&amp;param_*</span></code> namelist を書きます (namelist の外側に書けるのは、<code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の直後に置く初期推定の行などに限られます)。</p>
 <div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span><span class="n">param_chiqw</span>
 <span class="n">Ecut_for_eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.0</span>
 <span class="n">flg_cRPA</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
@@ -198,7 +183,8 @@
 <span class="o">/</span>
 </pre></div>
 </div>
-<p>物理量はユーザーがテンプレートで与えます: <code class="docutils literal notranslate"><span class="pre">N_wannier</span> <span class="pre">=</span> <span class="pre">3</span></code> (V の t2g 軌道)、エネルギー窓 <code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span></code> / <code class="docutils literal notranslate"><span class="pre">Upper_energy_window</span></code>、補間 k メッシュ <code class="docutils literal notranslate"><span class="pre">dense</span></code>、および <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code> の cRPA 設定 (<code class="docutils literal notranslate"><span class="pre">flg_cRPA</span> <span class="pre">=</span> <span class="pre">1</span></code>) です。一方、<code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の高対称 k 経路 (<code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> と座標ブロック) は cif2x が結晶構造から自動生成し、Wannier 関数の初期推定は SCDM (<code class="docutils literal notranslate"><span class="pre">N_initial_guess</span> <span class="pre">=</span> <span class="pre">0</span></code>) に固定されます。</p>
+<p>物理量はユーザーがテンプレートで与えます: <code class="docutils literal notranslate"><span class="pre">N_wannier</span> <span class="pre">=</span> <span class="pre">3</span></code> (V の t2g 軌道)、エネルギー窓 <code class="docutils literal notranslate"><span class="pre">Lower_energy_window</span></code> / <code class="docutils literal notranslate"><span class="pre">Upper_energy_window</span></code>、補間 k メッシュ <code class="docutils literal notranslate"><span class="pre">dense</span></code>、および <code class="docutils literal notranslate"><span class="pre">&amp;param_chiqw</span></code> の cRPA 設定 (<code class="docutils literal notranslate"><span class="pre">flg_cRPA</span> <span class="pre">=</span> <span class="pre">1</span></code>) です。一方、<code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の高対称 k 経路 (<code class="docutils literal notranslate"><span class="pre">N_sym_points</span></code> と座標ブロック) は cif2x が結晶構造から自動生成します。</p>
+<p>Wannier 関数の初期推定は、<code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> の <code class="docutils literal notranslate"><span class="pre">respack</span></code> タスクの <code class="docutils literal notranslate"><span class="pre">content.initial_guess</span></code> で与えています。V の位置に <code class="docutils literal notranslate"><span class="pre">dxy</span></code>, <code class="docutils literal notranslate"><span class="pre">dyz</span></code>, <code class="docutils literal notranslate"><span class="pre">dzx</span></code> のガウス関数 (指数 0.5) を置く指定で、cif2x が結晶構造から V の位置を求めて、<code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の直後に初期推定の行を書き出します。初期推定の行をテンプレートに直接書くこともできます (<a class="reference internal" href="parameters.html#sec-cif2x-respack-initial-guess"><span class="std std-ref">Wannier 関数の初期推定</span></a>)。</p>
 </section>
 <section id="id3">
 <h2>擬ポテンシャルの準備<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
@@ -246,44 +232,50 @@ $<span class="w"> </span><span class="k">for</span><span class="w"> </span>el<sp
 <span class="w">    </span><span class="n">ntyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 <span class="w">    </span><span class="n">ecutwfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="mf">0.0</span>
 <span class="w">    </span><span class="n">ecutrho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">32</span><span class="mf">0.0</span>
+<span class="w">    </span><span class="n">occupations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'smearing'</span>
+<span class="w">    </span><span class="n">smearing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'gaussian'</span>
+<span class="w">    </span><span class="n">degauss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.02</span>
+<span class="w">    </span><span class="n">nbnd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">60</span>
 <span class="o">/</span>
 
 <span class="p">&amp;</span><span class="n">electrons</span>
 <span class="w">    </span><span class="n">conv_thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-08</span>
 <span class="o">/</span>
 <span class="n">CELL_PARAMETERS</span><span class="w"> </span><span class="err">{</span><span class="n">angstrom</span><span class="err">}</span>
-<span class="mf">3.842500</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="o">-</span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">3.842500</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">3.842500</span>
+<span class="mf">3.8425000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="o">-</span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">3.8425000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">3.8425000000</span>
 
 <span class="n">ATOMIC_SPECIES</span>
-<span class="n">Sr</span><span class="w">  </span><span class="mi">8</span><span class="mf">7.620000</span><span class="w">  </span><span class="n">Sr</span><span class="p">.</span><span class="n">ONCV_PBE</span><span class="o">-</span><span class="mf">1.0</span><span class="p">.</span><span class="n">UPF</span>
-<span class="n">V</span><span class="w">  </span><span class="mi">5</span><span class="mf">0.941500</span><span class="w">  </span><span class="n">V</span><span class="p">.</span><span class="n">ONCV_PBE</span><span class="o">-</span><span class="mf">1.0</span><span class="p">.</span><span class="n">UPF</span>
-<span class="n">O</span><span class="w">  </span><span class="mi">1</span><span class="mf">5.999400</span><span class="w">  </span><span class="n">O</span><span class="p">.</span><span class="n">ONCV_PBE</span><span class="o">-</span><span class="mf">1.0</span><span class="p">.</span><span class="n">UPF</span>
+<span class="n">Sr</span><span class="w">  </span><span class="mi">8</span><span class="mf">7.6200000000</span><span class="w">  </span><span class="n">Sr</span><span class="p">.</span><span class="n">ONCV_PBE</span><span class="o">-</span><span class="mf">1.0</span><span class="p">.</span><span class="n">UPF</span>
+<span class="n">V</span><span class="w">  </span><span class="mi">5</span><span class="mf">0.9415000000</span><span class="w">  </span><span class="n">V</span><span class="p">.</span><span class="n">ONCV_PBE</span><span class="o">-</span><span class="mf">1.0</span><span class="p">.</span><span class="n">UPF</span>
+<span class="n">O</span><span class="w">  </span><span class="mi">1</span><span class="mf">5.9994000000</span><span class="w">  </span><span class="n">O</span><span class="p">.</span><span class="n">ONCV_PBE</span><span class="o">-</span><span class="mf">1.0</span><span class="p">.</span><span class="n">UPF</span>
 
 <span class="n">ATOMIC_POSITIONS</span><span class="w"> </span><span class="err">{</span><span class="n">crystal</span><span class="err">}</span>
-<span class="n">Sr</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="n">V</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span>
-<span class="n">O</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="n">O</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.500000</span>
-<span class="n">O</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span>
+<span class="n">Sr</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="n">V</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.5000000000</span>
+<span class="n">O</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="n">O</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.5000000000</span>
+<span class="n">O</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.5000000000</span>
 
 <span class="n">K_POINTS</span><span class="w"> </span><span class="err">{</span><span class="n">automatic</span><span class="err">}</span>
 <span class="mi">6</span><span class="w">  </span><span class="mi">6</span><span class="w">  </span><span class="mi">6</span><span class="w">  </span><span class="mi">0</span><span class="w">  </span><span class="mi">0</span><span class="w">  </span><span class="mi">0</span>
 </pre></div>
 </div>
-<p>NSCF 計算用の入力ファイル <code class="docutils literal notranslate"><span class="pre">nscf/nscf.in</span></code> では、<code class="docutils literal notranslate"><span class="pre">calculation</span> <span class="pre">=</span> <span class="pre">'nscf'</span></code> に加えて <code class="docutils literal notranslate"><span class="pre">nosym</span></code>, <code class="docutils literal notranslate"><span class="pre">noinv</span></code>, <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> が設定され、<code class="docutils literal notranslate"><span class="pre">K_POINTS</span> <span class="pre">crystal</span></code> に全 k 点が列挙されます (紙面の都合で k 点リストは省略します)。</p>
-<p>RESPACK 用の制御ファイルは <code class="docutils literal notranslate"><span class="pre">input.in</span></code> に書き出されます。<code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の namelist 終端 (<code class="docutils literal notranslate"><span class="pre">/</span></code>) の直後に、高対称 k 経路の座標ブロックが自動生成されている点に注意してください。</p>
+<p>RESPACK 用の制御ファイルは <code class="docutils literal notranslate"><span class="pre">input.in</span></code> に書き出されます。<code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の namelist 終端 (<code class="docutils literal notranslate"><span class="pre">/</span></code>) の直後に初期推定の 3 行が、<code class="docutils literal notranslate"><span class="pre">&amp;param_interpolation</span></code> の直後に高対称 k 経路の座標ブロックが生成されている点に注意してください。</p>
 <div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span><span class="n">param_chiqw</span>
 <span class="w">    </span><span class="n">ecut_for_eps</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">5.0</span>
 <span class="w">    </span><span class="n">flg_crpa</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 <span class="o">/</span>
 <span class="p">&amp;</span><span class="n">param_wannier</span>
 <span class="w">    </span><span class="n">lower_energy_window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">1.0</span>
-<span class="w">    </span><span class="n">n_initial_guess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
+<span class="w">    </span><span class="n">n_initial_guess</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 <span class="w">    </span><span class="n">n_wannier</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
 <span class="w">    </span><span class="n">upper_energy_window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="mf">4.2</span>
 <span class="o">/</span>
+<span class="n">dxy</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span>
+<span class="n">dyz</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span>
+<span class="n">dzx</span><span class="w"> </span><span class="mf">0.5</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span>
 <span class="p">&amp;</span><span class="n">param_interpolation</span>
 <span class="w">    </span><span class="n">dense</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span>
 <span class="w">    </span><span class="n">n_sym_points</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span>
@@ -296,6 +288,8 @@ $<span class="w"> </span><span class="k">for</span><span class="w"> </span>el<sp
 <span class="mf">0.000000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.000000</span><span class="w">  </span><span class="c">! X</span>
 <span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.000000</span><span class="w">  </span><span class="c">! M</span>
 <span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w"> </span><span class="mf">0.500000</span><span class="w">  </span><span class="c">! R</span>
+<span class="p">&amp;</span><span class="n">param_visualization</span>
+<span class="o">/</span>
 <span class="p">&amp;</span><span class="n">param_calc_int</span>
 <span class="o">/</span>
 </pre></div>
@@ -305,7 +299,6 @@ $<span class="w"> </span><span class="k">for</span><span class="w"> </span>el<sp
 <h2>次のステップ: RESPACK の実行<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
 <p>生成した入力ファイルを使った計算は次の順で実行します (コマンドのみ示します。実行方法・並列化の詳細は Quantum ESPRESSO および RESPACK のドキュメントを参照してください)。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>pw.x<span class="w"> </span>-in<span class="w"> </span>scf/scf.in<span class="w"> </span>&gt;<span class="w"> </span>scf.out<span class="w">                </span><span class="c1"># SCF 計算</span>
-$<span class="w"> </span>pw.x<span class="w"> </span>-in<span class="w"> </span>nscf/nscf.in<span class="w"> </span>&gt;<span class="w"> </span>nscf.out<span class="w">             </span><span class="c1"># NSCF 計算</span>
 $<span class="w"> </span>qe2respack.py<span class="w"> </span>work/pwscf.save<span class="w">                </span><span class="c1"># QE 出力を RESPACK 形式に変換</span>
 $<span class="w"> </span>calc_wannier<span class="w"> </span>&lt;<span class="w"> </span>input.in<span class="w"> </span>&gt;<span class="w"> </span>log.wannier<span class="w">        </span><span class="c1"># Wannier 関数の構成</span>
 $<span class="w"> </span>calc_chiqw<span class="w"> </span>&lt;<span class="w"> </span>input.in<span class="w"> </span>&gt;<span class="w"> </span>log.chiqw<span class="w">            </span><span class="c1"># cRPA 分極関数</span>

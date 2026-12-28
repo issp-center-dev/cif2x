@@ -56,6 +56,8 @@
 <li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.4.1. チュートリアル</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.2. 対応する計算モード</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameters.html">2.4.3. Quantum ESPRESSO 向けパラメータ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.4.4. 自動で決まる項目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.4.5. サンプル</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
@@ -103,6 +105,40 @@
 <code class="docutils literal notranslate"><span class="pre">&amp;ions``(``relax</span></code>/<code class="docutils literal notranslate"><span class="pre">vc-relax</span></code>)・<code class="docutils literal notranslate"><span class="pre">&amp;cell``(``vc-relax</span></code>)ネームリストは
 テンプレート/<code class="docutils literal notranslate"><span class="pre">content</span></code> の記述をそのまま使用します。これらが無いと <code class="docutils literal notranslate"><span class="pre">pw.x</span></code>
 はエラーになるため、必ず記述してください。</p>
+<p>たとえば、セルの形と原子位置を緩和する <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code> の入力は、次のように記述します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">vc-relax</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relax.in</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">pw.in_tmpl</span><span class="w">      </span><span class="c1"># &amp;control, &amp;system, &amp;electrons ネームリストを含む</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">namelist</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">ions</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">ion_dynamics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bfgs</span>
+<span class="w">        </span><span class="nt">cell</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">cell_dynamics</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bfgs</span>
+<span class="w">          </span><span class="nt">press_conv_thr</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0.5</span>
+<span class="w">      </span><span class="nt">CELL_PARAMETERS</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_SPECIES</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">ATOMIC_POSITIONS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal</span>
+<span class="w">      </span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+</pre></div>
+</div>
+<p>生成される入力ファイルでは、 <code class="docutils literal notranslate"><span class="pre">calculation</span></code> が <code class="docutils literal notranslate"><span class="pre">'vc-relax'</span></code> になり、 <code class="docutils literal notranslate"><span class="pre">&amp;ions</span></code> と <code class="docutils literal notranslate"><span class="pre">&amp;cell</span></code> が記述したとおりに出力されます (関係する部分だけを示します)。</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span><span class="n">control</span>
+<span class="w">    </span><span class="n">calculation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'vc-relax'</span>
+<span class="o">/</span>
+<span class="p">&amp;</span><span class="n">ions</span>
+<span class="w">    </span><span class="n">ion_dynamics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'bfgs'</span>
+<span class="o">/</span>
+<span class="p">&amp;</span><span class="n">cell</span>
+<span class="w">    </span><span class="n">cell_dynamics</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'bfgs'</span>
+<span class="w">    </span><span class="n">press_conv_thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
+<span class="o">/</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">&amp;ions</span></code> や <code class="docutils literal notranslate"><span class="pre">&amp;cell</span></code> を書き忘れても cif2x はエラーや警告を出さないので、注意してください。特定の原子種を固定するには、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> の <code class="docutils literal notranslate"><span class="pre">ignore_species</span></code> を指定します (<a class="reference internal" href="parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a>)。</p>
 <p><code class="docutils literal notranslate"><span class="pre">bands</span></code> では <code class="docutils literal notranslate"><span class="pre">content</span></code> の K_POINTS オプションに <code class="docutils literal notranslate"><span class="pre">crystal_b</span></code> を指定します。
 経路は結晶対称性から <code class="docutils literal notranslate"><span class="pre">pymatgen</span></code> の高対称 k 経路を用いて生成されます。
 他の pw.x タスクと同様に、 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code>, <code class="docutils literal notranslate"><span class="pre">&amp;electrons</span></code> の各ネームリストは
@@ -135,9 +171,13 @@
 与えます(ラベルは自動生成された k 経路に含まれる必要があります)。</p>
 <p>Quantum ESPRESSO は既定で占有(価電子)バンドのみを計算するため、伝導帯を
 バンド構造に含めるには <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> で <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を明示的に指定してください。</p>
-<p>高対称点の座標は**標準プリミティブセル**で定義されるため、<code class="docutils literal notranslate"><span class="pre">bands</span></code> では構造が
-そのセルである必要があります。<code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true``(かつ</span> <span class="pre">``use_ibrav:</span> <span class="pre">false</span></code>)
-を指定してください。慣用セルやスーパーセルなど非標準の入力の場合、<code class="docutils literal notranslate"><span class="pre">cif2x</span></code> は
+<p>高対称点の座標は、pymatgen が**標準プリミティブセル**について与えるものです。
+<code class="docutils literal notranslate"><span class="pre">bands</span></code> では <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true``(かつ</span> <span class="pre">``use_ibrav:</span> <span class="pre">false</span></code>)を指定してください。
+このとき得られるプリミティブセルは、体心・面心・底心の格子や菱面体格子などで、
+基本ベクトルの取り方が標準プリミティブセルと違うことがあります。その場合 <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> は、
+座標を出力される <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> のセルのものに換算します。
+慣用セルやスーパーセルの場合と、磁気モーメントを持つ構造データで基本ベクトルの
+取り方が違う場合は換算できません。<code class="docutils literal notranslate"><span class="pre">cif2x</span></code> は
 警告(「band path: ... the path may be incorrect」)を出力し、サンプリングされる
 経路は出力される <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> と一致しません。</p>
 <p>pw.x に <code class="docutils literal notranslate"><span class="pre">calculation='dos'</span></code> はありません。状態密度計算は

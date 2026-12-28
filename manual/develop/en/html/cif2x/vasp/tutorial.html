@@ -1,0 +1,359 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.5.1. Tutorial &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.5.2. Parameters for VASP" href="parameters.html" />
+    <link rel="prev" title="2.5. VASP" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.5. VASP</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.5.1. Tutorial</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#preparation">Preparation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#input-parameter-file">Input parameter file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#template">Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generating-the-input-files">Generating the input files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generating-the-potcar">Generating the POTCAR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-magnetic-structure-data">Using magnetic structure data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.5.2. Parameters for VASP</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.5.3. What is determined automatically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.5.4. Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.5. </span>VASP</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.5.1. </span>Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/vasp/tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tutorial">
+<span id="sec-cif2x-vasp-tutorial"></span><h1><span class="section-number">2.5.1. </span>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h1>
+<p>This tutorial generates a set of VASP input files for NaCl. The files are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/NaCl</span></code>.</p>
+<p>For the VASP target, one task generates the following four files.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 20.0%" />
+<col style="width: 80.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Where its content comes from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">INCAR</span></code></p></td>
+<td><p>The <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> of the template, and <code class="docutils literal notranslate"><span class="pre">content.incar</span></code> of the input parameter file</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">content.kpoints</span></code> of the input parameter file; without it, the <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> of the template</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POSCAR</span></code></p></td>
+<td><p>The crystal structure data</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">POTCAR</span></code></p></td>
+<td><p>The POTCAR files of the elements. The <code class="docutils literal notranslate"><span class="pre">optional</span></code> section tells where they are found</p></td>
+</tr>
+</tbody>
+</table>
+<section id="preparation">
+<h2>Preparation<a class="headerlink" href="#preparation" title="Link to this heading"></a></h2>
+<p>Prepare the following.</p>
+<ul class="simple">
+<li><p><strong>Crystal structure data</strong>: <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> in this example.</p></li>
+<li><p><strong>An input parameter file</strong>: <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> in this example.</p></li>
+<li><p><strong>A template</strong> (optional): a directory that holds an <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> with the calculation conditions. It is <code class="docutils literal notranslate"><span class="pre">base_input</span></code> in this example.</p></li>
+<li><p><strong>POTCAR files</strong>: they are distributed with VASP and are included neither in cif2x nor in the samples.</p></li>
+</ul>
+<p>The sample is set up to leave out the <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code>, so that it can be tried without POTCAR files. How to generate the <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> as well is described in <a class="reference internal" href="#sec-cif2x-vasp-tutorial-potcar"><span class="std std-ref">Generating the POTCAR</span></a>.</p>
+</section>
+<section id="input-parameter-file">
+<h2>Input parameter file<a class="headerlink" href="#input-parameter-file" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pseudo_functional</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBE</span>
+<span class="w">  </span><span class="nt">pseudo_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../element_map_PBE.csv</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">default</span>
+<span class="w">    </span><span class="nt">template_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">base_input</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">incar</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">encut</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">600</span>
+<span class="w">        </span><span class="nt">prec</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">accurate</span>
+<span class="w">      </span><span class="nt">kpoints</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">type</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">gamma_automatic</span>
+<span class="w">        </span><span class="nt">kpoints</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
+<span class="w">      </span><span class="nt">potcar</span><span class="p">:</span>
+<span class="w">        </span><span class="nt">skip</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span><span class="w">   </span><span class="c1"># no POTCAR files ship with the sample; remove this to generate POTCAR</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">structure</span></code> section tells how the crystal structure data are handled. Nothing is given in this example, so the cell written in <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> (the conventional cell with eight atoms) is used as it is.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">optional</span></code> section tells where the POTCAR files are found.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section describes the input files to generate. The names of the output files are fixed for VASP, so the destination is given as a directory (<code class="docutils literal notranslate"><span class="pre">output_dir</span></code>). <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> is the directory that holds the template.</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> has a block for each file.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">incar</span></code>: the tags and values of the INCAR. When the <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> of the template has the same tag, the value written here takes precedence. The tag names are case-insensitive.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kpoints</span></code>: the k points. This example asks for a <span class="math notranslate nohighlight">\(6 \times 6 \times 6\)</span> mesh centred at the <span class="math notranslate nohighlight">\(\Gamma\)</span> point.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">potcar</span></code>: with <code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code>, no <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> is generated.</p></li>
+</ul>
+</section>
+<section id="template">
+<h2>Template<a class="headerlink" href="#template" title="Link to this heading"></a></h2>
+<p>The directory <code class="docutils literal notranslate"><span class="pre">base_input</span></code> given as <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> holds the following <code class="docutils literal notranslate"><span class="pre">INCAR</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SYSTEM = NaCl
+ENCUT = 400
+PREC = Normal
+EDIFF = 1e-5
+ISMEAR = 0
+SIGMA = 0.05
+LWAVE = .FALSE.
+LCHARG = .FALSE.
+</pre></div>
+</div>
+<p>The calculation conditions that stay the same from material to material and from run to run can be written in the template, and those that change can be overridden in <code class="docutils literal notranslate"><span class="pre">content</span></code>. In this example, <code class="docutils literal notranslate"><span class="pre">ENCUT</span></code> and <code class="docutils literal notranslate"><span class="pre">PREC</span></code> are overridden by <code class="docutils literal notranslate"><span class="pre">content.incar</span></code>. It is also possible to do without a template and to write all tags in <code class="docutils literal notranslate"><span class="pre">content.incar</span></code>.</p>
+</section>
+<section id="generating-the-input-files">
+<h2>Generating the input files<a class="headerlink" href="#generating-the-input-files" title="Link to this heading"></a></h2>
+<p>Run cif2x with the input parameter file and the crystal structure data.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/vasp/NaCl
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>VASP<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">INCAR</span></code>, <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code>, and <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> are written to <code class="docutils literal notranslate"><span class="pre">default</span></code>, the directory given as <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> looks as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>EDIFF = 1e-05
+ENCUT = 600.0
+ISMEAR = 0
+LCHARG = False
+LWAVE = False
+PREC = Accurate
+SIGMA = 0.05
+SYSTEM = NaCl
+</pre></div>
+</div>
+<p>The settings of <code class="docutils literal notranslate"><span class="pre">content.incar</span></code> are laid over the content of the template, and <code class="docutils literal notranslate"><span class="pre">ENCUT</span></code> and <code class="docutils literal notranslate"><span class="pre">PREC</span></code> are replaced. The output is in the format of pymatgen, so it looks different from the template. The tags are in alphabetical order, and logical values are written as <code class="docutils literal notranslate"><span class="pre">True</span></code> / <code class="docutils literal notranslate"><span class="pre">False</span></code>. The notation of a value may change too, as <code class="docutils literal notranslate"><span class="pre">600</span></code> becomes <code class="docutils literal notranslate"><span class="pre">600.0</span></code>. Comments written in the template are not carried over.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> is generated from <code class="docutils literal notranslate"><span class="pre">content.kpoints</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Automatic kpoint scheme
+0
+Gamma
+6 6 6
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> is generated from the crystal structure data.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Na4 Cl4
+1.0
+   5.6200000000000001    0.0000000000000000    0.0000000000000003
+   0.0000000000000009    5.6200000000000001    0.0000000000000003
+   0.0000000000000000    0.0000000000000000    5.6200000000000001
+Na Cl
+4 4
+direct
+   0.0000000000000000    0.0000000000000000    0.0000000000000000 Na+
+   0.0000000000000000    0.5000000000000000    0.5000000000000000 Na+
+   0.5000000000000000    0.0000000000000000    0.5000000000000000 Na+
+   0.5000000000000000    0.5000000000000000    0.0000000000000000 Na+
+   0.5000000000000000    0.5000000000000000    0.5000000000000000 Cl-
+   0.5000000000000000    0.0000000000000000    0.0000000000000000 Cl-
+   0.0000000000000000    0.5000000000000000    0.0000000000000000 Cl-
+   0.0000000000000000    0.0000000000000000    0.5000000000000000 Cl-
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Na+</span></code> and <code class="docutils literal notranslate"><span class="pre">Cl-</span></code> at the end of the lines are annotations added by pymatgen: the species written in the crystal structure data (with oxidation states in this CIF file).</p>
+<p>To check the content without writing any file, add <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>. What would be generated is printed to the standard output, each file under a heading such as <code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">===</span> <span class="pre">default/INCAR</span> <span class="pre">===</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>VASP<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<section id="using-the-primitive-cell">
+<h3>Using the primitive cell<a class="headerlink" href="#using-the-primitive-cell" title="Link to this heading"></a></h3>
+<p>With <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> in the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section, the structure is reduced to the primitive cell before the input files are generated.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">use_primitive</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+<p>For NaCl, the <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> then holds a cell with two atoms.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Na1 Cl1
+1.0
+  -2.8100000000000001   -2.8100000000000001    0.0000000000000000
+  -2.8100000000000001    0.0000000000000000   -2.8100000000000001
+   0.0000000000000002   -2.8100000000000001   -2.8100000000000001
+Cl Na
+1 1
+direct
+   0.4999999999999999    0.5000000000000000    0.5000000000000000 Cl-
+   0.0000000000000000    0.0000000000000000    0.0000000000000000 Na+
+</pre></div>
+</div>
+<p>As in this example, the reduction may change the order of the elements. The <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> is generated to match the order of the elements in the <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code>, so the order needs no attention. For the other parameters of the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section (a supercell, for instance), see <a class="reference internal" href="../filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">Input parameter file</span></a>.</p>
+</section>
+</section>
+<section id="generating-the-potcar">
+<span id="sec-cif2x-vasp-tutorial-potcar"></span><h2>Generating the POTCAR<a class="headerlink" href="#generating-the-potcar" title="Link to this heading"></a></h2>
+<p>To generate the <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> as well, remove the <code class="docutils literal notranslate"><span class="pre">potcar</span></code> block (<code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code>) from <code class="docutils literal notranslate"><span class="pre">content</span></code>, and tell in the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section where the POTCAR files are found. There are two ways to do so.</p>
+<section id="with-an-index-file">
+<h3>With an index file<a class="headerlink" href="#with-an-index-file" title="Link to this heading"></a></h3>
+<p>Write the POTCAR file of each element in a CSV file, and give that file as <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>. The paths of the files are relative to <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>element,pseudopotential
+Na,PBE/Na/POTCAR
+Cl,PBE/Cl/POTCAR
+</pre></div>
+</div>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pp_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../list_PBE.csv</span>
+<span class="w">  </span><span class="nt">pseudo_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/potcar</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">/path/to/potcar/PBE/Na/POTCAR</span></code> is used as the POTCAR file of Na. Change <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> to where the POTCAR files are placed. <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/list_PBE.csv</span></code> is an index file that maps each element to <code class="docutils literal notranslate"><span class="pre">PBE/&lt;element</span> <span class="pre">symbol&gt;/POTCAR</span></code>. To use another variant of a POTCAR, such as <code class="docutils literal notranslate"><span class="pre">Na_pv</span></code>, change the path in the row of that element.</p>
+</section>
+<section id="with-the-settings-of-pymatgen">
+<h3>With the settings of pymatgen<a class="headerlink" href="#with-the-settings-of-pymatgen" title="Link to this heading"></a></h3>
+<p>Without <code class="docutils literal notranslate"><span class="pre">pp_file</span></code>, the POTCAR files are located according to the settings of pymatgen. Give the directory in which the POTCAR files are arranged in the layout of pymatgen as <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> in the configuration file <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code>, or by the environment variable of the same name.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">PMG_VASP_PSP_DIR</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/path/to/pymatgen_psp</span>
+</pre></div>
+</div>
+<p>The input parameter file gives the functional and, if needed, the variant of the POTCAR for each element. The <code class="docutils literal notranslate"><span class="pre">optional</span></code> section of the NaCl sample is written in this way.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pseudo_functional</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">PBE</span>
+<span class="w">  </span><span class="nt">pseudo_map</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../element_map_PBE.csv</span>
+</pre></div>
+</div>
+<p>In this example, <code class="docutils literal notranslate"><span class="pre">/path/to/pymatgen_psp/POT_GGA_PAW_PBE/POTCAR.Na</span></code> and so on are used. <code class="docutils literal notranslate"><span class="pre">pseudo_map</span></code> is a CSV file that maps the elements to the variants of the POTCAR; a row <code class="docutils literal notranslate"><span class="pre">Na,Na_pv</span></code>, for example, selects <code class="docutils literal notranslate"><span class="pre">POTCAR.Na_pv</span></code>. For an element without a row, the POTCAR named after the element symbol is used.</p>
+<p>In either way, the POTCAR files of the elements are concatenated in the order of the elements in the <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> and written out as <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code>. When the <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> cannot be assembled, for example because a POTCAR file is not found, cif2x stops with an error. For the details of the parameters, see <a class="reference internal" href="parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">Parameters for VASP</span></a>.</p>
+</section>
+</section>
+<section id="using-magnetic-structure-data">
+<h2>Using magnetic structure data<a class="headerlink" href="#using-magnetic-structure-data" title="Link to this heading"></a></h2>
+<p>When structure data with magnetic moments (an mCIF file, for example) are given, the moments are carried into the <code class="docutils literal notranslate"><span class="pre">INCAR</span></code>. <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp/NiO</span></code> is an example of antiferromagnetic NiO. The input parameter file is written in the same way as for NaCl.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/vasp/NiO
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>VASP<span class="w"> </span>input.yaml<span class="w"> </span>NiO_afm.mcif
+</pre></div>
+</div>
+<p>The generated <code class="docutils literal notranslate"><span class="pre">INCAR</span></code> gains the following two lines, which are written neither in the input parameter file nor in the template.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ISPIN = 2
+MAGMOM = 1*1.9 1*-1.9 2*0.0
+</pre></div>
+</div>
+<p>The values of <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> are in the order of the atoms in the <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> (Ni, Ni, O, O in this example). To use values of your own instead of the moments of the structure data, write <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> in <code class="docutils literal notranslate"><span class="pre">content.incar</span></code>. In that case, cif2x changes neither <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> nor <code class="docutils literal notranslate"><span class="pre">ISPIN</span></code>. For non-collinear moments, see <a class="reference internal" href="parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">Parameters for VASP</span></a>.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The list of the parameters: <a class="reference internal" href="parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">Parameters for VASP</span></a></p></li>
+<li><p>A summary of what cif2x decides: <a class="reference internal" href="generated.html#sec-cif2x-vasp-generated"><span class="std std-ref">What is determined automatically</span></a></p></li>
+<li><p>Generating inputs for several cutoffs or k-point meshes at once: <a class="reference internal" href="../sweep.html#sec-cif2x-sweep"><span class="std std-ref">Specifying parameter sets</span></a></p></li>
+<li><p>The meaning of the error messages and what to do about them: <a class="reference internal" href="../../appendix/troubleshooting.html#sec-troubleshooting"><span class="std std-ref">Troubleshooting</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="2.5. VASP" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters.html" class="btn btn-neutral float-right" title="2.5.2. Parameters for VASP" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

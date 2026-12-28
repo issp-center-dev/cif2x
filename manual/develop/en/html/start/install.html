@@ -49,7 +49,9 @@
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">1. Getting started</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="overview.html">1.1. Introduction</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">1.2. Installation</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#operating-environment">1.2.1. Operating environment</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#installing-on-a-computer-without-access-to-the-outside">1.2.1. Installing on a computer without access to the outside</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#updating-and-uninstalling">1.2.2. Updating and uninstalling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#operating-environment">1.2.3. Operating environment</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="usage.html">1.3. Basic usage</a></li>
@@ -86,7 +88,7 @@
            <div itemprop="articleBody">
              
   <section id="installation">
-<h1><span class="section-number">1.2. </span>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
+<span id="sec-install"></span><h1><span class="section-number">1.2. </span>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h1>
 <p><strong>Prerequisite</strong></p>
 <blockquote>
 <div><p>The input file generator <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> and the crystallographic data retrieval tool <code class="docutils literal notranslate"><span class="pre">getcif</span></code> included in HTP-tools require the following programs and libraries.
@@ -101,6 +103,7 @@
 <li><p>ruamel.yaml module</p></li>
 </ul>
 <p>This version was checked with Python 3.11 to 3.14, pymatgen 2026.10, f90nml 1.5, and mp-api 0.47.</p>
+<p>The lists of search conditions and fields of <code class="docutils literal notranslate"><span class="pre">getcif</span></code> follow mp-api 0.47.0 (<a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">Parameter List</span></a>). mp-api needs Python 3.12 or later from 0.47.0 on, so with Python 3.11 an mp-api of the 0.46 series is installed. In that case, mp-api may not accept the search conditions and fields that are new in mp-api 0.47.0.</p>
 <p>The AkaiKKR structure converter is included (adapted from <a class="reference external" href="https://github.com/AkaiKKRteam/AkaiKKRPythonUtil">AkaiKKRPythonUtil</a>, Apache License 2.0); the AkaiKKRPythonUtil package is no longer needed.</p>
 </div></blockquote>
 <p><strong>Official pages</strong></p>
@@ -118,16 +121,58 @@
 </div></blockquote>
 <p><strong>Installation</strong></p>
 <blockquote>
-<div><p>Once the source files are obtained, you can install cif2x by running the following command. The required libraries will also be installed automatically at the same time.</p>
+<div><p>We recommend installing cif2x into a virtual environment of its own. The Python of Homebrew and that of recent Debian / Ubuntu refuse <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> outside a virtual environment. A separate environment also keeps the versions of pymatgen and numpy that cif2x needs from replacing those that other tools use.</p>
+<p>Once the source files are obtained, you can install cif2x by running the following commands. The required libraries will also be installed automatically at the same time.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>./cif2x
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/cif2x-env
+$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
 $<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>.
 </pre></div>
 </div>
-<p>The executable files <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>, <code class="docutils literal notranslate"><span class="pre">getcif</span></code>, and <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code> will be installed.
-You may need to add <code class="docutils literal notranslate"><span class="pre">--user</span></code> option next to <code class="docutils literal notranslate"><span class="pre">install</span></code> keyword above in case you are not allowed to install packages system-wide.</p>
+<p>The second line makes the virtual environment (<code class="docutils literal notranslate"><span class="pre">~/cif2x-env</span></code> may be any place), and the third activates it. The installation needs a network connection and brings in about 70 packages that cif2x depends on. The virtual environment takes about 800 MB.</p>
+<p>The executable files <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>, <code class="docutils literal notranslate"><span class="pre">getcif</span></code>, and <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code> will be installed. The installation has worked when the version is shown as follows.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>--version
+cif2x<span class="w"> </span>version<span class="w"> </span><span class="m">1</span>.2.0
+</pre></div>
+</div>
+<p>Activate the virtual environment in every new shell. In a shell where it is not active, the <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> command is not found.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
+</pre></div>
+</div>
+<p>If the installation does not work, see <a class="reference internal" href="../appendix/troubleshooting.html#sec-troubleshooting-install"><span class="std std-ref">Installation</span></a>.</p>
 </div></blockquote>
+<section id="installing-on-a-computer-without-access-to-the-outside">
+<span id="sec-install-offline"></span><h2><span class="section-number">1.2.1. </span>Installing on a computer without access to the outside<a class="headerlink" href="#installing-on-a-computer-without-access-to-the-outside" title="Link to this heading"></a></h2>
+<p>When the computer on which cif2x is to be installed cannot reach the outside network, fetch the files that are needed on a computer that can, and carry them over. The files differ with the version of Python, the operating system, and the type of CPU, so the computer used for fetching must have the same operating system, the same type of CPU, and the same version of Python as the destination (3.12 and 3.14, say, do not go together).</p>
+<p>On the computer with a connection, get the source code of cif2x, and collect the wheel files of cif2x and of the packages it depends on in one directory.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/issp-center-dev/cif2x.git
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>./cif2x
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>wheel<span class="w"> </span>-w<span class="w"> </span>../wheels<span class="w"> </span>.
+</pre></div>
+</div>
+<p>This makes the wheel file of cif2x (<code class="docutils literal notranslate"><span class="pre">htp_tools_cif2x-1.2.0-py3-none-any.whl</span></code>) and those of the packages it depends on in <code class="docutils literal notranslate"><span class="pre">../wheels</span></code>: about 70 files, about 200 MB in all. Copy the directory to the destination, and install from it there.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>~/cif2x-env
+$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
+$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--no-index<span class="w"> </span>--find-links<span class="w"> </span>wheels<span class="w"> </span>HTP-tools-cif2x
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--no-index</span></code> keeps pip from looking for packages on the network, and <code class="docutils literal notranslate"><span class="pre">--find-links</span></code> names the directory that was copied. With this method, the source code of cif2x need not be on the destination.</p>
+<p>Note that getcif and <code class="docutils literal notranslate"><span class="pre">cif2x</span> <span class="pre">--mp-id</span></code> query the Materials Project every time they are run, so they cannot be used on a computer without access to the outside. The other functions of cif2x work without a connection.</p>
+</section>
+<section id="updating-and-uninstalling">
+<h2><span class="section-number">1.2.2. </span>Updating and uninstalling<a class="headerlink" href="#updating-and-uninstalling" title="Link to this heading"></a></h2>
+<ul>
+<li><p>After the source code has been updated (by <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>, for example), activate the virtual environment and run <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code> again. What is installed is a copy of the source code as it was at that time, so an update has no effect until the command is run again.</p></li>
+<li><p>To update from an earlier version, the safe way is to make a new virtual environment and install into it. Version 1.2.0 depends on fewer packages, and an old environment keeps the packages that are no longer used.</p></li>
+<li><p>To uninstall, run the following command. The name of the package is <code class="docutils literal notranslate"><span class="pre">HTP-tools-cif2x</span></code>. If the whole virtual environment is no longer needed, removing its directory (<code class="docutils literal notranslate"><span class="pre">~/cif2x-env</span></code>) is enough.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>uninstall<span class="w"> </span>HTP-tools-cif2x
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
 <section id="operating-environment">
-<h2><span class="section-number">1.2.1. </span>Operating environment<a class="headerlink" href="#operating-environment" title="Link to this heading"></a></h2>
+<h2><span class="section-number">1.2.3. </span>Operating environment<a class="headerlink" href="#operating-environment" title="Link to this heading"></a></h2>
 <p>This tool was tested on the following platforms:</p>
 <ul class="simple">
 <li><p>Ubuntu Linux with Python 3.11 to 3.14 (the test suite is run on these)</p></li>

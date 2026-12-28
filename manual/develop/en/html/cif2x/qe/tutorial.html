@@ -55,10 +55,13 @@
 <li class="toctree-l3 current"><a class="current reference internal" href="#">2.4.1. Tutorial</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="#prepare-an-input-parameter-file">Prepare an input parameter file</a></li>
 <li class="toctree-l4"><a class="reference internal" href="#generating-input-files">Generating input files</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#building-a-cutoff-table">Building a cutoff table</a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="bands.html">2.4.2. Supported calculation modes</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameters.html">2.4.3. Parameters for Quantum ESPRESSO</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.4.4. What is determined automatically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.4.5. Samples</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
@@ -167,12 +170,12 @@ In the present example, the file (<code class="docutils literal notranslate"><sp
 <span class="w">    </span><span class="n">occupations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'smearing'</span>
 <span class="w">    </span><span class="n">smearing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'m-p'</span>
 <span class="w">    </span><span class="n">degauss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span>
-<span class="w">    </span><span class="n">noncolin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">.</span><span class="n">true</span><span class="p">.</span>
 <span class="w">    </span><span class="n">nspin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">    </span><span class="n">starting_magnetization</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
 <span class="o">/</span>
 
 <span class="p">&amp;</span><span class="n">electrons</span>
-<span class="w">    </span><span class="n">missing_beta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+<span class="w">    </span><span class="n">mixing_beta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
 <span class="w">    </span><span class="n">conv_thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-08</span>
 <span class="o">/</span>
 </pre></div>
@@ -185,13 +188,23 @@ In the present example, the file (<code class="docutils literal notranslate"><sp
 </pre></div>
 </div>
 <p>Before running, the following preparation concerning the pseudo-potentials is required.</p>
-<ul class="simple">
-<li><p><strong>Place the pseudo-potential files (.UPF)</strong>: Put the Quantum ESPRESSO pseudo-potential files (in <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> format) used in the calculation into the directory specified by <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> in the input parameter file (<code class="docutils literal notranslate"><span class="pre">./pseudo</span></code> in this example). The pseudo-potential files themselves are not bundled in the repository; obtain the files for the pseudo-potential library you use from sources such as PSlibrary or the official Quantum ESPRESSO pseudo-potential page.</p></li>
+<ul>
+<li><p><strong>Place the pseudo-potential files (.UPF)</strong>: Put the Quantum ESPRESSO pseudo-potential files (in <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> format) used in the calculation into the directory specified by <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> in the input parameter file (<code class="docutils literal notranslate"><span class="pre">./pseudo</span></code> in this example). The pseudo-potential files themselves are not bundled in the repository. The three files of this example (PSlibrary, PBE, RRKJUS) can be downloaded from the pseudo-potential page of Quantum ESPRESSO as follows.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>pseudo
+$<span class="w"> </span><span class="k">for</span><span class="w"> </span>f<span class="w"> </span><span class="k">in</span><span class="w"> </span>Co.pbe-spn-rrkjus_psl.0.3.1.UPF<span class="w"> </span>Sn.pbe-dn-rrkjus_psl.0.2.UPF<span class="w"> </span>S.pbe-n-rrkjus_psl.0.1.UPF<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+&gt;<span class="w">   </span>curl<span class="w"> </span>-LO<span class="w"> </span><span class="s2">"https://pseudopotentials.quantum-espresso.org/upf_files/</span><span class="si">${</span><span class="nv">f</span><span class="si">}</span><span class="s2">"</span>
+&gt;<span class="w"> </span><span class="k">done</span>
+$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>..
+</pre></div>
+</div>
+<p>Without the pseudo-potential files, the cutoffs cannot be obtained, and the run stops with the error <code class="docutils literal notranslate"><span class="pre">cutoff</span> <span class="pre">information</span> <span class="pre">(ecutwfc)</span> <span class="pre">not</span> <span class="pre">found</span></code>.</p>
+</li>
 <li><p><strong>Place the index file (CSV)</strong>: Specify the index file that relates the element types to the pseudo-potential names by <code class="docutils literal notranslate"><span class="pre">optional.pp_file</span></code> (<code class="docutils literal notranslate"><span class="pre">./pseudo/pp_psl_pbe_rrkjus.csv</span></code> in this example). The index file for PSlibrary (PBE, RRKJUS) used in this sample is bundled as <code class="docutils literal notranslate"><span class="pre">docs/tutorial/cif2x/pseudo/pp_psl_pbe_rrkjus.csv</span></code>. When a different pseudo-potential library is used, prepare a similar file accordingly.</p></li>
 </ul>
 <p>Note that <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> is the directory in which cif2x looks for <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> files to obtain information such as cutoff values, and it is independent of the Quantum ESPRESSO <code class="docutils literal notranslate"><span class="pre">control.pseudo_dir</span></code> in the generated input file (the path that <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> refers to for pseudo-potentials at run time). The latter is given in the <code class="docutils literal notranslate"><span class="pre">namelist</span></code> of <code class="docutils literal notranslate"><span class="pre">content</span></code>; if left blank, cif2x fills it from <code class="docutils literal notranslate"><span class="pre">optional.pseudo_dir</span></code> (<code class="docutils literal notranslate"><span class="pre">./pseudo</span></code> in this example).</p>
 <p>Run <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> and a set of input files for Quantum ESPRESSO will be created. The output file is specified by <code class="docutils literal notranslate"><span class="pre">output_file</span></code> parameter of the input parameter file, and stored in the directory given by <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>. In this example, the input file for SCF calculation is created as <code class="docutils literal notranslate"><span class="pre">./scf/scf.in</span></code>. Its content reads as follows.</p>
-<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="p">&amp;</span><span class="n">control</span>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="c">! generated by cif2x.py</span>
+<span class="p">&amp;</span><span class="n">control</span>
 <span class="w">    </span><span class="n">calculation</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'scf'</span>
 <span class="w">    </span><span class="n">prefix</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'pwscf'</span>
 <span class="w">    </span><span class="n">pseudo_dir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'./pseudo'</span>
@@ -204,42 +217,66 @@ In the present example, the file (<code class="docutils literal notranslate"><sp
 <span class="nb">    </span><span class="n">ibrav</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span>
 <span class="w">    </span><span class="n">nat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span>
 <span class="w">    </span><span class="n">ntyp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span>
-<span class="w">    </span><span class="n">ecutwfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">3</span><span class="mf">5.7641030992696</span>
-<span class="w">    </span><span class="n">ecutrho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">17</span><span class="mf">9.501065844332</span>
+<span class="w">    </span><span class="n">ecutwfc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5</span><span class="mf">9.95150175173</span>
+<span class="w">    </span><span class="n">ecutrho</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">44</span><span class="mf">4.7123140323</span>
 <span class="w">    </span><span class="n">occupations</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'smearing'</span>
 <span class="w">    </span><span class="n">smearing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'m-p'</span>
 <span class="w">    </span><span class="n">degauss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.01</span>
+<span class="w">    </span><span class="n">starting_magnetization</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5</span>
 <span class="w">    </span><span class="n">nspin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 <span class="o">/</span>
 
 <span class="p">&amp;</span><span class="n">electrons</span>
-<span class="w">    </span><span class="n">missing_beta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
+<span class="w">    </span><span class="n">mixing_beta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span>
 <span class="w">    </span><span class="n">conv_thr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1e-08</span>
 <span class="o">/</span>
 <span class="n">CELL_PARAMETERS</span><span class="w"> </span><span class="err">{</span><span class="n">angstrom</span><span class="err">}</span>
-<span class="mf">4.666246</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">2.680170</span>
-<span class="mf">1.551393</span><span class="w">  </span><span class="mf">4.400799</span><span class="w">  </span><span class="mf">2.680170</span>
-<span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">5.381186</span>
+<span class="mf">4.6662464736</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">2.6801697816</span>
+<span class="mf">1.5513931694</span><span class="w">  </span><span class="mf">4.4007994031</span><span class="w">  </span><span class="mf">2.6801697816</span>
+<span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">5.3811863200</span>
 
 <span class="n">ATOMIC_SPECIES</span>
-<span class="n">Co</span><span class="w">  </span><span class="mi">5</span><span class="mf">8.933195</span><span class="w">  </span><span class="n">Co</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">n</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.2</span><span class="p">.</span><span class="mf">3.</span><span class="n">UPF</span>
-<span class="n">Sn</span><span class="w">  </span><span class="mi">11</span><span class="mf">8.710000</span><span class="w">  </span><span class="n">Sn</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">dn</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.2</span><span class="p">.</span><span class="n">UPF</span>
-<span class="n">S</span><span class="w">  </span><span class="mi">3</span><span class="mf">2.065000</span><span class="w">  </span><span class="n">S</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">n</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.1</span><span class="p">.</span><span class="n">UPF</span>
+<span class="n">Co</span><span class="w">  </span><span class="mi">5</span><span class="mf">8.9331950000</span><span class="w">  </span><span class="n">Co</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">spn</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.3</span><span class="p">.</span><span class="mf">1.</span><span class="n">UPF</span>
+<span class="n">Sn</span><span class="w">  </span><span class="mi">11</span><span class="mf">8.7100000000</span><span class="w">  </span><span class="n">Sn</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">dn</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.2</span><span class="p">.</span><span class="n">UPF</span>
+<span class="n">S</span><span class="w">  </span><span class="mi">3</span><span class="mf">2.0650000000</span><span class="w">  </span><span class="n">S</span><span class="p">.</span><span class="n">pbe</span><span class="o">-</span><span class="n">n</span><span class="o">-</span><span class="n">rrkjus_psl</span><span class="p">.</span><span class="mf">0.1</span><span class="p">.</span><span class="n">UPF</span>
 
 <span class="n">ATOMIC_POSITIONS</span><span class="w"> </span><span class="err">{</span><span class="n">crystal</span><span class="err">}</span>
-<span class="n">Co</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="n">Co</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="n">Co</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.500000</span>
-<span class="n">Sn</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span><span class="w">  </span><span class="mf">0.500000</span>
-<span class="n">Sn</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span><span class="w">  </span><span class="mf">0.000000</span>
-<span class="n">S</span><span class="w">  </span><span class="mf">0.719510</span><span class="w">  </span><span class="mf">0.719510</span><span class="w">  </span><span class="mf">0.719510</span>
-<span class="n">S</span><span class="w">  </span><span class="mf">0.280490</span><span class="w">  </span><span class="mf">0.280490</span><span class="w">  </span><span class="mf">0.280490</span>
+<span class="n">Co</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="n">Co</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="n">Co</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.5000000000</span>
+<span class="n">Sn</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.5000000000</span><span class="w">  </span><span class="mf">0.5000000000</span>
+<span class="n">Sn</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span><span class="w">  </span><span class="mf">0.0000000000</span>
+<span class="n">S</span><span class="w">  </span><span class="mf">0.7195100000</span><span class="w">  </span><span class="mf">0.7195100000</span><span class="w">  </span><span class="mf">0.7195100000</span>
+<span class="n">S</span><span class="w">  </span><span class="mf">0.2804900000</span><span class="w">  </span><span class="mf">0.2804900000</span><span class="w">  </span><span class="mf">0.2804900000</span>
 
 <span class="n">K_POINTS</span><span class="w"> </span><span class="err">{</span><span class="n">automatic</span><span class="err">}</span>
 <span class="mi">8</span><span class="w">  </span><span class="mi">8</span><span class="w">  </span><span class="mi">8</span><span class="w">  </span><span class="mi">0</span><span class="w">  </span><span class="mi">0</span><span class="w">  </span><span class="mi">0</span>
 </pre></div>
 </div>
 <p>One can confirm that the cutoff values <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> and <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> are obtained from the pseudo-potential files, that <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code>, <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> and the species in <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> are derived from the crystal structure data, that the pseudo-potential file names in <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> are taken from the <code class="docutils literal notranslate"><span class="pre">optional.pp_file</span></code> mapping, and that <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> is generated from the <code class="docutils literal notranslate"><span class="pre">content.K_POINTS</span></code> setting (<code class="docutils literal notranslate"><span class="pre">grid:</span> <span class="pre">[8,8,8]</span></code> in this example).</p>
+<p>Two warnings are shown during the run, <code class="docutils literal notranslate"><span class="pre">cutoff_file</span> <span class="pre">not</span> <span class="pre">specified</span></code> and <code class="docutils literal notranslate"><span class="pre">overwrite</span> <span class="pre">calculation</span> <span class="pre">to</span> <span class="pre">scf</span></code>. The first says that no cutoff table (see the next section) is given, and the second that the <code class="docutils literal notranslate"><span class="pre">calculation</span></code> written in the template is replaced by the <code class="docutils literal notranslate"><span class="pre">mode</span></code> of the task. Neither is a problem in this example.</p>
+</section>
+<section id="building-a-cutoff-table">
+<h2>Building a cutoff table<a class="headerlink" href="#building-a-cutoff-table" title="Link to this heading"></a></h2>
+<p>Once the pseudo-potential files are in place, the command <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code>, which is installed together with cif2x, can build a CSV file with the cutoffs of each pseudo-potential.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x-pp-cutoff<span class="w"> </span>-o<span class="w"> </span>pseudo/cutoff.csv<span class="w"> </span>pseudo/*.UPF
+</pre></div>
+</div>
+<p>For the three files of this example, the table is as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>pseudofile,ecutwfc,ecutrho
+Co.pbe-spn-rrkjus_psl.0.3.1.UPF,59.95150175173,444.7123140323
+S.pbe-n-rrkjus_psl.0.1.UPF,17.49966403936072,77.31823684257077
+Sn.pbe-dn-rrkjus_psl.0.2.UPF,25.38401974771428,125.8634787002436
+</pre></div>
+</div>
+<p>When this file is given as <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> in the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section, cif2x takes the cutoffs from the table.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">pseudo_dir</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pseudo</span>
+<span class="w">  </span><span class="nt">pp_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pseudo/pp_psl_pbe_rrkjus.csv</span>
+<span class="w">  </span><span class="nt">cutoff_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./pseudo/cutoff.csv</span>
+</pre></div>
+</div>
+<p>The generated input file is the same as without the table. With the table, the pseudo-potential files need not be opened, so the input file can be generated even where the pseudo-potential files are not placed. For the options of <code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code>, see <a class="reference internal" href="../command/index.html#sec-cif2x-pp-cutoff"><span class="std std-ref">cif2x-pp-cutoff</span></a>.</p>
 <p>Samples for VASP, OpenMX, AkaiKKR, and RESPACK are provided under the <code class="docutils literal notranslate"><span class="pre">sample/cif2x/</span></code> directory of the repository.</p>
 </section>
 </section>

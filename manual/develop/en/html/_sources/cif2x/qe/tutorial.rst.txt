@@ -49,7 +49,17 @@ The program ``cif2x`` is executed with the input parameter file (``input.yaml``)
 
 Before running, the following preparation concerning the pseudo-potentials is required.
 
-- **Place the pseudo-potential files (.UPF)**: Put the Quantum ESPRESSO pseudo-potential files (in ``.UPF`` format) used in the calculation into the directory specified by ``optional.pseudo_dir`` in the input parameter file (``./pseudo`` in this example). The pseudo-potential files themselves are not bundled in the repository; obtain the files for the pseudo-potential library you use from sources such as PSlibrary or the official Quantum ESPRESSO pseudo-potential page.
+- **Place the pseudo-potential files (.UPF)**: Put the Quantum ESPRESSO pseudo-potential files (in ``.UPF`` format) used in the calculation into the directory specified by ``optional.pseudo_dir`` in the input parameter file (``./pseudo`` in this example). The pseudo-potential files themselves are not bundled in the repository. The three files of this example (PSlibrary, PBE, RRKJUS) can be downloaded from the pseudo-potential page of Quantum ESPRESSO as follows.
+
+  .. code-block:: bash
+
+    $ cd pseudo
+    $ for f in Co.pbe-spn-rrkjus_psl.0.3.1.UPF Sn.pbe-dn-rrkjus_psl.0.2.UPF S.pbe-n-rrkjus_psl.0.1.UPF; do
+    >   curl -LO "https://pseudopotentials.quantum-espresso.org/upf_files/${f}"
+    > done
+    $ cd ..
+
+  Without the pseudo-potential files, the cutoffs cannot be obtained, and the run stops with the error ``cutoff information (ecutwfc) not found``.
 
 - **Place the index file (CSV)**: Specify the index file that relates the element types to the pseudo-potential names by ``optional.pp_file`` (``./pseudo/pp_psl_pbe_rrkjus.csv`` in this example). The index file for PSlibrary (PBE, RRKJUS) used in this sample is bundled as ``docs/tutorial/cif2x/pseudo/pp_psl_pbe_rrkjus.csv``. When a different pseudo-potential library is used, prepare a similar file accordingly.
 
@@ -62,5 +72,32 @@ Run ``cif2x`` and a set of input files for Quantum ESPRESSO will be created. The
    :force:
 
 One can confirm that the cutoff values ``ecutwfc`` and ``ecutrho`` are obtained from the pseudo-potential files, that ``CELL_PARAMETERS``, ``ATOMIC_POSITIONS`` and the species in ``ATOMIC_SPECIES`` are derived from the crystal structure data, that the pseudo-potential file names in ``ATOMIC_SPECIES`` are taken from the ``optional.pp_file`` mapping, and that ``K_POINTS`` is generated from the ``content.K_POINTS`` setting (``grid: [8,8,8]`` in this example).
+
+Two warnings are shown during the run, ``cutoff_file not specified`` and ``overwrite calculation to scf``. The first says that no cutoff table (see the next section) is given, and the second that the ``calculation`` written in the template is replaced by the ``mode`` of the task. Neither is a problem in this example.
+
+Building a cutoff table
+----------------------------------------------------------------
+
+Once the pseudo-potential files are in place, the command ``cif2x-pp-cutoff``, which is installed together with cif2x, can build a CSV file with the cutoffs of each pseudo-potential.
+
+.. code-block:: bash
+
+  $ cif2x-pp-cutoff -o pseudo/cutoff.csv pseudo/*.UPF
+
+For the three files of this example, the table is as follows.
+
+.. literalinclude:: ../../../../tutorial/cif2x/pseudo/cutoff.csv
+   :language: text
+
+When this file is given as ``cutoff_file`` in the ``optional`` section, cif2x takes the cutoffs from the table.
+
+.. code-block:: yaml
+
+  optional:
+    pseudo_dir: ./pseudo
+    pp_file: ./pseudo/pp_psl_pbe_rrkjus.csv
+    cutoff_file: ./pseudo/cutoff.csv
+
+The generated input file is the same as without the table. With the table, the pseudo-potential files need not be opened, so the input file can be generated even where the pseudo-potential files are not placed. For the options of ``cif2x-pp-cutoff``, see :ref:`sec-cif2x-pp-cutoff`.
 
 Samples for VASP, OpenMX, AkaiKKR, and RESPACK are provided under the ``sample/cif2x/`` directory of the repository.

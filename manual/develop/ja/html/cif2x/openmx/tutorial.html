@@ -1,0 +1,376 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="ja" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.6.1. チュートリアル &mdash; cif2x Users Guide 1.2.0 ドキュメント</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=f7e61824"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+      <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="2.6.2. OpenMX 向けパラメータ" href="parameters.html" />
+    <link rel="prev" title="2.6. OpenMX" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. はじめに</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. 第一原理計算入力ファイル生成ツール (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. 基本の考え方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. 入力パラメータファイル</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. パラメータセットを指定する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.6. OpenMX</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.6.1. チュートリアル</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">準備</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id3">入力パラメータファイル</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id4">テンプレート</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">入力ファイルを生成する</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">分子の構造データを使う</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">次に読むところ</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.6.2. OpenMX 向けパラメータ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.6.3. 自動で決まる項目</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.6.4. サンプル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. コマンドリファレンス</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. 付録</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>第一原理計算入力ファイル生成ツール (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.6. </span>OpenMX</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.6.1. </span>チュートリアル</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/openmx/tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="sec-cif2x-openmx-tutorial">
+<span id="id1"></span><h1><span class="section-number">2.6.1. </span>チュートリアル<a class="headerlink" href="#sec-cif2x-openmx-tutorial" title="Link to this heading"></a></h1>
+<p>NaCl を例に、OpenMX の入力ファイルを生成する手順を説明します。使用するファイルは <code class="docutils literal notranslate"><span class="pre">sample/cif2x/openmx/NaCl</span></code> にあります。</p>
+<p>OpenMX ターゲットでは、1 つのタスクから 1 つの入力ファイルが生成されます。その内容は次のように決まります。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>入力ファイルの内容</p></th>
+<th class="head"><p>出どころ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>計算条件のキーワード</p></td>
+<td><p>テンプレートと、入力パラメータファイルの <code class="docutils literal notranslate"><span class="pre">content</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>元素種の定義 (擬原子軌道と擬ポテンシャル)</p></td>
+<td><p>cif2x に組み込まれた表。タスクの <code class="docutils literal notranslate"><span class="pre">precision</span></code> で基底を選びます</p></td>
+</tr>
+<tr class="row-even"><td><p>原子の位置とセル</p></td>
+<td><p>結晶構造データ</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">data_path</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id2">
+<h2>準備<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>次のものを用意します。</p>
+<ul class="simple">
+<li><p><strong>結晶構造データ</strong>: この例では <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> です。</p></li>
+<li><p><strong>入力パラメータファイル</strong>: この例では <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> です。</p></li>
+<li><p><strong>テンプレート</strong> (省略可): 計算条件を書いた OpenMX の入力ファイルです。この例では <code class="docutils literal notranslate"><span class="pre">template.in</span></code> です。</p></li>
+</ul>
+<p>擬原子軌道と擬ポテンシャルのファイル (OpenMX の <code class="docutils literal notranslate"><span class="pre">DFT_DATA19</span></code> ディレクトリ) は、入力ファイルの生成には必要ありません。cif2x はこれらのファイルを読まず、使用する擬原子軌道と擬ポテンシャルの名前だけを入力ファイルに書き込みます。ファイルは、計算を実行するときに OpenMX が <code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> のディレクトリから読み込みます。</p>
+</section>
+<section id="id3">
+<h2>入力パラメータファイル<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../openmx3.9/DFT_DATA19</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test.dat</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">template.in</span>
+<span class="w">    </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precise</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">System.Name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NaCl</span>
+<span class="w">      </span><span class="nt">scf.energycutoff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<span class="w">      </span><span class="nt">scf.Kgrid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションには、結晶構造データの扱い方を書きます。この例では何も指定していないので、 <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> に書かれたセル (原子 8 個の慣用セル) がそのまま使われます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">data_path</span></code> には、擬原子軌道と擬ポテンシャルのファイルを置いたディレクトリを書きます。この値は、入力ファイルの <code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> にそのまま書き出されます。計算を実行する環境に合わせて書き換えてください。</p>
+<p><code class="docutils literal notranslate"><span class="pre">tasks</span></code> セクションには、生成する入力ファイルの内容を書きます。</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: 出力するファイルの名前です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">template</span></code>: テンプレートのファイルです。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">precision</span></code>: 擬原子軌道の基底の大きさを <code class="docutils literal notranslate"><span class="pre">quick</span></code> 、 <code class="docutils literal notranslate"><span class="pre">standard</span></code> 、 <code class="docutils literal notranslate"><span class="pre">precise</span></code> から選びます。 <code class="docutils literal notranslate"><span class="pre">content</span></code> の中ではなく、 <code class="docutils literal notranslate"><span class="pre">output_file</span></code> と同じ階層に書きます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code>: OpenMX のキーワードと値です。テンプレートに同じキーワードがあれば、ここに書いた値が優先されます。キーワードの大文字と小文字は区別しません。値をリストで書くと、空白で区切って 1 行に出力されます。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>テンプレート<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">template</span></code> に指定したファイル <code class="docutils literal notranslate"><span class="pre">template.in</span></code> は、次のとおりです。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#
+# SCF or Electronic System
+#
+
+scf.XcType                 GGA-PBE     # LDA|LSDA-CA|LSDA-PW|GGA-PBE
+scf.SpinPolarization       off         # On|Off|NC
+scf.ElectronicTemperature  300.0       # default=300 (K)
+scf.energycutoff           150         # default=150 (Ry)
+scf.maxIter                100         # default=40
+scf.EigenvalueSolver       band        # DC|GDC|Cluster|Band
+scf.Kgrid                  4 4 4
+scf.Mixing.Type            rmm-diisk   # Simple|Rmm-Diis|Gr-Pulay|Kerker|Rmm-Diisk
+scf.criterion              1.0e-6      # default=1.0e-6 (Hartree)
+
+#
+# MD or Geometry Optimization
+#
+
+MD.Type                    nomd        # Nomd|Opt|NVE|NVT_VS|NVT_NH
+</pre></div>
+</div>
+<p>テンプレートは OpenMX の入力ファイルの書式で書きます。 <code class="docutils literal notranslate"><span class="pre">#</span></code> から行末まではコメントとして読み飛ばされます。計算条件のうち、物質や計算ごとに変えない部分をテンプレートに書いておき、変える部分を <code class="docutils literal notranslate"><span class="pre">content</span></code> で上書きする使い方ができます。この例では <code class="docutils literal notranslate"><span class="pre">scf.energycutoff</span></code> と <code class="docutils literal notranslate"><span class="pre">scf.Kgrid</span></code> を <code class="docutils literal notranslate"><span class="pre">content</span></code> で上書きしています。元素種や原子の位置は cif2x が結晶構造データから生成するので、テンプレートに書く必要はありません。</p>
+</section>
+<section id="id5">
+<h2>入力ファイルを生成する<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>入力パラメータファイルと結晶構造データを指定して cif2x を実行します。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/openmx/NaCl
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>OpenMX<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">output_file</span></code> に指定した <code class="docutils literal notranslate"><span class="pre">test.dat</span></code> が、実行したディレクトリに書き出されます。別のディレクトリに出力するには、タスクに <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> を指定します。生成されるファイルは次のようになります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>scf.XcType                     GGA-PBE
+scf.SpinPolarization           off
+scf.ElectronicTemperature      300.000000
+scf.energycutoff               200
+scf.maxIter                    100
+scf.EigenvalueSolver           band
+scf.Kgrid                      6 6 6
+scf.Mixing.Type                rmm-diisk
+scf.criterion                  1.000000e-06
+MD.Type                        nomd
+DATA.PATH                      ../openmx3.9/DFT_DATA19
+System.Name                    NaCl
+Species.Number                 2
+&lt;Definition.of.Atomic.Species
+Na  Na9.0-s3p2d2  Na_PBE19
+Cl  Cl7.0-s3p2d2f1  Cl_PBE19
+Definition.of.Atomic.Species&gt;
+Atoms.Number                   8
+Atoms.SpeciesAndCoordinates.Unit Ang
+&lt;Atoms.SpeciesAndCoordinates
+1  Na  0.000000  0.000000  0.000000  4.500000  4.500000
+2  Na  0.000000  2.810000  2.810000  4.500000  4.500000
+3  Na  2.810000  0.000000  2.810000  4.500000  4.500000
+4  Na  2.810000  2.810000  0.000000  4.500000  4.500000
+5  Cl  2.810000  2.810000  2.810000  3.500000  3.500000
+6  Cl  2.810000  0.000000  0.000000  3.500000  3.500000
+7  Cl  0.000000  2.810000  0.000000  3.500000  3.500000
+8  Cl  0.000000  0.000000  2.810000  3.500000  3.500000
+Atoms.SpeciesAndCoordinates&gt;
+Atoms.UnitVectors.Unit         Ang
+&lt;Atoms.UnitVectors
+5.620000  0.000000  0.000000
+0.000000  5.620000  0.000000
+0.000000  0.000000  5.620000
+Atoms.UnitVectors&gt;
+</pre></div>
+</div>
+<p>このファイルは次のように組み立てられています。</p>
+<ul class="simple">
+<li><p>テンプレートのキーワードが、テンプレートに書かれた順に出力されます。 <code class="docutils literal notranslate"><span class="pre">scf.energycutoff</span></code> と <code class="docutils literal notranslate"><span class="pre">scf.Kgrid</span></code> は <code class="docutils literal notranslate"><span class="pre">content</span></code> の値に置き換わっています。テンプレートのコメントは出力されません。</p></li>
+<li><p>小数は小数点以下 6 桁の表記になります (<code class="docutils literal notranslate"><span class="pre">300.0</span></code> は <code class="docutils literal notranslate"><span class="pre">300.000000</span></code> 、 <code class="docutils literal notranslate"><span class="pre">1.0e-6</span></code> は <code class="docutils literal notranslate"><span class="pre">1.000000e-06</span></code>)。整数と文字列はそのまま出力されます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> は <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">data_path</span></code> 、 <code class="docutils literal notranslate"><span class="pre">System.Name</span></code> は <code class="docutils literal notranslate"><span class="pre">content</span></code> の指定です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Species.Number</span></code> と <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code> には、構造に含まれる元素と、その擬原子軌道、擬ポテンシャルの名前が書かれます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Atoms.Number</span></code> と <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code> には、原子の位置がデカルト座標 (angstrom 単位) で書かれます。各行の末尾の 2 つの数は up スピンと down スピンの電子数の初期値で、擬ポテンシャルの価電子数を半分ずつに分けた値です。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> には、セルの格子ベクトルが書かれます。</p></li>
+</ul>
+<p>ファイルを書き出さずに内容だけを確かめるには <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> を付けます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>OpenMX<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<section id="id6">
+<h3>基底の大きさを選ぶ<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>擬原子軌道の基底は、タスクの <code class="docutils literal notranslate"><span class="pre">precision</span></code> で選びます。cif2x には、OpenMX のマニュアルが元素ごとに推奨する 3 段階の基底が組み込まれています。NaCl の場合、 <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code> に書かれる基底は次のようになります。</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">precision</span></code></p></th>
+<th class="head"><p>Na</p></th>
+<th class="head"><p>Cl</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quick</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Na9.0-s3p2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cl7.0-s2p2d1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">standard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Na9.0-s3p2d1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cl7.0-s2p2d1f1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">precise</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Na9.0-s3p2d2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cl7.0-s3p2d2f1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p><code class="docutils literal notranslate"><span class="pre">precision</span></code> を指定しない場合は <code class="docutils literal notranslate"><span class="pre">quick</span></code> が使われます。</p>
+</section>
+</section>
+<section id="id7">
+<h2>分子の構造データを使う<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>XYZ 形式などの分子の構造データを与える場合は、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションに <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> を指定します。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/openmx/Methane_xyz</span></code> は、メタン分子の例です。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cell_shape</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../openmx3.9/DFT_DATA19</span>
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test.dat</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">template.in</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">system.name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Methane</span>
+<span class="w">    </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precise</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/openmx/Methane_xyz
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>OpenMX<span class="w"> </span>input.yaml<span class="w"> </span>Methane.xyz
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">cell_shape:</span> <span class="pre">auto</span></code> を指定すると、生成される入力ファイルに <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> は書かれず、セルの決定は OpenMX に任されます。元素種と原子の位置の部分は次のようになります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Species.Number                 2
+&lt;Definition.of.Atomic.Species
+H  H7.0-s2p2d1  H_PBE19
+C  C6.0-s3p2d2  C_PBE19
+Definition.of.Atomic.Species&gt;
+Atoms.Number                   5
+Atoms.SpeciesAndCoordinates.Unit Ang
+&lt;Atoms.SpeciesAndCoordinates
+1  H  -0.889980  -0.629310  0.000000  0.500000  0.500000
+2  H  0.000000  0.629310  -0.889980  0.500000  0.500000
+3  H  0.000000  0.629310  0.889980  0.500000  0.500000
+4  H  0.889980  -0.629310  0.000000  0.500000  0.500000
+5  C  0.000000  0.000000  0.000000  2.000000  2.000000
+Atoms.SpeciesAndCoordinates&gt;
+</pre></div>
+</div>
+<p>原子は元素ごとにまとめて並べられるので、構造データのファイルに書かれた順とは異なることがあります (この例のファイルでは C が先頭です)。</p>
+<p>セルの大きさを自分で決める場合は、 <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> に一辺の長さ、または 3 辺の長さのリストを angstrom 単位で指定します。この場合は、その大きさのセルが <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> に書かれます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cell_shape</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
+</pre></div>
+</div>
+<p>なお、分子の計算では、テンプレートの計算条件も分子向けにします。このサンプルのテンプレートでは、 <code class="docutils literal notranslate"><span class="pre">scf.EigenvalueSolver</span></code> を <code class="docutils literal notranslate"><span class="pre">cluster</span></code> にしています。</p>
+</section>
+<section id="id8">
+<h2>次に読むところ<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>指定できるパラメータの一覧: <a class="reference internal" href="parameters.html#sec-cif2x-openmx-parameters"><span class="std std-ref">OpenMX 向けパラメータ</span></a></p></li>
+<li><p>cif2x が決める項目のまとめ: <a class="reference internal" href="generated.html#sec-cif2x-openmx-generated"><span class="std std-ref">自動で決まる項目</span></a></p></li>
+<li><p>カットオフなどを変えた入力をまとめて生成する方法: <a class="reference internal" href="../sweep.html#sec-cif2x-sweep"><span class="std std-ref">パラメータセットを指定する</span></a></p></li>
+<li><p>エラーメッセージの意味と対処: <a class="reference internal" href="../../appendix/troubleshooting.html#sec-troubleshooting"><span class="std std-ref">トラブルシューティング</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="2.6. OpenMX" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters.html" class="btn btn-neutral float-right" title="2.6.2. OpenMX 向けパラメータ" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

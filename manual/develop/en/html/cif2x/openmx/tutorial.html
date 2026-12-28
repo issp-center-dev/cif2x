@@ -1,0 +1,375 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.6.1. Tutorial &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.6.2. Parameters for OpenMX" href="parameters.html" />
+    <link rel="prev" title="2.6. OpenMX" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.6. OpenMX</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.6.1. Tutorial</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#preparation">Preparation</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#input-parameter-file">Input parameter file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#template">Template</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#generating-the-input-file">Generating the input file</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#using-the-structure-data-of-a-molecule">Using the structure data of a molecule</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-to-go-next">Where to go next</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.6.2. Parameters for OpenMX</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.6.3. What is determined automatically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.6.4. Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../akaikkr/index.html">2.7. AkaiKKR</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.6. </span>OpenMX</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.6.1. </span>Tutorial</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/openmx/tutorial.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="tutorial">
+<span id="sec-cif2x-openmx-tutorial"></span><h1><span class="section-number">2.6.1. </span>Tutorial<a class="headerlink" href="#tutorial" title="Link to this heading"></a></h1>
+<p>This tutorial generates an OpenMX input file for NaCl. The files are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/openmx/NaCl</span></code>.</p>
+<p>For the OpenMX target, one task generates one input file. Its content is determined as follows.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 35.0%" />
+<col style="width: 65.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Content of the input file</p></th>
+<th class="head"><p>Where it comes from</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Keywords of the calculation conditions</p></td>
+<td><p>The template, and <code class="docutils literal notranslate"><span class="pre">content</span></code> of the input parameter file</p></td>
+</tr>
+<tr class="row-odd"><td><p>Definition of the species (pseudo-atomic orbitals and pseudo-potentials)</p></td>
+<td><p>A table built into cif2x. <code class="docutils literal notranslate"><span class="pre">precision</span></code> of the task chooses the basis set</p></td>
+</tr>
+<tr class="row-even"><td><p>Atomic positions and the cell</p></td>
+<td><p>The crystal structure data</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">data_path</span></code> of the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section</p></td>
+</tr>
+</tbody>
+</table>
+<section id="preparation">
+<h2>Preparation<a class="headerlink" href="#preparation" title="Link to this heading"></a></h2>
+<p>Prepare the following.</p>
+<ul class="simple">
+<li><p><strong>Crystal structure data</strong>: <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> in this example.</p></li>
+<li><p><strong>An input parameter file</strong>: <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> in this example.</p></li>
+<li><p><strong>A template</strong> (optional): an OpenMX input file with the calculation conditions. It is <code class="docutils literal notranslate"><span class="pre">template.in</span></code> in this example.</p></li>
+</ul>
+<p>The files of the pseudo-atomic orbitals and the pseudo-potentials (the directory <code class="docutils literal notranslate"><span class="pre">DFT_DATA19</span></code> of OpenMX) are not needed to generate the input file. cif2x does not read these files; it only writes the names of the pseudo-atomic orbitals and pseudo-potentials to use into the input file. OpenMX reads the files from the directory of <code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> when the calculation is run.</p>
+</section>
+<section id="input-parameter-file">
+<h2>Input parameter file<a class="headerlink" href="#input-parameter-file" title="Link to this heading"></a></h2>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../openmx3.9/DFT_DATA19</span>
+
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test.dat</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">template.in</span>
+<span class="w">    </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precise</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">System.Name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">NaCl</span>
+<span class="w">      </span><span class="nt">scf.energycutoff</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">200</span>
+<span class="w">      </span><span class="nt">scf.Kgrid</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">6</span><span class="p p-Indicator">]</span>
+</pre></div>
+</div>
+<p>The <code class="docutils literal notranslate"><span class="pre">structure</span></code> section tells how the crystal structure data are handled. Nothing is given in this example, so the cell written in <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> (the conventional cell with eight atoms) is used as it is.</p>
+<p><code class="docutils literal notranslate"><span class="pre">data_path</span></code> of the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section gives the directory that holds the files of the pseudo-atomic orbitals and the pseudo-potentials. The value is written to <code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> of the input file as it is. Change it to suit the environment in which the calculation is run.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">tasks</span></code> section describes the input file to generate.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">output_file</span></code>: the name of the file to write.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">template</span></code>: the template file.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">precision</span></code>: the size of the basis set of the pseudo-atomic orbitals, one of <code class="docutils literal notranslate"><span class="pre">quick</span></code>, <code class="docutils literal notranslate"><span class="pre">standard</span></code>, and <code class="docutils literal notranslate"><span class="pre">precise</span></code>. It is written at the same level as <code class="docutils literal notranslate"><span class="pre">output_file</span></code>, not inside <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code>: the keywords of OpenMX and their values. When the template has the same keyword, the value written here takes precedence. The keywords are case-insensitive. A value given as a list is written on one line, separated by spaces.</p></li>
+</ul>
+</section>
+<section id="template">
+<h2>Template<a class="headerlink" href="#template" title="Link to this heading"></a></h2>
+<p>The file <code class="docutils literal notranslate"><span class="pre">template.in</span></code> given as <code class="docutils literal notranslate"><span class="pre">template</span></code> is as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#
+# SCF or Electronic System
+#
+
+scf.XcType                 GGA-PBE     # LDA|LSDA-CA|LSDA-PW|GGA-PBE
+scf.SpinPolarization       off         # On|Off|NC
+scf.ElectronicTemperature  300.0       # default=300 (K)
+scf.energycutoff           150         # default=150 (Ry)
+scf.maxIter                100         # default=40
+scf.EigenvalueSolver       band        # DC|GDC|Cluster|Band
+scf.Kgrid                  4 4 4
+scf.Mixing.Type            rmm-diisk   # Simple|Rmm-Diis|Gr-Pulay|Kerker|Rmm-Diisk
+scf.criterion              1.0e-6      # default=1.0e-6 (Hartree)
+
+#
+# MD or Geometry Optimization
+#
+
+MD.Type                    nomd        # Nomd|Opt|NVE|NVT_VS|NVT_NH
+</pre></div>
+</div>
+<p>A template is written in the format of an OpenMX input file. Everything from <code class="docutils literal notranslate"><span class="pre">#</span></code> to the end of a line is skipped as a comment. The calculation conditions that stay the same from material to material and from run to run can be written in the template, and those that change can be overridden in <code class="docutils literal notranslate"><span class="pre">content</span></code>. In this example, <code class="docutils literal notranslate"><span class="pre">scf.energycutoff</span></code> and <code class="docutils literal notranslate"><span class="pre">scf.Kgrid</span></code> are overridden by <code class="docutils literal notranslate"><span class="pre">content</span></code>. The species and the atomic positions are generated by cif2x from the crystal structure data, so they need not be written in the template.</p>
+</section>
+<section id="generating-the-input-file">
+<h2>Generating the input file<a class="headerlink" href="#generating-the-input-file" title="Link to this heading"></a></h2>
+<p>Run cif2x with the input parameter file and the crystal structure data.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/openmx/NaCl
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>OpenMX<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">test.dat</span></code>, the name given as <code class="docutils literal notranslate"><span class="pre">output_file</span></code>, is written to the directory in which cif2x is run. To write it to another directory, give <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> in the task. The generated file looks as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>scf.XcType                     GGA-PBE
+scf.SpinPolarization           off
+scf.ElectronicTemperature      300.000000
+scf.energycutoff               200
+scf.maxIter                    100
+scf.EigenvalueSolver           band
+scf.Kgrid                      6 6 6
+scf.Mixing.Type                rmm-diisk
+scf.criterion                  1.000000e-06
+MD.Type                        nomd
+DATA.PATH                      ../openmx3.9/DFT_DATA19
+System.Name                    NaCl
+Species.Number                 2
+&lt;Definition.of.Atomic.Species
+Na  Na9.0-s3p2d2  Na_PBE19
+Cl  Cl7.0-s3p2d2f1  Cl_PBE19
+Definition.of.Atomic.Species&gt;
+Atoms.Number                   8
+Atoms.SpeciesAndCoordinates.Unit Ang
+&lt;Atoms.SpeciesAndCoordinates
+1  Na  0.000000  0.000000  0.000000  4.500000  4.500000
+2  Na  0.000000  2.810000  2.810000  4.500000  4.500000
+3  Na  2.810000  0.000000  2.810000  4.500000  4.500000
+4  Na  2.810000  2.810000  0.000000  4.500000  4.500000
+5  Cl  2.810000  2.810000  2.810000  3.500000  3.500000
+6  Cl  2.810000  0.000000  0.000000  3.500000  3.500000
+7  Cl  0.000000  2.810000  0.000000  3.500000  3.500000
+8  Cl  0.000000  0.000000  2.810000  3.500000  3.500000
+Atoms.SpeciesAndCoordinates&gt;
+Atoms.UnitVectors.Unit         Ang
+&lt;Atoms.UnitVectors
+5.620000  0.000000  0.000000
+0.000000  5.620000  0.000000
+0.000000  0.000000  5.620000
+Atoms.UnitVectors&gt;
+</pre></div>
+</div>
+<p>The file is put together as follows.</p>
+<ul class="simple">
+<li><p>The keywords of the template are written in the order of the template. <code class="docutils literal notranslate"><span class="pre">scf.energycutoff</span></code> and <code class="docutils literal notranslate"><span class="pre">scf.Kgrid</span></code> are replaced by the values of <code class="docutils literal notranslate"><span class="pre">content</span></code>. The comments of the template are not carried over.</p></li>
+<li><p>Decimal numbers are written with six digits after the decimal point (<code class="docutils literal notranslate"><span class="pre">300.0</span></code> becomes <code class="docutils literal notranslate"><span class="pre">300.000000</span></code>, and <code class="docutils literal notranslate"><span class="pre">1.0e-6</span></code> becomes <code class="docutils literal notranslate"><span class="pre">1.000000e-06</span></code>). Integers and strings are written as they are.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">DATA.PATH</span></code> is <code class="docutils literal notranslate"><span class="pre">data_path</span></code> of the <code class="docutils literal notranslate"><span class="pre">optional</span></code> section, and <code class="docutils literal notranslate"><span class="pre">System.Name</span></code> is the one given in <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Species.Number</span></code> and <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code> hold the elements of the structure with the names of their pseudo-atomic orbitals and pseudo-potentials.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Atoms.Number</span></code> and <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code> hold the atomic positions in Cartesian coordinates (in angstrom). The two numbers at the end of each line are the initial numbers of up-spin and down-spin electrons, each half the valence electrons of the pseudo-potential.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> holds the lattice vectors of the cell.</p></li>
+</ul>
+<p>To check the content without writing any file, add <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>OpenMX<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif
+</pre></div>
+</div>
+<section id="choosing-the-size-of-the-basis-set">
+<h3>Choosing the size of the basis set<a class="headerlink" href="#choosing-the-size-of-the-basis-set" title="Link to this heading"></a></h3>
+<p>The basis set of the pseudo-atomic orbitals is chosen by <code class="docutils literal notranslate"><span class="pre">precision</span></code> of the task. cif2x has the three levels of basis sets built in that the OpenMX manual recommends for each element. For NaCl, the basis sets written to <code class="docutils literal notranslate"><span class="pre">Definition.of.Atomic.Species</span></code> are as follows.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 25.0%" />
+<col style="width: 35.0%" />
+<col style="width: 40.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">precision</span></code></p></th>
+<th class="head"><p>Na</p></th>
+<th class="head"><p>Cl</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quick</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Na9.0-s3p2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cl7.0-s2p2d1</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">standard</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Na9.0-s3p2d1</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cl7.0-s2p2d1f1</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">precise</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Na9.0-s3p2d2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Cl7.0-s3p2d2f1</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<p>Without <code class="docutils literal notranslate"><span class="pre">precision</span></code>, <code class="docutils literal notranslate"><span class="pre">quick</span></code> is used.</p>
+</section>
+</section>
+<section id="using-the-structure-data-of-a-molecule">
+<h2>Using the structure data of a molecule<a class="headerlink" href="#using-the-structure-data-of-a-molecule" title="Link to this heading"></a></h2>
+<p>For the structure data of a molecule, in XYZ format for example, give <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> in the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section. <code class="docutils literal notranslate"><span class="pre">sample/cif2x/openmx/Methane_xyz</span></code> is an example of a methane molecule.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cell_shape</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">auto</span>
+<span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">data_path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">../openmx3.9/DFT_DATA19</span>
+<span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">test.dat</span>
+<span class="w">    </span><span class="nt">template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">template.in</span>
+<span class="w">    </span><span class="nt">content</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">system.name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Methane</span>
+<span class="w">    </span><span class="nt">precision</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">precise</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>sample/cif2x/openmx/Methane_xyz
+$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>OpenMX<span class="w"> </span>input.yaml<span class="w"> </span>Methane.xyz
+</pre></div>
+</div>
+<p>With <code class="docutils literal notranslate"><span class="pre">cell_shape:</span> <span class="pre">auto</span></code>, no <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code> is written to the generated input file, and the cell is left to OpenMX. The part with the species and the atomic positions looks as follows.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Species.Number                 2
+&lt;Definition.of.Atomic.Species
+H  H7.0-s2p2d1  H_PBE19
+C  C6.0-s3p2d2  C_PBE19
+Definition.of.Atomic.Species&gt;
+Atoms.Number                   5
+Atoms.SpeciesAndCoordinates.Unit Ang
+&lt;Atoms.SpeciesAndCoordinates
+1  H  -0.889980  -0.629310  0.000000  0.500000  0.500000
+2  H  0.000000  0.629310  -0.889980  0.500000  0.500000
+3  H  0.000000  0.629310  0.889980  0.500000  0.500000
+4  H  0.889980  -0.629310  0.000000  0.500000  0.500000
+5  C  0.000000  0.000000  0.000000  2.000000  2.000000
+Atoms.SpeciesAndCoordinates&gt;
+</pre></div>
+</div>
+<p>The atoms are listed grouped by element, so their order may differ from that of the structure data file (in the file of this example, C comes first).</p>
+<p>To set the size of the cell yourself, give <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> the length of an edge, or a list of the lengths of the three edges, in angstrom. A cell of that size is then written to <code class="docutils literal notranslate"><span class="pre">Atoms.UnitVectors</span></code>.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">structure</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">cell_shape</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">12</span>
+</pre></div>
+</div>
+<p>Note that for a molecule the calculation conditions of the template should suit a molecule as well. The template of this sample sets <code class="docutils literal notranslate"><span class="pre">scf.EigenvalueSolver</span></code> to <code class="docutils literal notranslate"><span class="pre">cluster</span></code>.</p>
+</section>
+<section id="where-to-go-next">
+<h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The list of the parameters: <a class="reference internal" href="parameters.html#sec-cif2x-openmx-parameters"><span class="std std-ref">Parameters for OpenMX</span></a></p></li>
+<li><p>A summary of what cif2x decides: <a class="reference internal" href="generated.html#sec-cif2x-openmx-generated"><span class="std std-ref">What is determined automatically</span></a></p></li>
+<li><p>Generating inputs for several cutoffs and the like at once: <a class="reference internal" href="../sweep.html#sec-cif2x-sweep"><span class="std std-ref">Specifying parameter sets</span></a></p></li>
+<li><p>The meaning of the error messages and what to do about them: <a class="reference internal" href="../../appendix/troubleshooting.html#sec-troubleshooting"><span class="std std-ref">Troubleshooting</span></a></p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="2.6. OpenMX" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="parameters.html" class="btn btn-neutral float-right" title="2.6.2. Parameters for OpenMX" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

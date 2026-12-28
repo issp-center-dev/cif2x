@@ -206,7 +206,7 @@
 <p>このほか、構造データの内容に応じて次のように扱います。</p>
 <ul class="simple">
 <li><p><strong>磁気モーメントを持つ構造データ</strong> (mCIF など): モーメントを各ターゲットの入力に反映します (Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> 、VASP の <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> など)。スピン分極の指定がなければ、スピン分極計算の設定も加えます。AkaiKKR では磁気モーメントを使いません。</p></li>
-<li><p><strong>分子の構造データ</strong> (XYZ 形式など): 周期構造として読めないデータは孤立分子として扱い、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> で指定した箱の中央に置きます。この場合 <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> の指定は必須です。</p></li>
+<li><p><strong>分子の構造データ</strong> (XYZ 形式など): 周期構造として読めないデータは孤立分子として扱い、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> で指定した箱に、重心が原点に来るように置きます。この場合 <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> の指定は必須です。</p></li>
 <li><p><strong>部分占有 (不規則) サイトを持つ構造データ</strong>: Quantum ESPRESSO、VASP、OpenMX では扱えず、エラーになります。AkaiKKR では扱えます。</p></li>
 <li><p><strong>酸化数つきの元素</strong> (<code class="docutils literal notranslate"><span class="pre">Na+</span></code> など): 酸化数は使わず、元素として扱います。</p></li>
 </ul>

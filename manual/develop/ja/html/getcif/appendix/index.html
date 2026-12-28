@@ -96,19 +96,22 @@
 <h2><span class="section-number">3.5.1. </span>検索条件 (properties)<a class="headerlink" href="#properties" title="Link to this heading"></a></h2>
 <p>properties に指定できる項目と、その項目がどのような値を取るかを以下にまとめます。</p>
 <p>Materials Project API のクライアントアプリケーションの一つとして mp-api パッケージが Materials Project から公開されており、getcif はこのライブラリを利用してデータベースへの接続を行います。
-以下は MPRester クラスの materials.summary.search メソッドのパラメータに対応します。
-(以下の表は materials.summary.search のソースコードのコメントから転記しました。)</p>
+以下の表は、getcif が受け付ける検索条件の一覧です。各項目は MPRester クラスの materials.summary.search メソッドのパラメータに対応しています。
+表の出典は mp-api のソースコードです。型と説明は、materials.summary.search のソースコードのコメントから転記しました。この表は mp-api 0.47.0 に準拠しています。</p>
+<p>同じ一覧 (キーワードと型) は <code class="docutils literal notranslate"><span class="pre">getcif</span> <span class="pre">-h</span></code> でも表示できます。インストールされている mp-api のバージョンによっては、mp-api が受け付けるパラメータがこの表と異なる場合があります。getcif で指定できるのは、この表に載っている項目です。</p>
 <p>値の型の表記は次のとおりです。</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">str</span></code>: 文字列型</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">List[str]</span></code>:  文字列型のリスト</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">str</span> <span class="pre">|</span> <span class="pre">List[str]</span></code>: 単一の文字列、または、文字列型のリスト</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">int</span></code>: 整数型</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">|</span> <span class="pre">List[int]</span></code>: 単一の整数、または、整数のリスト</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">bool</span></code>: 真偽値 (true または false)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Tuple[float,float]</span></code>: 実数値 2つからなる組 (リスト)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Tuple[int,int]</span></code>: 整数値 2つからなる組 (リスト)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">int</span> <span class="pre">|</span> <span class="pre">Tuple[int,int]</span></code>: 単一の整数、または、整数値 2つからなる組 (リスト)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">CrystalSystem</span></code>: 結晶のタイプを表す文字列。Triclinic, Monoclinic, Orthorhombic, Tetragonal, Trigonal, Hexagonal, Cubic のいずれか。</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">List[HasProps]</span></code>: 特性値のタイプを表す文字列のリスト。特性値は emmet.core.summary に定義されている。以下のいずれかの値を取る。</p>
+<li><p><code class="docutils literal notranslate"><span class="pre">List[HasProps]</span> <span class="pre">|</span> <span class="pre">List[str]</span></code>: 特性値のタイプを表す文字列のリスト。特性値は emmet.core.summary に定義されている。以下のいずれかの値を取る。</p>
 <blockquote>
 <div><p>absorption,
 bandstructure,
@@ -164,83 +167,91 @@ xas</p>
 </tr>
 <tr class="row-odd"><td><p>chemsys</p></td>
 <td><p>str | List[str]</p></td>
-<td><p>A chemical system, list of chemical systems (e.g., Li-Fe-O, Si-*, [Si-O, Li-Fe-P]), or single formula (e.g., Fe2O3, Si*).</p></td>
+<td><p>A chemical system or list of chemical systems (e.g., Li-Fe-O, Si-*, [Si-O, Li-Fe-P]).</p></td>
 </tr>
 <tr class="row-even"><td><p>crystal_system</p></td>
 <td><p>CrystalSystem</p></td>
-<td><p>Crystal system of material.</p></td>
+<td><p>Crystal system(s) of the materials.</p></td>
 </tr>
-<tr class="row-odd"><td><p>density</p></td>
+<tr class="row-odd"><td><p>db_version</p></td>
+<td><p>str</p></td>
+<td><p>Database version to download when no filters are given (full dataset), e.g. &quot;2026.04.13&quot; or &quot;latest&quot;. Defaults to the rester's version.</p></td>
+</tr>
+<tr class="row-even"><td><p>density</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum density to consider.</p></td>
 </tr>
-<tr class="row-even"><td><p>deprecated</p></td>
+<tr class="row-odd"><td><p>deprecated</p></td>
 <td><p>bool</p></td>
 <td><p>Whether the material is tagged as deprecated.</p></td>
 </tr>
-<tr class="row-odd"><td><p>e_electronic</p></td>
+<tr class="row-even"><td><p>e_electronic</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum electronic dielectric constant to consider.</p></td>
 </tr>
-<tr class="row-even"><td><p>e_ionic</p></td>
+<tr class="row-odd"><td><p>e_ionic</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum ionic dielectric constant to consider.</p></td>
 </tr>
-<tr class="row-odd"><td><p>e_total</p></td>
+<tr class="row-even"><td><p>e_total</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum total dielectric constant to consider.</p></td>
 </tr>
-<tr class="row-even"><td><p>efermi</p></td>
+<tr class="row-odd"><td><p>efermi</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum fermi energy in eV to consider.</p></td>
 </tr>
-<tr class="row-odd"><td><p>elastic_anisotropy</p></td>
+<tr class="row-even"><td><p>elastic_anisotropy</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum value to consider for the elastic anisotropy.</p></td>
 </tr>
-<tr class="row-even"><td><p>elements</p></td>
+<tr class="row-odd"><td><p>elements</p></td>
 <td><p>List[str]</p></td>
 <td><p>A list of elements.</p></td>
 </tr>
-<tr class="row-odd"><td><p>energy_above_hull</p></td>
+<tr class="row-even"><td><p>energy_above_hull</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum energy above the hull in eV/atom to consider.</p></td>
 </tr>
-<tr class="row-even"><td><p>equilibrium_reaction_energy</p></td>
+<tr class="row-odd"><td><p>equilibrium_reaction_energy</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum equilibrium reaction energy in eV/atom to consider.</p></td>
 </tr>
-<tr class="row-odd"><td><p>exclude_elements</p></td>
+<tr class="row-even"><td><p>exclude_elements</p></td>
 <td><p>List[str]</p></td>
 <td><p>List of elements to exclude.</p></td>
 </tr>
-<tr class="row-even"><td><p>formation_energy</p></td>
+<tr class="row-odd"><td><p>formation_energy</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum formation energy in eV/atom to consider.</p></td>
 </tr>
-<tr class="row-odd"><td><p>formula</p></td>
+<tr class="row-even"><td><p>formula</p></td>
 <td><p>str | List[str]</p></td>
 <td><p>A formula including anonymized formula or wild cards (e.g., Fe2O3, ABO3, Si*). A list of chemical formulas can also be passed (e.g., [Fe2O3, ABO3]).</p></td>
 </tr>
-<tr class="row-even"><td><p>g_reuss</p></td>
+<tr class="row-odd"><td><p>g_reuss</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum value in GPa to consider for the Reuss average of the shear modulus.</p></td>
 </tr>
-<tr class="row-odd"><td><p>g_voigt</p></td>
+<tr class="row-even"><td><p>g_voigt</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum value in GPa to consider for the Voigt average of the shear modulus.</p></td>
 </tr>
-<tr class="row-even"><td><p>g_vrh</p></td>
+<tr class="row-odd"><td><p>g_vrh</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum value in GPa to consider for the Voigt-Reuss-Hill average of the shear modulus.</p></td>
 </tr>
-<tr class="row-odd"><td><p>has_props</p></td>
-<td><p>List[HasProps]</p></td>
+<tr class="row-even"><td><p>has_props</p></td>
+<td><p>List[HasProps] | List[str]</p></td>
 <td><p>The calculated properties available for the material.</p></td>
 </tr>
-<tr class="row-even"><td><p>has_reconstructed</p></td>
+<tr class="row-odd"><td><p>has_reconstructed</p></td>
 <td><p>bool</p></td>
 <td><p>Whether the entry has any reconstructed surfaces.</p></td>
+</tr>
+<tr class="row-even"><td><p>include_gnome</p></td>
+<td><p>bool</p></td>
+<td><p>Whether to include materials from GNoMe dataset.</p></td>
 </tr>
 <tr class="row-odd"><td><p>is_gap_direct</p></td>
 <td><p>bool</p></td>
@@ -271,19 +282,19 @@ xas</p>
 <td><p>Magnetic ordering of the material.</p></td>
 </tr>
 <tr class="row-even"><td><p>material_ids</p></td>
-<td><p>List[str]</p></td>
-<td><p>List of Materials Project IDs to return data for.</p></td>
+<td><p>str | List[str]</p></td>
+<td><p>A single Material ID string or list of strings (e.g., mp-149, [mp-149, mp-13]).</p></td>
 </tr>
 <tr class="row-odd"><td><p>n</p></td>
 <td><p>Tuple[float,float]</p></td>
 <td><p>Minimum and maximum refractive index to consider.</p></td>
 </tr>
 <tr class="row-even"><td><p>num_elements</p></td>
-<td><p>Tuple[int,int]</p></td>
-<td><p>Minimum and maximum number of elements to consider.</p></td>
+<td><p>int | Tuple[int,int]</p></td>
+<td><p>Alias for nelements, deprecated. Minimum and maximum number of elements to consider.</p></td>
 </tr>
 <tr class="row-odd"><td><p>num_sites</p></td>
-<td><p>Tuple[int,int]</p></td>
+<td><p>int | Tuple[int,int]</p></td>
 <td><p>Minimum and maximum number of sites to consider.</p></td>
 </tr>
 <tr class="row-even"><td><p>num_magnetic_sites</p></td>
@@ -311,12 +322,12 @@ xas</p>
 <td><p>Minimum and maximum shape factor values to consider.</p></td>
 </tr>
 <tr class="row-even"><td><p>spacegroup_number</p></td>
-<td><p>int</p></td>
-<td><p>Space group number of material.</p></td>
+<td><p>int | List[int]</p></td>
+<td><p>Space group number(s) of materials.</p></td>
 </tr>
 <tr class="row-odd"><td><p>spacegroup_symbol</p></td>
-<td><p>str</p></td>
-<td><p>Space group symbol of the material in international short symbol notation.</p></td>
+<td><p>str | List[str]</p></td>
+<td><p>Space group symbol(s) of the materials in international short symbol notation.</p></td>
 </tr>
 <tr class="row-even"><td><p>surface_energy_anisotropy</p></td>
 <td><p>Tuple[float,float]</p></td>
@@ -363,7 +374,7 @@ xas</p>
 </section>
 <section id="fields">
 <h2><span class="section-number">3.5.2. </span>出力項目 (fields)<a class="headerlink" href="#fields" title="Link to this heading"></a></h2>
-<p>fields に指定できる項目を以下に列挙します。</p>
+<p>fields に指定できる項目を以下に列挙します。これは getcif が受け付ける項目の一覧で、 <code class="docutils literal notranslate"><span class="pre">getcif</span> <span class="pre">-h</span></code> でも表示できます。出典は mp-api の materials.summary が返すデータの項目 (<code class="docutils literal notranslate"><span class="pre">available_fields</span></code>) で、この一覧は mp-api 0.47.0 に準拠しています。インストールされている mp-api のバージョンによっては、mp-api が返す項目がこの一覧と異なる場合があります。</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>band_gap
 bandstructure
 builder_meta
@@ -390,7 +401,6 @@ elements
 energy_above_hull
 energy_per_atom
 equilibrium_reaction_energy_per_atom
-es_source_calc_id
 formation_energy_per_atom
 formula_anonymous
 formula_pretty
@@ -411,7 +421,9 @@ num_magnetic_sites
 num_unique_magnetic_sites
 ordering
 origins
+phonon_IDs
 possible_species
+prop_origins
 property_name
 shape_factor
 shear_modulus

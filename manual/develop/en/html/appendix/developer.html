@@ -53,7 +53,8 @@
 <li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">4.1. Troubleshooting</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. Extension guide</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#adding-modes-of-quantum-espresso">4.2.1. Adding modes of Quantum ESPRESSO</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#directory-structure">4.2.2. Directory structure</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#updating-the-lists-of-getcif-parameters">4.2.2. Updating the lists of getcif parameters</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#directory-structure">4.2.3. Directory structure</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="about.html">4.3. License, contributors, and release history</a></li>
@@ -120,8 +121,23 @@ The method <code class="docutils literal notranslate"><span class="pre">update_c
 </div>
 <p>The functions for cards are gathered in <code class="docutils literal notranslate"><span class="pre">src/cif2x/qe/cards.py</span></code> with the function names as <code class="docutils literal notranslate"><span class="pre">generate_{card</span> <span class="pre">name}</span></code>. These functions takes parameters for card blocks as argument, and returns a dictionary containing the card name, the options, and the data field.</p>
 </section>
+<section id="updating-the-lists-of-getcif-parameters">
+<h2><span class="section-number">4.2.2. </span>Updating the lists of getcif parameters<a class="headerlink" href="#updating-the-lists-of-getcif-parameters" title="Link to this heading"></a></h2>
+<p>The search conditions and the fields that getcif accepts are defined in the class <code class="docutils literal notranslate"><span class="pre">QueryMaterialsProject</span></code> of <code class="docutils literal notranslate"><span class="pre">src/getcif/main.py</span></code>, as <code class="docutils literal notranslate"><span class="pre">query_table</span></code> (the keywords of the search conditions and their types) and <code class="docutils literal notranslate"><span class="pre">available_fields</span></code> (the fields). <code class="docutils literal notranslate"><span class="pre">getcif</span> <span class="pre">-h</span></code> prints them. The user guide carries the same lists, with descriptions, in <a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">Parameter List</span></a>. The source of the lists is the source code of mp-api.</p>
+<p>The lists are maintained as follows.</p>
+<ul>
+<li><p><strong>The user guide and getcif agree</strong>: <code class="docutils literal notranslate"><span class="pre">tests/test_getcif_tables.py</span></code> checks that the tables of the user guide (English and Japanese) are identical to <code class="docutils literal notranslate"><span class="pre">query_table</span></code> and <code class="docutils literal notranslate"><span class="pre">available_fields</span></code>. The test fails when they are not. When a list is changed, change <code class="docutils literal notranslate"><span class="pre">src/getcif/main.py</span></code> and the user guide in both languages together.</p></li>
+<li><p><strong>Differences from mp-api</strong>: the same test compares the lists of getcif with the parameters of <code class="docutils literal notranslate"><span class="pre">materials.summary.search</span></code> and the fields of the returned data in the installed mp-api. A difference does not fail the test; it is shown as a warning. getcif converts the values of the search conditions by type, so a parameter that is new in mp-api cannot be used as it is.</p></li>
+<li><p><strong>Check before a release</strong>: before a release, look at the differences as follows and decide whether to take them over. With the environment variable <code class="docutils literal notranslate"><span class="pre">GETCIF_STRICT_MP_API</span></code> set, the test fails when there is a difference, and shows it.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nv">GETCIF_STRICT_MP_API</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/test_getcif_tables.py
+</pre></div>
+</div>
+</li>
+</ul>
+<p>When a search condition is added, do not only add its type to <code class="docutils literal notranslate"><span class="pre">query_table</span></code>; make sure that <code class="docutils literal notranslate"><span class="pre">_find_properties()</span></code> has the conversion for values of that type. The version of mp-api that the lists follow is recorded in <code class="docutils literal notranslate"><span class="pre">table_version</span></code>, and the same version is stated by <code class="docutils literal notranslate"><span class="pre">getcif</span> <span class="pre">-h</span></code> and in the descriptions of the tables in the user guide. Update these together with the lists (the test checks the statement in the user guide).</p>
+</section>
 <section id="directory-structure">
-<h2><span class="section-number">4.2.2. </span>Directory structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h2>
+<h2><span class="section-number">4.2.3. </span>Directory structure<a class="headerlink" href="#directory-structure" title="Link to this heading"></a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">.</span>
 <span class="o">|--</span> <span class="n">CHANGELOG</span><span class="o">.</span><span class="n">md</span>
 <span class="o">|--</span> <span class="n">LICENSE</span>

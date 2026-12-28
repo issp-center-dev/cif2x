@@ -10,6 +10,45 @@
 テンプレート/``content`` の記述をそのまま使用します。これらが無いと ``pw.x``
 はエラーになるため、必ず記述してください。
 
+たとえば、セルの形と原子位置を緩和する ``vc-relax`` の入力は、次のように記述します。
+
+.. code-block:: yaml
+
+    tasks:
+      - mode: vc-relax
+        output_file: relax.in
+        template: pw.in_tmpl      # &control, &system, &electrons ネームリストを含む
+        content:
+          namelist:
+            ions:
+              ion_dynamics: bfgs
+            cell:
+              cell_dynamics: bfgs
+              press_conv_thr: 0.5
+          CELL_PARAMETERS:
+          ATOMIC_SPECIES:
+          ATOMIC_POSITIONS:
+            option: crystal
+          K_POINTS:
+            option: automatic
+
+生成される入力ファイルでは、 ``calculation`` が ``'vc-relax'`` になり、 ``&ions`` と ``&cell`` が記述したとおりに出力されます (関係する部分だけを示します)。
+
+.. code-block:: fortran
+
+    &control
+        calculation = 'vc-relax'
+    /
+    &ions
+        ion_dynamics = 'bfgs'
+    /
+    &cell
+        cell_dynamics = 'bfgs'
+        press_conv_thr = 0.5
+    /
+
+``&ions`` や ``&cell`` を書き忘れても cif2x はエラーや警告を出さないので、注意してください。特定の原子種を固定するには、 ``ATOMIC_POSITIONS`` の ``ignore_species`` を指定します (:ref:`sec-cif2x-qe-parameters`)。
+
 ``bands`` では ``content`` の K_POINTS オプションに ``crystal_b`` を指定します。
 経路は結晶対称性から ``pymatgen`` の高対称 k 経路を用いて生成されます。
 他の pw.x タスクと同様に、 ``&control``, ``&system``, ``&electrons`` の各ネームリストは
@@ -46,9 +85,13 @@
 Quantum ESPRESSO は既定で占有(価電子)バンドのみを計算するため、伝導帯を
 バンド構造に含めるには ``content.namelist.system`` で ``nbnd`` を明示的に指定してください。
 
-高対称点の座標は**標準プリミティブセル**で定義されるため、``bands`` では構造が
-そのセルである必要があります。``use_primitive: true``(かつ ``use_ibrav: false``)
-を指定してください。慣用セルやスーパーセルなど非標準の入力の場合、``cif2x`` は
+高対称点の座標は、pymatgen が**標準プリミティブセル**について与えるものです。
+``bands`` では ``use_primitive: true``(かつ ``use_ibrav: false``)を指定してください。
+このとき得られるプリミティブセルは、体心・面心・底心の格子や菱面体格子などで、
+基本ベクトルの取り方が標準プリミティブセルと違うことがあります。その場合 ``cif2x`` は、
+座標を出力される ``CELL_PARAMETERS`` のセルのものに換算します。
+慣用セルやスーパーセルの場合と、磁気モーメントを持つ構造データで基本ベクトルの
+取り方が違う場合は換算できません。``cif2x`` は
 警告(「band path: ... the path may be incorrect」)を出力し、サンプリングされる
 経路は出力される ``CELL_PARAMETERS`` と一致しません。
 

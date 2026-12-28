@@ -10,8 +10,10 @@
 properties に指定できる項目と、その項目がどのような値を取るかを以下にまとめます。
 
 Materials Project API のクライアントアプリケーションの一つとして mp-api パッケージが Materials Project から公開されており、getcif はこのライブラリを利用してデータベースへの接続を行います。
-以下は MPRester クラスの materials.summary.search メソッドのパラメータに対応します。
-(以下の表は materials.summary.search のソースコードのコメントから転記しました。)
+以下の表は、getcif が受け付ける検索条件の一覧です。各項目は MPRester クラスの materials.summary.search メソッドのパラメータに対応しています。
+表の出典は mp-api のソースコードです。型と説明は、materials.summary.search のソースコードのコメントから転記しました。この表は mp-api 0.47.0 に準拠しています。
+
+同じ一覧 (キーワードと型) は ``getcif -h`` でも表示できます。インストールされている mp-api のバージョンによっては、mp-api が受け付けるパラメータがこの表と異なる場合があります。getcif で指定できるのは、この表に載っている項目です。
 
 値の型の表記は次のとおりです。
 
@@ -19,11 +21,13 @@ Materials Project API のクライアントアプリケーションの一つと�
 - ``List[str]``:  文字列型のリスト
 - ``str | List[str]``: 単一の文字列、または、文字列型のリスト
 - ``int``: 整数型
+- ``int | List[int]``: 単一の整数、または、整数のリスト
 - ``bool``: 真偽値 (true または false)
 - ``Tuple[float,float]``: 実数値 2つからなる組 (リスト)
 - ``Tuple[int,int]``: 整数値 2つからなる組 (リスト)
+- ``int | Tuple[int,int]``: 単一の整数、または、整数値 2つからなる組 (リスト)
 - ``CrystalSystem``: 結晶のタイプを表す文字列。Triclinic, Monoclinic, Orthorhombic, Tetragonal, Trigonal, Hexagonal, Cubic のいずれか。
-- ``List[HasProps]``: 特性値のタイプを表す文字列のリスト。特性値は emmet.core.summary に定義されている。以下のいずれかの値を取る。
+- ``List[HasProps] | List[str]``: 特性値のタイプを表す文字列のリスト。特性値は emmet.core.summary に定義されている。以下のいずれかの値を取る。
 
     absorption,
     bandstructure,
@@ -77,10 +81,13 @@ Materials Project API のクライアントアプリケーションの一つと�
       - Minimum and maximum band gap in eV to consider.
     * - chemsys
       - str | List[str]
-      - A chemical system, list of chemical systems (e.g., Li-Fe-O, Si-\*, [Si-O, Li-Fe-P]), or single formula (e.g., Fe2O3, Si\*).
+      - A chemical system or list of chemical systems (e.g., Li-Fe-O, Si-\*, [Si-O, Li-Fe-P]).
     * - crystal_system
       - CrystalSystem
-      - Crystal system of material.
+      - Crystal system(s) of the materials.
+    * - db_version
+      - str
+      - Database version to download when no filters are given (full dataset), e.g. "2026.04.13" or "latest". Defaults to the rester's version.
     * - density
       - Tuple[float,float]
       - Minimum and maximum density to consider.
@@ -130,11 +137,14 @@ Materials Project API のクライアントアプリケーションの一つと�
       - Tuple[float,float]
       - Minimum and maximum value in GPa to consider for the Voigt-Reuss-Hill average of the shear modulus.
     * - has_props
-      - List[HasProps]
+      - List[HasProps] | List[str]
       - The calculated properties available for the material.
     * - has_reconstructed
       - bool
       - Whether the entry has any reconstructed surfaces.
+    * - include_gnome
+      - bool
+      - Whether to include materials from GNoMe dataset.
     * - is_gap_direct
       - bool
       - Whether the material has a direct band gap.
@@ -157,16 +167,16 @@ Materials Project API のクライアントアプリケーションの一つと�
       - Ordering
       - Magnetic ordering of the material.
     * - material_ids
-      - List[str]
-      - List of Materials Project IDs to return data for.
+      - str | List[str]
+      - A single Material ID string or list of strings (e.g., mp-149, [mp-149, mp-13]).
     * - n
       - Tuple[float,float]
       - Minimum and maximum refractive index to consider.
     * - num_elements
-      - Tuple[int,int]
-      - Minimum and maximum number of elements to consider.
+      - int | Tuple[int,int]
+      - Alias for nelements, deprecated. Minimum and maximum number of elements to consider.
     * - num_sites
-      - Tuple[int,int]
+      - int | Tuple[int,int]
       - Minimum and maximum number of sites to consider.
     * - num_magnetic_sites
       - Tuple[int,int]
@@ -187,11 +197,11 @@ Materials Project API のクライアントアプリケーションの一つと�
       - Tuple[float,float]
       - Minimum and maximum shape factor values to consider.
     * - spacegroup_number
-      - int
-      - Space group number of material.
+      - int | List[int]
+      - Space group number(s) of materials.
     * - spacegroup_symbol
-      - str
-      - Space group symbol of the material in international short symbol notation.
+      - str | List[str]
+      - Space group symbol(s) of the materials in international short symbol notation.
     * - surface_energy_anisotropy
       - Tuple[float,float]
       - Minimum and maximum surface energy anisotropy values to consider.
@@ -249,7 +259,7 @@ Materials Project API のクライアントアプリケーションの一つと�
 出力項目 (fields)
 ----------------------------------------------------------------
 
-fields に指定できる項目を以下に列挙します。
+fields に指定できる項目を以下に列挙します。これは getcif が受け付ける項目の一覧で、 ``getcif -h`` でも表示できます。出典は mp-api の materials.summary が返すデータの項目 (``available_fields``) で、この一覧は mp-api 0.47.0 に準拠しています。インストールされている mp-api のバージョンによっては、mp-api が返す項目がこの一覧と異なる場合があります。
 
 .. code:: text
 
@@ -279,7 +289,6 @@ fields に指定できる項目を以下に列挙します。
     energy_above_hull
     energy_per_atom
     equilibrium_reaction_energy_per_atom
-    es_source_calc_id
     formation_energy_per_atom
     formula_anonymous
     formula_pretty
@@ -300,7 +309,9 @@ fields に指定できる項目を以下に列挙します。
     num_unique_magnetic_sites
     ordering
     origins
+    phonon_IDs
     possible_species
+    prop_origins
     property_name
     shape_factor
     shear_modulus

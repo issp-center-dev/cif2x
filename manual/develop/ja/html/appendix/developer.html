@@ -54,7 +54,8 @@
 <li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">4.1. トラブルシューティング</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">4.2. 拡張ガイド</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#quantum-espresso-mode">4.2.1. Quantum ESPRESSO の mode を追加する</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#id2">4.2.2. ディレクトリ構成</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getcif">4.2.2. getcif のパラメータの一覧を更新する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#id2">4.2.3. ディレクトリ構成</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="about.html">4.3. ライセンス・開発貢献者・バージョン履歴</a></li>
@@ -124,8 +125,23 @@
 </div>
 <p>cardごとの関数は <code class="docutils literal notranslate"><span class="pre">src/cif2x/qe/cards.py</span></code> にまとめられており、関数名は <code class="docutils literal notranslate"><span class="pre">generate_{card名}</span></code> としています。この関数は card ブロックのパラメータを引数に取り、card名、option、dataフィールドからなる辞書データを返します。</p>
 </section>
+<section id="getcif">
+<h2><span class="section-number">4.2.2. </span>getcif のパラメータの一覧を更新する<a class="headerlink" href="#getcif" title="Link to this heading"></a></h2>
+<p>getcif が受け付ける検索条件と出力項目は、 <code class="docutils literal notranslate"><span class="pre">src/getcif/main.py</span></code> の <code class="docutils literal notranslate"><span class="pre">QueryMaterialsProject</span></code> クラスに、 <code class="docutils literal notranslate"><span class="pre">query_table</span></code> (検索条件のキーワードと型) と <code class="docutils literal notranslate"><span class="pre">available_fields</span></code> (出力項目) として定義されています。 <code class="docutils literal notranslate"><span class="pre">getcif</span> <span class="pre">-h</span></code> はこの内容を表示します。ユーザーガイドの <a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">パラメータリスト</span></a> には、同じ一覧を説明つきで載せています。一覧の出典は mp-api のソースコードです。</p>
+<p>一覧は次のように保守します。</p>
+<ul>
+<li><p><strong>ユーザーガイドと getcif の一致</strong>: <code class="docutils literal notranslate"><span class="pre">tests/test_getcif_tables.py</span></code> が、ユーザーガイド (日本語と英語) の表と <code class="docutils literal notranslate"><span class="pre">query_table</span></code> 、 <code class="docutils literal notranslate"><span class="pre">available_fields</span></code> が一致することを確かめます。一致しない場合、テストは失敗します。一覧を変更するときは、 <code class="docutils literal notranslate"><span class="pre">src/getcif/main.py</span></code> と、両方の言語のユーザーガイドを一緒に修正してください。</p></li>
+<li><p><strong>mp-api との差</strong>: 同じテストが、インストールされている mp-api の <code class="docutils literal notranslate"><span class="pre">materials.summary.search</span></code> のパラメータおよび返されるデータの項目と、getcif の一覧を比べます。差があってもテストは失敗せず、警告として表示されます。getcif は検索条件の値を型ごとに変換するので、mp-api に項目が増えても、そのままでは使えないためです。</p></li>
+<li><p><strong>リリース前の確認</strong>: リリースの前に、次のように差を確認し、取り込むかどうかを決めます。環境変数 <code class="docutils literal notranslate"><span class="pre">GETCIF_STRICT_MP_API</span></code> を設定すると、差がある場合にテストが失敗し、内容が表示されます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nv">GETCIF_STRICT_MP_API</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/test_getcif_tables.py
+</pre></div>
+</div>
+</li>
+</ul>
+<p>検索条件を追加するときは、 <code class="docutils literal notranslate"><span class="pre">query_table</span></code> に型を追加するだけでなく、その型の値を変換する処理が <code class="docutils literal notranslate"><span class="pre">_find_properties()</span></code> にあることを確かめてください。一覧が準拠する mp-api のバージョンは <code class="docutils literal notranslate"><span class="pre">table_version</span></code> に記録してあり、 <code class="docutils literal notranslate"><span class="pre">getcif</span> <span class="pre">-h</span></code> とユーザーガイドの表の説明にも同じバージョンを記しています。一覧を更新したら、これらも合わせて更新します (ユーザーガイドの記載はテストが確かめます)。</p>
+</section>
 <section id="id2">
-<h2><span class="section-number">4.2.2. </span>ディレクトリ構成<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<h2><span class="section-number">4.2.3. </span>ディレクトリ構成<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">.</span>
 <span class="o">|--</span> <span class="n">CHANGELOG</span><span class="o">.</span><span class="n">md</span>
 <span class="o">|--</span> <span class="n">LICENSE</span>

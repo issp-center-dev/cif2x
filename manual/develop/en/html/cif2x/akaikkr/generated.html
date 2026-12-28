@@ -1,0 +1,244 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2.7.3. What is determined automatically &mdash; cif2x Users Guide 1.2.0 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+
+  
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=6efca38a"></script>
+      <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+      <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="../../_static/copybutton.js?v=fecb921e"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="2.7.4. Samples" href="samples.html" />
+    <link rel="prev" title="2.7.2. Parameters for AkaiKKR" href="parameters.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            cif2x Users Guide
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../start/index.html">1. Getting started</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">2. Input file generator for first-principles calculations (cif2x)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../concepts.html">2.1. Basic concepts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../filespec/index.html">2.2. Input parameter file</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../sweep.html">2.3. Specifying parameter sets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../qe/index.html">2.4. Quantum ESPRESSO</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../vasp/index.html">2.5. VASP</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../openmx/index.html">2.6. OpenMX</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">2.7. AkaiKKR</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.7.1. Tutorial</a></li>
+<li class="toctree-l3"><a class="reference internal" href="parameters.html">2.7.2. Parameters for AkaiKKR</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">2.7.3. What is determined automatically</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#conversion-of-the-structure-data">Conversion of the structure data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#all-other-items">All other items</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#where-the-file-is-written">Where the file is written</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.7.4. Samples</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../respack/index.html">2.8. RESPACK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../getcif/index.html">3. A tool to retrieve crystallographic data from databases (getcif)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../appendix/index.html">4. Appendix</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">cif2x Users Guide</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">2. </span>Input file generator for first-principles calculations (cif2x)</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">2.7. </span>AkaiKKR</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">2.7.3. </span>What is determined automatically</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="../../_sources/cif2x/akaikkr/generated.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="what-is-determined-automatically">
+<span id="sec-cif2x-akaikkr-generated"></span><h1><span class="section-number">2.7.3. </span>What is determined automatically<a class="headerlink" href="#what-is-determined-automatically" title="Link to this heading"></a></h1>
+<p>This page summarizes what cif2x decides for the AkaiKKR target and what it writes out as given. For the ideas common to all targets, see <a class="reference internal" href="../concepts.html#sec-cif2x-concepts"><span class="std std-ref">Basic concepts</span></a>.</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Item</p></th>
+<th class="head"><p>How it is determined</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">brvtyp</span></code> and the lattice parameters (<code class="docutils literal notranslate"><span class="pre">a</span></code>, <code class="docutils literal notranslate"><span class="pre">c/a</span></code>, <code class="docutils literal notranslate"><span class="pre">b/a</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, <code class="docutils literal notranslate"><span class="pre">gamma</span></code>)</p></td>
+<td><p>Determined by the crystal structure data.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The types (<code class="docutils literal notranslate"><span class="pre">ntyp</span></code>, the type names, <code class="docutils literal notranslate"><span class="pre">ncmp</span></code>, <code class="docutils literal notranslate"><span class="pre">mxl</span></code>, <code class="docutils literal notranslate"><span class="pre">anclr</span></code>, <code class="docutils literal notranslate"><span class="pre">conc</span></code>)</p></td>
+<td><p>Determined by the crystal structure data.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">rmt</span></code>, <code class="docutils literal notranslate"><span class="pre">field</span></code></p></td>
+<td><p>0.0 if not given. A list in <code class="docutils literal notranslate"><span class="pre">content</span></code> with one value per type is used instead.</p></td>
+</tr>
+<tr class="row-odd"><td><p>The atomic positions (<code class="docutils literal notranslate"><span class="pre">natm</span></code>, <code class="docutils literal notranslate"><span class="pre">atmicx</span></code>, <code class="docutils literal notranslate"><span class="pre">atmtyp</span></code>)</p></td>
+<td><p>Determined by the crystal structure data.</p></td>
+</tr>
+<tr class="row-even"><td><p>All other items (<code class="docutils literal notranslate"><span class="pre">go</span></code>, <code class="docutils literal notranslate"><span class="pre">potentialfile</span></code>, <code class="docutils literal notranslate"><span class="pre">edelt</span></code> to <code class="docutils literal notranslate"><span class="pre">pmix</span></code>)</p></td>
+<td><p>Written out as given in the template and <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+<p>The items determined by the crystal structure data are replaced by the values that cif2x obtains, whatever is written in the template or <code class="docutils literal notranslate"><span class="pre">content</span></code>.</p>
+<section id="conversion-of-the-structure-data">
+<h2>Conversion of the structure data<a class="headerlink" href="#conversion-of-the-structure-data" title="Link to this heading"></a></h2>
+<p>In an AkaiKKR input, the crystal structure is given by the type of the Bravais lattice (<code class="docutils literal notranslate"><span class="pre">brvtyp</span></code>) and the lattice parameters, together with the types and the positions of the atoms. <code class="docutils literal notranslate"><span class="pre">cif2x</span></code> determines them from the crystal structure data as follows. The conversion is taken over from AkaiKKRPythonUtil and is part of <code class="docutils literal notranslate"><span class="pre">cif2x</span></code>; no additional package is needed.</p>
+<ul class="simple">
+<li><p>The symmetry of the structure is analyzed, and the standardized conventional cell is obtained. The result is the same whether the structure data hold a primitive cell or a conventional cell.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">brvtyp</span></code> (<code class="docutils literal notranslate"><span class="pre">fcc</span></code>, <code class="docutils literal notranslate"><span class="pre">bcc</span></code>, <code class="docutils literal notranslate"><span class="pre">hcp</span></code>, <code class="docutils literal notranslate"><span class="pre">rhb</span></code>, <code class="docutils literal notranslate"><span class="pre">st</span></code>, <code class="docutils literal notranslate"><span class="pre">bct</span></code>, and so on) follows from the space group, and the lattice constant <code class="docutils literal notranslate"><span class="pre">a</span></code> (in bohr), <code class="docutils literal notranslate"><span class="pre">c/a</span></code>, <code class="docutils literal notranslate"><span class="pre">b/a</span></code>, <code class="docutils literal notranslate"><span class="pre">alpha</span></code>, <code class="docutils literal notranslate"><span class="pre">beta</span></code>, and <code class="docutils literal notranslate"><span class="pre">gamma</span></code> are obtained. For the rhombohedral lattice (<code class="docutils literal notranslate"><span class="pre">rhb</span></code>), <code class="docutils literal notranslate"><span class="pre">a</span></code> and <code class="docutils literal notranslate"><span class="pre">alpha</span></code> are those of the rhombohedral cell.</p></li>
+<li><p>The atomic positions in the primitive cell are obtained, and the sites are grouped into types by composition and Wyckoff position.</p></li>
+</ul>
+<p>The oxidation states and the magnetic moments of the structure data are not used. Structure data with partially occupied (disordered) sites can be handled.</p>
+<p>Giving <code class="docutils literal notranslate"><span class="pre">use_primitive</span></code> or <code class="docutils literal notranslate"><span class="pre">supercell</span></code> in the <code class="docutils literal notranslate"><span class="pre">structure</span></code> section does not change the generated input file. Whatever cell is given, the symmetry analysis converts it to the same standard cell.</p>
+<section id="type-names">
+<h3>Type names<a class="headerlink" href="#type-names" title="Link to this heading"></a></h3>
+<p>A type is named automatically in the form <code class="docutils literal notranslate"><span class="pre">&lt;composition&gt;_&lt;multiplicity&gt;&lt;Wyckoff</span> <span class="pre">letter&gt;_&lt;index&gt;</span></code>. The multiplicity is the number of symmetry-equivalent atoms in the conventional cell, and the index is the serial number of the first of them (counted from 0).</p>
+<table class="docutils align-default">
+<colgroup>
+<col style="width: 30.0%" />
+<col style="width: 70.0%" />
+</colgroup>
+<thead>
+<tr class="row-odd"><th class="head"><p>Example of a type name</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Fe_1a_0</span></code></p></td>
+<td><p>the 1a site occupied by Fe</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Cl2_4b_4</span></code></p></td>
+<td><p>the 4b site occupied by Cl. The composition is written as pymatgen writes a formula, which gives <code class="docutils literal notranslate"><span class="pre">Cl2</span></code> for chlorine</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Pt0.5Rh0.5_1d_1</span></code></p></td>
+<td><p>the 1d site occupied half by Pt and half by Rh (two components)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Zn0.8Og_1b_0</span></code></p></td>
+<td><p>a Zn site with occupancy 0.8. The rest is treated as a vacancy, and <code class="docutils literal notranslate"><span class="pre">Og</span></code> is appended to the type name</p></td>
+</tr>
+</tbody>
+</table>
+<p>The following values are set for each type.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ncmp</span></code>: the number of components. For a site whose occupancies add up to less than 1, a vacancy component (atomic number 0) is added.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">anclr</span></code>, <code class="docutils literal notranslate"><span class="pre">conc</span></code>: the atomic number and the concentration (in percent) of each component. The components are listed in the order of increasing electronegativity (and of the element symbol when it is equal).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rmt</span></code> is 0.0, <code class="docutils literal notranslate"><span class="pre">field</span></code> is 0.0, and <code class="docutils literal notranslate"><span class="pre">mxl</span></code> is 2. <code class="docutils literal notranslate"><span class="pre">rmt</span></code> and <code class="docutils literal notranslate"><span class="pre">field</span></code> can be given in the input parameter file (see below).</p></li>
+</ul>
+<p>The surest way to learn the names and the order of the types is to run with <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> and to look at the output.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>AkaiKKR<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>FeRh0.5Pt0.5.cif
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>c   typ ncmp rmt field mxl [anclr conc]
+    Fe_1a_0  1  0.0  0.0  2
+                              26  100.0
+    Pt0.5Rh0.5_1d_1  2  0.0  0.0  2
+                              78  50.0
+                              45  50.0
+</pre></div>
+</div>
+</section>
+<section id="when-the-conversion-fails">
+<h3>When the conversion fails<a class="headerlink" href="#when-the-conversion-fails" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">cif2x</span></code> stops with an error when the shape of the standardized conventional cell does not agree with the type of the Bravais lattice, or when the number of sites obtained differs from that of the standard primitive cell. Check the lattice parameters, the atomic coordinates, and the occupancies of the structure data.</p>
+</section>
+</section>
+<section id="all-other-items">
+<h2>All other items<a class="headerlink" href="#all-other-items" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>The values of the template with <code class="docutils literal notranslate"><span class="pre">content</span></code> laid over them are written out. When both have the same item, the value of <code class="docutils literal notranslate"><span class="pre">content</span></code> is used.</p></li>
+<li><p>An item that is given neither in the template nor in <code class="docutils literal notranslate"><span class="pre">content</span></code> is written as a blank. For a blank item, the default built into AkaiKKR applies.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">go</span></code> must always be given, in the template or in <code class="docutils literal notranslate"><span class="pre">content</span></code>. With neither, cif2x stops with an error.</p></li>
+<li><p>The option block and the k-point path are given by <code class="docutils literal notranslate"><span class="pre">option</span></code>, <code class="docutils literal notranslate"><span class="pre">kpath</span></code>, and <code class="docutils literal notranslate"><span class="pre">kdiv</span></code> of <code class="docutils literal notranslate"><span class="pre">content</span></code> (<a class="reference internal" href="parameters.html#sec-cif2x-akaikkr-parameters"><span class="std std-ref">Parameters for AkaiKKR</span></a>). The k-point path is not generated from the crystal structure data.</p></li>
+<li><p>The output has separator lines that start with <code class="docutils literal notranslate"><span class="pre">c</span></code> and comment lines with the names of the items. The comments of the template are not carried over.</p></li>
+</ul>
+</section>
+<section id="where-the-file-is-written">
+<h2>Where the file is written<a class="headerlink" href="#where-the-file-is-written" title="Link to this heading"></a></h2>
+<p>The input file is written to the directory given as <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> of the task, under the name given as <code class="docutils literal notranslate"><span class="pre">output_file</span></code>. Without <code class="docutils literal notranslate"><span class="pre">output_dir</span></code>, it is written to the directory in which cif2x is run. When <code class="docutils literal notranslate"><span class="pre">content</span></code> uses a parameter set (<a class="reference internal" href="../sweep.html#sec-cif2x-sweep"><span class="std std-ref">Specifying parameter sets</span></a>), a subdirectory is made for each value, and the input file is written into it. With <code class="docutils literal notranslate"><span class="pre">bzqlty:</span> <span class="pre">${[6,</span> <span class="pre">8,</span> <span class="pre">10]}</span></code>, for example, <code class="docutils literal notranslate"><span class="pre">6/test.in</span></code>, <code class="docutils literal notranslate"><span class="pre">8/test.in</span></code>, and <code class="docutils literal notranslate"><span class="pre">10/test.in</span></code> are made.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="parameters.html" class="btn btn-neutral float-left" title="2.7.2. Parameters for AkaiKKR" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="samples.html" class="btn btn-neutral float-right" title="2.7.4. Samples" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2023-, The University of Tokyo.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

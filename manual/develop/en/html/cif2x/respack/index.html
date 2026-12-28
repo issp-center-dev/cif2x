@@ -23,7 +23,7 @@
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
     <link rel="next" title="2.8.1. RESPACK workflow" href="tutorial.html" />
-    <link rel="prev" title="2.7. AkaiKKR" href="../akaikkr/index.html" /> 
+    <link rel="prev" title="2.7.4. Samples" href="../akaikkr/samples.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -58,6 +58,8 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">2.8. RESPACK</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK workflow</a></li>
 <li class="toctree-l3"><a class="reference internal" href="parameters.html">2.8.2. Parameters for RESPACK</a></li>
+<li class="toctree-l3"><a class="reference internal" href="generated.html">2.8.3. What is determined automatically</a></li>
+<li class="toctree-l3"><a class="reference internal" href="samples.html">2.8.4. Samples</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="../command/index.html">2.9. Command reference</a></li>
@@ -94,7 +96,7 @@
              
   <section id="respack">
 <span id="sec-cif2x-respack"></span><h1><span class="section-number">2.8. </span>RESPACK<a class="headerlink" href="#respack" title="Link to this heading"></a></h1>
-<p>This chapter describes the <code class="docutils literal notranslate"><span class="pre">respack</span></code> target (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">respack</span></code>), which generates the inputs of a RESPACK workflow: a worked example, and the parameters. The Quantum ESPRESSO tasks of the workflow take the parameters of <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Parameters for Quantum ESPRESSO</span></a>. Samples are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/</span></code> of the repository.</p>
+<p>This chapter describes the <code class="docutils literal notranslate"><span class="pre">respack</span></code> target (<code class="docutils literal notranslate"><span class="pre">-t</span> <span class="pre">respack</span></code>), which generates the inputs of a RESPACK workflow: a worked example, the parameters, what is determined automatically, and the samples. The Quantum ESPRESSO tasks of the workflow take the parameters of <a class="reference internal" href="../qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Parameters for Quantum ESPRESSO</span></a>. Samples are found in <code class="docutils literal notranslate"><span class="pre">sample/cif2x/respack/</span></code> of the repository.</p>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="tutorial.html">2.8.1. RESPACK workflow</a><ul>
@@ -108,8 +110,20 @@
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">2.8.2. Parameters for RESPACK</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="parameters.html#tasks">tasks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="parameters.html#template-and-content-mode-respack">template and content (<code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code>)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="parameters.html#initial-guess-of-the-wannier-functions">Initial guess of the Wannier functions</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="generated.html">2.8.3. What is determined automatically</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#conditions-on-the-structure-data">Conditions on the structure data</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#quantum-espresso-tasks">Quantum ESPRESSO tasks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#path-through-the-high-symmetry-k-points">Path through the high-symmetry k points</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#initial-guess-of-the-wannier-functions">Initial guess of the Wannier functions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#items-the-user-decides">Items the user decides</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#format-of-the-output">Format of the output</a></li>
+<li class="toctree-l2"><a class="reference internal" href="generated.html#where-the-files-are-written">Where the files are written</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="samples.html">2.8.4. Samples</a></li>
 </ul>
 </div>
 </section>
@@ -118,7 +132,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="../akaikkr/index.html" class="btn btn-neutral float-left" title="2.7. AkaiKKR" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../akaikkr/samples.html" class="btn btn-neutral float-left" title="2.7.4. Samples" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="tutorial.html" class="btn btn-neutral float-right" title="2.8.1. RESPACK workflow" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 

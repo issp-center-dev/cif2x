@@ -20,6 +20,7 @@
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
       <script src="../_static/copybutton.js?v=fecb921e"></script>
       <script src="../_static/translations.js?v=4755f45a"></script>
+      <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
     <script src="../_static/js/theme.js"></script>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
@@ -52,8 +53,24 @@
 <li class="toctree-l1"><a class="reference internal" href="../getcif/index.html">3. CIFデータ取得ツール (getcif)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="index.html">4. 付録</a><ul class="current">
 <li class="toctree-l2 current"><a class="current reference internal" href="#">4.1. トラブルシューティング</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="#cif2x">4.1.1. cif2x</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#getcif">4.1.2. getcif</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sec-troubleshooting-howto">4.1.1. 調べ方</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#sec-troubleshooting-install">4.1.2. インストール</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x">4.1.3. cif2x</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id4">入力パラメータファイル</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id5">構造データ</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#quantum-espresso">Quantum ESPRESSO</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">Quantum ESPRESSO の警告</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#vasp">VASP</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#openmx">OpenMX</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#akaikkr">AkaiKKR</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#respack">RESPACK</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">テンプレート、パラメータセット、出力</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#sec-troubleshooting-symptoms">結果が期待と違うとき</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#pymatgen">pymatgen が出す警告</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="#cif2x-pp-cutoff">4.1.4. cif2x-pp-cutoff</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#getcif">4.1.5. getcif</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="developer.html">4.2. 拡張ガイド</a></li>
@@ -89,13 +106,100 @@
              
   <section id="sec-troubleshooting">
 <span id="id1"></span><h1><span class="section-number">4.1. </span>トラブルシューティング<a class="headerlink" href="#sec-troubleshooting" title="Link to this heading"></a></h1>
+<p>うまくいかないときの調べ方と、cif2x と getcif が表示するメッセージの意味、対処法をまとめます。メッセージが表示された場合は、そのメッセージを見出しにした項目を探してください。エラーは出ないのに生成された入力ファイルが期待と違う場合は、「結果が期待と違うとき」を参照してください。</p>
+<section id="sec-troubleshooting-howto">
+<span id="id2"></span><h2><span class="section-number">4.1.1. </span>調べ方<a class="headerlink" href="#sec-troubleshooting-howto" title="Link to this heading"></a></h2>
+<p><strong>メッセージの形</strong></p>
+<p>cif2x のメッセージは、標準エラー出力に次の形で表示されます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>ERROR:cif2x:task 1: 'mode' is required for target 'quantum_espresso'.
+WARNING:cif2x.struct2qe:pseudo_dir not specified
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">ERROR</span></code> で始まる行はエラーです。入力ファイルを生成せずに、終了ステータス 1 で終了します。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">WARNING</span></code> で始まる行は警告です。処理は続き、入力ファイルは生成されます。無視してよい警告と、生成された入力ファイルを確かめたほうがよい警告があります。</p></li>
+<li><p>2 番目の欄 (<code class="docutils literal notranslate"><span class="pre">cif2x</span></code> 、 <code class="docutils literal notranslate"><span class="pre">cif2x.struct2qe</span></code> など) は、メッセージを出したプログラムの部分の名前です。このページの見出しには、3 番目の欄 (メッセージの本文) を使っています。 <code class="docutils literal notranslate"><span class="pre">...</span></code> は、ファイル名や値など、場合によって変わる部分です。</p></li>
+</ul>
+<p>入力に誤りがある場合、cif2x は 1 行のエラーメッセージを表示して終了します。Python のトレースバック (<code class="docutils literal notranslate"><span class="pre">Traceback</span> <span class="pre">(most</span> <span class="pre">recent</span> <span class="pre">call</span> <span class="pre">last):</span></code> で始まる複数行の表示) が出た場合は、cif2x が想定していない入力か、cif2x の不具合です。このページに該当する項目がなければ、実行したコマンド、入力パラメータファイル、表示された内容を添えて、 <a class="reference external" href="https://github.com/issp-center-dev/cif2x">GitHub リポジトリ</a> の Issues に報告してください。</p>
+<p><strong>ファイルを書かずに結果を見る</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> を付けると、入力ファイルを書き出さずに、生成される内容を標準出力に表示します。入力パラメータファイルを直しながら結果を確かめるときに使います。メッセージは標準エラー出力に出るので、次のようにすると生成される内容だけをファイルに取り出せます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span>cif2x<span class="w"> </span>-t<span class="w"> </span>qe<span class="w"> </span>--dry-run<span class="w"> </span>input.yaml<span class="w"> </span>NaCl.cif<span class="w"> </span>&gt;<span class="w"> </span>out.txt
+</pre></div>
+</div>
+<p><strong>詳しいメッセージを表示する</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">-v</span></code> を付けると、構造データをどのように読み込んだかが表示されます。結晶と分子のどちらとして読んだか、磁気モーメントがあったか、原子と原子種の一覧、どのタスクを処理しているか、などです。原子の数や原子種が期待と違うときの手がかりになります。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>$ cif2x -v -t qe --dry-run input.yaml NaCl.cif &gt; out.txt
+INFO:Cif2Struct:init: cif_file=NaCl.cif, params={'use_ibrav': False, 'tolerance': 0.05}
+INFO:Cif2Struct:init: structure data
+INFO:Cif2Struct:init: magnetic moment not found
+INFO:Cif2Struct:set_atom_info: atoms:
+[Species Na+, Species Na+, Species Na+, Species Na+, Species Cl-, Species Cl-, Species Cl-, Species Cl-]
+INFO:Cif2Struct:set_atom_info: atom_types, elem_names, atom_names:
+[Species Na+, 'Na', 'Na']
+[Species Cl-, 'Cl', 'Cl']
+INFO:cif2x:start task 1
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">-vv</span></code> のように重ねると、さらに詳しくなります。Quantum ESPRESSO ターゲットでは、読み込んだテンプレートと <code class="docutils literal notranslate"><span class="pre">content</span></code> の内容、元素ごとのカットオフをどこから取ったか、カードごとの生成結果が表示されます。cif2x が使っているライブラリのメッセージも混ざって表示されます。</p>
+<p><code class="docutils literal notranslate"><span class="pre">-q</span></code> を付けると、警告が表示されなくなります。 <code class="docutils literal notranslate"><span class="pre">-qq</span></code> のように重ねるとエラーメッセージも表示されなくなるので、成否は終了ステータスで判断します。</p>
+</section>
+<section id="sec-troubleshooting-install">
+<span id="id3"></span><h2><span class="section-number">4.1.2. </span>インストール<a class="headerlink" href="#sec-troubleshooting-install" title="Link to this heading"></a></h2>
+<p>インストールの手順は <a class="reference internal" href="../start/install.html#sec-install"><span class="std std-ref">インストール</span></a> を参照してください。ここでは、 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">.</span></code> を実行したときに表示されるエラーと、インストール後の問題を挙げます。</p>
+<ul>
+<li><p><strong>error: externally-managed-environment</strong></p>
+<p>その Python が、仮想環境の外へのパッケージのインストールを受け付けない設定になっています。Homebrew の Python や、最近の Debian / Ubuntu の Python で表示されます。エラーの本文にあるとおり、仮想環境を作ってその中にインストールしてください (<a class="reference internal" href="../start/install.html#sec-install"><span class="std std-ref">インストール</span></a> の手順は、仮想環境を使う形になっています)。本文には <code class="docutils literal notranslate"><span class="pre">--break-system-packages</span></code> を付ける方法も示されますが、OS やパッケージ管理ツールが使っている Python の環境を壊すおそれがあるので、使わないでください。</p>
+</li>
+<li><p><strong>ERROR: Package 'htp-tools-cif2x' requires a different Python: ... not in '&lt;4.0,&gt;=3.11'</strong></p>
+<p>Python のバージョンが 3.11 より古いので、インストールできません。メッセージに、使われた Python のバージョンが示されます。 <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">--version</span></code> で確かめてください。macOS に標準で入っている <code class="docutils literal notranslate"><span class="pre">/usr/bin/python3</span></code> は 3.9 です。3.11 以上の Python を用意し、その Python で仮想環境を作ってください (たとえば <code class="docutils literal notranslate"><span class="pre">python3.12</span> <span class="pre">-m</span> <span class="pre">venv</span> <span class="pre">~/cif2x-env</span></code>)。仮想環境の中の <code class="docutils literal notranslate"><span class="pre">python3</span></code> は、仮想環境を作るときに使った Python になります。</p>
+</li>
+<li><p><strong>ERROR: Could not find a version that satisfies the requirement poetry-core&gt;=1.0.0 (from versions: none)</strong></p>
+<p>パッケージの配布元 (PyPI) に接続できていません。cif2x のインストールでは、依存するパッケージのほかに、ビルドに使う poetry-core も取得するので、ソースコードが手元にあっても、接続が必要です。直前に <code class="docutils literal notranslate"><span class="pre">Retrying</span> <span class="pre">...</span> <span class="pre">after</span> <span class="pre">connection</span> <span class="pre">broken</span></code> という警告が繰り返し表示されます。ネットワークの接続と、プロキシの設定 (環境変数 <code class="docutils literal notranslate"><span class="pre">https_proxy</span></code> など) を確かめてください。外部に接続できない計算機では、 <a class="reference internal" href="../start/install.html#sec-install-offline"><span class="std std-ref">外部に接続できない計算機へのインストール</span></a> の方法を使います。</p>
+</li>
+<li><p><strong>command not found: cif2x</strong> (シェルによっては <strong>cif2x: command not found</strong>)</p>
+<p>インストールはできていますが、仮想環境が有効になっていません。仮想環境は、新しいシェルを開くたびに有効にする必要があります。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>$<span class="w"> </span><span class="nb">source</span><span class="w"> </span>~/cif2x-env/bin/activate
+</pre></div>
+</div>
+<p>有効にせずに、 <code class="docutils literal notranslate"><span class="pre">~/cif2x-env/bin/cif2x</span></code> のようにパスを付けて実行することもできます。ジョブスクリプトの中では、このどちらかを書いてください。</p>
+</li>
+<li><p><strong>インストールに時間がかかる、ディスクの容量が足りない</strong></p>
+<p>依存するパッケージは約 70 個あり、仮想環境の大きさは 800 MB ほどになります。その 3 分の 1 あまりは、getcif と <code class="docutils literal notranslate"><span class="pre">cif2x</span> <span class="pre">--mp-id</span></code> が使う mp-api と、それが必要とするパッケージです。ホームディレクトリの容量に制限がある計算機では、仮想環境を容量に余裕のある場所に作ってください。</p>
+</li>
+</ul>
+</section>
 <section id="cif2x">
-<h2><span class="section-number">4.1.1. </span>cif2x<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
-<p>cif2x 実行時に起こりやすいエラーと対処法を以下にまとめます。</p>
+<h2><span class="section-number">4.1.3. </span>cif2x<a class="headerlink" href="#cif2x" title="Link to this heading"></a></h2>
 <p>cif2x は入力ファイルを生成する前に、ターゲット名と <code class="docutils literal notranslate"><span class="pre">input.yaml</span></code> を検証します。ターゲット名や入力が不正な場合は、エラーメッセージを1行出力して終了コード <code class="docutils literal notranslate"><span class="pre">1</span></code> で終了します (Python のトレースバックは表示されません)。</p>
+<p>以下では、エラーと警告を、入力パラメータファイル、構造データ、ターゲットごとに分けて挙げます。</p>
+<section id="id4">
+<h3>入力パラメータファイル<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
 <ul>
 <li><p><strong>unsupported target '...'</strong></p>
 <p><code class="docutils literal notranslate"><span class="pre">-t</span></code>/<code class="docutils literal notranslate"><span class="pre">--target</span></code> の値が <code class="docutils literal notranslate"><span class="pre">quantum_espresso</span></code> (<code class="docutils literal notranslate"><span class="pre">qe</span></code>, <code class="docutils literal notranslate"><span class="pre">espresso</span></code>)、 <code class="docutils literal notranslate"><span class="pre">vasp</span></code>、 <code class="docutils literal notranslate"><span class="pre">openmx</span></code>、 <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code>、 <code class="docutils literal notranslate"><span class="pre">respack</span></code> のいずれでもない場合に出力されます。メッセージに有効な選択肢が列挙されます。</p>
+</li>
+<li><p><strong>input file not found: ...</strong> / <strong>failed to parse input file '...'</strong></p>
+<p>入力パラメータファイルが見つからない、または YAML として読めません。ファイル名と、インデントや括弧の対応などの YAML の書式を確認してください。</p>
+</li>
+<li><p><strong>input file is empty.</strong> / <strong>input file must be a mapping at the top level.</strong></p>
+<p>入力パラメータファイルの中身がない (空、またはコメントだけ)、または最上位が <code class="docutils literal notranslate"><span class="pre">キー:</span> <span class="pre">値</span></code> の形になっていません。最上位には <code class="docutils literal notranslate"><span class="pre">structure</span></code> 、 <code class="docutils literal notranslate"><span class="pre">optional</span></code> 、 <code class="docutils literal notranslate"><span class="pre">tasks</span></code> の各セクションを書きます (<a class="reference internal" href="../cif2x/filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">入力パラメータファイル</span></a> を参照)。</p>
+</li>
+<li><p><strong>unknown top-level key '...'</strong></p>
+<p>最上位に、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> 、 <code class="docutils literal notranslate"><span class="pre">optional</span></code> 、 <code class="docutils literal notranslate"><span class="pre">tasks</span></code> 以外のキーが書かれています。 <code class="docutils literal notranslate"><span class="pre">task</span></code> のような綴りの誤りや、タスクの中に書くべきキー (<code class="docutils literal notranslate"><span class="pre">mode</span></code> や <code class="docutils literal notranslate"><span class="pre">content</span></code> など) のインデントが外れている場合に出力されます。</p>
+</li>
+<li><p><strong>'tasks' is required but missing.</strong> / <strong>'tasks' must be a list.</strong> / <strong>'tasks' is empty; nothing to generate.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">tasks</span></code> セクションがない (キーだけで中身がない場合を含む)、リストになっていない、またはタスクが 1 つもありません。 <code class="docutils literal notranslate"><span class="pre">tasks</span></code> には、各タスクを <code class="docutils literal notranslate"><span class="pre">-</span></code> で始まるリストの項目として書きます。タスクが 1 つだけの場合も、先頭の <code class="docutils literal notranslate"><span class="pre">-</span></code> が必要です。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">tasks</span><span class="p">:</span>
+<span class="w">  </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">mode</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf</span>
+<span class="w">    </span><span class="nt">output_file</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">scf.in</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>'...' must be a mapping.</strong> / <strong>task N: each task must be a mapping.</strong> / <strong>task N: '...' must be a mapping.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">structure</span></code> 、 <code class="docutils literal notranslate"><span class="pre">optional</span></code> 、各タスク、タスクの <code class="docutils literal notranslate"><span class="pre">content</span></code> や <code class="docutils literal notranslate"><span class="pre">optional</span></code> が、 <code class="docutils literal notranslate"><span class="pre">キー:</span> <span class="pre">値</span></code> の並びになっていません。値を直接書いている場合 (<code class="docutils literal notranslate"><span class="pre">structure:</span> <span class="pre">primitive</span></code> など) や、インデントがずれている場合に出力されます。</p>
+</li>
+<li><p><strong>task N: '...' must be a string.</strong></p>
+<p>タスクの <code class="docutils literal notranslate"><span class="pre">mode</span></code> 、 <code class="docutils literal notranslate"><span class="pre">output_file</span></code> 、 <code class="docutils literal notranslate"><span class="pre">output_dir</span></code> 、 <code class="docutils literal notranslate"><span class="pre">template</span></code> 、 <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> のいずれかに、文字列でない値が書かれています。数字だけの名前にする場合は、 <code class="docutils literal notranslate"><span class="pre">output_dir:</span> <span class="pre">&quot;001&quot;</span></code> のように引用符で囲んでください。</p>
 </li>
 <li><p><strong>task N: 'mode' is required for target '...'</strong></p>
 <p>Quantum ESPRESSO または RESPACK 向けの実行で、 <code class="docutils literal notranslate"><span class="pre">tasks</span></code> の各要素に <code class="docutils literal notranslate"><span class="pre">mode</span></code> が指定されていない場合に出力されます。各 task に <code class="docutils literal notranslate"><span class="pre">mode</span></code> (<code class="docutils literal notranslate"><span class="pre">scf</span></code>, <code class="docutils literal notranslate"><span class="pre">nscf</span></code> など) を指定してください。</p>
@@ -106,38 +210,437 @@
 <li><p><strong>task N: unknown key '...' for target '...'</strong></p>
 <p>task に未知のキー (例: <code class="docutils literal notranslate"><span class="pre">output_fil</span></code> のようなタイプミス) が含まれる場合に出力されます。メッセージにそのターゲットで許可されるキーが列挙されます。なお、自由記述ブロック (<code class="docutils literal notranslate"><span class="pre">content</span></code>、 <code class="docutils literal notranslate"><span class="pre">optional</span></code>、 <code class="docutils literal notranslate"><span class="pre">structure</span></code>) のキーは検証対象外です。</p>
 </li>
-<li><p><strong>pp_file / cutoff_file / pseudo_dir not specified または not found の警告</strong></p>
-<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションでこれらのパラメータが指定されていない、または指定したパスが存在しない場合に警告が出力されます (処理は継続します)。擬ポテンシャルのインデックスファイル (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code>)、カットオフのインデックスファイル (<code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>)、擬ポテンシャル格納ディレクトリ (<code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>) のパスが正しいか確認してください。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> は <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> を生成する場合や <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を空欄にした場合に必須で、未指定のままだと <strong>ATOMIC_SPECIES: optional.pp_file ... is required</strong> または <strong>nbnd is left blank but ...</strong> のエラーで停止します。</p>
+</ul>
+</section>
+<section id="id5">
+<h3>構造データ<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>structure file not found: ...</strong> / <strong>cannot read '...' as a crystal structure nor as a molecule</strong></p>
+<p>結晶構造データのファイルが見つからない、または読み込めません。ファイル名と、ファイルの形式を確認してください。形式は拡張子やファイル名から判定されるので、CIF ファイルは <code class="docutils literal notranslate"><span class="pre">.cif</span></code> 、POSCAR 形式のファイルは <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> を含む名前にするなど、pymatgen が判定できる名前にします。</p>
 </li>
-<li><p><strong>cutoff information (ecutwfc) not found for element '...'</strong></p>
-<p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> を空欄 (または未記載) にしたが、その元素について解決できなかった場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が指定されていないか、 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> にその擬ポテンシャルファイルの行がなく、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 内の <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルにもカットオフ情報がない状態です。 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> に行を追加する、 <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルを配置する、または <code class="docutils literal notranslate"><span class="pre">content.namelist.system.ecutwfc</span></code> を明示的に指定してください。 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が解決できない場合はエラーにならず、キーを省いて <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> のデフォルト (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">ecutwfc</span></code>) に任せます。</p>
+<li><p><strong>structure.cell_shape is required for molecular structure data</strong> / <strong>unknown structure.cell_shape '...'</strong></p>
+<p>XYZ 形式などの分子の構造データを与えたのに、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションに <code class="docutils literal notranslate"><span class="pre">cell_shape</span></code> が指定されていない、または値が正しくありません。一辺の長さ、3 辺の長さのリスト <code class="docutils literal notranslate"><span class="pre">[Lx,</span> <span class="pre">Ly,</span> <span class="pre">Lz]</span></code> 、または <code class="docutils literal notranslate"><span class="pre">auto</span></code> を指定してください。</p>
 </li>
-<li><p><strong>cannot determine the valence charge of '...'</strong></p>
-<p>結晶構造データが磁気モーメントを持ち <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> を生成する際に、擬ポテンシャルの価電子数が分からない場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に <code class="docutils literal notranslate"><span class="pre">zval</span></code> 列を追加する、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> に <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルを配置する、または <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> で <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> を明示的に指定してください。</p>
+<li><p><strong>provide either a CIF file or --mp-id, not both.</strong> / <strong>provide a CIF file or --mp-id.</strong></p>
+<p>結晶構造データは、ファイルか <code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> のどちらか一方で与えます。両方を指定した場合と、どちらも指定しなかった場合に出力されます。</p>
 </li>
-<li><p><strong>POTCAR: ...</strong> (VASP)</p>
-<p>POTCAR を組み立てられなかった場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が読めない、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に元素の行がない、POTCAR ファイルが読めない、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> も <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションを修正するか (<a class="reference internal" href="../cif2x/vasp/index.html#sec-cif2x-vasp"><span class="std std-ref">VASP</span></a> を参照)、意図的に POTCAR を省く場合は <code class="docutils literal notranslate"><span class="pre">content.potcar.skip:</span> <span class="pre">true</span></code> を指定してください。</p>
-</li>
-<li><p><strong>KPOINTS: no k-point setting is given</strong> (VASP)</p>
-<p><code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> も <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> の <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルもなく、INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> の指定もない場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">content</span></code> に <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> を追加する (例: <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">gamma_automatic</span></code> と <code class="docutils literal notranslate"><span class="pre">kpoints:</span> <span class="pre">[6,</span> <span class="pre">6,</span> <span class="pre">6]</span></code>) か、 <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> に <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルを置くか、INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> を指定して k 点メッシュを VASP に任せてください。</p>
+<li><p><strong>material '...' not found in the Materials Project.</strong> / <strong>failed to fetch '...' from the Materials Project: ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">--mp-id</span></code> に指定した material ID の物質が見つからない、または Materials Project からの取得に失敗しました。material ID (<code class="docutils literal notranslate"><span class="pre">mp-3163</span></code> のような形式) と、ネットワークの接続、API キーの設定を確認してください。API キーの設定方法は getcif と同じです (下記の「APIキーが見つからない」を参照)。</p>
 </li>
 <li><p><strong>the structure has partially occupied (disordered) sites</strong></p>
 <p>Quantum ESPRESSO、VASP、OpenMX の入力生成には規則構造が必要です。合金は規則配置のスーパーセルモデルにするか、コヒーレントポテンシャル近似で不規則サイトを扱える <code class="docutils literal notranslate"><span class="pre">akaikkr</span></code> ターゲットを使用してください。</p>
 </li>
 </ul>
 </section>
-<section id="getcif">
-<h2><span class="section-number">4.1.2. </span>getcif<a class="headerlink" href="#getcif" title="Link to this heading"></a></h2>
-<p>getcif 実行時に起こりやすい問題と対処法を以下にまとめます。</p>
+<section id="quantum-espresso">
+<h3>Quantum ESPRESSO<a class="headerlink" href="#quantum-espresso" title="Link to this heading"></a></h3>
+<p>擬ポテンシャルとカットオフ、namelist、k 点とバンド計算、 <code class="docutils literal notranslate"><span class="pre">use_ibrav</span></code> 、テンプレートの順に挙げます。警告は次の節にまとめています。</p>
 <ul>
+<li><p><strong>ATOMIC_SPECIES: optional.pp_file ... is required but not specified or not found.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> を生成しようとしましたが、 <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が指定されていないか、指定したファイルがありません。直前に <strong>pp_file not specified</strong> または <strong>pp_file ... not found</strong> の警告が表示されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に、元素と擬ポテンシャルを対応付ける CSV ファイルを指定してください (<a class="reference internal" href="../cif2x/qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a> を参照)。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。</p>
+</li>
+<li><p><strong>optional.pp_file has no row for element '...'; add one to generate ATOMIC_SPECIES.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に、構造データに含まれる元素の行がありません。その元素の行を追加してください。このエラーは、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> を生成する場合のほか、カットオフを求めるために擬ポテンシャルのファイル名が必要な場合にも出力されます。</p>
+</li>
+<li><p><strong>cutoff information (ecutwfc) not found for element '...'</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> を空欄 (または未記載) にしたが、その元素について解決できなかった場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が指定されていないか、 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> にその擬ポテンシャルファイルの行がなく、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 内の <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルにもカットオフ情報がない状態です。 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> に行を追加する、 <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルを配置する、または <code class="docutils literal notranslate"><span class="pre">content.namelist.system.ecutwfc</span></code> を明示的に指定してください。 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が解決できない場合はエラーにならず、キーを省いて <code class="docutils literal notranslate"><span class="pre">pw.x</span></code> のデフォルト (<code class="docutils literal notranslate"><span class="pre">4</span> <span class="pre">*</span> <span class="pre">ecutwfc</span></code>) に任せます。</p>
+<p>このメッセージは <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> を挙げていますが、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> や <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> のパスが誤っている場合にも出力されます。直前に <strong>... not found</strong> の警告が出ていないかを確かめてください。入力パラメータファイルとは別のディレクトリで cif2x を実行すると、相対パスで書いたファイルが見つからず、この形になります。</p>
+</li>
+<li><p><strong>content.namelist.system.ecutwfc must be numeric, got ...</strong> / <strong>content.namelist.system.ecutrho must be numeric, got ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> または <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> に、数値として読めない値が書かれています。数値を書くか、空欄にして cif2x に求めさせてください。</p>
+</li>
+<li><p><strong>cannot determine the valence charge of '...'</strong></p>
+<p>結晶構造データが磁気モーメントを持ち <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> を生成する際に、擬ポテンシャルの価電子数が分からない場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に <code class="docutils literal notranslate"><span class="pre">zval</span></code> 列を追加する、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> に <code class="docutils literal notranslate"><span class="pre">.UPF</span></code> ファイルを配置する、または <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> で <code class="docutils literal notranslate"><span class="pre">starting_magnetization(i)</span></code> を明示的に指定してください。</p>
+</li>
+<li><p><strong>pw.x input requires a &amp;system namelist; ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">mode</span></code> が <code class="docutils literal notranslate"><span class="pre">scf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">nscf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">relax</span></code> 、 <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bands</span></code> のタスクで、テンプレートにも <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">namelist</span></code> にも <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code> がありません。 <code class="docutils literal notranslate"><span class="pre">content.namelist.system</span></code> を書くか、 <code class="docutils literal notranslate"><span class="pre">&amp;system</span></code> を含むテンプレートを指定してください。<code class="docutils literal notranslate"><span class="pre">system:</span></code> とキーだけを書いて中身がない場合や、テンプレートの namelist が <code class="docutils literal notranslate"><span class="pre">/</span></code> で閉じられていない場合 (namelist として読み取られません) も、このエラーになります。</p>
+</li>
+<li><p><strong>content.namelist... must be a mapping ..., got ...</strong> / <strong>content.... must be a mapping (for example 'option: ...') or left blank, got ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> の namelist またはカードが、 <code class="docutils literal notranslate"><span class="pre">キー:</span> <span class="pre">値</span></code> の並びになっていません。 <code class="docutils literal notranslate"><span class="pre">K_POINTS:</span> <span class="pre">automatic</span></code> のように値を直接書いた場合に出力されます。カードのパラメータは、次のように 1 段下げて書きます。パラメータが要らないカードは、 <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS:</span></code> のように空欄にします。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">automatic</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>content.namelist.system.nspin is left blank; ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nspin</span></code> が空欄です。 <code class="docutils literal notranslate"><span class="pre">nspin</span></code> は空欄にしても補われません。 <code class="docutils literal notranslate"><span class="pre">1</span></code> か <code class="docutils literal notranslate"><span class="pre">2</span></code> を書くか、キーを削除してください。キーを削除すると、磁性構造データの場合は cif2x がモーメントから決めます。</p>
+</li>
+<li><p><strong>nbnd is left blank but ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を空欄にしましたが、バンド数を見積もるための情報が足りません。メッセージの後半で、何が足りないかが分かります。</p>
+<ul class="simple">
+<li><p><strong>optional.pp_file ... is not available</strong>: <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> が指定されていないか、ファイルがありません。</p></li>
+<li><p><strong>pp_file lacks the column(s) ...</strong>: <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に <code class="docutils literal notranslate"><span class="pre">nexclude</span></code> 列または <code class="docutils literal notranslate"><span class="pre">orbitals</span></code> 列がありません。</p></li>
+<li><p><strong>pp_file has no row for element(s) ...</strong>: <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> にその元素の行がありません。</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">pp_file</span></code> を整えるか、 <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> に値を書いてください。見積もりの方法は <a class="reference internal" href="../cif2x/qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a> を参照してください。</p>
+</li>
+<li><p><strong>K_POINTS: invalid grid ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">grid</span></code> の値が正しくありません。1 以上の整数 3 つのリスト (<code class="docutils literal notranslate"><span class="pre">[8,</span> <span class="pre">8,</span> <span class="pre">8]</span></code>) か、整数 1 つ (<code class="docutils literal notranslate"><span class="pre">8</span></code> 。3 方向とも同じ分割数になります) を指定してください。</p>
+</li>
+<li><p><strong>K_POINTS: k_resolution must be a positive number (1/angstrom), got ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> が、正の数ではありません。キーだけを書いて値を空欄にした場合も、このエラーになります。既定値 (0.15) を使う場合は、キーを書かないでください。</p>
+</li>
+<li><p><strong>K_POINTS: vol_density must be a number ..., got ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> が数値ではありません。キーだけを書いて値を空欄にした場合も、このエラーになります。 <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> を使わない場合は、キーを書かないでください。</p>
+</li>
+<li><p><strong>K_POINTS: kshifts must be a list of three values, each 0 or 1, got ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">kshifts</span></code> (メッシュのシフト) は、 <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">1,</span> <span class="pre">1]</span></code> のように、0 か 1 の値 3 つのリストで指定します。</p>
+</li>
+<li><p><strong>mode 'bands' requires a band-path K_POINTS option such as 'crystal_b' (got option '...').</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">bands</span></code> のタスクでは、 <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">option</span></code> にバンド経路を指定する必要があります。 <code class="docutils literal notranslate"><span class="pre">option</span></code> を書かなかった場合は <code class="docutils literal notranslate"><span class="pre">automatic</span></code> として扱われるので、このエラーになります。 <code class="docutils literal notranslate"><span class="pre">option:</span> <span class="pre">crystal_b</span></code> を指定してください (<a class="reference internal" href="../cif2x/qe/bands.html#sec-cif2x-qe-bands"><span class="std std-ref">対応する計算モード</span></a> を参照)。</p>
+</li>
+<li><p><strong>K_POINTS: no high-symmetry path could be determined for this structure; ...</strong></p>
+<p>その構造に対して、高対称点の経路を求められませんでした。経路は pymatgen が格子の種類ごとに持っている表から選ばれますが、構造によっては該当する経路がありません。たとえば、対称性のない直方体のセル (箱の中に置いた分子など) は、pymatgen のバージョンによって、経路がある場合とない場合があります。 <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">data</span></code> に k 点の行を書いてください。書いた行はそのまま出力されます。</p>
+</li>
+<li><p><strong>K_POINTS option 'tpiba_b' is not generated automatically; ...</strong></p>
+<p>cif2x が経路を生成できるのは <code class="docutils literal notranslate"><span class="pre">crystal_b</span></code> だけです。 <code class="docutils literal notranslate"><span class="pre">tpiba_b</span></code> を使う場合は、 <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">data</span></code> に k 点の行を書いてください。書いた行はそのまま出力されます。</p>
+</li>
+<li><p><strong>K_POINTS 'line_npoints' must be a positive integer (got ...).</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">line_npoints</span></code> (高対称点の間の点数) に、1 以上の整数を指定してください。</p>
+</li>
+<li><p><strong>K_POINTS 'path' must be a list of label sequences ..., not a flat list of labels.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> は、ひと続きの経路ごとにラベルを並べたリストの、さらにリストとして書きます。経路が 1 本だけの場合も、括弧を二重にします。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">K_POINTS</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">option</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">crystal_b</span>
+<span class="w">  </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[[</span><span class="s">'\Gamma'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'X'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'W'</span><span class="p p-Indicator">],</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">'L'</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">'\Gamma'</span><span class="p p-Indicator">]]</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>unknown high-symmetry label '...'. Available: ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">path</span></code> に、その構造の高対称点にないラベルが書かれています。使えるラベルはメッセージに列挙されます。 <span class="math notranslate nohighlight">\(\Gamma\)</span> 点のラベルは <code class="docutils literal notranslate"><span class="pre">\Gamma</span></code> です (<code class="docutils literal notranslate"><span class="pre">G</span></code> や <code class="docutils literal notranslate"><span class="pre">Gamma</span></code> ではありません)。YAML では、 <code class="docutils literal notranslate"><span class="pre">'\Gamma'</span></code> のように一重引用符で囲んで書きます。</p>
+</li>
+<li><p><strong>use_ibrav: ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションで <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">true</span></code> を指定しましたが、構造を Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">ibrav</span></code> の形式に変換できませんでした。空間群に対応していない (space group ... is not supported)、変換にともなって磁気モーメントの向きを移せない (the lattice transformation is not a rotation)、変換後の構造が元の構造と一致しない (does not match the original structure)、のいずれかです。 <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code> を指定して、格子ベクトルを <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> に出力してください。</p>
+</li>
+<li><p><strong>template file ...: QE template: ...</strong></p>
+<p>Quantum ESPRESSO のテンプレートを読み取れません。同じ名前の namelist が 2 回書かれている (namelist &amp;... appears more than once)、または namelist の書式に誤りがある (cannot parse namelists) 場合に出力されます。後者は、文字列の引用符が閉じていない場合などに出力されます。テンプレートの引用符の対応を確認してください。</p>
+<p>namelist の書式の誤りの多くは、エラーになりません。「結果が期待と違うとき」の「テンプレートに書いた内容が出力に現れない」を参照してください。</p>
+</li>
+</ul>
+</section>
+<section id="id6">
+<h3>Quantum ESPRESSO の警告<a class="headerlink" href="#id6" title="Link to this heading"></a></h3>
+<p>警告が表示されても、入力ファイルは生成されます。それぞれの項目の末尾に、無視してよいか、生成された入力ファイルを確かめたほうがよいかを記します。</p>
+<ul>
+<li><p><strong>pp_file / cutoff_file / pseudo_dir not specified または not found の警告</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションでこれらのパラメータが指定されていない、または指定したパスが存在しない場合に警告が出力されます (処理は継続します)。擬ポテンシャルのインデックスファイル (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code>)、カットオフのインデックスファイル (<code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code>)、擬ポテンシャル格納ディレクトリ (<code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code>) のパスが正しいか確認してください。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> は <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> を生成する場合や <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> を空欄にした場合に必須で、未指定のままだと <strong>ATOMIC_SPECIES: optional.pp_file ... is required</strong> または <strong>nbnd is left blank but ...</strong> のエラーで停止します。</p>
+<p>使っていないパラメータについての警告は、無視してかまいません。たとえば、カットオフを <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> から取得していて UPF ファイルを置いていない場合の <strong>pseudo_dir ... not found</strong> や、 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> と <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> に値を書いている場合の <strong>cutoff_file not specified</strong> です。</p>
+</li>
+<li><p><strong>&lt;UPF ファイルのパス&gt;: [Errno 2] No such file or directory: ...</strong></p>
+<p>カットオフまたは価電子数を UPF ファイルから読み取ろうとしましたが、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> にそのファイルがありません。 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> にその擬ポテンシャルの行がない場合や、行はあっても <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> の欄が空の場合に、UPF ファイルを読みに行きます。 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> を求められなければ、続けて <strong>cutoff information (ecutwfc) not found</strong> のエラーになります。入力ファイルが生成された場合は、 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> と <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が出力されているかを確かめてください。 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が出力されていなければ、pw.x の既定値 (<code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> の 4 倍) が使われます。</p>
+</li>
+<li><p><strong>unparseable cutoff value ...; treated as unspecified</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> の <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> 列または <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> 列、あるいは <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> の <code class="docutils literal notranslate"><span class="pre">zval</span></code> 列に、数値として読めない値があります。その値は指定がないものとして扱われ、UPF ファイルを調べます。CSV ファイルを確かめてください。</p>
+</li>
+<li><p><strong>ecutrho not suggested for element(s) ...; covered by the 4*ecutwfc floor</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> の値を持つ元素と持たない元素があります。出力される <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> は、値を持つ元素の中での最大値と <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> の 4 倍の、大きいほうです。値を持たない元素にも pw.x の既定値と同じかそれ以上の値が使われるので、多くの場合は無視してかまいません。</p>
+</li>
+<li><p><strong>overwrite calculation to ...</strong></p>
+<p>テンプレートまたは <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> に <code class="docutils literal notranslate"><span class="pre">calculation</span></code> が書かれていて、その値がタスクの <code class="docutils literal notranslate"><span class="pre">mode</span></code> の値で置き換えられました。 <code class="docutils literal notranslate"><span class="pre">calculation</span></code> は常に <code class="docutils literal notranslate"><span class="pre">mode</span></code> の値になります。書かれていた値が <code class="docutils literal notranslate"><span class="pre">mode</span></code> と同じ場合にも表示されます。無視してかまいません。表示させたくなければ、テンプレートから <code class="docutils literal notranslate"><span class="pre">calculation</span></code> の行を除いてください。</p>
+</li>
+<li><p><strong>... is empty; skipped</strong> / <strong>namelist section &amp;... is empty; skipped</strong></p>
+<p>値が空欄のキー、または中身のない namelist が、出力から除かれました。メッセージの先頭に、namelist とキーの名前が <code class="docutils literal notranslate"><span class="pre">system.degauss</span></code> の形で示されます。空欄にして cif2x に補わせることができるのは、 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> や <code class="docutils literal notranslate"><span class="pre">nbnd</span></code> などの決まった項目だけです (<a class="reference internal" href="../cif2x/qe/generated.html#sec-cif2x-qe-generated"><span class="std std-ref">自動で決まる項目</span></a> を参照)。それ以外のキーは、値を書くか、キーごと削除してください。 <code class="docutils literal notranslate"><span class="pre">&amp;electrons</span></code> のように、中身がなくても pw.x に必要な namelist が除かれていないかを確かめてください。</p>
+</li>
+<li><p><strong>card ... is empty; skipped</strong></p>
+<p>空欄のカード (<code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS:</span></code> など) が、出力から除かれました。カードを cif2x が生成するのは、 <code class="docutils literal notranslate"><span class="pre">mode</span></code> が <code class="docutils literal notranslate"><span class="pre">scf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">nscf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">relax</span></code> 、 <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bands</span></code> のタスクだけです。それ以外の <code class="docutils literal notranslate"><span class="pre">mode</span></code> では、 <code class="docutils literal notranslate"><span class="pre">content</span></code> に書いた内容がそのまま出力されるので、空欄のカードには書くものがありません。pw.x の入力を生成するつもりでこの警告が出た場合は、 <code class="docutils literal notranslate"><span class="pre">mode</span></code> の綴りを確かめてください (「結果が期待と違うとき」の「構造に関する項目がまったく出力されない」を参照)。</p>
+</li>
+<li><p><strong>nspin = 2 given but the magnetic moments are not collinear; switching to noncolin.</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">nspin:</span> <span class="pre">2</span></code> を指定しましたが、構造データの磁気モーメントが共線ではないので、非共線の計算 (<code class="docutils literal notranslate"><span class="pre">noncolin</span> <span class="pre">=</span> <span class="pre">.true.</span></code>) に切り替えられました。出力には <code class="docutils literal notranslate"><span class="pre">nspin</span></code> は書かれません。共線の計算にする場合は、 <code class="docutils literal notranslate"><span class="pre">nspin</span></code> の代わりに <code class="docutils literal notranslate"><span class="pre">noncolin:</span> <span class="pre">false</span></code> を指定します (次の項目)。モーメントがほぼ共線なのにこの警告が出る場合は、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">tol_deg</span></code> (共線と見なす角度の許容度、既定値 5 度) を調整します。</p>
+</li>
+<li><p><strong>noncolin: false given but the magnetic moments are not collinear; ...</strong></p>
+<p>非共線のモーメントを持つ構造データに <code class="docutils literal notranslate"><span class="pre">noncolin:</span> <span class="pre">false</span></code> を指定したので、共線の計算 (<code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code>) として出力されました。モーメントは、最初の有限のモーメントの軸に射影されます。生成された <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> が意図に合うかを確かめてください。</p>
+</li>
+<li><p><strong>starting_magnetization(i): moment ... muB exceeds the valence charge ... of ...; clipped to ±1</strong></p>
+<p>構造データのモーメントが擬ポテンシャルの価電子数より大きいので、 <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> を ±1 に切り詰めました。構造データのモーメントの単位 (ボーア磁子) と、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> の <code class="docutils literal notranslate"><span class="pre">zval</span></code> 列の値を確かめてください。</p>
+</li>
+<li><p><strong>generate_k_points: passing through unrecognized option '...'</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">option</span></code> が、cif2x が k 点を生成できる値 (<code class="docutils literal notranslate"><span class="pre">automatic</span></code> 、 <code class="docutils literal notranslate"><span class="pre">crystal</span></code> 、 <code class="docutils literal notranslate"><span class="pre">gamma</span></code> 、 <code class="docutils literal notranslate"><span class="pre">crystal_b</span></code>) ではありません。この場合、k 点は生成されず、 <code class="docutils literal notranslate"><span class="pre">data</span></code> に書いた行がそのまま出力されます。 <code class="docutils literal notranslate"><span class="pre">data</span></code> がなければ、見出しの行だけが出力されます。 <code class="docutils literal notranslate"><span class="pre">tpiba</span></code> のように意図して指定した場合は、 <code class="docutils literal notranslate"><span class="pre">data</span></code> を書いていれば無視してかまいません。 <code class="docutils literal notranslate"><span class="pre">automatc</span></code> のような綴りの誤りでもこの警告になるので、 <code class="docutils literal notranslate"><span class="pre">option</span></code> の値を確かめてください。</p>
+</li>
+<li><p><strong>band path: The input structure does not match the expected standard primitive! The path may be incorrect. Use at your own risk.</strong></p>
+<p>バンド経路 (<code class="docutils literal notranslate"><span class="pre">option:</span> <span class="pre">crystal_b</span></code>) を生成するときに、pymatgen が出す警告です。 <code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲットでも表示されます。高対称点の座標は、pymatgen が定める標準の基本格子に対して決められています。与えた構造が標準の基本格子と向きだけ違う場合、cif2x は座標をそのまま使います。基本ベクトルの取り方が違う基本格子の場合は、座標を出力するセルのものに換算します。この警告が表示されるのは、そのどちらでもない場合で、出力された経路は <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> の格子に対して正しいとは限りません。</p>
+<ul class="simple">
+<li><p>慣用セルを与えている場合は、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションに <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> を指定してください。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/qe/NaCl</span></code> の <code class="docutils literal notranslate"><span class="pre">NaCl.cif</span></code> (慣用セル) では、この指定で警告が出なくなります。</p></li>
+<li><p>スーパーセルでは、この警告は避けられません。経路は元の基本格子に対するものになります。</p></li>
+<li><p>磁気モーメントを持つ構造データでは、磁気的な単位胞が非磁性の基本格子より大きい場合と、基本格子の基本ベクトルの取り方が標準と違う場合に、警告が表示されます。経路は磁気モーメントを無視した構造に対して求められ、座標の換算も行われないためです。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> を指定しても警告が残る場合 (磁気モーメントを持つ構造データなど) は、pymatgen の標準の基本格子 (<code class="docutils literal notranslate"><span class="pre">SpacegroupAnalyzer</span></code> の <code class="docutils literal notranslate"><span class="pre">get_primitive_standard_structure(international_monoclinic=False)</span></code> で得られます) を構造データとして与えてください。</p></li>
+</ul>
+<p>標準の基本格子と向きだけが違うセルには、警告は表示されません。CIF ファイルは格子ベクトルの向きを持たないので、読み込んだセルの向きは pymatgen の標準と一致しないことがありますが、辺の長さと角度、原子の配置が一致していれば、経路はそのまま使えます。このとき <code class="docutils literal notranslate"><span class="pre">-v</span></code> を付けると、 <strong>band path: the cell is the standard primitive cell in another orientation</strong> と表示されます。 基本ベクトルの取り方が違う基本格子 (体心・面心・底心の格子や菱面体格子などで、 <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> を指定したときに得られます) にも、警告は表示されません。このときは <strong>band path: the cell is a primitive cell with other basis vectors than the standard one; the path is converted to this cell</strong> と表示されます。</p>
+</li>
+<li><p><strong>band path: 'magmom' entry found in site properties but will be ignored for the Setyawan and Curtarolo convention.</strong></p>
+<p>磁性構造データでバンド経路を生成するときに、pymatgen が出す警告です。高対称点の経路は、磁気モーメントを無視した結晶構造から求められます。磁気的な単位胞が非磁性の基本格子と同じであれば、無視してかまいません。異なる場合は、上の <strong>band path: The input structure does not match ...</strong> の警告もあわせて表示されます。</p>
+</li>
+</ul>
+</section>
+<section id="vasp">
+<h3>VASP<a class="headerlink" href="#vasp" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>POTCAR: ...</strong> (VASP)</p>
+<p>POTCAR を組み立てられなかった場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> や <code class="docutils literal notranslate"><span class="pre">pseudo_map</span></code> が読めない、またはその内容に不備がある (列がない、同じ元素の行が複数ある、値が空)、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> に元素の行がない、POTCAR ファイルが読めない、POTCAR ファイルとして正しくない、または複数の元素の POTCAR が入っている、 <code class="docutils literal notranslate"><span class="pre">pp_file</span></code> も <code class="docutils literal notranslate"><span class="pre">PMG_VASP_PSP_DIR</span></code> も設定されていない、pymatgen が汎関数とシンボルに対応する POTCAR を見つけられない、のいずれかです。 <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションを修正するか (<a class="reference internal" href="../cif2x/vasp/index.html#sec-cif2x-vasp"><span class="std std-ref">VASP</span></a> を参照)、意図的に POTCAR を省く場合は <code class="docutils literal notranslate"><span class="pre">content.potcar.skip:</span> <span class="pre">true</span></code> を指定してください。</p>
+</li>
+<li><p><strong>KPOINTS: no k-point setting is given</strong> (VASP)</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> も <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> の <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルもなく、INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> の指定もない場合に出力されます。 <code class="docutils literal notranslate"><span class="pre">content</span></code> に <code class="docutils literal notranslate"><span class="pre">kpoints</span></code> を追加する (例: <code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">gamma_automatic</span></code> と <code class="docutils literal notranslate"><span class="pre">kpoints:</span> <span class="pre">[6,</span> <span class="pre">6,</span> <span class="pre">6]</span></code>) か、 <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> に <code class="docutils literal notranslate"><span class="pre">KPOINTS</span></code> ファイルを置くか、INCAR に <code class="docutils literal notranslate"><span class="pre">KSPACING</span></code> を指定して k 点メッシュを VASP に任せてください。</p>
+</li>
+<li><p><strong>kpoints: unknown type '...'</strong> (VASP)</p>
+<p><code class="docutils literal notranslate"><span class="pre">content.kpoints</span></code> の <code class="docutils literal notranslate"><span class="pre">type</span></code> に、対応していない値が指定されています。指定できる値はメッセージに列挙されます (<a class="reference internal" href="../cif2x/vasp/parameters.html#sec-cif2x-vasp-parameters"><span class="std std-ref">VASP 向けパラメータ</span></a> を参照)。</p>
+</li>
+<li><p><strong>template_dir not found: ...</strong> (VASP)</p>
+<p>タスクの <code class="docutils literal notranslate"><span class="pre">template_dir</span></code> に指定したディレクトリがありません。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。</p>
+</li>
+</ul>
+<p>次の 3 つは警告です。入力ファイルは生成されます。</p>
+<ul>
+<li><p><strong>POSCAR: the species line is '...': an element is in more than one group, ...</strong> (VASP)</p>
+<p>構造データの中で、同じ元素の原子が続けて並んでいません (<code class="docutils literal notranslate"><span class="pre">Na</span> <span class="pre">Cl</span> <span class="pre">Na</span> <span class="pre">Cl</span></code> のような並びの POSCAR 形式のファイルなど)。VASP は元素の組ごとに別の種として数えるので、 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> にも同じ元素が組の数だけ繰り返して書かれます。 <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> や <code class="docutils literal notranslate"><span class="pre">LDAUU</span></code> のように種ごとに値を並べる INCAR のタグには、組ごとに値を書く必要があります。意図した並びでなければ、構造データの原子を元素ごとにまとめてください。CIF ファイルから読んだ構造は元素ごとにまとまるので、この警告は出ません (<a class="reference internal" href="../cif2x/vasp/generated.html#sec-cif2x-vasp-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p>
+</li>
+<li><p><strong>MAGMOM vectors are written in cartesian coordinates of the POSCAR cell, but SAXIS is set: ...</strong> (VASP)</p>
+<p>非共線の磁気モーメントを持つ構造データから <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> を生成しましたが、INCAR に <code class="docutils literal notranslate"><span class="pre">SAXIS</span></code> が指定されています。cif2x は <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> を <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> のセルのデカルト座標で書きますが、VASP は <code class="docutils literal notranslate"><span class="pre">SAXIS</span></code> を基準にした向きとして解釈します。生成された <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> の向きが意図に合うかを確かめるか、 <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">incar</span></code> に <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> を書いてください (書いた値はそのまま使われます)。</p>
+</li>
+<li><p><strong>selective_dynamics is set: ...</strong> (VASP)</p>
+<p>構造データが、原子ごとの固定のフラグを持っています (<code class="docutils literal notranslate"><span class="pre">Selective</span> <span class="pre">dynamics</span></code> の行がある POSCAR 形式のファイルなど)。フラグは <code class="docutils literal notranslate"><span class="pre">POSCAR</span></code> にそのまま出力されます。意図どおりかを確かめてください。 <code class="docutils literal notranslate"><span class="pre">content.poscar</span></code> の <code class="docutils literal notranslate"><span class="pre">fix_species</span></code> を指定した場合は、構造データのフラグは使われず、 <code class="docutils literal notranslate"><span class="pre">fix_species</span></code> から決めたフラグに置き換えられます (このとき警告は出ません)。</p>
+</li>
+</ul>
+</section>
+<section id="openmx">
+<h3>OpenMX<a class="headerlink" href="#openmx" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>precision must be one of quick, standard, precise</strong> (OpenMX)</p>
+<p>タスクの <code class="docutils literal notranslate"><span class="pre">precision</span></code> に、対応していない値が指定されています。 <code class="docutils literal notranslate"><span class="pre">quick</span></code> 、 <code class="docutils literal notranslate"><span class="pre">standard</span></code> 、 <code class="docutils literal notranslate"><span class="pre">precise</span></code> のいずれかを指定してください。</p>
+</li>
+<li><p><strong>OpenMX: element '...' is not in the built-in pseudo-atomic orbital table</strong> (OpenMX)</p>
+<p>構造データに、cif2x に組み込まれた擬原子軌道と擬ポテンシャルの表にない元素が含まれています。この元素を含む構造データからは、OpenMX の入力ファイルを生成できません。</p>
+</li>
+<li><p><strong>OpenMX: no pseudopotential variant '...' for ...</strong> (OpenMX)</p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">vps_variant</span></code> に、その元素にない擬ポテンシャルの版が指定されています。指定できる名前はメッセージに列挙されます (<a class="reference internal" href="../cif2x/openmx/parameters.html#sec-cif2x-openmx-parameters"><span class="std std-ref">OpenMX 向けパラメータ</span></a> を参照)。</p>
+</li>
+<li><p><strong>the structure data carry non-collinear magnetic moments</strong> (OpenMX)</p>
+<p>非共線の磁気モーメントを持つ構造データが与えられました。OpenMX ターゲットが電子数の初期値を生成できるのは、共線のモーメントの場合だけです。非共線の計算では、モーメントを持たない構造データから入力ファイルを生成し、 <code class="docutils literal notranslate"><span class="pre">Atoms.SpeciesAndCoordinates</span></code> を手で書き換えてください。</p>
+</li>
+<li><p><strong>optional.vps_variant must be a mapping of element to variant (for example {Fe: S}).</strong> (OpenMX)</p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">vps_variant</span></code> は、元素と擬ポテンシャルの版の対応として書きます。 <code class="docutils literal notranslate"><span class="pre">vps_variant:</span> <span class="pre">S</span></code> のように値を直接書いた場合に出力されます。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">optional</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">vps_variant</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">Fe</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">S</span>
+</pre></div>
+</div>
+</li>
+<li><p><strong>atom N (...): moment ... muB exceeds the ... valence electrons of its pseudopotential.</strong> (OpenMX)</p>
+<p>構造データの磁気モーメントが、その元素の擬ポテンシャルの価電子数より大きいので、up スピンと down スピンの電子数の初期値を作れません。構造データのモーメントの値と単位 (ボーア磁子) を確かめてください。</p>
+</li>
+<li><p><strong>OpenMX: the keyword '...' has no value; it is not written to the input file.</strong> (OpenMX)</p>
+<p>警告です。 <code class="docutils literal notranslate"><span class="pre">content</span></code> で値を空欄にしたキーワードは、入力ファイルに出力されません (テンプレートに同じキーワードがあっても、出力されなくなります)。OpenMX ターゲットには、空欄にすると値が補われるキーワードはありません。値を書くか、キーワードごと削除してください。</p>
+</li>
+</ul>
+</section>
+<section id="akaikkr">
+<h3>AkaiKKR<a class="headerlink" href="#akaikkr" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>AkaiKKR: 'go' is not given</strong> (AkaiKKR)</p>
+<p><code class="docutils literal notranslate"><span class="pre">go</span></code> がテンプレートにも <code class="docutils literal notranslate"><span class="pre">content</span></code> にも指定されていません。どちらかに <code class="docutils literal notranslate"><span class="pre">go</span></code> を指定してください (例: <code class="docutils literal notranslate"><span class="pre">go:</span> <span class="pre">go</span></code>)。</p>
+</li>
+<li><p><strong>akaikkr: ...</strong> (AkaiKKR)</p>
+<p>結晶構造データを AkaiKKR の入力に変換できなかった場合に出力されます。標準化した慣用セルを作れない (the conventional standard cell could not be built)、慣用セルの形が Bravais 格子の種類と合わない (does not have the shape of the ... lattice)、得られたサイトの数が標準的なプリミティブセルと一致しない (the KKR cell has ... sites)、構造に未知の元素が含まれる (unknown element)、のいずれかです。構造データの格子定数、原子座標、占有率を確認してください (<a class="reference internal" href="../cif2x/akaikkr/generated.html#sec-cif2x-akaikkr-generated"><span class="std std-ref">自動で決まる項目</span></a> を参照)。</p>
+</li>
+<li><p><strong>AkaiKKR: '...' in content ..., but the structure has ... types; it is not used.</strong> (AkaiKKR)</p>
+<p>警告です。 <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">rmt</span></code> または <code class="docutils literal notranslate"><span class="pre">field</span></code> が、タイプの数と同じ長さのリストになっていないので、使われませんでした (リストの長さが違う場合は has ... values 、リストでない場合は is not a list と表示されます)。出力には既定値の 0.0 が書かれます。タイプの数と並び順を <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> の出力で確かめて、タイプごとに 1 つずつ値を並べてください (<a class="reference internal" href="../cif2x/akaikkr/generated.html#sec-cif2x-akaikkr-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p>
+</li>
+</ul>
+</section>
+<section id="respack">
+<h3>RESPACK<a class="headerlink" href="#respack" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>target 'respack' requires structure.use_primitive: true and use_ibrav: false</strong> (RESPACK)</p>
+<p><code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲットでは、 <code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションに <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> と <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">false</span></code> を指定する必要があります。高対称 k 点の経路を、基本格子について求めるためです。</p>
+</li>
+<li><p><strong>respack: ...</strong> / <strong>respack template: ...</strong> / <strong>respack content: ...</strong> (RESPACK)</p>
+<p>RESPACK の入力のテンプレートまたは <code class="docutils literal notranslate"><span class="pre">content</span></code> に誤りがあります。次のような場合に出力されます。条件は <a class="reference internal" href="../cif2x/respack/parameters.html#sec-cif2x-filespec-respack"><span class="std std-ref">RESPACK 向けパラメータ</span></a> を参照してください。</p>
+<ul class="simple">
+<li><p>テンプレートに <code class="docutils literal notranslate"><span class="pre">&amp;param_*</span></code> 以外の namelist がある。namelist の外側の内容が、 <code class="docutils literal notranslate"><span class="pre">&amp;param_wannier</span></code> の直後 (初期推定) と <code class="docutils literal notranslate"><span class="pre">&amp;param_visualization</span></code> の直後 (<code class="docutils literal notranslate"><span class="pre">N_write_wannier</span></code> の番号の一覧) 以外の場所にある。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">N_wannier</span></code> が正の整数でない。エネルギー窓の指定がない、または下限が上限以上である。バンドを番号で選ぶ指定 (<code class="docutils literal notranslate"><span class="pre">flg_specify_bandindices</span></code>) で、 <code class="docutils literal notranslate"><span class="pre">bandindex_min</span></code> と <code class="docutils literal notranslate"><span class="pre">bandindex_max</span></code> が正しくない。</p></li>
+<li><p>初期推定の行数が <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span></code> や <code class="docutils literal notranslate"><span class="pre">N_wannier</span></code> と合わない。軌道名が <code class="docutils literal notranslate"><span class="pre">s</span></code> 、 <code class="docutils literal notranslate"><span class="pre">px</span></code> 、 <code class="docutils literal notranslate"><span class="pre">py</span></code> 、 <code class="docutils literal notranslate"><span class="pre">pz</span></code> 、 <code class="docutils literal notranslate"><span class="pre">dxy</span></code> 、 <code class="docutils literal notranslate"><span class="pre">dyz</span></code> 、 <code class="docutils literal notranslate"><span class="pre">dz2</span></code> 、 <code class="docutils literal notranslate"><span class="pre">dzx</span></code> 、 <code class="docutils literal notranslate"><span class="pre">dx2</span></code> のどれでもない。行の項目の数が合わない。初期推定を、テンプレートと <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">initial_guess</span></code> の両方で与えている。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">initial_guess</span></code> の書き方が正しくない (<code class="docutils literal notranslate"><span class="pre">element</span></code> 、 <code class="docutils literal notranslate"><span class="pre">orbitals</span></code> 、 <code class="docutils literal notranslate"><span class="pre">exponent</span></code> の 3 つのキーが要ります)。指定した元素が構造にない。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dense</span></code> が整数 3 つでない。 <code class="docutils literal notranslate"><span class="pre">N_write_wannier</span></code> と、番号の一覧の個数や値が合わない。</p></li>
+</ul>
+<p>構造に対して高対称点の経路を求められない場合 (no high-symmetry path could be determined) も、この形のエラーになります。</p>
+</li>
+<li><p><strong>task N: unsupported mode '...' for target 'respack' (use scf, nscf, bands, or respack).</strong> (RESPACK)</p>
+<p><code class="docutils literal notranslate"><span class="pre">respack</span></code> ターゲットのタスクの <code class="docutils literal notranslate"><span class="pre">mode</span></code> に指定できるのは、 <code class="docutils literal notranslate"><span class="pre">scf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">nscf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bands</span></code> (Quantum ESPRESSO の入力) と <code class="docutils literal notranslate"><span class="pre">respack</span></code> (RESPACK の入力) だけです。Quantum ESPRESSO ターゲットと違い、それ以外の <code class="docutils literal notranslate"><span class="pre">mode</span></code> (<code class="docutils literal notranslate"><span class="pre">dos</span></code> など) は受け付けません。</p>
+</li>
+<li><p><strong>respack task: 'template' is required.</strong> / <strong>respack template not found: ...</strong> / <strong>failed to parse RESPACK template '...': ...</strong> (RESPACK)</p>
+<p><code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code> のタスクには、RESPACK の入力のテンプレートが必要です。タスクに <code class="docutils literal notranslate"><span class="pre">template</span></code> が指定されていない、指定したファイルがない、または namelist として読み取れない場合に出力されます。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。読み取れない場合は、引用符の対応と、各 namelist が <code class="docutils literal notranslate"><span class="pre">/</span></code> で閉じているかを確認してください。</p>
+</li>
+<li><p><strong>respack: no initial guess is given, so N_initial_guess = 0 is written. ...</strong> (RESPACK)</p>
+<p>警告です。Wannier 関数の初期推定が、テンプレートにも <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">initial_guess</span></code> にもありません。入力は <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span> <span class="pre">=</span> <span class="pre">0</span></code> として出力されますが、RESPACK の <code class="docutils literal notranslate"><span class="pre">calc_wannier</span></code> はこの入力を受け付けません。初期推定を与えてください (<a class="reference internal" href="../cif2x/respack/parameters.html#sec-cif2x-respack-initial-guess"><span class="std std-ref">Wannier 関数の初期推定</span></a>)。</p>
+</li>
+<li><p><strong>respack: &amp;... has '...', which RESPACK (20240804) does not have in that namelist; ...</strong> (RESPACK)</p>
+<p>警告です。テンプレートまたは <code class="docutils literal notranslate"><span class="pre">content</span></code> に、RESPACK (バージョン 20240804) のその namelist にない変数名があります。値はそのまま出力されますが、RESPACK のプログラムは、知らない変数名のある namelist を読み取るところで停止します。変数名の綴りを確かめてください。</p>
+</li>
+<li><p><strong>calc_wannier が wrong input: nigs/=n_occ で停止する</strong> (RESPACK)</p>
+<p>RESPACK の <code class="docutils literal notranslate"><span class="pre">calc_wannier</span></code> のメッセージです。 <code class="docutils literal notranslate"><span class="pre">N_initial_guess</span></code> が <code class="docutils literal notranslate"><span class="pre">N_wannier</span></code> と一致していません。cif2x の出力では、初期推定を与えなかった場合 (<code class="docutils literal notranslate"><span class="pre">N_initial_guess</span> <span class="pre">=</span> <span class="pre">0</span></code>) にこうなります。このとき cif2x は上の警告を出しています。初期推定を与えてください (<a class="reference internal" href="../cif2x/respack/parameters.html#sec-cif2x-respack-initial-guess"><span class="std std-ref">Wannier 関数の初期推定</span></a>)。</p>
+</li>
+</ul>
+</section>
+<section id="id7">
+<h3>テンプレート、パラメータセット、出力<a class="headerlink" href="#id7" title="Link to this heading"></a></h3>
+<ul>
+<li><p><strong>cannot read template file ...</strong> (Quantum ESPRESSO, OpenMX, AkaiKKR)</p>
+<p>タスクの <code class="docutils literal notranslate"><span class="pre">template</span></code> に指定したファイルを読めません。パスは cif2x を実行したディレクトリからの相対パスとして扱われます。</p>
+</li>
+<li><p><strong>template file ...: ...</strong> (OpenMX, AkaiKKR)</p>
+<p>テンプレートの書式に誤りがあります。メッセージにはテンプレートのファイル名と、誤りの内容が示されます。OpenMX では、値のないキーワードの行、閉じていないブロック、別の名前で閉じたブロックが該当し、行番号も示されます。AkaiKKR では、原子位置までの項目がそろう前にファイルが終わっている場合 (どの項目を読もうとしていたかが示されます) と、option ブロックが閉じていない場合が該当します。Quantum ESPRESSO の場合は、上の <strong>template file ...: QE template: ...</strong> を参照してください。</p>
+</li>
+<li><p><strong>parameter set: ...</strong></p>
+<p>パラメータセットの指定 (<code class="docutils literal notranslate"><span class="pre">${...}</span></code>) に誤りがあります。 <code class="docutils literal notranslate"><span class="pre">${...}</span></code> の中身がリストでも <code class="docutils literal notranslate"><span class="pre">range(...)</span></code> でもない (cannot parse)、 <code class="docutils literal notranslate"><span class="pre">${...}</span></code> が値の一部として書かれている (must be the whole value of a parameter)、 <code class="docutils literal notranslate"><span class="pre">range()</span></code> の引数の数や値が正しくない、のいずれかです。書式は <a class="reference internal" href="../cif2x/sweep.html#sec-cif2x-sweep"><span class="std std-ref">パラメータセットを指定する</span></a> を参照してください。</p>
+</li>
+<li><p><strong>file error: ...</strong></p>
+<p>ファイルの読み書きに失敗しました。出力先のディレクトリを作れない (同じ名前のファイルがある、書き込み権限がない)、ディスクの空きがない、などの場合に出力されます。メッセージに示されたパスを確認してください。</p>
+</li>
+</ul>
+</section>
+<section id="sec-troubleshooting-symptoms">
+<span id="id8"></span><h3>結果が期待と違うとき<a class="headerlink" href="#sec-troubleshooting-symptoms" title="Link to this heading"></a></h3>
+<p>エラーは出ないのに、生成された入力ファイルが期待と違う場合の原因を、症状ごとに挙げます。くわしい説明は、それぞれの項目に示した参照先にあります。 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> と <code class="docutils literal notranslate"><span class="pre">-v</span></code> (<a class="reference internal" href="#sec-troubleshooting-howto"><span class="std std-ref">調べ方</span></a>) を使うと、確かめやすくなります。</p>
+<ul>
+<li><p><strong>相対パスで指定したファイルが見つからない</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションやタスクに書いた相対パス (<code class="docutils literal notranslate"><span class="pre">pp_file</span></code> 、 <code class="docutils literal notranslate"><span class="pre">pseudo_dir</span></code> 、 <code class="docutils literal notranslate"><span class="pre">template</span></code> など) は、入力パラメータファイルのある場所ではなく、cif2x を実行したディレクトリを基準に解釈されます。入力パラメータファイルのあるディレクトリで実行するか、絶対パスで書いてください。</p>
+</li>
+<li><p><strong>CELL_PARAMETERS などのカードや、ibrav 、nat 、ntyp が出力されない</strong> (Quantum ESPRESSO)</p>
+<p>これらは、テンプレートか <code class="docutils literal notranslate"><span class="pre">content</span></code> にキー (カード名) が書かれている場合に限って出力されます。値は空欄でかまわないので、キーを書いてください (<a class="reference internal" href="../cif2x/qe/generated.html#sec-cif2x-qe-generated"><span class="std std-ref">自動で決まる項目</span></a> の「書いたキーだけが出力される」)。 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> の <code class="docutils literal notranslate"><span class="pre">calculation</span></code> も、 <code class="docutils literal notranslate"><span class="pre">&amp;control</span></code> が書かれていなければ出力されません。 <code class="docutils literal notranslate"><span class="pre">relax</span></code> や <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code> に必要な <code class="docutils literal notranslate"><span class="pre">&amp;ions</span></code> と <code class="docutils literal notranslate"><span class="pre">&amp;cell</span></code> も同様で、書かれていなければ出力されず、警告も出ません (<a class="reference internal" href="../cif2x/qe/bands.html#sec-cif2x-qe-bands"><span class="std std-ref">対応する計算モード</span></a>)。</p>
+</li>
+<li><p><strong>構造に関する項目がまったく出力されない</strong> (Quantum ESPRESSO)</p>
+<p><code class="docutils literal notranslate"><span class="pre">mode</span></code> の値が <code class="docutils literal notranslate"><span class="pre">scf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">nscf</span></code> 、 <code class="docutils literal notranslate"><span class="pre">relax</span></code> 、 <code class="docutils literal notranslate"><span class="pre">vc-relax</span></code> 、 <code class="docutils literal notranslate"><span class="pre">bands</span></code> のどれでもないタスクは、pw.x 以外のプログラムの入力として扱われ、 <code class="docutils literal notranslate"><span class="pre">content</span></code> とテンプレートの内容がそのまま出力されます。 <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">scff</span></code> のような綴りの誤りはエラーにならず、 <code class="docutils literal notranslate"><span class="pre">calculation</span></code> も、構造から決まる項目も、カットオフも出力されません。空欄にしたキーとカードについて、 <strong>... is empty; skipped</strong> と <strong>card ... is empty; skipped</strong> の警告が並んで表示されるので、それを手がかりに <code class="docutils literal notranslate"><span class="pre">mode</span></code> の値を確かめてください。</p>
+</li>
+<li><p><strong>テンプレートや content に書いた値が、別の値になる</strong> (Quantum ESPRESSO)</p>
+<p><code class="docutils literal notranslate"><span class="pre">ibrav</span></code> と格子定数、 <code class="docutils literal notranslate"><span class="pre">nat</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ntyp</span></code> 、 <code class="docutils literal notranslate"><span class="pre">calculation</span></code> 、カード <code class="docutils literal notranslate"><span class="pre">CELL_PARAMETERS</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_SPECIES</span></code> 、 <code class="docutils literal notranslate"><span class="pre">ATOMIC_POSITIONS</span></code> 、 <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の内容は、書かれていても、cif2x が構造データとタスクの指定から求めた値で置き換えられます。たとえば、テンプレートの <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> に書いたメッシュは使われません。メッシュは <code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">K_POINTS</span></code> の <code class="docutils literal notranslate"><span class="pre">grid</span></code> で指定します (<a class="reference internal" href="../cif2x/qe/generated.html#sec-cif2x-qe-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p>
+</li>
+<li><p><strong>テンプレートに書いた内容が出力に現れない</strong> (Quantum ESPRESSO)</p>
+<p>テンプレートの namelist の書式に誤りがあっても、多くの場合はエラーにならず、読み取れた部分だけが使われます。たとえば <code class="docutils literal notranslate"><span class="pre">=</span></code> を書き忘れた行 (<code class="docutils literal notranslate"><span class="pre">prefix</span> <span class="pre">'pwscf'</span></code>) は、何も表示されずに無視されます。 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> の出力をテンプレートと見比べてください。 <code class="docutils literal notranslate"><span class="pre">content</span></code> に同じキーがある場合は、 <code class="docutils literal notranslate"><span class="pre">content</span></code> の値が使われます。</p>
+</li>
+<li><p><strong>カットオフが期待した値と違う</strong> (Quantum ESPRESSO)</p>
+<p>空欄にした <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> と <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> には、元素ごとの値のうち最大のものが出力されます。元素ごとの値は、 <code class="docutils literal notranslate"><span class="pre">cutoff_file</span></code> に行があればその値が使われ、UPF ファイルの値より優先されます。求めた <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> が <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> の 4 倍より小さい場合は、4 倍の値に引き上げられます。値を書いた場合は、その値がそのまま出力されます (<a class="reference internal" href="../cif2x/qe/generated.html#sec-cif2x-qe-generated"><span class="std std-ref">自動で決まる項目</span></a> の「空欄にすると補われる項目」)。</p>
+</li>
+<li><p><strong>k 点メッシュが期待と違う</strong> (Quantum ESPRESSO)</p>
+<p>メッシュは、 <code class="docutils literal notranslate"><span class="pre">grid</span></code> 、 <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> 、 <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> の順に、最初に指定されているもので決まります。どれもなければ <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> の既定値 (0.15) が使われます。 <code class="docutils literal notranslate"><span class="pre">vol_density</span></code> と <code class="docutils literal notranslate"><span class="pre">k_resolution</span></code> から決まるメッシュはセルの大きさによって変わるので、 <code class="docutils literal notranslate"><span class="pre">use_primitive</span></code> や <code class="docutils literal notranslate"><span class="pre">supercell</span></code> を変えると分割数も変わります。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/qe/NaCl</span></code> では、慣用セルで <span class="math notranslate nohighlight">\(8 \times 8 \times 8\)</span> 、基本格子で <span class="math notranslate nohighlight">\(13 \times 13 \times 13\)</span> 、 <span class="math notranslate nohighlight">\(2 \times 2 \times 2\)</span> のスーパーセルで <span class="math notranslate nohighlight">\(4 \times 4 \times 4\)</span> になります (<a class="reference internal" href="../cif2x/qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a> の K_POINTS)。</p>
+</li>
+<li><p><strong>原子の数が構造データのファイルと違う</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">structure</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">use_primitive:</span> <span class="pre">true</span></code> は基本格子に変換し、 <code class="docutils literal notranslate"><span class="pre">supercell</span></code> はセルを拡大します。Quantum ESPRESSO の <code class="docutils literal notranslate"><span class="pre">use_ibrav:</span> <span class="pre">true</span></code> も、基本格子に変換します。AkaiKKR ターゲットでは、これらの指定によらず、常に対称性の解析から求めた標準のセルが使われます (<a class="reference internal" href="../cif2x/filespec/index.html#sec-cif2x-fileformat"><span class="std std-ref">入力パラメータファイル</span></a> 、 <a class="reference internal" href="../cif2x/akaikkr/generated.html#sec-cif2x-akaikkr-generated"><span class="std std-ref">自動で決まる項目</span></a>)。 <code class="docutils literal notranslate"><span class="pre">-v</span></code> を付けると、cif2x が扱っている原子の一覧が表示されます。</p>
+</li>
+<li><p><strong>原子種の名前に番号が付く、原子種の数が元素の数より多い</strong> (Quantum ESPRESSO)</p>
+<p>磁気モーメントを持つ構造データでは、同じ元素でもモーメントの異なる原子は別の原子種になり、 <code class="docutils literal notranslate"><span class="pre">Fe0</span></code> 、 <code class="docutils literal notranslate"><span class="pre">Fe1</span></code> のように番号が付きます (<a class="reference internal" href="../cif2x/qe/generated.html#sec-cif2x-qe-generated"><span class="std std-ref">自動で決まる項目</span></a> の「磁性構造データ」)。OpenMX ターゲットでは、モーメントが異なっても同じ元素は 1 つの元素種にまとめられます (<a class="reference internal" href="../cif2x/openmx/generated.html#sec-cif2x-openmx-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p>
+</li>
+<li><p><strong>スピン分極の設定が期待と違う</strong></p>
+<p>スピン分極に関する項目を cif2x が生成するのは、構造データが磁気モーメントを持つ場合だけです。</p>
+<ul class="simple">
+<li><p>Quantum ESPRESSO: モーメントを持たない構造データに <code class="docutils literal notranslate"><span class="pre">nspin:</span> <span class="pre">2</span></code> を指定すると、 <code class="docutils literal notranslate"><span class="pre">nspin</span> <span class="pre">=</span> <span class="pre">2</span></code> は出力されますが、 <code class="docutils literal notranslate"><span class="pre">starting_magnetization</span></code> は生成されません。 <code class="docutils literal notranslate"><span class="pre">content</span></code> に書いてください。磁性構造データに <code class="docutils literal notranslate"><span class="pre">nspin:</span> <span class="pre">1</span></code> を指定すると、スピンに関する項目は生成されません (<a class="reference internal" href="../cif2x/qe/parameters.html#sec-cif2x-qe-parameters"><span class="std std-ref">Quantum ESPRESSO 向けパラメータ</span></a>)。</p></li>
+<li><p>VASP: <code class="docutils literal notranslate"><span class="pre">MAGMOM</span></code> や <code class="docutils literal notranslate"><span class="pre">ISPIN</span></code> が指定されていれば、その値が使われます (<a class="reference internal" href="../cif2x/vasp/generated.html#sec-cif2x-vasp-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p></li>
+<li><p>OpenMX: テンプレートに <code class="docutils literal notranslate"><span class="pre">scf.SpinPolarization</span> <span class="pre">off</span></code> と書いてあると、磁性構造データを与えても <code class="docutils literal notranslate"><span class="pre">off</span></code> のままになります。テンプレートからこの行を除くか、 <code class="docutils literal notranslate"><span class="pre">content</span></code> で <code class="docutils literal notranslate"><span class="pre">on</span></code> を指定してください (<a class="reference internal" href="../cif2x/openmx/generated.html#sec-cif2x-openmx-generated"><span class="std std-ref">自動で決まる項目</span></a> の「スピン分極」)。</p></li>
+</ul>
+</li>
+<li><p><strong>ENCUT や scf.energycutoff が出力されない</strong> (VASP, OpenMX)</p>
+<p>擬ポテンシャルからカットオフを求めるのは、Quantum ESPRESSO ターゲットだけです。VASP と OpenMX では、テンプレートにも <code class="docutils literal notranslate"><span class="pre">content</span></code> にも書かれていない項目は出力されず、それぞれのプログラムの既定値が使われます (<a class="reference internal" href="../cif2x/vasp/generated.html#sec-cif2x-vasp-generated"><span class="std std-ref">自動で決まる項目</span></a> 、 <a class="reference internal" href="../cif2x/openmx/generated.html#sec-cif2x-openmx-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p>
+</li>
+<li><p><strong>POTCAR が生成されない</strong> (VASP)</p>
+<p><code class="docutils literal notranslate"><span class="pre">content.potcar</span></code> に <code class="docutils literal notranslate"><span class="pre">skip:</span> <span class="pre">true</span></code> が指定されています。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/vasp</span></code> のサンプルは、POTCAR ファイルがなくても実行できるように、この指定をしています。POTCAR を生成するには、この指定を除き、 <code class="docutils literal notranslate"><span class="pre">optional</span></code> セクションで POTCAR の場所を指定します (<a class="reference internal" href="../cif2x/vasp/tutorial.html#sec-cif2x-vasp-tutorial-potcar"><span class="std std-ref">POTCAR を生成する</span></a>)。</p>
+</li>
+<li><p><strong>rmt や field に指定した値が反映されない</strong> (AkaiKKR)</p>
+<p><code class="docutils literal notranslate"><span class="pre">content</span></code> の <code class="docutils literal notranslate"><span class="pre">rmt</span></code> と <code class="docutils literal notranslate"><span class="pre">field</span></code> は、タイプの数と同じ長さのリストで指定します。長さが合わないと使われず、警告 <strong>AkaiKKR: '...' in content ..., but the structure has ... types; it is not used.</strong> が表示されます。タイプの数と並び順は <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> の出力で確かめられます (<a class="reference internal" href="../cif2x/akaikkr/generated.html#sec-cif2x-akaikkr-generated"><span class="std std-ref">自動で決まる項目</span></a>)。</p>
+</li>
+<li><p><strong>${...} が展開されない</strong> (RESPACK)</p>
+<p>パラメータセットは、 <code class="docutils literal notranslate"><span class="pre">mode:</span> <span class="pre">respack</span></code> のタスクには適用されません (<a class="reference internal" href="../cif2x/sweep.html#sec-cif2x-sweep"><span class="std std-ref">パラメータセットを指定する</span></a>)。</p>
+</li>
+</ul>
+</section>
+<section id="pymatgen">
+<span id="sec-troubleshooting-pymatgen"></span><h3>pymatgen が出す警告<a class="headerlink" href="#pymatgen" title="Link to this heading"></a></h3>
+<p>構造データや POTCAR の読み込みには pymatgen を使っているので、pymatgen の警告が表示されることがあります。cif2x のメッセージと違って、次のように、ファイル名と行番号、警告の種類に続けて本文が表示され、次の行にプログラムの該当行が示されます。</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>.../site-packages/pymatgen/io/cif.py:1817: UserWarning: Issues encountered while parsing CIF: 4 fractional coordinates rounded to ideal values to avoid issues with finite precision.
+  return parser.parse_structures(primitive=primitive)[0]
+</pre></div>
+</div>
+<p>処理は続き、入力ファイルは生成されます。よく表示されるものを挙げます。 <code class="docutils literal notranslate"><span class="pre">Issues</span> <span class="pre">encountered</span> <span class="pre">while</span> <span class="pre">parsing</span> <span class="pre">CIF:</span></code> に続く部分が、CIF ファイルを読むときに pymatgen が行った処置です。</p>
+<ul>
+<li><p><strong>... fractional coordinates rounded to ideal values to avoid issues with finite precision.</strong></p>
+<p>CIF ファイルの分率座標のうち、 <code class="docutils literal notranslate"><span class="pre">0.3333</span></code> や <code class="docutils literal notranslate"><span class="pre">0.6667</span></code> のように 1/3 や 2/3 を途中で打ち切った値が、正確な値に直されました。六方晶や三方晶の構造でよく表示されます。生成された入力の座標は <code class="docutils literal notranslate"><span class="pre">0.333333</span></code> のようになります。無視してかまいません。</p>
+</li>
+<li><p><strong>Skipping relative stoichiometry check because CIF does not contain formula keys.</strong></p>
+<p>CIF ファイルに組成式の項目 (<code class="docutils literal notranslate"><span class="pre">_chemical_formula_sum</span></code> など) がないので、読み込んだ構造の組成との照合を省いた、という通知です。 <code class="docutils literal notranslate"><span class="pre">sample/cif2x/qe/FeRh05Pt05</span></code> などで表示されます。無視してかまいません。</p>
+</li>
+<li><p><strong>No _symmetry_equiv_pos_as_xyz type key found. Spacegroup from _symmetry_space_group_name_H-M used.</strong></p>
+<p>CIF ファイルに対称操作の一覧がないので、空間群の記号から対称操作を求めた、という通知です。原子の数が期待どおりかを、 <code class="docutils literal notranslate"><span class="pre">-v</span></code> の出力または生成された入力で確かめてください。</p>
+</li>
+<li><p><strong>No magnetic symmetry detected, using primitive symmetry.</strong></p>
+<p>磁気モーメントを持つ CIF ファイル (mCIF) に、磁気空間群の対称操作が書かれていません。ファイルに書かれた原子とモーメントが、そのまま使われます。pymatgen で書き出した mCIF ファイルで表示されます。原子とモーメントが期待どおりかを、 <code class="docutils literal notranslate"><span class="pre">-v</span></code> の出力で確かめてください。</p>
+</li>
+<li><p><strong>POTCAR data with symbol ... is not known to pymatgen. Your POTCAR may be corrupted or pymatgen's POTCAR database is incomplete.</strong> (VASP)</p>
+<p>読み込んだ POTCAR ファイルの内容が、pymatgen が持っている POTCAR の一覧と一致しません。POTCAR ファイルが壊れている場合のほか、pymatgen の一覧にない版の POTCAR を使っている場合にも表示されます。 <code class="docutils literal notranslate"><span class="pre">POTCAR</span></code> は生成されます。POTCAR ファイルの入手元と版を確かめ、問題がなければ無視してかまいません。</p>
+</li>
+</ul>
+</section>
+</section>
+<section id="cif2x-pp-cutoff">
+<span id="sec-troubleshooting-pp-cutoff"></span><h2><span class="section-number">4.1.4. </span>cif2x-pp-cutoff<a class="headerlink" href="#cif2x-pp-cutoff" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">cif2x-pp-cutoff</span></code> (<a class="reference internal" href="../cif2x/command/index.html#sec-cif2x-pp-cutoff"><span class="std std-ref">cif2x-pp-cutoff</span></a>) のメッセージは、 <code class="docutils literal notranslate"><span class="pre">&lt;ファイル名&gt;:</span> <span class="pre">&lt;内容&gt;</span></code> の形で標準エラー出力に表示されます。 <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> や <code class="docutils literal notranslate"><span class="pre">WARNING</span></code> は付きません。読み取れなかったファイルは表から除かれ、残りのファイルの処理は続きます。一部のファイルを読み取れなくても、終了ステータスは 0 です。表の行数と、表示されたメッセージを確かめてください。</p>
+<ul>
+<li><p><strong>...: unknown pseudopotential file format</strong></p>
+<p>UPF 形式 (バージョン 1 または 2) のファイルではありません。このファイルは表に含まれません。</p>
+</li>
+<li><p><strong>...: [Errno 2] No such file or directory: ...</strong></p>
+<p>指定したファイルがありません。ディレクトリを指定した場合は <code class="docutils literal notranslate"><span class="pre">[Errno</span> <span class="pre">21]</span> <span class="pre">Is</span> <span class="pre">a</span> <span class="pre">directory</span></code> と表示されます。ファイル名を確かめてください。 <code class="docutils literal notranslate"><span class="pre">pseudo/*.UPF</span></code> のように指定するときは、拡張子の大文字と小文字 (<code class="docutils literal notranslate"><span class="pre">.UPF</span></code> と <code class="docutils literal notranslate"><span class="pre">.upf</span></code>) にも注意してください。</p>
+<p>擬ポテンシャルファイルの場合は、そのファイルを飛ばして処理を続けます。 <code class="docutils literal notranslate"><span class="pre">-f</span></code> に指定したリストのファイルを読めない場合と、 <code class="docutils literal notranslate"><span class="pre">-o</span></code> に指定したファイルに書き出せない場合は、同じ形のメッセージを表示し、表を出力せずに終了ステータス 1 で終了します。</p>
+</li>
+<li><p><strong>...: cutoff info not found in header</strong></p>
+<p>UPF ファイルのヘッダに、 <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> と <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> の推奨値の両方、または片方がありません。ない値は、 <code class="docutils literal notranslate"><span class="pre">PP_INFO</span></code> の &quot;Suggested minimum cutoff&quot; の行から補われます。補えた場合は、表に行が出力されます。</p>
+</li>
+<li><p><strong>...: wfc_cutoff not found</strong></p>
+<p>ヘッダにも <code class="docutils literal notranslate"><span class="pre">PP_INFO</span></code> にも <code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> の推奨値がありません。このファイルは表に含まれません。推奨値を持たない擬ポテンシャルファイルは多く (ノルム保存型の ONCV など)、その場合は、配布元が示している値を使って表の行を手で書いてください。</p>
+</li>
+<li><p><strong>...: rho_cutoff not found; leaving the CSV cell blank</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> の推奨値がありません。表の行は出力され、 <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> の欄は空になります。この行を使うと、cif2x は <code class="docutils literal notranslate"><span class="pre">ecutrho</span></code> を出力せず、pw.x の既定値 (<code class="docutils literal notranslate"><span class="pre">ecutwfc</span></code> の 4 倍) に任せます。ウルトラソフト型や PAW の擬ポテンシャルでは既定値では足りないことがあるので、値を手で書き足してください。</p>
+</li>
+</ul>
+</section>
+<section id="getcif">
+<h2><span class="section-number">4.1.5. </span>getcif<a class="headerlink" href="#getcif" title="Link to this heading"></a></h2>
+<p>getcif 実行時に起こりやすい問題と対処法を以下にまとめます。getcif のメッセージも、cif2x と同じ形 (<code class="docutils literal notranslate"><span class="pre">ERROR:getcif:...</span></code>) で表示されます。エラーの場合の終了ステータスは 1 です。 <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> を付けると、Materials Project に問い合わせずに、入力パラメータファイルの検査だけを行えます。</p>
+<ul>
+<li><p><strong>input file is empty</strong></p>
+<p>入力パラメータファイルの中身がありません (空、またはコメントだけ)。ファイルがない場合は <code class="docutils literal notranslate"><span class="pre">[Errno</span> <span class="pre">2]</span> <span class="pre">No</span> <span class="pre">such</span> <span class="pre">file</span> <span class="pre">or</span> <span class="pre">directory:</span> <span class="pre">...</span></code> 、YAML として読めない場合は <code class="docutils literal notranslate"><span class="pre">while</span> <span class="pre">parsing</span> <span class="pre">...</span></code> で始まる YAML の読み取りエラーが、行と桁の位置とともに表示されます。</p>
+</li>
+<li><p><strong>input file must be a mapping at the top level</strong> / <strong>'...' must be a mapping</strong></p>
+<p>入力パラメータファイルの最上位、または <code class="docutils literal notranslate"><span class="pre">database</span></code> 、 <code class="docutils literal notranslate"><span class="pre">option</span></code> 、 <code class="docutils literal notranslate"><span class="pre">properties</span></code> の各セクションが、 <code class="docutils literal notranslate"><span class="pre">キー:</span> <span class="pre">値</span></code> の並びになっていません。 <code class="docutils literal notranslate"><span class="pre">properties</span></code> の検索条件を <code class="docutils literal notranslate"><span class="pre">-</span></code> で始まるリストとして書いた場合などに出力されます。検索条件は、次のようにキーワードと値の組で書きます (<a class="reference internal" href="../getcif/filespec/index.html#sec-getcif-fileformat"><span class="std std-ref">ファイルフォーマット</span></a>)。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">properties</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">band_gap</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">1.0</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">3.0</span><span class="p p-Indicator">]</span>
+<span class="w">  </span><span class="nt">is_stable</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</pre></div>
+</div>
+</li>
 <li><p><strong>検索結果が 0件になる</strong></p>
 <p>検索条件が厳しすぎると、条件に合致する物質が存在せず結果が 0件になることがあります。 <code class="docutils literal notranslate"><span class="pre">properties</span></code> の条件を緩める、または <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> オプションで実際に送られる検索条件を確認した上で、条件を見直してください。</p>
 </li>
 <li><p><strong>APIキーが見つからない</strong></p>
 <p>APIキーが取得できない場合、Materials Project への接続に失敗します。getcif はまず <code class="docutils literal notranslate"><span class="pre">database</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">api_key_file</span></code> (デフォルト <code class="docutils literal notranslate"><span class="pre">materials_project.key</span></code>) で指定されたファイルを読み込みます。ファイルが存在する場合はそれが優先され、空行でもコメント行でもない最初の行が使われます。デフォルトのファイルが見つからない (またはファイルにキーがない) 場合はキーの解決を <code class="docutils literal notranslate"><span class="pre">MPRester</span></code> に委譲し、環境変数 <code class="docutils literal notranslate"><span class="pre">MP_API_KEY</span></code> や pymatgen の設定ファイル <code class="docutils literal notranslate"><span class="pre">~/.config/.pmgrc.yaml</span></code> の <code class="docutils literal notranslate"><span class="pre">PMG_MAPI_KEY</span></code> が参照されます。明示的に指定したファイルが存在しない場合はエラーになります。いずれかの方法で有効なAPIキーが設定されているか確認してください (<a class="reference internal" href="../getcif/tutorial/index.html#sec-getcif-tutorial"><span class="std std-ref">チュートリアル</span></a> の「APIキーを取得する」を参照)。</p>
 </li>
-<li><p><strong>fields check failed / unknown query key</strong></p>
+<li><p><strong>unknown field name ...</strong> / <strong>fields check failed</strong> / <strong>unknown query key ...</strong> / <strong>properties check failed</strong></p>
 <p><code class="docutils literal notranslate"><span class="pre">fields</span></code> に存在しない出力項目名を指定すると <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">field</span> <span class="pre">name</span></code> に続いて <code class="docutils literal notranslate"><span class="pre">fields</span> <span class="pre">check</span> <span class="pre">failed</span></code> のエラーが発生します。同様に、 <code class="docutils literal notranslate"><span class="pre">properties</span></code> に未知の検索条件キーを指定すると <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">query</span> <span class="pre">key</span></code> のエラーが発生します。<a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">パラメータリスト</span></a> の出力項目一覧および検索条件のキーワード表を参照し、項目名のスペルを確認してください。</p>
+</li>
+<li><p><strong>invalid value for ...: ... (...)</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">properties</span></code> の検索条件の値が、そのキーワードの型に合いません。メッセージには、キーワード、書かれていた値、理由が示され、続けて <code class="docutils literal notranslate"><span class="pre">properties</span> <span class="pre">check</span> <span class="pre">failed</span></code> と表示されます。主な理由は次のとおりです。</p>
+<ul class="simple">
+<li><p><strong>a range takes two values, [min, max]</strong>: 範囲をとるキーワード (<code class="docutils literal notranslate"><span class="pre">band_gap</span></code> など) に、値 2 つのリスト以外が指定されています。</p></li>
+<li><p><strong>illegal string: ...</strong>: 範囲を文字列で書いたときの書式が正しくありません (<code class="docutils literal notranslate"><span class="pre">'1</span> <span class="pre">2</span> <span class="pre">3'</span></code> など)。 <code class="docutils literal notranslate"><span class="pre">'1</span> <span class="pre">~</span> <span class="pre">3'</span></code> のように書くか、リスト <code class="docutils literal notranslate"><span class="pre">[1,</span> <span class="pre">3]</span></code> で指定してください。</p></li>
+<li><p><strong>could not convert string to float: ...</strong> / <strong>invalid literal for int() with base 10: ...</strong>: 数値をとるキーワードに、数値として読めない値が指定されています。</p></li>
+<li><p><strong>unknown ... '...'; choose from ...</strong>: 決まった名前から選ぶキーワード (<code class="docutils literal notranslate"><span class="pre">crystal_system</span></code> 、 <code class="docutils literal notranslate"><span class="pre">has_props</span></code> など) に、一覧にない名前が指定されています。指定できる名前がメッセージに列挙されます。</p></li>
+<li><p><strong>a string or a list of strings is expected</strong> / <strong>an integer or a list of integers is expected</strong>: 文字列または整数 (あるいはそのリスト) をとるキーワードに、別の種類の値が指定されています。</p></li>
+</ul>
+<p>キーワードごとの型は <a class="reference internal" href="../getcif/appendix/index.html#sec-getcif-params"><span class="std std-ref">パラメータリスト</span></a> の表を参照してください。</p>
+</li>
+<li><p><strong>invalid fields parameter</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">fields</span></code> の値が、文字列でもリストでもありません。 <code class="docutils literal notranslate"><span class="pre">fields</span></code> には、出力項目の名前を空白か改行で区切って並べた文字列、または名前のリストを指定します。</p>
+</li>
+<li><p><strong>API key file not found: ...</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">database</span></code> セクションの <code class="docutils literal notranslate"><span class="pre">api_key_file</span></code> に指定したファイルがありません。既定のファイル (<code class="docutils literal notranslate"><span class="pre">materials_project.key</span></code>) はなくてもエラーになりませんが、別の名前を明示した場合は、そのファイルが必要です。</p>
+</li>
+<li><p><strong>API key file ... holds no key</strong></p>
+<p>警告です。API キーのファイルはありますが、空行とコメント行しかありません。この場合、API キーは環境変数 <code class="docutils literal notranslate"><span class="pre">MP_API_KEY</span></code> または pymatgen の設定ファイルから探されます (上の「APIキーが見つからない」を参照)。そちらに有効なキーがなければ、問い合わせは失敗します。</p>
 </li>
 </ul>
 </section>
