@@ -7,4 +7,6 @@ tasks:
     template: template.in
     content:
       system.name: Co3SnS2
+      # the k grid for this cell (a = 5.38 angstrom, rhombohedral)
+      scf.Kgrid: [6, 6, 6]
     precision: precise

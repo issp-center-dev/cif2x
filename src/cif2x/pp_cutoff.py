@@ -79,7 +79,7 @@ def main():
 
     parser = argparse.ArgumentParser(prog="cif2x-pp-cutoff")
     parser.add_argument("-f", "--filelist", default=None, metavar="list_file", help="list file that contains list of pseudo-potential files")
-    parser.add_argument("-o", "--output", default=None, metavar="output_csv", help="output file to store the result in CSV foramt")
+    parser.add_argument("-o", "--output", default=None, metavar="output_csv", help="output file to store the result in CSV format")
     parser.add_argument("--use-suggested", action="store_true", help="use suggested cutoff value in text info")
     parser.add_argument("pp_file", nargs="*", default=[], help="pseudo-potential file(s)")
 
@@ -90,8 +90,13 @@ def main():
         if args.filelist == '-':
             pp_files += [s.strip() for s in sys.stdin.readlines()]
         else:
-            with open(args.filelist, "r") as f:
-                pp_files += [s.strip() for s in f.readlines()]
+            try:
+                with open(args.filelist, "r") as f:
+                    pp_files += [s.strip() for s in f.readlines()]
+            except OSError as e:
+                # the list itself cannot be read: nothing to work on
+                logger.error("{}: {}".format(args.filelist, e))
+                sys.exit(1)
     if len(args.pp_file) > 0:
         pp_files += args.pp_file
 
@@ -105,9 +110,13 @@ def main():
         writer = csv.writer(sys.stdout)
         writer.writerows(tbl)
     else:
-        with open(args.output, "w") as f:
-            writer = csv.writer(f)
-            writer.writerows(tbl)
+        try:
+            with open(args.output, "w") as f:
+                writer = csv.writer(f)
+                writer.writerows(tbl)
+        except OSError as e:
+            logger.error("{}: {}".format(args.output, e))
+            sys.exit(1)
 
 if __name__ == "__main__":
     main()

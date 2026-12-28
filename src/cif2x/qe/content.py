@@ -72,6 +72,11 @@ class Content:
             logger.debug(f">>> {self.cards}")
             for key, card in self.cards.items():
                 logger.debug(f"--- key={key}, card={card}")
+                if card is None:
+                    # a card left blank that no generator filled in (a mode
+                    # other than the pw.x ones): there is nothing to write
+                    logger.warning(f"card {key} is empty; skipped")
+                    continue
                 if "data" in card and card["data"] is not None:
                     fp.write(to_string_block(card))
                     fp.write("\n")
@@ -107,7 +112,7 @@ def to_string_block(cardinfo):
         if isinstance(x, str):
             return x
         elif isinstance(x, float) or isinstance(x, np.float64):
-            return "{:.6f}".format(x)
+            return "{:.10f}".format(x)
         else:
             return str(x)
 

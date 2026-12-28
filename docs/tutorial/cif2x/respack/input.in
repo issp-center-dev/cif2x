@@ -4,10 +4,13 @@
 /
 &param_wannier
     lower_energy_window = 11.0
-    n_initial_guess = 0
+    n_initial_guess = 3
     n_wannier = 3
     upper_energy_window = 14.2
 /
+dxy 0.5 0.500000 0.500000 0.500000
+dyz 0.5 0.500000 0.500000 0.500000
+dzx 0.5 0.500000 0.500000 0.500000
 &param_interpolation
     dense = 8, 8, 8
     n_sym_points = 6, 2
@@ -20,5 +23,7 @@
 0.000000 0.500000 0.000000  ! X
 0.500000 0.500000 0.000000  ! M
 0.500000 0.500000 0.500000  ! R
+&param_visualization
+/
 &param_calc_int
 /

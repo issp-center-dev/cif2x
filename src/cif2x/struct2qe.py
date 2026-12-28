@@ -7,6 +7,7 @@ from pymatgen.electronic_structure.core import Magmom
 from pymatgen.symmetry.analyzer import SpacegroupAnalyzer
 import copy
 
+from cif2x.cif2struct import primitive_structure as magnetic_primitive_structure
 from cif2x.utils import dryrun_emit, normalize_cutoff
 from cif2x.input_validator import InputValidationError
 from cif2x.qe.tools import deepupdate, is_empty_key
@@ -233,7 +234,9 @@ class Struct2QE:
             f"content.namelist.system.{key} explicitly.")
 
     def _set_nspin_info(self, content):
-        if "system" in content.namelist:
+        # a blank "system:" is rejected later for the pw.x modes and skipped
+        # by the writer otherwise; there is no spin setting to read from it
+        if isinstance(content.namelist.get("system"), dict):
             if is_empty_key(content.namelist["system"], "nspin"):
                 raise InputValidationError(
                     "content.namelist.system.nspin is left blank; give 1 or 2, "
@@ -322,11 +325,24 @@ class Struct2QE:
         namelist_f, cards_f = self._read_template_file()
         namelist_d, cards_d, textblock_d = self._read_content_data()
 
+        if namelist_d is not None and not isinstance(namelist_d, dict):
+            raise InputValidationError(
+                "content.namelist must be a mapping of namelist names, "
+                f"got {namelist_d!r}.")
+
         namelist = {}
         if namelist_f:
             deepupdate(namelist, namelist_f)
         if namelist_d:
             deepupdate(namelist, namelist_d)
+
+        for name, section in namelist.items():
+            # a blank section ("electrons:") is allowed and handled by its
+            # users; anything else that is not a mapping cannot be a namelist
+            if section is not None and not isinstance(section, dict):
+                raise InputValidationError(
+                    f"content.namelist.{name} must be a mapping of keys and "
+                    f"values, got {section!r}.")
 
         cards = {}
         if cards_f:
@@ -426,8 +442,7 @@ class Struct2QE:
 
         # keep magnetically distinct sites apart (an antiferromagnet must not
         # collapse to its ferromagnetic primitive cell)
-        primitive_structure = structure.get_primitive_structure(
-            tolerance=0.01, use_site_props="magmom" in structure.site_properties)
+        primitive_structure = magnetic_primitive_structure(structure, 0.01)
         sp_num = SpacegroupAnalyzer(_symmetry_structure(primitive_structure)).get_space_group_number()
 
         l_base = structure.lattice

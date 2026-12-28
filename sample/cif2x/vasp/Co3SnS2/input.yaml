@@ -16,9 +16,13 @@ tasks:
         encut: 600
         prec: accurate
         ediff: 1e-5
-        ismear: 0
+        # a metal: Methfessel-Paxton smearing
+        ismear: 1
+        sigma: 0.2
       kpoints:
         type: gamma_automatic
+        # the k mesh for this cell (a = 5.38 angstrom, rhombohedral)
+        kpoints: [6, 6, 6]
       #poscar:
       potcar:
         skip: true   # no POTCAR files ship with the sample; remove this to generate POTCAR

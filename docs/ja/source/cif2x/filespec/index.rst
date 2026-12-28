@@ -22,7 +22,7 @@ structure
 
   ``use_primitive`` (デフォルト値: ``false``)
 
-    ``true`` の場合、入力ファイルを生成する前に結晶構造を基本格子 (primitive cell) に変換します (pymatgen の ``get_primitive_structure`` を使用)。高対称 k 経路が標準基本格子で定義されるため、 ``respack`` ターゲットでは必須、Quantum ESPRESSO の ``bands`` モードでは強く推奨されます。 ``bands`` で指定しない場合は警告を出して処理を続けますが、k 経路が誤っている可能性があります。
+    ``true`` の場合、入力ファイルを生成する前に結晶構造を基本格子 (primitive cell) に変換します (pymatgen の ``get_primitive_structure`` を使用)。高対称 k 経路は基本格子について求めるため、 ``respack`` ターゲットでは必須、Quantum ESPRESSO の ``bands`` モードでは強く推奨されます。 ``bands`` で指定しない場合は警告を出して処理を続けますが、k 経路が誤っている可能性があります。
 
   ``tolerance`` (デフォルト値: 0.01)
 
@@ -37,9 +37,11 @@ structure
       structure:
         supercell: [2, 2, 2]
 
+    NaCl の慣用セル (原子 8 個、一辺 5.62 angstrom) にこの指定をすると、原子 64 個、一辺 11.24 angstrom のセルになります。 ``use_primitive: true`` を併せて指定した場合は、基本格子 (原子 2 個) に変換してからスーパーセルを作るので、原子 16 個のセルになります。Quantum ESPRESSO で k 点メッシュを ``k_resolution`` から決めている場合は、セルが大きくなった分だけメッシュの分割数が小さくなります (この例では :math:`8 \times 8 \times 8` が :math:`4 \times 4 \times 4` になります)。
+
   ``cell_shape`` (分子構造データの場合は必須)
 
-    結晶構造ではなく孤立分子の構造データ (XYZ ファイルなど) を入力する場合に、分子を配置する箱の大きさを指定します。分子は箱の中心に置かれます。スカラー値 ``L`` (一辺 ``L`` angstrom の立方体)、リスト ``[Lx, Ly, Lz]`` (各辺の長さ、単位は angstrom)、または ``auto`` を指定します。 ``auto`` の場合は仮に一辺 10 angstrom の立方体が使われ、OpenMX では ``Atoms.UnitVectors`` ブロックを出力せず、セルの決定を OpenMX に任せます。分子構造データに対して ``cell_shape`` を指定しない場合はエラーで停止します。
+    結晶構造ではなく孤立分子の構造データ (XYZ ファイルなど) を入力する場合に、分子を配置する箱の大きさを指定します。分子は、重心が箱の原点に来るように置かれます。スカラー値 ``L`` (一辺 ``L`` angstrom の立方体)、リスト ``[Lx, Ly, Lz]`` (各辺の長さ、単位は angstrom)、または ``auto`` を指定します。 ``auto`` の場合は仮に一辺 10 angstrom の立方体が使われ、OpenMX では ``Atoms.UnitVectors`` ブロックを出力せず、セルの決定を OpenMX に任せます。分子構造データに対して ``cell_shape`` を指定しない場合はエラーで停止します。
 
   ``tol_deg`` (デフォルト値: 5.0)
 

@@ -18,10 +18,20 @@ Files:
 - `scf.in_tmpl`: the namelist template merged into the generated input.
 - `Co3SnS2_nosym.cif`: the crystal structure.
 - `pseudo/pp_psl_pbe_rrkjus.csv`: the element-to-pseudopotential index. The
-  UPF files themselves are **not** bundled: download the pslibrary PBE RRKJUS
-  set into `pseudo/` with the file names listed in the CSV. The cutoffs are
-  then read from the UPF headers. Once the files are there you can also build
-  a cutoff index with `cif2x-pp-cutoff -o pseudo/cutoff.csv pseudo/*.UPF` and
-  add `cutoff_file: ./pseudo/cutoff.csv` to `optional`, so that later runs do
-  not need to open the UPF files.
+  UPF files themselves are **not** bundled. Download the three files of this
+  example from the Quantum ESPRESSO pseudopotential site into `pseudo/`:
+
+  ```bash
+  cd pseudo
+  for f in Co.pbe-spn-rrkjus_psl.0.3.1.UPF Sn.pbe-dn-rrkjus_psl.0.2.UPF S.pbe-n-rrkjus_psl.0.1.UPF; do
+    curl -LO "https://pseudopotentials.quantum-espresso.org/upf_files/${f}"
+  done
+  cd ..
+  ```
+
+  The cutoffs are then read from the UPF headers.
+- `pseudo/cutoff.csv`: the cutoff index built from those three files with
+  `cif2x-pp-cutoff -o pseudo/cutoff.csv pseudo/*.UPF`. With
+  `cutoff_file: ./pseudo/cutoff.csv` added to `optional`, cif2x generates the
+  same `scf/scf.in` without opening the UPF files.
 - `respack/`: the RESPACK workflow example (SrVO3), see its own README.

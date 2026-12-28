@@ -1,17 +1,17 @@
 scf.XcType                     GGA-PBE
 scf.SpinPolarization           off
-scf.ElectronicTemperature      200.000000
+scf.ElectronicTemperature      600.000000
 scf.energycutoff               170
-scf.maxIter                    40
+scf.maxIter                    200
 scf.EigenvalueSolver           cluster
 scf.Kgrid                      1 1 1
 scf.Mixing.Type                rmm-diisk
-scf.Init.Mixing.Weight         0.100000
-scf.Min.Mixing.Weight          0.001000
+scf.Init.Mixing.Weight         0.010000
+scf.Min.Mixing.Weight          0.010000
 scf.Max.Mixing.Weight          0.200000
-scf.Mixing.History             10
-scf.Mixing.StartPulay          5
-scf.criterion                  1.000000e-10
+scf.Mixing.History             50
+scf.Mixing.StartPulay          10
+scf.criterion                  1.000000e-09
 MD.Type                        nomd
 MD.maxIter                     1
 MD.TimeStep                    1.000000

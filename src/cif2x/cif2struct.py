@@ -11,6 +11,28 @@ from pymatgen.electronic_structure.core import Magmom
 from cif2x.input_validator import InputValidationError
 
 
+def primitive_structure(structure, tolerance):
+    """Primitive cell of ``structure`` that keeps magnetically distinct sites apart.
+
+    pymatgen merges sites whose species and site properties print alike, and
+    a magnetic moment prints as its signed magnitude only. That separates the
+    two sublattices of a collinear antiferromagnet, but not moments of equal
+    size pointing in different directions. Each site is therefore labelled
+    with its moment vector for the reduction.
+    """
+    if "magmom" not in structure.site_properties:
+        return structure.get_primitive_structure(tolerance=tolerance)
+    labelled = structure.copy()
+    labels = []
+    for m in structure.site_properties["magmom"]:
+        vec = np.round(np.array(Magmom(m).global_moment, dtype=float), 4) + 0.0
+        labels.append("{:.4f} {:.4f} {:.4f}".format(*vec))
+    labelled.add_site_property("moment_vector", labels)
+    primitive = labelled.get_primitive_structure(tolerance=tolerance, use_site_props=True)
+    primitive.remove_site_property("moment_vector")
+    return primitive
+
+
 class Cif2Struct:
     def __init__(self, cif_file, params=None):
         logger.info(f"init: cif_file={cif_file}, params={params}")
@@ -78,10 +100,9 @@ class Cif2Struct:
         if params.get("use_primitive", False):
             tol = params.get("tolerance", 0.01)
             logger.info("init: use_primitive, tolerance={}".format(tol))
-            # use_site_props keeps sites with different magnetic moments apart,
-            # so an antiferromagnetic cell is not reduced to a ferromagnetic one
-            self.structure = structure.get_primitive_structure(
-                tolerance=tol, use_site_props="magmom" in structure.site_properties)
+            # sites with different magnetic moments are kept apart, so an
+            # antiferromagnetic cell is not reduced to a ferromagnetic one
+            self.structure = primitive_structure(structure, tol)
 
         if "supercell" in params:
             logger.info("init: supercell {}".format(params["supercell"]))

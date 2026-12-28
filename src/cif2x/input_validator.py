@@ -133,7 +133,7 @@ def _validate_task(idx, task, target, rule) -> None:
             f"'{target}'. Allowed: {_fmt_keys(rule['allowed'])}."
         )
 
-    for key in ("output_file", "output_dir"):
+    for key in ("mode", "output_file", "output_dir", "template", "template_dir"):
         if key in task and task[key] is not None and not isinstance(task[key], str):
             raise InputValidationError(
                 f"task {idx}: '{key}' must be a string."

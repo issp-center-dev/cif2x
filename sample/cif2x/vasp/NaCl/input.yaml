@@ -1,10 +1,6 @@
 structure:
-  use_ibrav: false
-  tolerance: 0.05
 
 optional:
-  #pp_file: ../list_PBE.csv
-  #pseudo_dir: /home/issp/vasp/vasp5/pot
   pseudo_functional: PBE
   pseudo_map: ../element_map_PBE.csv
 
@@ -15,10 +11,8 @@ tasks:
       incar:
         encut: 600
         prec: accurate
-        ediff: 1e-5
-        ismear: 0
       kpoints:
         type: gamma_automatic
-      #poscar:
+        kpoints: [6, 6, 6]
       potcar:
         skip: true   # no POTCAR files ship with the sample; remove this to generate POTCAR

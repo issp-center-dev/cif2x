@@ -1,6 +1,6 @@
 
 from pathlib import Path
-from pymatgen.io.vasp import VaspInput, Incar, Poscar, Potcar, Kpoints
+from pymatgen.io.vasp import VaspInput, Incar, Poscar, Potcar, PotcarSingle, Kpoints
 from pymatgen.symmetry.bandstructure import HighSymmKpath
 from pymatgen.core import SETTINGS
 from monty.io import zopen
@@ -102,8 +102,12 @@ def build_vaspinput(vsp, content):
     kpoints = _resolve_kpoints(vsp, content, incar_dict)
 
     poscar = generate_poscar(vsp, content["poscar"].get("@optional", {}))
+    _report_repeated_groups(vsp, poscar.site_symbols, incar_dict)
 
-    potcar = generate_potcar(vsp, content["potcar"].get("@optional", {}))
+    # the POTCAR is assembled for the species line of this very POSCAR, one
+    # data set per group, so that the two files have the same species
+    potcar = generate_potcar(vsp, content["potcar"].get("@optional", {}),
+                             elements=poscar.site_symbols)
 
     return VaspInput(incar, kpoints, poscar, potcar)
 
@@ -411,8 +415,81 @@ def generate_poscar(vsp, params):
 
     return pos
 
-def generate_potcar(vsp, params):
+# INCAR tags that take one value per species, i.e. per group of the POSCAR
+_PER_SPECIES_TAGS = ("LDAUL", "LDAUU", "LDAUJ", "RWIGS", "ROPT", "POMASS", "ZVAL",
+                     "NGYROMAG", "QUAD_EFG", "VDW_C6", "VDW_R0", "VDW_ALPHA")
+
+
+def _report_repeated_groups(vsp, symbols, incar):
+    """Warn, once per task, when an element is in more than one POSCAR group.
+
+    That happens when the atoms of an element are not contiguous in the
+    structure data. The input set is consistent (the POTCAR repeats the
+    entries), but VASP then counts every group as a species, which changes
+    how many values the per-species INCAR tags need.
+    """
+    if len(set(symbols)) == len(symbols) or getattr(vsp, "_repeated_groups_reported", False):
+        return
+    vsp._repeated_groups_reported = True
+    tags = [ tag for tag in _PER_SPECIES_TAGS if tag in incar ]
+    logger.warning(
+        "POSCAR: the species line is '{}': an element is in more than one group, "
+        "because its atoms are not contiguous in the structure data. VASP counts "
+        "every group as a species of its own, and the POTCAR repeats the entries "
+        "accordingly. INCAR tags that take one value per species need one value "
+        "per group{}".format(
+            " ".join(symbols),
+            " (this INCAR sets {}).".format(", ".join(tags)) if tags else "."))
+
+
+def _read_index(path, option, column):
+    """Read a CSV index of the optional section that maps elements to ``column``.
+
+    A fault of the file is an InputValidationError: none of them may end in a
+    traceback or, worse, in a POTCAR other than the one that was asked for.
+    """
+    try:
+        table = read_csv(path, index_col=0)
+    except Exception as e:
+        raise InputValidationError(
+            f"POTCAR: cannot read optional.{option} '{path}': {e}") from e
+    if column not in table.columns:
+        raise InputValidationError(
+            f"POTCAR: optional.{option} '{path}' has no '{column}' column. "
+            f"The file needs the header line 'element,{column}'.")
+    repeated = list(dict.fromkeys(str(el) for el in table.index[table.index.duplicated()]))
+    if repeated:
+        raise InputValidationError(
+            f"POTCAR: optional.{option} '{path}' lists an element more than "
+            f"once: {', '.join(repeated)}.")
+    return table
+
+
+def _index_entry(table, element, column, option, path):
+    """The entry of ``element`` in a table read by _read_index, as a string."""
+    value = table.at[element, column]
+    if not isinstance(value, str) or not value.strip():
+        raise InputValidationError(
+            f"POTCAR: optional.{option} '{path}' has no entry for '{element}' "
+            f"in the '{column}' column.")
+    return value.strip()
+
+
+def _dataset_count(data):
+    """Number of POTCAR data sets in the text of a file.
+
+    The criterion is the one of pymatgen's Potcar.from_str. PotcarSingle takes
+    a text with several data sets without complaint and writes all of it out.
+    """
+    return sum(1 for part in data.split("End of Dataset") if part.strip())
+
+
+def generate_potcar(vsp, params, elements=None):
     """Build the POTCAR, or return None only when the user asked to skip it.
+
+    ``elements`` are the element symbols of the species line of the POSCAR
+    (``Poscar.site_symbols``); the POTCAR gets one entry for each, in that
+    order. They are taken from the structure when not given.
 
     Every failure to assemble a POTCAR raises InputValidationError, so that a
     VASP input set is never written without its POTCAR by accident. Set
@@ -438,28 +515,34 @@ def generate_potcar(vsp, params):
 
     pp_list = None
     if pp_file is not None:
-        try:
-            pp_list = read_csv(pp_file, index_col=0)
-        except Exception as e:
-            raise InputValidationError(
-                f"POTCAR: cannot read optional.pp_file '{pp_file}': {e}") from e
+        pp_list = _read_index(pp_file, "pp_file", "pseudopotential")
 
     logger.debug(f"generate_potcar: pp_file = {pp_file}, pseudo_dir = {pp_dir}")
 
-    # POTCAR is per element; magnetic structure data split the atom types
-    # by moment, so collapse the element names
-    elements = list(dict.fromkeys(vsp.struct.elem_names))
+    # VASP reads one POTCAR entry per species group of the POSCAR. pymatgen
+    # writes a group for every run of equal elements, so a structure whose
+    # atoms of one element are not contiguous ("Na Cl Na Cl") has more groups
+    # than elements, and the POTCAR must repeat the entries accordingly.
+    # Magnetic structure data split the atom types by moment, but the POSCAR
+    # groups (and the POTCAR) go by element.
+    if elements is None:
+        elements = Poscar(vsp.struct.structure).site_symbols
 
     if pp_list is not None:
-        # read POTCAR files for elements
-        potcar_map = {}
-        for el in elements:
+        unique = list(dict.fromkeys(elements))
+
+        # the index file is checked for every element before a file is opened
+        for el in unique:
             if el not in pp_list.index:
                 raise InputValidationError(
                     f"POTCAR: element '{el}' is not listed in optional.pp_file "
                     f"'{pp_file}'. Add a row for it, or set content.potcar.skip: "
                     "true to omit the POTCAR.")
-            p = pp_list.at[el, "pseudopotential"]
+
+        # read the POTCAR file of each element once
+        potcar_map = {}
+        for el in unique:
+            p = _index_entry(pp_list, el, "pseudopotential", "pp_file", pp_file)
             if pp_dir:
                 p = Path(pp_dir, p)
             logger.debug(f"generate_potcar: read POTCAR for {el} from {p}")
@@ -471,9 +554,26 @@ def generate_potcar(vsp, params):
                     f"POTCAR: cannot read the POTCAR file for '{el}' ({p}): {e}. "
                     "Check optional.pseudo_dir and pp_file, or set "
                     "content.potcar.skip: true to omit the POTCAR.") from e
-            potcar_map[el] = dat
+            # one row of pp_file stands for one species group of the POSCAR,
+            # so its file must hold the POTCAR of one element
+            if (count := _dataset_count(dat)) > 1:
+                raise InputValidationError(
+                    f"POTCAR: the file for '{el}' ({p}) holds {count} POTCAR data "
+                    "sets. optional.pp_file needs a file with the POTCAR of one "
+                    "element in each row.")
+            # parse here, per file, so that a file that is not a POTCAR is
+            # reported with its element and path instead of a traceback
+            try:
+                potcar_map[el] = PotcarSingle(dat)
+            except Exception as e:
+                raise InputValidationError(
+                    f"POTCAR: the file for '{el}' ({p}) is not a valid POTCAR "
+                    f"file (pymatgen could not parse it: {type(e).__name__}: {e}). "
+                    "Check optional.pseudo_dir and pp_file, or set "
+                    "content.potcar.skip: true to omit the POTCAR.") from e
 
-        potcar = Potcar(elements, sym_potcar_map=potcar_map)
+        potcar = Potcar()
+        potcar.extend(potcar_map[el] for el in elements)
 
     else:
         # pymatgen-way of POTCAR handling
@@ -482,12 +582,11 @@ def generate_potcar(vsp, params):
 
         logger.debug(f"generate_potcar: pseudo_functional = {pseudo_functional}, pseudo_map = {pseudo_map_file}")
 
+        # a pseudo_map that cannot be used is an error, not a warning: going
+        # on without it would silently pick other POTCARs than the user chose
         elem_map = None
         if pseudo_map_file:
-            try:
-                elem_map = read_csv(pseudo_map_file, index_col=0)
-            except Exception as e:
-                logger.warning("read pseudo_map: {}".format(e))
+            elem_map = _read_index(pseudo_map_file, "pseudo_map", "symbol")
 
         if "PMG_VASP_PSP_DIR" not in SETTINGS:
             raise InputValidationError(
@@ -505,7 +604,8 @@ def generate_potcar(vsp, params):
 
         elem_list = elements
         if elem_map is not None:
-            elem_list = [ elem_map.at[el, "symbol"] if el in elem_map.index else el for el in elem_list ]
+            elem_list = [ _index_entry(elem_map, el, "symbol", "pseudo_map", pseudo_map_file)
+                          if el in elem_map.index else el for el in elem_list ]
         logger.debug("element list = {}".format(elem_list))
 
         try:
@@ -515,5 +615,12 @@ def generate_potcar(vsp, params):
                 f"POTCAR: pymatgen could not assemble the POTCAR for {elem_list}: "
                 f"{e}. Check PMG_VASP_PSP_DIR and optional.pseudo_functional, or "
                 "set content.potcar.skip: true to omit the POTCAR.") from e
+
+        for single in potcar:
+            if (count := _dataset_count(single.data)) > 1:
+                raise InputValidationError(
+                    f"POTCAR: the file that pymatgen found for '{single.symbol}' "
+                    f"holds {count} POTCAR data sets; it must hold the POTCAR of "
+                    "one element. Check the files under PMG_VASP_PSP_DIR.")
 
     return potcar

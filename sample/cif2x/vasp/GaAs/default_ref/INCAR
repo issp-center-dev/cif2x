@@ -1,4 +1,5 @@
 EDIFF = 1e-05
-ENCUT = 600
+ENCUT = 600.0
 ISMEAR = 0
-PREC = accurate
+PREC = Accurate
+SIGMA = 0.05

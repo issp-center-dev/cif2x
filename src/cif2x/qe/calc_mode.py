@@ -29,6 +29,10 @@ class QEmode_base:
         new_cards = {}
         for key, card in content.cards.items():
             logger.debug(f"update_cards: {key}")
+            if card is not None and not isinstance(card, dict):
+                raise InputValidationError(
+                    f"content.{key} must be a mapping (for example "
+                    f"'option: ...') or left blank, got {card!r}.")
             if key in self.card_table.keys() and self.card_table[key] is not None:
                 proc = self.card_table[key]
                 logger.debug(f"card_input = {card}")
@@ -75,6 +79,10 @@ class QEmode_pw(QEmode_base):
             raise InputValidationError(
                 "pw.x input requires a &system namelist; add one to the "
                 "template or content.namelist.system")
+        if "control" in content.namelist and content.namelist["control"] is None:
+            # a blank "control:" asks for the namelist with what cif2x fills
+            # in (calculation), like a card left blank
+            content.namelist["control"] = {}
         self._update_struct_info(content)
         self._update_cutoff_info(content)
         self._update_nspin_info(content)
@@ -114,6 +122,23 @@ class QEmode_pw(QEmode_base):
 
     def _update_cutoff_info(self, content):
         system = content.namelist["system"]
+        # a cutoff given by the user goes to the input as it is: reject what
+        # is not a number, and turn a numeric string ("100") into a number so
+        # that it is not rendered as a quoted Fortran string
+        for key in ("ecutwfc", "ecutrho"):
+            value = system.get(key)
+            if value is None:
+                continue
+            try:
+                number = float(value)
+            except (TypeError, ValueError):
+                number = None
+            if number is None or isinstance(value, bool):
+                raise InputValidationError(
+                    "content.namelist.system.{} must be numeric, "
+                    "got {!r}".format(key, value))
+            if isinstance(value, str):
+                system[key] = number
         # ecutwfc is mandatory for pw.x: fill it also when the template
         # omits the key entirely, not only on a blank placeholder
         wfc_absent = "ecutwfc" not in system
@@ -126,16 +151,9 @@ class QEmode_pw(QEmode_base):
         if need_wfc or need_rho:
             known_wfc = None
             if not need_wfc:
-                # the user-supplied value feeds the 4*ecutwfc floor and the
-                # generated input: reject non-numeric values with a clear error
-                try:
-                    known_wfc = float(system["ecutwfc"])
-                except (TypeError, ValueError) as e:
-                    raise InputValidationError(
-                        "content.namelist.system.ecutwfc must be numeric, "
-                        "got {!r}".format(system["ecutwfc"])) from e
-                # write the normalized number back so a numeric string
-                # ("100") is not rendered as a quoted Fortran string
+                # the user-supplied value (checked above) feeds the
+                # 4*ecutwfc floor; it is written as a float, as before
+                known_wfc = float(system["ecutwfc"])
                 system["ecutwfc"] = known_wfc
             ecutwfc, ecutrho = self.qe._find_cutoff_info(need_wfc, need_rho,
                                                          known_wfc)

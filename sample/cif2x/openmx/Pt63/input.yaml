@@ -7,4 +7,15 @@ tasks:
     template: template.in
     content:
       system.name: Pt63
+      # SCF settings of the Pt63 example that comes with OpenMX
+      # (work/large_example/Pt63.dat); the reference output of that example
+      # converges in 73 iterations. The settings of the template, made for
+      # small molecules, do not converge for this metallic cluster.
+      scf.ElectronicTemperature: 600.0
+      scf.maxIter: 200
+      scf.Init.Mixing.Weight: 0.01
+      scf.Min.Mixing.Weight: 0.01
+      scf.Mixing.History: 50
+      scf.Mixing.StartPulay: 10
+      scf.criterion: 1.0e-9
     precision: precise

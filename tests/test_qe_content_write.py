@@ -1,5 +1,5 @@
 
-from cif2x.qe.content import Content
+from cif2x.qe.content import Content, to_string_block
 
 
 def _write(tmp_path, namelist):
@@ -127,3 +127,11 @@ def test_write_namelist_all_none_nested_value_omitted_cleanly(tmp_path):
     assert "&system" in text
     assert "hubbard" not in text
     assert "ibrav = 0" in text
+
+
+def test_cards_keep_ten_decimals():
+    # with six decimals 1/3 is off by 3.3e-7, which ph.x and wannier90 do not
+    # accept as the symmetric position
+    text = to_string_block({"key": "ATOMIC_POSITIONS", "option": "crystal",
+                            "data": [["B", 1 / 3, 2 / 3, 0.5]]})
+    assert text.splitlines()[1] == "B  0.3333333333  0.6666666667  0.5000000000"
