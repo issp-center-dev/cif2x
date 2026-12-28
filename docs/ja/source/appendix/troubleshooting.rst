@@ -624,7 +624,7 @@ cif2x-sqs
 
 - **... not found: the programs of ATAT (mcsqs, corrdump and getclus) must be in PATH.**
 
-  表示された ATAT のプログラムが見つかりません。ATAT は cif2x と一緒にはインストールされません。ATAT をインストールし、 ``mcsqs`` のあるディレクトリを ``PATH`` に加えてください。 ``corrdump`` と ``getclus`` は ``mcsqs`` が呼び出すプログラムで、同じディレクトリにあります。
+  表示された ATAT のプログラムが見つかりません。ATAT は cif2x と一緒にはインストールされません。ATAT をインストールし、 ``mcsqs`` のあるディレクトリを ``PATH`` に加えてください。 ``corrdump`` と ``getclus`` は ``mcsqs`` が呼び出すプログラムで、同じディレクトリにあります。ATAT がない場合は、icet で探索することもできます (``--method icet`` または ``--method icet-enum``)。
 
 - **the structure has no partially occupied site; ...**
 
@@ -657,6 +657,30 @@ cif2x-sqs
 - **mcsqs found no structure within the search time of ... min; ...** / **mcsqs wrote no structure: ...**
 
   構造が得られないまま探索が終わりました。 ``--search-time`` の時間を延ばすか、 ``--max-steps`` のステップ数を増やしてください。大きなセルでは、最初の構造が出力されるまでに時間がかかります。
+
+- **icet not found: ...**
+
+  ``--method icet`` または ``--method icet-enum`` を指定しましたが、Python パッケージの icet がインストールされていません。icet は cif2x のオプションの依存パッケージです。 :ref:`sec-cif2x-sqs` の説明に従ってインストールしてください。
+
+- **... cannot be used with the method '...'.**
+
+  表示されたオプションに対応する機能が icet にありません。 ``icet`` と ``icet-enum`` では ``--search-time`` 、 ``--instances`` 、 ``--temperature`` 、 ``--wn`` 、 ``--wd`` 、 ``--workdir`` を使えません。 ``icet-enum`` では、さらに ``--seed`` 、 ``--max-steps`` と、整数 3 つによる大きさの指定 (``-n 2x2x2``) を使えません。これらを外すか、 ``mcsqs`` を使ってください。
+
+- **species with oxidation states (...) are not supported with icet; ...**
+
+  構造データに酸化数つきの元素があります。酸化数を保つ ``mcsqs`` を使うか、構造データから酸化数を除いてください。
+
+- **the sites shared by ... have different occupancies, which icet cannot express ...**
+
+  同じ元素の組が占める 2 つのサイトで、占有率が違っています。icet は、同じ元素の組が占めるサイトの全体を、1 つの組成を持つ 1 つの副格子として扱います。このような構造データには ``mcsqs`` を使ってください。
+
+- **the composition does not fit a cell of this size: ...**
+
+  (icet) ``-n`` に指定した大きさのスーパーセルでは、表示された元素の原子数が整数になりません。大きさを変えてください。2 つの元素が半分ずつ占めるサイトでは、セルの数を偶数にします。
+
+- **icet stopped with an error: ...**
+
+  icet がエラーで終了しました。コロンのあとに、icet のメッセージの最後の行が表示されます。
 
 - **a seed is given without max_steps: ...** (警告)
 

@@ -86,6 +86,8 @@ NOT_DOCUMENTED = {
     "unknown scaling …: give the number of cells (one positive integer) or the "
     "repetitions along a, b and c (three).":
         "not reachable from the command line: -n is checked by the argument parser",
+    "unknown method …: use ….":
+        "not reachable from the command line: --method is checked by the argument parser",
 }
 
 

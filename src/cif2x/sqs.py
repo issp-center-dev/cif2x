@@ -5,19 +5,22 @@ NAME
     cif2x-sqs - make a special quasirandom structure of a disordered structure
 
 SYNOPSIS
-    cif2x-sqs -n N|NAxNBxNC [-o output_cif] [options] structure_file
+    cif2x-sqs -n N|NAxNBxNC [-o output_cif] [--method METHOD] [options] structure_file
 
 DESCRIPTION
     read a structure with partially occupied sites (an alloy or a mixed
     crystal) and write an ordered supercell that mimics the random occupation,
     a special quasirandom structure (SQS). The search is done by mcsqs of
-    ATAT, which must be installed separately. The result is a CIF file that
-    cif2x reads as any other structure file.
+    ATAT, which must be installed separately, or by the Python package icet
+    (--method icet, icet-enum). The result is a CIF file that cif2x reads as
+    any other structure file.
 
     mcsqs is run directly rather than through pymatgen's SQSTransformation:
     the seed and the number of steps can then be given (the same input gives
     the same structure), the output of mcsqs stays out of the terminal, and
-    the working directory of the caller is left alone.
+    the working directory of the caller is left alone. icet is called by its
+    own functions as well: pymatgen's IcetSQS names the sublattices by the
+    order of the sites and fails for a structure whose first site is ordered.
 """
 
 import contextlib
@@ -56,20 +59,36 @@ OCCUPANCY_TOL = 1.0e-3
 # seconds mcsqs is given to stop by itself (file "stopsqs") before it is killed
 STOP_GRACE = 10.0
 
+# mcsqs of ATAT; simulated annealing of icet; exhaustive enumeration of icet
+METHODS = ("mcsqs", "icet", "icet-enum")
+
+# what icet has no counterpart for, with the option of the command (make_sqs
+# takes the same names without the dashes)
+_MCSQS_ONLY = {"search_time": "--search-time", "instances": "--instances",
+               "temperature": "--temperature", "wn": "--wn", "wd": "--wd",
+               "workdir": "--workdir"}
+_NOT_FOR_ENUMERATION = {"max_steps": "--max-steps", "seed": "--seed"}
+
+# a number of atoms of a species may differ from an integer by this much
+COUNT_TOL = 0.01
+
 
 @dataclass
 class SQSResult:
-    """The structure found, with what mcsqs says about it.
+    """The structure found, with what the search says about it.
 
-    ``objective`` is the objective function of mcsqs (lower is better), or
-    None when all the correlations asked for match those of the random state.
-    ``stopped_by`` is "perfect_match", "max_steps" or "search_time".
-    ``clusters`` holds the cutoff in angstrom for each cluster size.
+    ``objective`` is the objective function of the method (lower is better;
+    mcsqs and icet define it differently, so the values of the two are not to
+    be compared), or None when there is none to report. ``stopped_by`` is
+    "perfect_match" (mcsqs: all the correlations asked for match those of the
+    random state), "max_steps", "search_time" or "enumeration". ``clusters``
+    holds the cutoff in angstrom for each cluster size.
     """
     structure: object
     objective: object
     stopped_by: str
     clusters: dict
+    method: str = "mcsqs"
 
 
 # --- input ---------------------------------------------------------------------
@@ -272,38 +291,11 @@ def _search(workdir, args, instances, seed, search_time):
     return timed_out
 
 
-def make_sqs(structure, scaling, *, clusters=None, search_time=None, max_steps=None,
-             seed=None, instances=1, temperature=1.0, wr=1.0, wn=1.0, wd=0.5,
-             tol=1.0e-3, reduction="LLL", workdir=None):
-    """Special quasirandom structure of the disordered ``structure``.
-
-    Args:
-        structure: pymatgen Structure with partially occupied sites.
-        scaling: number of cells of ``structure`` in the SQS (int; mcsqs then
-            chooses the shape of the supercell), or the repetitions along the
-            three axes ([na, nb, nc]).
-        clusters: {number of points: neighbour shell}; DEFAULT_CLUSTERS if None.
-        search_time: minutes after which the search is stopped and the best
-            structure so far is taken. DEFAULT_SEARCH_TIME when neither this
-            nor ``max_steps`` is given; no limit when only ``max_steps`` is.
-        max_steps: Monte Carlo steps after which mcsqs stops.
-        seed: seed of the random numbers of mcsqs (the clock if None). The
-            result is reproducible only together with ``max_steps``.
-        instances: number of mcsqs processes run side by side; the best of
-            their results is taken.
-        temperature, wr, wn, wd, tol: the options -T, -wr, -wn, -wd and -tol
-            of mcsqs.
-        reduction: lattice reduction of the result, "LLL", "niggli" or None.
-        workdir: directory to run mcsqs in and keep its files; a temporary
-            directory that is removed afterwards if None.
-
-    Returns:
-        SQSResult
-    """
+def _mcsqs(structure, n_cells, repeats, distances, *, search_time, max_steps, seed,
+           instances, temperature, wr, wn, wd, tol, workdir):
+    """SQS by mcsqs: (structure, objective or None, what ended the search)."""
     from pymatgen.io.atat import Mcsqs
 
-    _check_structure(structure)
-    n_cells, repeats = _check_scaling(scaling)
     _check_programs()
 
     if search_time is None and max_steps is None:
@@ -312,9 +304,6 @@ def make_sqs(structure, scaling, *, clusters=None, search_time=None, max_steps=N
         logger.warning("a seed is given without max_steps: the search is stopped "
                        "by the time limit, so the same seed need not give the "
                        "same structure.")
-
-    distances = cluster_distances(structure, clusters)
-    logger.info("cluster cutoffs (angstrom): {}".format(distances))
 
     args = []
     if repeats is None:
@@ -352,20 +341,217 @@ def make_sqs(structure, scaling, *, clusters=None, search_time=None, max_steps=N
         sqs = Mcsqs.structure_from_str(best.read_text())
         objective = _read_objective(wd_path / "bestcorr.out")
 
-    if reduction:
-        sqs = sqs.get_reduced_structure(reduction_algo=reduction)
-    # by electronegativity, and by name where two elements have the same one
-    # (Pt and Rh): the atoms of a species then always stand together
-    sqs = _tidy(sqs.get_sorted_structure(
-        key=lambda site: (site.species.average_electroneg, site.species_string)))
-
     if timed_out:
         stopped_by = "search_time"
     elif objective is None:
         stopped_by = "perfect_match"
     else:
         stopped_by = "max_steps"
-    return SQSResult(sqs, objective, stopped_by, distances)
+    return sqs, objective, stopped_by
+
+
+# --- icet ------------------------------------------------------------------------
+
+def _check_icet_options(method, repeats, given):
+    """Refuse what icet has no counterpart for, rather than ignore it."""
+    names = [option for key, option in _MCSQS_ONLY.items() if given.get(key) is not None]
+    if method == "icet-enum":
+        names += [option for key, option in _NOT_FOR_ENUMERATION.items()
+                  if given.get(key) is not None]
+        if repeats is not None:
+            # the enumeration takes a size and goes through all the shapes
+            names.append("-n NAxNBxNC")
+    if names:
+        raise InputValidationError(
+            "{} cannot be used with the method '{}'.".format(", ".join(names), method))
+
+
+def _icet_concentrations(structure, symbols, sublattices, n_primitive_cells):
+    """Occupation of each sublattice of icet: {"A": {"Pt": 0.5, "Rh": 0.5}}.
+
+    icet makes one sublattice of all the sites that may take the same
+    species, and takes one composition for it.
+    """
+    concentrations = {}
+    for sub in sublattices:
+        species = sorted(sub.chemical_symbols)
+        occupancies = {tuple(round(float(site.species[el]), 6) for el in species)
+                       for site, allowed in zip(structure, symbols) if allowed == species}
+        if len(occupancies) != 1:
+            raise InputValidationError(
+                "the sites shared by {} have different occupancies, which icet "
+                "cannot express (it takes them as one sublattice); use the "
+                "method mcsqs.".format(", ".join(species)))
+        n_sites = len(sub.indices) * n_primitive_cells
+        total = sum(next(iter(occupancies)))
+        counts = {}
+        for el, occupancy in zip(species, next(iter(occupancies))):
+            count = occupancy / total * n_sites
+            if abs(count - round(count)) > COUNT_TOL:
+                raise InputValidationError(
+                    f"the composition does not fit a cell of this size: {el} would "
+                    f"take {count:g} of the {n_sites} sites it shares; change the size.")
+            counts[el] = round(count)
+        concentrations[sub.symbol] = {el: n / n_sites for el, n in counts.items()}
+    return concentrations
+
+
+def _icet_objective(space, concentrations, atoms, wr, tol):
+    """Objective function of icet for ``atoms``, or None.
+
+    icet returns the structure only; the value is worked out as icet does,
+    with a function it keeps private, so its absence is not an error.
+    """
+    try:
+        from icet.tools.structure_generation import _get_sqs_cluster_vector
+        from mchammer.calculators import compare_cluster_vectors
+        target = _get_sqs_cluster_vector(space, concentrations)
+        return float(compare_cluster_vectors(space.get_cluster_vector(atoms), target,
+                                             space.as_list, optimality_weight=wr, tol=tol))
+    except Exception as e:
+        logger.info("the objective function of icet could not be evaluated: {}".format(e))
+        return None
+
+
+def _icet(structure, n_cells, repeats, distances, *, enumerate_all, max_steps, seed, wr, tol):
+    """SQS by icet: (structure, objective or None, what ended the search)."""
+    try:
+        from icet import ClusterSpace
+        from icet.tools.structure_generation import (
+            generate_sqs, generate_sqs_by_enumeration, generate_sqs_from_supercells)
+    except ImportError as e:
+        raise InputValidationError(
+            "icet not found: the methods icet and icet-enum need the Python "
+            "package icet (pip install icet).") from e
+    from pymatgen.core import Element, Structure
+    from pymatgen.io.ase import AseAtomsAdaptor
+
+    charged = sorted({str(sp) for site in structure for sp in site.species
+                      if not isinstance(sp, Element)})
+    if charged:
+        raise InputValidationError(
+            "species with oxidation states ({}) are not supported with icet; "
+            "use the method mcsqs.".format(", ".join(charged)))
+
+    # the lattice with one of its species on every site; icet is told which
+    # species each site may take
+    symbols = [sorted(el.symbol for el in site.species) for site in structure]
+    host = Structure(structure.lattice, [allowed[0] for allowed in symbols], structure.frac_coords)
+    atoms = AseAtomsAdaptor.get_atoms(host)
+    cutoffs = [distances.get(size, 0.0) for size in range(2, max(distances) + 1)]
+
+    try:
+        space = ClusterSpace(atoms, cutoffs, symbols)
+        primitive = space.primitive_structure
+        # icet counts the size in primitive cells of the lattice
+        n_primitive = round(len(structure) / len(primitive))
+        if repeats is None:
+            n_primitive *= n_cells
+        else:
+            n_primitive *= repeats[0] * repeats[1] * repeats[2]
+        concentrations = _icet_concentrations(
+            structure, symbols, space.get_sublattices(primitive).active_sublattices, n_primitive)
+        logger.info("icet: {} primitive cells, concentrations {}, cutoffs {}".format(
+            n_primitive, concentrations, cutoffs))
+
+        common = dict(target_concentrations=concentrations, optimality_weight=wr, tol=tol)
+        if repeats is not None:
+            found = generate_sqs_from_supercells(space, [atoms.repeat(repeats)],
+                                                 n_steps=max_steps, random_seed=seed, **common)
+        elif enumerate_all:
+            found = generate_sqs_by_enumeration(space, n_primitive,
+                                                include_smaller_cells=False, **common)
+        else:
+            found = generate_sqs(space, n_primitive, include_smaller_cells=False,
+                                 n_steps=max_steps, random_seed=seed, **common)
+    except InputValidationError:
+        raise
+    except Exception as e:
+        raise InputValidationError(
+            "icet stopped with an error: {}".format(_last_line(str(e)))) from e
+
+    objective = _icet_objective(space, concentrations, found, wr, tol)
+    return AseAtomsAdaptor.get_structure(found), objective, \
+        "enumeration" if enumerate_all else "max_steps"
+
+
+# --- the entry -------------------------------------------------------------------
+
+def make_sqs(structure, scaling, *, method="mcsqs", clusters=None, search_time=None,
+             max_steps=None, seed=None, instances=None, temperature=None, wr=None,
+             wn=None, wd=None, tol=None, reduction="LLL", workdir=None):
+    """Special quasirandom structure of the disordered ``structure``.
+
+    Args:
+        structure: pymatgen Structure with partially occupied sites.
+        scaling: number of cells of ``structure`` in the SQS (int; the search
+            then goes through the shapes of the supercell), or the repetitions
+            along the three axes ([na, nb, nc]).
+        method: "mcsqs" (ATAT), "icet" (simulated annealing of icet) or
+            "icet-enum" (icet, all the arrangements; for small cells).
+        clusters: {number of points: neighbour shell}; DEFAULT_CLUSTERS if None.
+        search_time: mcsqs only. Minutes after which the search is stopped and
+            the best structure so far is taken. DEFAULT_SEARCH_TIME when
+            neither this nor ``max_steps`` is given; no limit when only
+            ``max_steps`` is.
+        max_steps: Monte Carlo steps after which the search stops (icet:
+            3000 for each shape of the supercell if None).
+        seed: seed of the random numbers (the clock if None). With mcsqs the
+            result is reproducible only together with ``max_steps``.
+        instances: mcsqs only. Number of mcsqs processes run side by side; the
+            best of their results is taken. 1 if None.
+        temperature, wn, wd: mcsqs only; its options -T, -wn and -wd
+            (1, 1 and 0.5 if None).
+        wr: weight of the range of perfect match in the objective function,
+            -wr of mcsqs and optimality_weight of icet (1 if None).
+        tol: tolerance for matching the correlations (mcsqs 1e-3, icet 1e-5
+            if None).
+        reduction: lattice reduction of the result, "LLL", "niggli" or None.
+        workdir: mcsqs only. Directory to run mcsqs in and keep its files; a
+            temporary directory that is removed afterwards if None.
+
+    The options marked "mcsqs only" are refused with the other methods, as
+    are ``max_steps``, ``seed`` and three repetitions with "icet-enum".
+
+    Returns:
+        SQSResult
+    """
+    if method not in METHODS:
+        raise InputValidationError(
+            "unknown method {!r}: use {}.".format(method, ", ".join(METHODS)))
+    _check_structure(structure)
+    n_cells, repeats = _check_scaling(scaling)
+
+    wr = 1.0 if wr is None else wr
+    if method == "mcsqs":
+        distances = cluster_distances(structure, clusters)
+        logger.info("cluster cutoffs (angstrom): {}".format(distances))
+        sqs, objective, stopped_by = _mcsqs(
+            structure, n_cells, repeats, distances,
+            search_time=search_time, max_steps=max_steps, seed=seed,
+            instances=1 if instances is None else instances,
+            temperature=1.0 if temperature is None else temperature,
+            wr=wr, wn=1.0 if wn is None else wn, wd=0.5 if wd is None else wd,
+            tol=1.0e-3 if tol is None else tol, workdir=workdir)
+    else:
+        _check_icet_options(method, repeats, {
+            "search_time": search_time, "instances": None if instances == 1 else instances,
+            "temperature": temperature, "wn": wn, "wd": wd, "workdir": workdir,
+            "max_steps": max_steps, "seed": seed})
+        distances = cluster_distances(structure, clusters)
+        logger.info("cluster cutoffs (angstrom): {}".format(distances))
+        sqs, objective, stopped_by = _icet(
+            structure, n_cells, repeats, distances,
+            enumerate_all=(method == "icet-enum"), max_steps=max_steps, seed=seed,
+            wr=wr, tol=1.0e-5 if tol is None else tol)
+
+    if reduction:
+        sqs = sqs.get_reduced_structure(reduction_algo=reduction)
+    # by electronegativity, and by name where two elements have the same one
+    # (Pt and Rh): the atoms of a species then always stand together
+    sqs = _tidy(sqs.get_sorted_structure(
+        key=lambda site: (site.species.average_electroneg, site.species_string)))
+    return SQSResult(sqs, objective, stopped_by, distances, method)
 
 
 # --- command -------------------------------------------------------------------
@@ -439,7 +625,7 @@ def _run(args):
         structure = primitive_structure(structure, args.tolerance)
 
     result = make_sqs(
-        structure, args.scaling, clusters=clusters,
+        structure, args.scaling, method=args.method, clusters=clusters,
         search_time=args.search_time, max_steps=args.max_steps, seed=args.seed,
         instances=args.instances, temperature=args.temperature,
         wr=args.wr, wn=args.wn, wd=args.wd, tol=args.match_tol,
@@ -448,10 +634,16 @@ def _run(args):
 
     result.structure.to(filename=args.output, fmt="cif")
 
-    objective = "perfect match" if result.objective is None \
-        else "objective function {:.6f}".format(result.objective)
+    if result.stopped_by == "perfect_match":
+        quality = "perfect match"
+    elif result.objective is None:
+        quality = "objective function not available"
+    else:
+        # the two programs define it differently: say whose value it is
+        quality = "objective function {:.6f}{}".format(
+            result.objective, "" if result.method == "mcsqs" else " (icet)")
     print("{}: {} atoms ({}), {}".format(
-        args.output, len(result.structure), result.structure.composition.formula, objective))
+        args.output, len(result.structure), result.structure.composition.formula, quality))
 
 
 def main():
@@ -461,7 +653,7 @@ def main():
     parser = argparse.ArgumentParser(
         prog="cif2x-sqs",
         description="make a special quasirandom structure (SQS) of a structure with "
-                    "partially occupied sites, with mcsqs of ATAT")
+                    "partially occupied sites, with mcsqs of ATAT or with icet")
     parser.add_argument("structure_file",
                         help="structure with partially occupied sites (CIF, or another format pymatgen reads)")
     parser.add_argument("-n", "--scaling", type=_scaling_arg, required=True, metavar="N",
@@ -469,34 +661,41 @@ def main():
                              "or the repetitions along a, b and c (2x2x2)")
     parser.add_argument("-o", "--output", default="sqs.cif", metavar="output_cif",
                         help="CIF file the SQS is written to (default: sqs.cif)")
+    parser.add_argument("--method", choices=METHODS, default="mcsqs",
+                        help="program that searches: mcsqs of ATAT (default), icet "
+                             "(simulated annealing), or icet-enum (all arrangements; small cells)")
     parser.add_argument("--clusters", default=None, metavar="SIZE:SHELL,...",
                         help="clusters to match, as the neighbour shell for each number of points "
                              "(default: 2:3,3:2,4:1)")
     parser.add_argument("--search-time", type=_positive_float, default=None, metavar="MIN",
-                        help="minutes after which the search is stopped "
+                        help="mcsqs: minutes after which the search is stopped "
                              "(default: 1, or no limit when --max-steps is given)")
     parser.add_argument("--max-steps", type=_positive_int, default=None, metavar="N",
-                        help="Monte Carlo steps after which the search is stopped")
+                        help="Monte Carlo steps after which the search is stopped "
+                             "(icet: 3000 for each shape of the supercell by default)")
     parser.add_argument("--seed", type=int, default=None, metavar="N",
                         help="seed of the random numbers (default: taken from the clock); "
-                             "with --max-steps, the same seed gives the same structure")
-    parser.add_argument("--instances", type=_positive_int, default=1, metavar="N",
-                        help="number of mcsqs processes to run side by side (default: 1)")
+                             "with mcsqs, the same seed gives the same structure only with --max-steps")
+    parser.add_argument("--instances", type=_positive_int, default=None, metavar="N",
+                        help="mcsqs: number of processes to run side by side (default: 1)")
     parser.add_argument("--use-primitive", action="store_true",
                         help="reduce the structure to its primitive cell first")
     parser.add_argument("--tolerance", type=_positive_float, default=0.01, metavar="TOL",
                         help="tolerance of --use-primitive (default: 0.01)")
-    parser.add_argument("--temperature", type=_positive_float, default=1.0, metavar="T",
-                        help="Monte Carlo temperature, -T of mcsqs (default: 1)")
-    parser.add_argument("--wr", type=float, default=1.0, help="-wr of mcsqs (default: 1)")
-    parser.add_argument("--wn", type=float, default=1.0, help="-wn of mcsqs (default: 1)")
-    parser.add_argument("--wd", type=float, default=0.5, help="-wd of mcsqs (default: 0.5)")
-    parser.add_argument("--match-tol", type=_positive_float, default=1.0e-3, metavar="TOL",
-                        help="tolerance for matching the correlations, -tol of mcsqs (default: 0.001)")
+    parser.add_argument("--temperature", type=_positive_float, default=None, metavar="T",
+                        help="mcsqs: Monte Carlo temperature, its option -T (default: 1)")
+    parser.add_argument("--wr", type=float, default=None,
+                        help="weight of the range of perfect match in the objective function: "
+                             "-wr of mcsqs, optimality_weight of icet (default: 1)")
+    parser.add_argument("--wn", type=float, default=None, help="mcsqs: its option -wn (default: 1)")
+    parser.add_argument("--wd", type=float, default=None, help="mcsqs: its option -wd (default: 0.5)")
+    parser.add_argument("--match-tol", type=_positive_float, default=None, metavar="TOL",
+                        help="tolerance for matching the correlations (default: 0.001 with mcsqs, "
+                             "0.00001 with icet)")
     parser.add_argument("--reduction", choices=("LLL", "niggli", "none"), default="LLL",
                         help="lattice reduction applied to the SQS (default: LLL)")
     parser.add_argument("--workdir", default=None, metavar="DIR",
-                        help="run mcsqs in DIR and keep its files (default: a temporary directory)")
+                        help="mcsqs: run it in DIR and keep its files (default: a temporary directory)")
     parser.add_argument("--version", action="version", version="%(prog)s version {}".format(__version__))
     parser.add_argument("-v", "--verbose", action="count", default=0, help="increase output verbosity")
     parser.add_argument("-q", "--quiet", action="count", default=0, help="decrease output verbosity")

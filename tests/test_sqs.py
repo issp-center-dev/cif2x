@@ -4,8 +4,11 @@ ATAT is not available where the tests usually run, so `mcsqs` is replaced by
 a small script that is put first in PATH. It records how it was called and
 writes the files mcsqs would write (a fixed four-atom structure), and its
 behaviour is chosen by the environment variable FAKE_MCSQS: what is tested
-here is how cif2x drives mcsqs and reads its files, not the search. The last
+here is how cif2x drives mcsqs and reads its files, not the search. One
 test runs the real mcsqs and is skipped when ATAT is not installed.
+
+The methods that use icet are tested with icet itself (small cells, a
+fraction of a second each) and are skipped when icet is not installed.
 """
 
 import os
@@ -419,3 +422,152 @@ def test_real_mcsqs_gives_the_same_structure_for_the_same_seed(tmp_path, monkeyp
     out = capsys.readouterr().out.splitlines()
     assert out[0].startswith("a.cif: 16 atoms (Fe8 Pt4 Rh4), ")
     assert (tmp_path / "a.cif").read_text() == (tmp_path / "b.cif").read_text()
+
+
+# --- icet ---------------------------------------------------------------------------
+
+@pytest.fixture
+def icet(tmp_path, monkeypatch):
+    """icet itself, with no mcsqs in PATH: the icet methods must not need ATAT."""
+    module = pytest.importorskip("icet")
+    monkeypatch.setenv("PATH", str(tmp_path))
+    return module
+
+
+def _same(a, b):
+    return a.lattice.matrix.tolist() == b.lattice.matrix.tolist() \
+        and a.frac_coords.tolist() == b.frac_coords.tolist() and a.species == b.species
+
+
+def test_icet_enumeration_gives_one_answer(icet, alloy):
+    first = sqs.make_sqs(alloy, 8, method="icet-enum")
+    again = sqs.make_sqs(alloy, 8, method="icet-enum")
+    assert first.structure.is_ordered
+    assert first.structure.composition.formula == "Fe8 Pt4 Rh4"
+    assert first.method == "icet-enum" and first.stopped_by == "enumeration"
+    assert isinstance(first.objective, float)
+    assert _same(first.structure, again.structure)
+
+
+def test_icet_annealing_is_reproduced_by_the_seed(icet, alloy):
+    first = sqs.make_sqs(alloy, 4, method="icet", seed=3, max_steps=500)
+    again = sqs.make_sqs(alloy, 4, method="icet", seed=3, max_steps=500)
+    assert first.structure.composition.formula == "Fe4 Pt2 Rh2"
+    assert first.stopped_by == "max_steps"
+    assert _same(first.structure, again.structure)
+
+
+def test_icet_counts_cells_of_the_structure_that_is_given(icet):
+    # the conventional cell of fcc holds four primitive cells, in which icet counts
+    fcc = Structure.from_spacegroup("Fm-3m", Lattice.cubic(3.9), [{"Cu": 0.5, "Au": 0.5}], [[0, 0, 0]])
+    assert len(fcc) == 4
+    result = sqs.make_sqs(fcc, 2, method="icet-enum")
+    assert result.structure.composition.formula == "Cu4 Au4"
+
+
+def test_icet_three_repetitions_fix_the_supercell(icet, alloy):
+    result = sqs.make_sqs(alloy, [2, 1, 2], method="icet", seed=1, max_steps=300, reduction=None)
+    assert result.structure.composition.formula == "Fe4 Pt2 Rh2"
+    assert sorted(result.structure.lattice.abc) == pytest.approx(sorted([2 * 2.754, 2.754, 2 * 3.53]))
+
+
+def test_icet_takes_occupancies_that_are_rounded(icet):
+    fcc = Structure.from_spacegroup("Fm-3m", Lattice.cubic(3.9), [{"Cu": 0.3333, "Au": 0.6667}], [[0, 0, 0]])
+    result = sqs.make_sqs(fcc, 3, method="icet-enum")
+    assert result.structure.composition.formula == "Cu4 Au8"
+
+
+def test_icet_two_sublattices(icet):
+    two = Structure(Lattice.tetragonal(4.0, 8.0),
+                    [{"Fe": 0.5, "Co": 0.5}] * 2 + [{"Pt": 0.5, "Pd": 0.5}] * 2,
+                    [[0, 0, 0], [0, 0, 0.5], [0.5, 0.5, 0.2], [0.5, 0.5, 0.7]])
+    result = sqs.make_sqs(two, 2, method="icet-enum")
+    assert result.structure.composition.formula == "Fe2 Co2 Pd2 Pt2"
+
+
+@pytest.mark.parametrize("method, scaling, options, named", [
+    ("icet", 8, {"search_time": 1.0, "wd": 0.0, "workdir": "w"}, "--search-time, --wd, --workdir"),
+    ("icet", 8, {"instances": 2, "temperature": 2.0, "wn": 0.5}, "--instances, --temperature, --wn"),
+    ("icet-enum", 8, {"seed": 1, "max_steps": 10}, "--max-steps, --seed"),
+    ("icet-enum", [2, 2, 2], {}, "-n NAxNBxNC"),
+])
+def test_icet_refuses_the_options_it_has_no_counterpart_for(alloy, method, scaling, options, named):
+    # refused before icet is looked for: no fixture, no search
+    with pytest.raises(InputValidationError) as e:
+        sqs.make_sqs(alloy, scaling, method=method, **options)
+    assert str(e.value) == f"{named} cannot be used with the method '{method}'."
+
+
+def test_icet_options_shared_with_mcsqs_are_accepted(icet, alloy):
+    result = sqs.make_sqs(alloy, 4, method="icet", seed=1, max_steps=300, instances=1,
+                          wr=2.0, tol=1.0e-4, clusters={2: 1, 3: 1})
+    assert set(result.clusters) == {2, 3}
+
+
+def test_icet_does_not_take_oxidation_states(icet):
+    charged = Structure(Lattice.cubic(4.2), [{"Fe2+": 0.5, "Mg2+": 0.5}, "O2-"],
+                        [[0, 0, 0], [0.5, 0.5, 0.5]])
+    with pytest.raises(InputValidationError, match=r"oxidation states \(Fe2\+, Mg2\+, O2-\) are not supported with icet"):
+        sqs.make_sqs(charged, 4, method="icet-enum")
+
+
+def test_icet_cannot_express_different_occupancies_of_the_same_species(icet):
+    different = Structure(Lattice.tetragonal(4.0, 8.0), [{"Fe": 0.5, "Co": 0.5}, {"Fe": 0.25, "Co": 0.75}],
+                          [[0, 0, 0], [0.5, 0.5, 0.3]])
+    with pytest.raises(InputValidationError, match="the sites shared by Co, Fe have different occupancies"):
+        sqs.make_sqs(different, 4, method="icet-enum")
+
+
+@pytest.mark.parametrize("method", ["icet", "icet-enum"])
+def test_icet_composition_that_does_not_fit_the_cell(icet, alloy, method):
+    with pytest.raises(InputValidationError) as e:
+        sqs.make_sqs(alloy, 1, method=method)
+    assert str(e.value) == ("the composition does not fit a cell of this size: Pt would take "
+                            "0.5 of the 1 sites it shares; change the size.")
+
+
+def test_icet_that_fails_gives_its_message(icet, alloy, monkeypatch):
+    import icet.tools.structure_generation as generation
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("something went wrong\nin icet")
+
+    monkeypatch.setattr(generation, "generate_sqs_by_enumeration", broken)
+    with pytest.raises(InputValidationError) as e:
+        sqs.make_sqs(alloy, 8, method="icet-enum")
+    assert str(e.value) == "icet stopped with an error: in icet"
+
+
+def test_icet_that_is_not_installed(alloy, monkeypatch):
+    monkeypatch.setitem(sys.modules, "icet", None)
+    with pytest.raises(InputValidationError, match="icet not found: the methods icet and icet-enum need"):
+        sqs.make_sqs(alloy, 8, method="icet-enum")
+
+
+def test_a_method_that_does_not_exist(alloy):
+    with pytest.raises(InputValidationError, match="unknown method 'atat': use mcsqs, icet, icet-enum"):
+        sqs.make_sqs(alloy, 8, method="atat")
+
+
+def test_command_with_icet_says_whose_objective_function_it_is(icet, tmp_path, monkeypatch, capsys):
+    from cif2x.cif2struct import Cif2Struct
+
+    monkeypatch.chdir(tmp_path)
+    _command(monkeypatch, "--method", "icet-enum", "-n", "8", "-o", "enum.cif", SAMPLE)
+    out = capsys.readouterr().out
+    assert out.startswith("enum.cif: 16 atoms (Fe8 Pt4 Rh4), objective function ")
+    assert out.endswith(" (icet)\n")
+    assert Cif2Struct("enum.cif").is_composite is False
+
+    monkeypatch.setattr(sqs, "_icet_objective", lambda *args: None)
+    _command(monkeypatch, "--method", "icet-enum", "-n", "8", "-o", "enum.cif", SAMPLE)
+    assert capsys.readouterr().out == "enum.cif: 16 atoms (Fe8 Pt4 Rh4), objective function not available\n"
+
+
+def test_command_with_icet_refuses_the_options_of_mcsqs(tmp_path, monkeypatch, caplog):
+    monkeypatch.chdir(tmp_path)
+    with caplog.at_level("ERROR"):
+        with pytest.raises(SystemExit) as excinfo:
+            _command(monkeypatch, "--method", "icet", "-n", "8", "--search-time", "2", SAMPLE)
+    assert excinfo.value.code == 1
+    assert "--search-time cannot be used with the method 'icet'." in caplog.text

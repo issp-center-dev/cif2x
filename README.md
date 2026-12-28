@@ -51,7 +51,8 @@ reading a CIF file, and `--dry-run` prints the generated files instead of
 writing them. The companion command `cif2x-pp-cutoff` builds the cutoff index
 CSV from UPF pseudopotential files, and `cif2x-sqs` makes an ordered supercell
 (a special quasirandom structure) from a structure with partially occupied
-sites, using `mcsqs` of ATAT.
+sites, using `mcsqs` of ATAT or the optional package icet
+(`pip install ".[icet]"`).
 
 ### getcif
 

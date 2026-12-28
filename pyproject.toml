@@ -23,8 +23,13 @@ pymatgen = ">2024.2.20"
 f90nml = "^1.4"
 mp_api = ">=0.40"
 "ruamel.yaml" = ">=0.17"
+# only for cif2x-sqs --method icet / icet-enum (pip install ".[icet]");
+# checked with icet 4.0. icet is distributed as source and is compiled on
+# installation
+icet = { version = ">=4.0", optional = true }
 
 [tool.poetry.extras]
+icet = ["icet"]
 
 [tool.poetry.dev-dependencies]
 pytest = "*"

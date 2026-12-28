@@ -624,7 +624,7 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 
 - **... not found: the programs of ATAT (mcsqs, corrdump and getclus) must be in PATH.**
 
-  The programs of ATAT that are named were not found. ATAT is not installed together with cif2x. Install it, and add the directory that holds ``mcsqs`` to ``PATH``. ``corrdump`` and ``getclus`` are called by ``mcsqs`` and are in the same directory.
+  The programs of ATAT that are named were not found. ATAT is not installed together with cif2x. Install it, and add the directory that holds ``mcsqs`` to ``PATH``. ``corrdump`` and ``getclus`` are called by ``mcsqs`` and are in the same directory. Without ATAT, the search can be done by icet (``--method icet`` or ``--method icet-enum``).
 
 - **the structure has no partially occupied site; ...**
 
@@ -657,6 +657,30 @@ The messages of ``cif2x-sqs`` (:ref:`sec-cif2x-sqs`) have the same form as those
 - **mcsqs found no structure within the search time of ... min; ...** / **mcsqs wrote no structure: ...**
 
   The search ended without a structure. Give a longer time by ``--search-time``, or a larger number of steps by ``--max-steps``. A large cell needs more time before the first structure is written.
+
+- **icet not found: ...**
+
+  ``--method icet`` or ``--method icet-enum`` was given, and the Python package icet is not installed. icet is an optional dependency of cif2x; install it as described in :ref:`sec-cif2x-sqs`.
+
+- **... cannot be used with the method '...'.**
+
+  The options that are named have no counterpart in icet: ``--search-time``, ``--instances``, ``--temperature``, ``--wn``, ``--wd``, and ``--workdir`` with ``icet`` and ``icet-enum``, and also ``--seed``, ``--max-steps``, and a size of three integers (``-n 2x2x2``) with ``icet-enum``. Remove them, or use ``mcsqs``.
+
+- **species with oxidation states (...) are not supported with icet; ...**
+
+  The structure data hold species with oxidation states. Use ``mcsqs``, which keeps them, or remove the oxidation states from the structure data.
+
+- **the sites shared by ... have different occupancies, which icet cannot express ...**
+
+  Two sites share the same species with different occupancies. icet takes all the sites that share the same species as one sublattice with one composition. Use ``mcsqs`` for such structure data.
+
+- **the composition does not fit a cell of this size: ...**
+
+  (icet) The number of atoms of the species that is named does not come out as an integer in a supercell of the size given by ``-n``. Change the size; for a site shared half and half, give an even number of cells.
+
+- **icet stopped with an error: ...**
+
+  icet ended with an error; the last line of its message follows the colon.
 
 - **a seed is given without max_steps: ...** (warning)
 

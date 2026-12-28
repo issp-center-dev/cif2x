@@ -49,7 +49,7 @@ Installation
 
   The second line makes the virtual environment (``~/cif2x-env`` may be any place), and the third activates it. The installation needs a network connection and brings in about 70 packages that cif2x depends on. The virtual environment takes about 800 MB.
 
-  The executable files ``cif2x``, ``getcif``, ``cif2x-pp-cutoff``, and ``cif2x-sqs`` will be installed. ``cif2x-sqs`` also needs ATAT, which is installed separately (:ref:`sec-cif2x-sqs`). The installation has worked when the version is shown as follows.
+  The executable files ``cif2x``, ``getcif``, ``cif2x-pp-cutoff``, and ``cif2x-sqs`` will be installed. ``cif2x-sqs`` also needs ATAT, which is installed separately, or the optional Python package icet (:ref:`sec-cif2x-sqs`). The installation has worked when the version is shown as follows.
 
   .. code-block:: bash
 

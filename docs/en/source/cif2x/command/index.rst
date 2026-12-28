@@ -143,7 +143,7 @@ SYNOPSIS:
 
   .. code-block:: bash
 
-    cif2x-sqs -n N [-o output_cif] [--seed N] [--max-steps N] [--search-time MIN] [options] structure_file
+    cif2x-sqs -n N [-o output_cif] [--method METHOD] [--seed N] [--max-steps N] [--search-time MIN] [options] structure_file
     cif2x-sqs -h
     cif2x-sqs --version
 
@@ -153,17 +153,23 @@ DESCRIPTION:
 
   The search is done by ``mcsqs`` of the Alloy Theoretic Automated Toolkit (ATAT). ATAT is not installed together with cif2x. Install it separately, and put the directory of its programs in ``PATH``; ``mcsqs``, ``corrdump``, and ``getclus`` are used.
 
+  With ``--method icet`` or ``--method icet-enum``, the search is done by the Python package icet instead, and ATAT is not needed. icet is an optional dependency of cif2x: it is installed by ``python3 -m pip install ".[icet]"`` in the source directory of cif2x, or by ``python3 -m pip install icet``. icet is distributed as source code and is compiled during the installation, which needs a C++ compiler.
+
   ``mcsqs`` searches by a Monte Carlo method. The search ends when a structure is found whose correlations all match those of the random occupation, when the number of steps of ``--max-steps`` is reached, or at the time limit of ``--search-time``; in the last two cases the best structure found so far is written. Two runs give different structures in general. The same structure is obtained again only when both ``--seed`` and ``--max-steps`` are given, with the same ATAT. Make the structure once, keep the CIF file, and use this file for all the calculations that are to be compared.
 
-  On completion, one line is written to standard output with the name of the CIF file, the number of atoms, the composition, and the value of the objective function of ``mcsqs`` (the lower, the closer to the random occupation), or ``perfect match``. In the CIF file, the atoms are ordered by species.
+  ``icet`` searches by simulated annealing, for the number of steps given by ``--max-steps``, and has no time limit; with ``--seed``, the same structure is obtained again. ``icet-enum`` goes through all the arrangements in all the supercells of the size given by ``-n`` and takes the best one, so that it always gives the same structure. The enumeration is for small cells: it takes less than a second for 16 atoms, and the time grows quickly with the size.
+
+  On completion, one line is written to standard output with the name of the CIF file, the number of atoms, the composition, and the value of the objective function of ``mcsqs`` (the lower, the closer to the random occupation), or ``perfect match``. With icet, the value is that of the objective function of icet and is followed by ``(icet)``; the two programs define the objective function differently, so their values are not to be compared with each other. In the CIF file, the atoms are ordered by species.
 
   The following points should be noted.
 
   - Vacancies (sites whose occupancies add up to less than 1) are not supported.
 
-  - The magnetic moments of the structure data are not carried over. The oxidation states are kept.
+  - The magnetic moments of the structure data are not carried over. The oxidation states are kept with ``mcsqs``; with icet, structure data whose species have oxidation states are not supported.
 
   - The number of atoms of each species must come out as an integer for the size given by ``-n``. A site shared half and half, for example, needs an even number of cells.
+
+  - With icet, all the sites that share the same species form one sublattice with one composition. Sites that share the same species with different occupancies are therefore not supported; use ``mcsqs`` for them.
 
   - For AkaiKKR, the structure data with partially occupied sites can be used as they are (coherent potential approximation); an SQS is not needed.
 
@@ -175,27 +181,31 @@ DESCRIPTION:
 
   - ``-n`` *N*, ``--scaling`` *N*
 
-    specifies the size of the SQS, and is required. With one integer (``-n 8``), the SQS holds that many cells of the structure data, and ``mcsqs`` chooses the shape of the supercell. With three integers (``-n 2x2x2``), the cell is repeated that many times along the a, b, and c axes, and the shape is fixed.
+    specifies the size of the SQS, and is required. With one integer (``-n 8``), the SQS holds that many cells of the structure data, and the shape of the supercell is chosen by the search. With three integers (``-n 2x2x2``), the cell is repeated that many times along the a, b, and c axes, and the shape is fixed; this form cannot be used with ``icet-enum``.
 
   - ``-o`` *output_cif*, ``--output`` *output_cif*
 
     writes the SQS to *output_cif*. The default is ``sqs.cif``.
 
+  - ``--method`` *METHOD*
+
+    specifies the program that searches: ``mcsqs`` (default), ``icet`` (simulated annealing of icet), or ``icet-enum`` (enumeration by icet).
+
   - ``--seed`` *N*
 
-    specifies the seed of the random numbers. Without this option, the seed is taken from the clock.
+    specifies the seed of the random numbers. Without this option, the seed is taken from the clock. It cannot be used with ``icet-enum``.
 
   - ``--max-steps`` *N*
 
-    stops the search after *N* Monte Carlo steps.
+    stops the search after *N* Monte Carlo steps. With ``icet``, the default is 3000 steps for each shape of the supercell. It cannot be used with ``icet-enum``.
 
   - ``--search-time`` *MIN*
 
-    stops the search after *MIN* minutes. The default is 1 minute; when ``--max-steps`` is given, there is no time limit unless this option is given as well.
+    stops the search after *MIN* minutes (``mcsqs`` only). The default is 1 minute; when ``--max-steps`` is given, there is no time limit unless this option is given as well.
 
   - ``--instances`` *N*
 
-    runs *N* searches side by side, as separate processes, and takes the best of their results. With ``--seed``, the searches use the seeds *seed*, *seed* + 1, and so on. The default is 1.
+    runs *N* searches side by side, as separate processes, and takes the best of their results (``mcsqs`` only). With ``--seed``, the searches use the seeds *seed*, *seed* + 1, and so on. The default is 1.
 
   - ``--clusters`` *SIZE:SHELL,...*
 
@@ -211,7 +221,7 @@ DESCRIPTION:
 
   - ``--temperature`` *T*, ``--wr`` *WR*, ``--wn`` *WN*, ``--wd`` *WD*, ``--match-tol`` *TOL*
 
-    are passed to ``mcsqs`` as its options ``-T``, ``-wr``, ``-wn``, ``-wd``, and ``-tol`` (the temperature of the Monte Carlo search, the weights of the objective function, and the tolerance for matching the correlations). The defaults are 1, 1, 1, 0.5, and 0.001.
+    are passed to ``mcsqs`` as its options ``-T``, ``-wr``, ``-wn``, ``-wd``, and ``-tol`` (the temperature of the Monte Carlo search, the weights of the objective function, and the tolerance for matching the correlations). The defaults are 1, 1, 1, 0.5, and 0.001. With icet, ``--wr`` and ``--match-tol`` are passed as ``optimality_weight`` and ``tol`` (defaults 1 and 0.00001), and the other three cannot be used.
 
   - ``--reduction`` *ALGO*
 
@@ -219,7 +229,7 @@ DESCRIPTION:
 
   - ``--workdir`` *DIR*
 
-    runs ``mcsqs`` in *DIR* and keeps its files there (``rndstr.in``, ``clusters.out``, ``bestsqs.out``, ``bestcorr.out``, and the logs). The directory must be new or empty. Without this option, a temporary directory is used and removed afterwards.
+    (``mcsqs`` only) runs ``mcsqs`` in *DIR* and keeps its files there (``rndstr.in``, ``clusters.out``, ``bestsqs.out``, ``bestcorr.out``, and the logs). The directory must be new or empty. Without this option, a temporary directory is used and removed afterwards.
 
   - ``-v``, ``--verbose``, ``-q``, ``--quiet``
 
@@ -240,3 +250,10 @@ DESCRIPTION:
     $ cif2x-sqs -n 8 --seed 1 --max-steps 100000 -o FeRhPt_sqs.cif FeRh0.5Pt0.5.cif
     FeRhPt_sqs.cif: 16 atoms (Fe8 Pt4 Rh4), objective function -4.780762
     $ cif2x -t qe input.yaml FeRhPt_sqs.cif
+
+  With icet, the SQS of the same size is obtained by enumeration as follows:
+
+  .. code-block:: bash
+
+    $ cif2x-sqs --method icet-enum -n 8 -o FeRhPt_sqs.cif FeRh0.5Pt0.5.cif
+    FeRhPt_sqs.cif: 16 atoms (Fe8 Pt4 Rh4), objective function -1.271046 (icet)

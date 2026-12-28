@@ -29,6 +29,15 @@ jobs:
           pip install .
           pip install pytest
 
+      - name: Install icet
+        # one matrix leg is enough: the tests of cif2x-sqs with icet then run
+        # for real there and are skipped on the others. icet has no binary
+        # distribution; it is compiled here.
+        if: matrix.python-version == '3.12'
+        run: |
+          pip install ".[icet]"
+          python -c "import icet; print('icet', icet.__version__)"
+
       - name: Smoke-test the installed package and entry points
         run: |
           python -c "import cif2x, pathlib; p = pathlib.Path(cif2x.__file__).resolve(); assert ('site-packages' in p.parts or 'dist-packages' in p.parts), p; print(p)"
