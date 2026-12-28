@@ -118,7 +118,7 @@ RESPACK (:ref:`sec-cif2x-respack`)
 
 - **磁気モーメントを持つ構造データ** (mCIF など): モーメントを各ターゲットの入力に反映します (Quantum ESPRESSO の ``starting_magnetization`` 、VASP の ``MAGMOM`` など)。スピン分極の指定がなければ、スピン分極計算の設定も加えます。AkaiKKR では磁気モーメントを使いません。
 - **分子の構造データ** (XYZ 形式など): 周期構造として読めないデータは孤立分子として扱い、 ``structure`` セクションの ``cell_shape`` で指定した箱に、重心が原点に来るように置きます。この場合 ``cell_shape`` の指定は必須です。
-- **部分占有 (不規則) サイトを持つ構造データ**: Quantum ESPRESSO、VASP、OpenMX では扱えず、エラーになります。AkaiKKR では扱えます。
+- **部分占有 (不規則) サイトを持つ構造データ**: Quantum ESPRESSO、VASP、OpenMX では扱えず、エラーになります。AkaiKKR では扱えます。ほかのターゲットでは、 ``cif2x-sqs`` でこのデータから規則配置のスーパーセル (Special Quasirandom Structure) を作成し、それを cif2x に指定します (:ref:`sec-cif2x-sqs`)。
 - **酸化数つきの元素** (``Na+`` など): 酸化数は使わず、元素として扱います。
 
 構造データをファイルで与える代わりに、 ``--mp-id`` オプションで Materials Project の material ID を指定して取得することもできます (:ref:`sec-usage-getcif` を参照)。

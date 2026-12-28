@@ -22,7 +22,7 @@ The samples of the VASP target are found in ``sample/cif2x/vasp/`` of the reposi
    * - ``Glycine_xyz``, ``Methane_xyz``, ``Pt63_xyz``
      - Structure data of a molecule or a cluster in XYZ format. ``cell_shape`` of the ``structure`` section gives the size of the cell
    * - ``FeRh05Pt05``
-     - Structure data with partially occupied (disordered) sites. The VASP target cannot generate input from them and stops with an error
+     - Structure data with partially occupied (disordered) sites. The VASP target cannot generate input from them and stops with an error; ``cif2x-sqs`` makes an ordered structure from them (:ref:`sec-cif2x-sqs`)
 
 To run a sample, run cif2x in its directory.
 

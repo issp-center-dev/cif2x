@@ -54,8 +54,9 @@ class Struct2QE:
         if struct.is_composite:
             raise InputValidationError(
                 "the structure has partially occupied (disordered) sites, which "
-                "Quantum ESPRESSO input generation does not support; use an "
-                "ordered structure or the akaikkr target.")
+                "Quantum ESPRESSO input generation does not support; use an ordered "
+                "structure (cif2x-sqs makes one from this structure) or the "
+                "akaikkr target.")
 
         #XXX
         self.pseudo_dir = None

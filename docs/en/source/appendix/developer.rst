@@ -88,6 +88,7 @@ Directory structure
    |   |   |-- mp_source.py
    |   |   |-- utils.py
    |   |   |-- pp_cutoff.py
+   |   |   |-- sqs.py
    |   |   |-- struct2qe.py
    |   |   |-- qe/
    |   |   |   |-- __init__.py

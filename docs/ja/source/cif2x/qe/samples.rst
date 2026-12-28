@@ -24,7 +24,7 @@ Quantum ESPRESSO ターゲットのサンプルは、リポジトリの ``sample
    * - ``Glycine_xyz`` 、 ``Methane_xyz`` 、 ``Pt63_xyz``
      - XYZ 形式の分子やクラスターの構造データ。 ``structure`` セクションの ``cell_shape`` でセルの大きさを指定する例
    * - ``FeRh05Pt05``
-     - 部分占有 (不規則) サイトを持つ構造データ。Quantum ESPRESSO ターゲットでは生成できず、エラーで停止する例
+     - 部分占有 (不規則) サイトを持つ構造データ。Quantum ESPRESSO ターゲットでは生成できず、エラーで停止する例。 ``cif2x-sqs`` で規則構造を作成できる (:ref:`sec-cif2x-sqs`)
 
 このほかに ``pseudo`` ディレクトリがあり、サンプルが共通に使うインデックスファイルが入っています。 ``pp_psl_pbe_rrkjus.csv`` は元素と擬ポテンシャルの対応 (``pp_file``)、 ``cutoff_psl_pbe_rrkjus.csv`` と ``cutoff_psl_pbe_kjpaw.csv`` は擬ポテンシャルごとのカットオフ (``cutoff_file``) です。
 
